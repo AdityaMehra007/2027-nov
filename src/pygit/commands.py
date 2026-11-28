@@ -225,10 +225,8 @@ def cmd_log(
     """Show commit logs."""
     if isinstance(repo_or_oneline, GitRepository):
         repo = repo_or_oneline
-        do_oneline = oneline
     else:
         repo = _require_repo()
-        do_oneline = bool(repo_or_oneline)
 
     commits: List[Dict[str, Union[str, List[str]]]] = []
     curr_sha = repo.get_head_commit()

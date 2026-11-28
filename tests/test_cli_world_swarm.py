@@ -1,6 +1,5 @@
 import subprocess
 import sys
-import pytest
 
 
 def run_cli(*args):
@@ -38,15 +37,15 @@ def test_cli_audit_client():
 
 
 def test_cli_build_for_client(tmp_path):
-    res = run_cli("build-for-client", "--client", "Apex Neural Compute")
+    res = run_cli("build-for-client", "--client", "Apex Neural Compute", "--output-dir", str(tmp_path))
     assert res.returncode == 0
     assert "UNIVERSAL CODE FORGE: MANUFACTURING ALL DELIVERABLES" in res.stdout
     assert "GENERATED ARTIFACTS & SHA-256 MANIFEST" in res.stdout
     assert "VERIFIED & PASSED" in res.stdout
 
 
-def test_cli_run_world_swarm():
-    res = run_cli("run-world-swarm", "--hub", "SINGAPORE", "--limit", "1")
+def test_cli_run_world_swarm(tmp_path):
+    res = run_cli("run-world-swarm", "--hub", "SINGAPORE", "--limit", "1", "--output-dir", str(tmp_path))
     assert res.returncode == 0
     assert "SUPREME SWARM ORCHESTRATOR" in res.stdout
     assert "Active Swarm Fleet: 8 Autonomous Agents Registered." in res.stdout

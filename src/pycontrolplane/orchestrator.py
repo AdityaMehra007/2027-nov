@@ -171,7 +171,7 @@ class ControlPlaneOrchestrator:
             anomaly = self.anomaly_detector.record_metric("latency_ms", duration)
             if anomaly:
                 root_span.set_tag("anomaly.detected", True)
-                incident = self.rca_engine.diagnose([anomaly], context={"tenant": req.tenant_id})
+                self.rca_engine.diagnose([anomaly], context={"tenant": req.tenant_id})
                 remediation = self.self_healer.formulate_remediation(anomaly)
                 self.self_healer.execute_plan(remediation)
 

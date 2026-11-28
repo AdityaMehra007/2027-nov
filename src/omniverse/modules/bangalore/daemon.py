@@ -103,7 +103,7 @@ class Bangalore247CashDaemon:
         # Active SMB retainers
         active_smbs = self.session.exec(
             select(SMBGrowthClient).where(
-                SMBGrowthClient.is_active == True,
+                SMBGrowthClient.is_active,
                 SMBGrowthClient.status == "ACTIVE_RETAINER"
             )
         ).all()
@@ -112,7 +112,7 @@ class Bangalore247CashDaemon:
         # Active Radar Subscribers
         active_subs = self.session.exec(
             select(FlatRadarSubscriber).where(
-                FlatRadarSubscriber.is_active == True,
+                FlatRadarSubscriber.is_active,
                 FlatRadarSubscriber.pass_expires_at > now
             )
         ).all()

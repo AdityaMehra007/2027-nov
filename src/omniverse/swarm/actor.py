@@ -143,9 +143,7 @@ class ActorSupervisor:
                 break
             except Exception as exc:
                 actor.state = ActorState.FAILED
-                logger.error(
-                    "Actor %s crashed with error: %s", actor_id, exc, exc_info=True
-                )
+                logger.exception("Actor %s crashed with error: %s", actor_id, exc)
 
                 # Quarantine the failing message to DLQ
                 if current_msg is not None:

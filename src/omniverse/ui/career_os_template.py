@@ -10,7 +10,6 @@ def render_career_os_html() -> str:
     engine = CareerOSEngine()
     profile = engine.get_profile()
     opps = engine.list_opportunities()
-    demo_opp = opps[0] if opps else None
 
     # Pre-render opportunity card
     opp_cards_html = ""

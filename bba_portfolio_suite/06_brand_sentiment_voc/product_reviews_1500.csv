@@ -1,0 +1,1501 @@
+review_id,phase,aspect,sentiment,stars,review_excerpt
+REV-0001,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0002,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0003,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0004,Month_3,Build_Quality,Negative,2,Dissatisfied with Build Quality reliability issue.
+REV-0005,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0006,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0007,Month_1,Battery,Positive,5,Impressed by Battery performance during Month_1.
+REV-0008,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-0009,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-0010,Launch_Week,Display,Neutral,3,Average Display experience relative to price.
+REV-0011,Launch_Week,Battery,Positive,5,Impressed by Battery performance during Launch_Week.
+REV-0012,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-0013,Month_1,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0014,Launch_Week,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0015,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-0016,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0017,Month_3,Build_Quality,Negative,2,Dissatisfied with Build Quality reliability issue.
+REV-0018,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0019,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0020,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0021,Month_1,Build_Quality,Negative,1,Dissatisfied with Build Quality reliability issue.
+REV-0022,Launch_Week,Camera,Negative,1,Dissatisfied with Camera reliability issue.
+REV-0023,Month_1,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0024,Month_3,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0025,Launch_Week,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0026,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-0027,Month_3,Display,Positive,5,Impressed by Display performance during Month_3.
+REV-0028,Month_3,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0029,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0030,Month_1,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0031,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0032,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0033,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0034,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0035,Month_3,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0036,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0037,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-0038,Month_3,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0039,Month_3,Display,Neutral,3,Average Display experience relative to price.
+REV-0040,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0041,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-0042,Month_1,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0043,Month_3,Build_Quality,Negative,1,Dissatisfied with Build Quality reliability issue.
+REV-0044,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0045,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0046,Month_3,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0047,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-0048,Month_3,After_Sales,Positive,4,Impressed by After Sales performance during Month_3.
+REV-0049,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0050,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0051,Launch_Week,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0052,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0053,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-0054,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0055,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0056,Launch_Week,Build_Quality,Positive,4,Impressed by Build Quality performance during Launch_Week.
+REV-0057,Month_1,After_Sales,Positive,5,Impressed by After Sales performance during Month_1.
+REV-0058,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0059,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0060,Month_3,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0061,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0062,Launch_Week,Display,Positive,4,Impressed by Display performance during Launch_Week.
+REV-0063,Launch_Week,Build_Quality,Positive,4,Impressed by Build Quality performance during Launch_Week.
+REV-0064,Launch_Week,Battery,Positive,5,Impressed by Battery performance during Launch_Week.
+REV-0065,Launch_Week,Display,Positive,4,Impressed by Display performance during Launch_Week.
+REV-0066,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0067,Month_1,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0068,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0069,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0070,Month_1,After_Sales,Positive,5,Impressed by After Sales performance during Month_1.
+REV-0071,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0072,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0073,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-0074,Month_1,Display,Neutral,3,Average Display experience relative to price.
+REV-0075,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-0076,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0077,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0078,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0079,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-0080,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0081,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0082,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-0083,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0084,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0085,Launch_Week,After_Sales,Positive,5,Impressed by After Sales performance during Launch_Week.
+REV-0086,Launch_Week,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0087,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0088,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0089,Month_1,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0090,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0091,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0092,Month_3,Display,Neutral,3,Average Display experience relative to price.
+REV-0093,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0094,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0095,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0096,Month_3,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0097,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0098,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0099,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0100,Launch_Week,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0101,Month_1,Battery,Positive,5,Impressed by Battery performance during Month_1.
+REV-0102,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0103,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0104,Launch_Week,Build_Quality,Positive,5,Impressed by Build Quality performance during Launch_Week.
+REV-0105,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0106,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0107,Month_1,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0108,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-0109,Month_1,Battery,Positive,5,Impressed by Battery performance during Month_1.
+REV-0110,Month_3,Display,Neutral,3,Average Display experience relative to price.
+REV-0111,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0112,Month_3,Build_Quality,Negative,1,Dissatisfied with Build Quality reliability issue.
+REV-0113,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0114,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0115,Launch_Week,Build_Quality,Negative,2,Dissatisfied with Build Quality reliability issue.
+REV-0116,Launch_Week,After_Sales,Positive,5,Impressed by After Sales performance during Launch_Week.
+REV-0117,Month_1,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0118,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0119,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0120,Month_3,After_Sales,Positive,4,Impressed by After Sales performance during Month_3.
+REV-0121,Launch_Week,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0122,Launch_Week,Display,Negative,1,Dissatisfied with Display reliability issue.
+REV-0123,Launch_Week,Battery,Positive,5,Impressed by Battery performance during Launch_Week.
+REV-0124,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0125,Month_3,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0126,Month_1,Display,Neutral,3,Average Display experience relative to price.
+REV-0127,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-0128,Launch_Week,Battery,Positive,5,Impressed by Battery performance during Launch_Week.
+REV-0129,Launch_Week,Camera,Negative,2,Dissatisfied with Camera reliability issue.
+REV-0130,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0131,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0132,Month_3,Display,Positive,5,Impressed by Display performance during Month_3.
+REV-0133,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0134,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-0135,Month_3,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0136,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0137,Month_1,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0138,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0139,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-0140,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0141,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0142,Launch_Week,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0143,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0144,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0145,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0146,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-0147,Launch_Week,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0148,Month_3,After_Sales,Positive,4,Impressed by After Sales performance during Month_3.
+REV-0149,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0150,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-0151,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0152,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-0153,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0154,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0155,Launch_Week,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0156,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0157,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0158,Launch_Week,Build_Quality,Positive,5,Impressed by Build Quality performance during Launch_Week.
+REV-0159,Month_1,Display,Negative,2,Dissatisfied with Display reliability issue.
+REV-0160,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-0161,Month_3,After_Sales,Positive,4,Impressed by After Sales performance during Month_3.
+REV-0162,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0163,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-0164,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0165,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0166,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0167,Launch_Week,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0168,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-0169,Month_3,After_Sales,Positive,4,Impressed by After Sales performance during Month_3.
+REV-0170,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-0171,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0172,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0173,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0174,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0175,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0176,Month_1,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0177,Launch_Week,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0178,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-0179,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-0180,Month_1,Battery,Positive,5,Impressed by Battery performance during Month_1.
+REV-0181,Launch_Week,Display,Positive,5,Impressed by Display performance during Launch_Week.
+REV-0182,Month_3,After_Sales,Positive,5,Impressed by After Sales performance during Month_3.
+REV-0183,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-0184,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0185,Launch_Week,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0186,Launch_Week,Display,Positive,5,Impressed by Display performance during Launch_Week.
+REV-0187,Launch_Week,After_Sales,Positive,5,Impressed by After Sales performance during Launch_Week.
+REV-0188,Month_3,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0189,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-0190,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0191,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0192,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0193,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0194,Month_3,Display,Negative,1,Dissatisfied with Display reliability issue.
+REV-0195,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0196,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0197,Launch_Week,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0198,Month_3,Build_Quality,Negative,1,Dissatisfied with Build Quality reliability issue.
+REV-0199,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0200,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-0201,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0202,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0203,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0204,Launch_Week,Build_Quality,Positive,4,Impressed by Build Quality performance during Launch_Week.
+REV-0205,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0206,Launch_Week,Battery,Positive,5,Impressed by Battery performance during Launch_Week.
+REV-0207,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0208,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0209,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0210,Launch_Week,Battery,Positive,5,Impressed by Battery performance during Launch_Week.
+REV-0211,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0212,Month_1,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0213,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0214,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-0215,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0216,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0217,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0218,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-0219,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-0220,Launch_Week,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0221,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-0222,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0223,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0224,Launch_Week,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0225,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-0226,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0227,Launch_Week,Build_Quality,Positive,4,Impressed by Build Quality performance during Launch_Week.
+REV-0228,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-0229,Launch_Week,Build_Quality,Positive,4,Impressed by Build Quality performance during Launch_Week.
+REV-0230,Launch_Week,Display,Positive,5,Impressed by Display performance during Launch_Week.
+REV-0231,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0232,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0233,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-0234,Month_1,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0235,Month_3,Display,Neutral,3,Average Display experience relative to price.
+REV-0236,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-0237,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0238,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0239,Month_3,Display,Positive,5,Impressed by Display performance during Month_3.
+REV-0240,Launch_Week,Build_Quality,Positive,4,Impressed by Build Quality performance during Launch_Week.
+REV-0241,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-0242,Month_1,Camera,Negative,1,Dissatisfied with Camera reliability issue.
+REV-0243,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-0244,Month_1,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0245,Launch_Week,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0246,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-0247,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0248,Month_3,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0249,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0250,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0251,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-0252,Launch_Week,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0253,Month_3,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0254,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0255,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0256,Launch_Week,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0257,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0258,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0259,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0260,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0261,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0262,Launch_Week,Battery,Positive,5,Impressed by Battery performance during Launch_Week.
+REV-0263,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0264,Launch_Week,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0265,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0266,Launch_Week,Display,Positive,5,Impressed by Display performance during Launch_Week.
+REV-0267,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-0268,Launch_Week,After_Sales,Positive,4,Impressed by After Sales performance during Launch_Week.
+REV-0269,Month_1,Build_Quality,Negative,1,Dissatisfied with Build Quality reliability issue.
+REV-0270,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0271,Month_3,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0272,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0273,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0274,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0275,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-0276,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-0277,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0278,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-0279,Month_3,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0280,Launch_Week,Build_Quality,Positive,4,Impressed by Build Quality performance during Launch_Week.
+REV-0281,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-0282,Month_1,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0283,Month_3,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0284,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0285,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0286,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-0287,Month_1,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0288,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-0289,Month_1,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0290,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0291,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-0292,Launch_Week,Battery,Positive,4,Impressed by Battery performance during Launch_Week.
+REV-0293,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0294,Month_3,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0295,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0296,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0297,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0298,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0299,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0300,Month_3,Camera,Negative,1,Dissatisfied with Camera reliability issue.
+REV-0301,Month_3,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0302,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0303,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0304,Month_1,Battery,Positive,5,Impressed by Battery performance during Month_1.
+REV-0305,Month_1,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0306,Month_1,Battery,Positive,5,Impressed by Battery performance during Month_1.
+REV-0307,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0308,Month_3,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0309,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0310,Launch_Week,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0311,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0312,Month_1,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0313,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-0314,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-0315,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0316,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0317,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0318,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-0319,Month_1,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0320,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-0321,Month_1,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0322,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0323,Month_1,Build_Quality,Negative,2,Dissatisfied with Build Quality reliability issue.
+REV-0324,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-0325,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0326,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-0327,Month_3,Display,Positive,5,Impressed by Display performance during Month_3.
+REV-0328,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0329,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0330,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0331,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0332,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-0333,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0334,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0335,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0336,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0337,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-0338,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0339,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0340,Launch_Week,Build_Quality,Positive,4,Impressed by Build Quality performance during Launch_Week.
+REV-0341,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-0342,Launch_Week,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0343,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0344,Month_1,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0345,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0346,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0347,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0348,Launch_Week,Display,Negative,2,Dissatisfied with Display reliability issue.
+REV-0349,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-0350,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0351,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0352,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0353,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0354,Launch_Week,Display,Positive,5,Impressed by Display performance during Launch_Week.
+REV-0355,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0356,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0357,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0358,Launch_Week,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0359,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0360,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0361,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-0362,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-0363,Month_3,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0364,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0365,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-0366,Launch_Week,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0367,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0368,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0369,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-0370,Month_1,Camera,Negative,2,Dissatisfied with Camera reliability issue.
+REV-0371,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-0372,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0373,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0374,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0375,Month_1,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0376,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0377,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0378,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0379,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0380,Launch_Week,Display,Positive,5,Impressed by Display performance during Launch_Week.
+REV-0381,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-0382,Month_3,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0383,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0384,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0385,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0386,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-0387,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0388,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0389,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0390,Month_1,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0391,Month_3,Display,Positive,5,Impressed by Display performance during Month_3.
+REV-0392,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0393,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0394,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-0395,Launch_Week,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0396,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-0397,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0398,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0399,Month_3,Camera,Negative,2,Dissatisfied with Camera reliability issue.
+REV-0400,Month_1,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0401,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0402,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-0403,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0404,Launch_Week,Display,Positive,5,Impressed by Display performance during Launch_Week.
+REV-0405,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-0406,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0407,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0408,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-0409,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-0410,Month_1,Display,Negative,2,Dissatisfied with Display reliability issue.
+REV-0411,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0412,Month_1,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0413,Month_3,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0414,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-0415,Month_1,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0416,Launch_Week,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0417,Month_1,After_Sales,Positive,5,Impressed by After Sales performance during Month_1.
+REV-0418,Launch_Week,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0419,Launch_Week,Build_Quality,Positive,4,Impressed by Build Quality performance during Launch_Week.
+REV-0420,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0421,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0422,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-0423,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0424,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0425,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0426,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0427,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0428,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0429,Launch_Week,Display,Positive,4,Impressed by Display performance during Launch_Week.
+REV-0430,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0431,Month_3,After_Sales,Positive,5,Impressed by After Sales performance during Month_3.
+REV-0432,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-0433,Month_3,Display,Negative,1,Dissatisfied with Display reliability issue.
+REV-0434,Launch_Week,Display,Positive,4,Impressed by Display performance during Launch_Week.
+REV-0435,Launch_Week,Battery,Positive,5,Impressed by Battery performance during Launch_Week.
+REV-0436,Month_3,Build_Quality,Negative,2,Dissatisfied with Build Quality reliability issue.
+REV-0437,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0438,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0439,Launch_Week,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0440,Launch_Week,Battery,Positive,4,Impressed by Battery performance during Launch_Week.
+REV-0441,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0442,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0443,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0444,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0445,Month_3,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0446,Month_3,Display,Positive,5,Impressed by Display performance during Month_3.
+REV-0447,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-0448,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-0449,Launch_Week,Build_Quality,Positive,5,Impressed by Build Quality performance during Launch_Week.
+REV-0450,Month_1,After_Sales,Positive,5,Impressed by After Sales performance during Month_1.
+REV-0451,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0452,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0453,Launch_Week,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0454,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0455,Launch_Week,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0456,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0457,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-0458,Month_1,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0459,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-0460,Launch_Week,Battery,Positive,5,Impressed by Battery performance during Launch_Week.
+REV-0461,Launch_Week,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0462,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0463,Launch_Week,Battery,Positive,4,Impressed by Battery performance during Launch_Week.
+REV-0464,Month_3,After_Sales,Positive,4,Impressed by After Sales performance during Month_3.
+REV-0465,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0466,Launch_Week,Display,Positive,4,Impressed by Display performance during Launch_Week.
+REV-0467,Launch_Week,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0468,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-0469,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0470,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0471,Launch_Week,After_Sales,Positive,5,Impressed by After Sales performance during Launch_Week.
+REV-0472,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0473,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0474,Month_3,After_Sales,Positive,5,Impressed by After Sales performance during Month_3.
+REV-0475,Month_3,Display,Negative,2,Dissatisfied with Display reliability issue.
+REV-0476,Launch_Week,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0477,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0478,Month_3,Build_Quality,Negative,1,Dissatisfied with Build Quality reliability issue.
+REV-0479,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0480,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-0481,Month_3,After_Sales,Positive,5,Impressed by After Sales performance during Month_3.
+REV-0482,Month_3,Camera,Negative,1,Dissatisfied with Camera reliability issue.
+REV-0483,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-0484,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0485,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0486,Launch_Week,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0487,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0488,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-0489,Launch_Week,Battery,Positive,5,Impressed by Battery performance during Launch_Week.
+REV-0490,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0491,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0492,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0493,Month_3,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0494,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0495,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-0496,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-0497,Month_3,After_Sales,Positive,5,Impressed by After Sales performance during Month_3.
+REV-0498,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0499,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0500,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0501,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-0502,Launch_Week,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0503,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0504,Month_1,After_Sales,Positive,5,Impressed by After Sales performance during Month_1.
+REV-0505,Month_1,After_Sales,Positive,5,Impressed by After Sales performance during Month_1.
+REV-0506,Launch_Week,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0507,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0508,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0509,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-0510,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-0511,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0512,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0513,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0514,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0515,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-0516,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-0517,Month_3,Display,Positive,5,Impressed by Display performance during Month_3.
+REV-0518,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0519,Launch_Week,After_Sales,Positive,4,Impressed by After Sales performance during Launch_Week.
+REV-0520,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-0521,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0522,Month_3,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0523,Month_1,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0524,Month_1,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0525,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0526,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-0527,Launch_Week,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0528,Month_1,Display,Negative,1,Dissatisfied with Display reliability issue.
+REV-0529,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0530,Launch_Week,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0531,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-0532,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0533,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0534,Launch_Week,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0535,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0536,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0537,Month_3,After_Sales,Positive,4,Impressed by After Sales performance during Month_3.
+REV-0538,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0539,Launch_Week,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0540,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0541,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-0542,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0543,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-0544,Launch_Week,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0545,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0546,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0547,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0548,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0549,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0550,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0551,Month_1,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0552,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0553,Launch_Week,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0554,Month_3,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0555,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-0556,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0557,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0558,Launch_Week,Display,Positive,5,Impressed by Display performance during Launch_Week.
+REV-0559,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0560,Launch_Week,Display,Positive,4,Impressed by Display performance during Launch_Week.
+REV-0561,Launch_Week,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0562,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0563,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-0564,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-0565,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0566,Month_3,Display,Positive,5,Impressed by Display performance during Month_3.
+REV-0567,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0568,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-0569,Month_1,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0570,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0571,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0572,Launch_Week,Display,Positive,4,Impressed by Display performance during Launch_Week.
+REV-0573,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0574,Month_3,After_Sales,Positive,5,Impressed by After Sales performance during Month_3.
+REV-0575,Launch_Week,Display,Positive,5,Impressed by Display performance during Launch_Week.
+REV-0576,Launch_Week,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0577,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-0578,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0579,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-0580,Month_3,After_Sales,Positive,4,Impressed by After Sales performance during Month_3.
+REV-0581,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0582,Launch_Week,Display,Positive,4,Impressed by Display performance during Launch_Week.
+REV-0583,Month_3,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0584,Month_3,Display,Neutral,3,Average Display experience relative to price.
+REV-0585,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0586,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0587,Month_3,After_Sales,Positive,5,Impressed by After Sales performance during Month_3.
+REV-0588,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0589,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0590,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0591,Month_3,Display,Negative,1,Dissatisfied with Display reliability issue.
+REV-0592,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-0593,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0594,Launch_Week,Battery,Positive,5,Impressed by Battery performance during Launch_Week.
+REV-0595,Launch_Week,Display,Positive,4,Impressed by Display performance during Launch_Week.
+REV-0596,Launch_Week,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0597,Month_1,Display,Neutral,3,Average Display experience relative to price.
+REV-0598,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0599,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0600,Month_3,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0601,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0602,Month_1,Battery,Positive,5,Impressed by Battery performance during Month_1.
+REV-0603,Month_3,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0604,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-0605,Month_3,Build_Quality,Negative,2,Dissatisfied with Build Quality reliability issue.
+REV-0606,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0607,Month_3,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0608,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0609,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0610,Launch_Week,After_Sales,Positive,5,Impressed by After Sales performance during Launch_Week.
+REV-0611,Month_3,Display,Neutral,3,Average Display experience relative to price.
+REV-0612,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0613,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0614,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0615,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0616,Month_3,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0617,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-0618,Month_3,After_Sales,Positive,5,Impressed by After Sales performance during Month_3.
+REV-0619,Launch_Week,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0620,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0621,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0622,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0623,Launch_Week,Build_Quality,Positive,4,Impressed by Build Quality performance during Launch_Week.
+REV-0624,Launch_Week,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0625,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0626,Month_3,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0627,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0628,Launch_Week,Build_Quality,Negative,2,Dissatisfied with Build Quality reliability issue.
+REV-0629,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-0630,Month_3,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0631,Month_3,Display,Neutral,3,Average Display experience relative to price.
+REV-0632,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-0633,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0634,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0635,Month_3,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0636,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-0637,Launch_Week,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0638,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0639,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-0640,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-0641,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0642,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0643,Month_3,Display,Positive,5,Impressed by Display performance during Month_3.
+REV-0644,Launch_Week,After_Sales,Positive,4,Impressed by After Sales performance during Launch_Week.
+REV-0645,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0646,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0647,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0648,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0649,Launch_Week,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0650,Month_3,Display,Positive,5,Impressed by Display performance during Month_3.
+REV-0651,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0652,Launch_Week,Build_Quality,Positive,4,Impressed by Build Quality performance during Launch_Week.
+REV-0653,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0654,Launch_Week,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0655,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0656,Month_1,Battery,Positive,5,Impressed by Battery performance during Month_1.
+REV-0657,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0658,Launch_Week,Display,Positive,5,Impressed by Display performance during Launch_Week.
+REV-0659,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0660,Month_1,Camera,Negative,1,Dissatisfied with Camera reliability issue.
+REV-0661,Month_1,Battery,Positive,5,Impressed by Battery performance during Month_1.
+REV-0662,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0663,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-0664,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0665,Month_1,Build_Quality,Negative,2,Dissatisfied with Build Quality reliability issue.
+REV-0666,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0667,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0668,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-0669,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-0670,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0671,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0672,Launch_Week,Battery,Positive,4,Impressed by Battery performance during Launch_Week.
+REV-0673,Launch_Week,Display,Positive,4,Impressed by Display performance during Launch_Week.
+REV-0674,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0675,Month_3,Display,Neutral,3,Average Display experience relative to price.
+REV-0676,Month_1,Display,Neutral,3,Average Display experience relative to price.
+REV-0677,Launch_Week,Battery,Positive,4,Impressed by Battery performance during Launch_Week.
+REV-0678,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0679,Month_1,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0680,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-0681,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-0682,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0683,Month_3,Display,Positive,5,Impressed by Display performance during Month_3.
+REV-0684,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0685,Launch_Week,Battery,Positive,5,Impressed by Battery performance during Launch_Week.
+REV-0686,Launch_Week,Build_Quality,Positive,5,Impressed by Build Quality performance during Launch_Week.
+REV-0687,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0688,Launch_Week,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0689,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0690,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0691,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0692,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-0693,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0694,Month_3,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0695,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0696,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-0697,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-0698,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0699,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0700,Month_1,Display,Neutral,3,Average Display experience relative to price.
+REV-0701,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0702,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0703,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0704,Launch_Week,Display,Positive,5,Impressed by Display performance during Launch_Week.
+REV-0705,Launch_Week,Display,Negative,1,Dissatisfied with Display reliability issue.
+REV-0706,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-0707,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0708,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0709,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-0710,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-0711,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-0712,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-0713,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0714,Month_3,Display,Neutral,3,Average Display experience relative to price.
+REV-0715,Launch_Week,Build_Quality,Positive,5,Impressed by Build Quality performance during Launch_Week.
+REV-0716,Month_1,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0717,Launch_Week,Camera,Negative,2,Dissatisfied with Camera reliability issue.
+REV-0718,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0719,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0720,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0721,Month_3,After_Sales,Positive,5,Impressed by After Sales performance during Month_3.
+REV-0722,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0723,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-0724,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0725,Month_3,After_Sales,Positive,4,Impressed by After Sales performance during Month_3.
+REV-0726,Launch_Week,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0727,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0728,Month_3,Display,Neutral,3,Average Display experience relative to price.
+REV-0729,Month_1,After_Sales,Positive,5,Impressed by After Sales performance during Month_1.
+REV-0730,Month_3,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0731,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0732,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0733,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-0734,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0735,Launch_Week,Display,Positive,5,Impressed by Display performance during Launch_Week.
+REV-0736,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0737,Month_3,Display,Positive,5,Impressed by Display performance during Month_3.
+REV-0738,Month_3,Camera,Negative,2,Dissatisfied with Camera reliability issue.
+REV-0739,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-0740,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0741,Launch_Week,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0742,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0743,Month_1,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0744,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0745,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0746,Month_3,Display,Positive,5,Impressed by Display performance during Month_3.
+REV-0747,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-0748,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-0749,Launch_Week,Battery,Positive,4,Impressed by Battery performance during Launch_Week.
+REV-0750,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0751,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-0752,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-0753,Launch_Week,Display,Neutral,3,Average Display experience relative to price.
+REV-0754,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0755,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0756,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0757,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-0758,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0759,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0760,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0761,Month_3,After_Sales,Positive,5,Impressed by After Sales performance during Month_3.
+REV-0762,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0763,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0764,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-0765,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0766,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0767,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-0768,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-0769,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0770,Month_1,Battery,Positive,5,Impressed by Battery performance during Month_1.
+REV-0771,Launch_Week,Camera,Negative,1,Dissatisfied with Camera reliability issue.
+REV-0772,Month_3,After_Sales,Positive,5,Impressed by After Sales performance during Month_3.
+REV-0773,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0774,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0775,Launch_Week,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0776,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0777,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0778,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0779,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0780,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0781,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0782,Month_3,Display,Negative,1,Dissatisfied with Display reliability issue.
+REV-0783,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-0784,Month_1,Camera,Negative,1,Dissatisfied with Camera reliability issue.
+REV-0785,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0786,Month_1,Build_Quality,Negative,1,Dissatisfied with Build Quality reliability issue.
+REV-0787,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0788,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0789,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0790,Month_1,After_Sales,Positive,5,Impressed by After Sales performance during Month_1.
+REV-0791,Launch_Week,Camera,Negative,2,Dissatisfied with Camera reliability issue.
+REV-0792,Launch_Week,After_Sales,Positive,4,Impressed by After Sales performance during Launch_Week.
+REV-0793,Month_1,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0794,Launch_Week,Build_Quality,Negative,2,Dissatisfied with Build Quality reliability issue.
+REV-0795,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0796,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0797,Launch_Week,Build_Quality,Positive,5,Impressed by Build Quality performance during Launch_Week.
+REV-0798,Launch_Week,Battery,Positive,5,Impressed by Battery performance during Launch_Week.
+REV-0799,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-0800,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0801,Month_1,Battery,Positive,5,Impressed by Battery performance during Month_1.
+REV-0802,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0803,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0804,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0805,Launch_Week,Build_Quality,Positive,4,Impressed by Build Quality performance during Launch_Week.
+REV-0806,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-0807,Launch_Week,Display,Neutral,3,Average Display experience relative to price.
+REV-0808,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-0809,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0810,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-0811,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-0812,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-0813,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-0814,Month_3,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0815,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0816,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0817,Month_3,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0818,Month_3,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0819,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0820,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-0821,Month_1,Display,Neutral,3,Average Display experience relative to price.
+REV-0822,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-0823,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0824,Launch_Week,Battery,Positive,5,Impressed by Battery performance during Launch_Week.
+REV-0825,Launch_Week,Build_Quality,Positive,5,Impressed by Build Quality performance during Launch_Week.
+REV-0826,Month_3,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0827,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0828,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-0829,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-0830,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0831,Month_3,Display,Negative,1,Dissatisfied with Display reliability issue.
+REV-0832,Launch_Week,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0833,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-0834,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0835,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0836,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-0837,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0838,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0839,Launch_Week,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0840,Launch_Week,Build_Quality,Positive,4,Impressed by Build Quality performance during Launch_Week.
+REV-0841,Month_1,Battery,Positive,5,Impressed by Battery performance during Month_1.
+REV-0842,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0843,Month_1,Display,Neutral,3,Average Display experience relative to price.
+REV-0844,Launch_Week,Display,Positive,4,Impressed by Display performance during Launch_Week.
+REV-0845,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0846,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-0847,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-0848,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0849,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0850,Month_3,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0851,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0852,Launch_Week,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0853,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0854,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0855,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-0856,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-0857,Month_1,Display,Neutral,3,Average Display experience relative to price.
+REV-0858,Month_3,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0859,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0860,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-0861,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-0862,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0863,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-0864,Month_1,Display,Negative,1,Dissatisfied with Display reliability issue.
+REV-0865,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0866,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0867,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0868,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-0869,Month_3,Display,Negative,2,Dissatisfied with Display reliability issue.
+REV-0870,Month_3,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0871,Month_3,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0872,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-0873,Month_3,After_Sales,Positive,5,Impressed by After Sales performance during Month_3.
+REV-0874,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0875,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0876,Month_3,Camera,Neutral,3,Average Camera experience relative to price.
+REV-0877,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0878,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0879,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0880,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0881,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0882,Month_3,Display,Neutral,3,Average Display experience relative to price.
+REV-0883,Month_1,Battery,Positive,5,Impressed by Battery performance during Month_1.
+REV-0884,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-0885,Month_1,Camera,Negative,1,Dissatisfied with Camera reliability issue.
+REV-0886,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0887,Launch_Week,Display,Positive,4,Impressed by Display performance during Launch_Week.
+REV-0888,Month_3,After_Sales,Positive,5,Impressed by After Sales performance during Month_3.
+REV-0889,Month_1,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0890,Month_3,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0891,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0892,Launch_Week,Build_Quality,Negative,1,Dissatisfied with Build Quality reliability issue.
+REV-0893,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-0894,Month_3,Camera,Negative,2,Dissatisfied with Camera reliability issue.
+REV-0895,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0896,Launch_Week,Battery,Positive,4,Impressed by Battery performance during Launch_Week.
+REV-0897,Month_3,Camera,Negative,1,Dissatisfied with Camera reliability issue.
+REV-0898,Month_3,Display,Neutral,3,Average Display experience relative to price.
+REV-0899,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0900,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-0901,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-0902,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0903,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0904,Launch_Week,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0905,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-0906,Month_3,Display,Positive,5,Impressed by Display performance during Month_3.
+REV-0907,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0908,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-0909,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-0910,Month_1,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0911,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-0912,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0913,Month_1,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-0914,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0915,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-0916,Month_1,Battery,Positive,5,Impressed by Battery performance during Month_1.
+REV-0917,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0918,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0919,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-0920,Launch_Week,Battery,Positive,4,Impressed by Battery performance during Launch_Week.
+REV-0921,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0922,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0923,Month_1,Display,Negative,2,Dissatisfied with Display reliability issue.
+REV-0924,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0925,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-0926,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0927,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0928,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0929,Month_1,Build_Quality,Negative,1,Dissatisfied with Build Quality reliability issue.
+REV-0930,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0931,Launch_Week,Build_Quality,Positive,4,Impressed by Build Quality performance during Launch_Week.
+REV-0932,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0933,Month_3,After_Sales,Positive,4,Impressed by After Sales performance during Month_3.
+REV-0934,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0935,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0936,Launch_Week,Display,Positive,5,Impressed by Display performance during Launch_Week.
+REV-0937,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-0938,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-0939,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-0940,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-0941,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0942,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0943,Launch_Week,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0944,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-0945,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-0946,Launch_Week,Build_Quality,Positive,4,Impressed by Build Quality performance during Launch_Week.
+REV-0947,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-0948,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0949,Month_3,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0950,Launch_Week,Build_Quality,Positive,4,Impressed by Build Quality performance during Launch_Week.
+REV-0951,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-0952,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-0953,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0954,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-0955,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0956,Launch_Week,Display,Positive,4,Impressed by Display performance during Launch_Week.
+REV-0957,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-0958,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0959,Month_1,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0960,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0961,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-0962,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-0963,Month_3,Display,Neutral,3,Average Display experience relative to price.
+REV-0964,Month_1,Display,Neutral,3,Average Display experience relative to price.
+REV-0965,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0966,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0967,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0968,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-0969,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0970,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-0971,Launch_Week,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-0972,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0973,Month_3,After_Sales,Positive,4,Impressed by After Sales performance during Month_3.
+REV-0974,Launch_Week,Display,Neutral,3,Average Display experience relative to price.
+REV-0975,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-0976,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-0977,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-0978,Launch_Week,Display,Positive,5,Impressed by Display performance during Launch_Week.
+REV-0979,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0980,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-0981,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-0982,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0983,Month_3,Display,Negative,2,Dissatisfied with Display reliability issue.
+REV-0984,Launch_Week,After_Sales,Positive,4,Impressed by After Sales performance during Launch_Week.
+REV-0985,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-0986,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-0987,Month_1,Battery,Positive,5,Impressed by Battery performance during Month_1.
+REV-0988,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-0989,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-0990,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-0991,Month_3,Display,Positive,5,Impressed by Display performance during Month_3.
+REV-0992,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-0993,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-0994,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-0995,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-0996,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-0997,Month_3,Camera,Negative,1,Dissatisfied with Camera reliability issue.
+REV-0998,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-0999,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1000,Launch_Week,Display,Neutral,3,Average Display experience relative to price.
+REV-1001,Month_1,Battery,Positive,5,Impressed by Battery performance during Month_1.
+REV-1002,Launch_Week,Battery,Neutral,3,Average Battery experience relative to price.
+REV-1003,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-1004,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-1005,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-1006,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1007,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-1008,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1009,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-1010,Launch_Week,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-1011,Launch_Week,Display,Positive,4,Impressed by Display performance during Launch_Week.
+REV-1012,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-1013,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-1014,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1015,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-1016,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1017,Month_1,Battery,Positive,5,Impressed by Battery performance during Month_1.
+REV-1018,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-1019,Launch_Week,After_Sales,Positive,4,Impressed by After Sales performance during Launch_Week.
+REV-1020,Launch_Week,Battery,Positive,4,Impressed by Battery performance during Launch_Week.
+REV-1021,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-1022,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-1023,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1024,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1025,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-1026,Month_3,Battery,Neutral,3,Average Battery experience relative to price.
+REV-1027,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-1028,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-1029,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1030,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-1031,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1032,Launch_Week,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1033,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1034,Launch_Week,Battery,Positive,5,Impressed by Battery performance during Launch_Week.
+REV-1035,Launch_Week,After_Sales,Positive,5,Impressed by After Sales performance during Launch_Week.
+REV-1036,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-1037,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-1038,Launch_Week,Camera,Negative,1,Dissatisfied with Camera reliability issue.
+REV-1039,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-1040,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1041,Month_1,Display,Neutral,3,Average Display experience relative to price.
+REV-1042,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-1043,Month_3,After_Sales,Positive,5,Impressed by After Sales performance during Month_3.
+REV-1044,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1045,Month_1,After_Sales,Positive,5,Impressed by After Sales performance during Month_1.
+REV-1046,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-1047,Launch_Week,Display,Positive,4,Impressed by Display performance during Launch_Week.
+REV-1048,Month_3,Display,Positive,5,Impressed by Display performance during Month_3.
+REV-1049,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-1050,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1051,Launch_Week,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1052,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1053,Launch_Week,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-1054,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1055,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-1056,Launch_Week,Battery,Positive,5,Impressed by Battery performance during Launch_Week.
+REV-1057,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-1058,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-1059,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-1060,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-1061,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1062,Launch_Week,Battery,Positive,4,Impressed by Battery performance during Launch_Week.
+REV-1063,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-1064,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-1065,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-1066,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-1067,Month_1,Battery,Positive,5,Impressed by Battery performance during Month_1.
+REV-1068,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-1069,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1070,Month_3,Camera,Negative,2,Dissatisfied with Camera reliability issue.
+REV-1071,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-1072,Month_3,Battery,Neutral,3,Average Battery experience relative to price.
+REV-1073,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1074,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1075,Launch_Week,Battery,Positive,4,Impressed by Battery performance during Launch_Week.
+REV-1076,Month_1,Camera,Negative,2,Dissatisfied with Camera reliability issue.
+REV-1077,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-1078,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1079,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-1080,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-1081,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-1082,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1083,Launch_Week,Build_Quality,Positive,5,Impressed by Build Quality performance during Launch_Week.
+REV-1084,Launch_Week,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-1085,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1086,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1087,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-1088,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-1089,Month_3,Battery,Neutral,3,Average Battery experience relative to price.
+REV-1090,Month_3,Camera,Neutral,3,Average Camera experience relative to price.
+REV-1091,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-1092,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-1093,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-1094,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-1095,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1096,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-1097,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-1098,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-1099,Month_3,After_Sales,Positive,4,Impressed by After Sales performance during Month_3.
+REV-1100,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-1101,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-1102,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-1103,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-1104,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1105,Launch_Week,Camera,Neutral,3,Average Camera experience relative to price.
+REV-1106,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-1107,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-1108,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-1109,Launch_Week,Camera,Negative,1,Dissatisfied with Camera reliability issue.
+REV-1110,Month_3,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-1111,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1112,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-1113,Launch_Week,Display,Negative,1,Dissatisfied with Display reliability issue.
+REV-1114,Launch_Week,Build_Quality,Positive,5,Impressed by Build Quality performance during Launch_Week.
+REV-1115,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-1116,Month_3,Display,Positive,5,Impressed by Display performance during Month_3.
+REV-1117,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1118,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-1119,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-1120,Month_1,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-1121,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-1122,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-1123,Launch_Week,Camera,Negative,2,Dissatisfied with Camera reliability issue.
+REV-1124,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-1125,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-1126,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-1127,Month_1,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-1128,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-1129,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-1130,Month_3,Build_Quality,Negative,1,Dissatisfied with Build Quality reliability issue.
+REV-1131,Launch_Week,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1132,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1133,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1134,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-1135,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-1136,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-1137,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1138,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-1139,Launch_Week,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-1140,Month_1,Display,Negative,2,Dissatisfied with Display reliability issue.
+REV-1141,Launch_Week,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1142,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-1143,Month_3,Camera,Negative,1,Dissatisfied with Camera reliability issue.
+REV-1144,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-1145,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-1146,Launch_Week,Camera,Neutral,3,Average Camera experience relative to price.
+REV-1147,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-1148,Month_3,Build_Quality,Negative,2,Dissatisfied with Build Quality reliability issue.
+REV-1149,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-1150,Month_3,Display,Positive,5,Impressed by Display performance during Month_3.
+REV-1151,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-1152,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-1153,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-1154,Month_1,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-1155,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-1156,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-1157,Month_3,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-1158,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-1159,Month_1,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-1160,Month_3,Display,Positive,5,Impressed by Display performance during Month_3.
+REV-1161,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1162,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-1163,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1164,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-1165,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-1166,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-1167,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-1168,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1169,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1170,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-1171,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1172,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-1173,Month_3,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-1174,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-1175,Launch_Week,After_Sales,Positive,5,Impressed by After Sales performance during Launch_Week.
+REV-1176,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-1177,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-1178,Month_1,Display,Negative,2,Dissatisfied with Display reliability issue.
+REV-1179,Month_3,After_Sales,Positive,5,Impressed by After Sales performance during Month_3.
+REV-1180,Month_3,Battery,Neutral,3,Average Battery experience relative to price.
+REV-1181,Month_3,Display,Positive,5,Impressed by Display performance during Month_3.
+REV-1182,Launch_Week,Display,Positive,4,Impressed by Display performance during Launch_Week.
+REV-1183,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-1184,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1185,Launch_Week,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1186,Month_3,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-1187,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-1188,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-1189,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-1190,Launch_Week,Camera,Neutral,3,Average Camera experience relative to price.
+REV-1191,Launch_Week,Display,Positive,5,Impressed by Display performance during Launch_Week.
+REV-1192,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-1193,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1194,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-1195,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-1196,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1197,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1198,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-1199,Month_3,Display,Neutral,3,Average Display experience relative to price.
+REV-1200,Month_3,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-1201,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-1202,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1203,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1204,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-1205,Launch_Week,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-1206,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-1207,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-1208,Month_3,After_Sales,Positive,5,Impressed by After Sales performance during Month_3.
+REV-1209,Launch_Week,After_Sales,Positive,4,Impressed by After Sales performance during Launch_Week.
+REV-1210,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-1211,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-1212,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-1213,Month_3,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-1214,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-1215,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1216,Launch_Week,Display,Positive,5,Impressed by Display performance during Launch_Week.
+REV-1217,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-1218,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1219,Launch_Week,Build_Quality,Positive,4,Impressed by Build Quality performance during Launch_Week.
+REV-1220,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1221,Month_1,Display,Neutral,3,Average Display experience relative to price.
+REV-1222,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-1223,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1224,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-1225,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1226,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1227,Launch_Week,Battery,Positive,5,Impressed by Battery performance during Launch_Week.
+REV-1228,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-1229,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-1230,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-1231,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-1232,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-1233,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-1234,Month_1,After_Sales,Positive,5,Impressed by After Sales performance during Month_1.
+REV-1235,Launch_Week,After_Sales,Positive,4,Impressed by After Sales performance during Launch_Week.
+REV-1236,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1237,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1238,Month_1,Display,Neutral,3,Average Display experience relative to price.
+REV-1239,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-1240,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-1241,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1242,Launch_Week,Battery,Positive,4,Impressed by Battery performance during Launch_Week.
+REV-1243,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1244,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-1245,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-1246,Launch_Week,Build_Quality,Negative,1,Dissatisfied with Build Quality reliability issue.
+REV-1247,Month_3,Camera,Neutral,3,Average Camera experience relative to price.
+REV-1248,Launch_Week,Battery,Positive,5,Impressed by Battery performance during Launch_Week.
+REV-1249,Launch_Week,Display,Neutral,3,Average Display experience relative to price.
+REV-1250,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-1251,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-1252,Month_3,After_Sales,Positive,4,Impressed by After Sales performance during Month_3.
+REV-1253,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-1254,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-1255,Month_1,Battery,Positive,5,Impressed by Battery performance during Month_1.
+REV-1256,Month_1,Display,Neutral,3,Average Display experience relative to price.
+REV-1257,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-1258,Month_1,Build_Quality,Negative,2,Dissatisfied with Build Quality reliability issue.
+REV-1259,Month_1,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-1260,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-1261,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-1262,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-1263,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-1264,Launch_Week,Battery,Neutral,3,Average Battery experience relative to price.
+REV-1265,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-1266,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1267,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1268,Month_3,Camera,Neutral,3,Average Camera experience relative to price.
+REV-1269,Month_1,Battery,Positive,5,Impressed by Battery performance during Month_1.
+REV-1270,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1271,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-1272,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1273,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1274,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-1275,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-1276,Launch_Week,After_Sales,Positive,5,Impressed by After Sales performance during Launch_Week.
+REV-1277,Launch_Week,Battery,Positive,5,Impressed by Battery performance during Launch_Week.
+REV-1278,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-1279,Launch_Week,Display,Positive,4,Impressed by Display performance during Launch_Week.
+REV-1280,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-1281,Month_3,Display,Negative,2,Dissatisfied with Display reliability issue.
+REV-1282,Month_1,Battery,Neutral,3,Average Battery experience relative to price.
+REV-1283,Month_1,After_Sales,Positive,5,Impressed by After Sales performance during Month_1.
+REV-1284,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-1285,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1286,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-1287,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1288,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-1289,Launch_Week,Display,Positive,5,Impressed by Display performance during Launch_Week.
+REV-1290,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1291,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-1292,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-1293,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-1294,Launch_Week,Battery,Neutral,3,Average Battery experience relative to price.
+REV-1295,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-1296,Month_3,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-1297,Month_3,Display,Positive,5,Impressed by Display performance during Month_3.
+REV-1298,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-1299,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-1300,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-1301,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1302,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1303,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1304,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-1305,Month_3,Display,Neutral,3,Average Display experience relative to price.
+REV-1306,Month_3,Battery,Neutral,3,Average Battery experience relative to price.
+REV-1307,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-1308,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-1309,Launch_Week,Build_Quality,Positive,4,Impressed by Build Quality performance during Launch_Week.
+REV-1310,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-1311,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-1312,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-1313,Launch_Week,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-1314,Launch_Week,Display,Positive,4,Impressed by Display performance during Launch_Week.
+REV-1315,Month_1,Build_Quality,Negative,1,Dissatisfied with Build Quality reliability issue.
+REV-1316,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-1317,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-1318,Month_1,Build_Quality,Negative,2,Dissatisfied with Build Quality reliability issue.
+REV-1319,Launch_Week,Camera,Negative,2,Dissatisfied with Camera reliability issue.
+REV-1320,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-1321,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-1322,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-1323,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-1324,Month_3,Display,Neutral,3,Average Display experience relative to price.
+REV-1325,Launch_Week,Build_Quality,Positive,5,Impressed by Build Quality performance during Launch_Week.
+REV-1326,Launch_Week,Camera,Negative,1,Dissatisfied with Camera reliability issue.
+REV-1327,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-1328,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1329,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1330,Launch_Week,Display,Negative,1,Dissatisfied with Display reliability issue.
+REV-1331,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-1332,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-1333,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-1334,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-1335,Launch_Week,Battery,Positive,5,Impressed by Battery performance during Launch_Week.
+REV-1336,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-1337,Month_1,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-1338,Launch_Week,Display,Positive,5,Impressed by Display performance during Launch_Week.
+REV-1339,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1340,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-1341,Launch_Week,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-1342,Month_1,Battery,Positive,5,Impressed by Battery performance during Month_1.
+REV-1343,Month_1,Display,Neutral,3,Average Display experience relative to price.
+REV-1344,Month_1,Build_Quality,Negative,1,Dissatisfied with Build Quality reliability issue.
+REV-1345,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-1346,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-1347,Month_3,After_Sales,Positive,4,Impressed by After Sales performance during Month_3.
+REV-1348,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-1349,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-1350,Month_1,Display,Neutral,3,Average Display experience relative to price.
+REV-1351,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-1352,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1353,Month_3,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-1354,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1355,Month_1,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-1356,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-1357,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1358,Month_3,After_Sales,Positive,5,Impressed by After Sales performance during Month_3.
+REV-1359,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-1360,Launch_Week,Build_Quality,Positive,5,Impressed by Build Quality performance during Launch_Week.
+REV-1361,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1362,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-1363,Launch_Week,Build_Quality,Positive,4,Impressed by Build Quality performance during Launch_Week.
+REV-1364,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-1365,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-1366,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-1367,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1368,Month_1,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-1369,Launch_Week,Build_Quality,Positive,5,Impressed by Build Quality performance during Launch_Week.
+REV-1370,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1371,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-1372,Launch_Week,Build_Quality,Positive,5,Impressed by Build Quality performance during Launch_Week.
+REV-1373,Month_1,Display,Negative,1,Dissatisfied with Display reliability issue.
+REV-1374,Launch_Week,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1375,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-1376,Launch_Week,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1377,Month_1,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-1378,Month_3,After_Sales,Positive,5,Impressed by After Sales performance during Month_3.
+REV-1379,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-1380,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-1381,Month_1,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-1382,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-1383,Month_3,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-1384,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1385,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-1386,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1387,Month_3,Camera,Negative,1,Dissatisfied with Camera reliability issue.
+REV-1388,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-1389,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-1390,Launch_Week,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-1391,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1392,Month_1,Display,Negative,1,Dissatisfied with Display reliability issue.
+REV-1393,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-1394,Launch_Week,Battery,Positive,5,Impressed by Battery performance during Launch_Week.
+REV-1395,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-1396,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-1397,Month_1,Build_Quality,Negative,1,Dissatisfied with Build Quality reliability issue.
+REV-1398,Month_3,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-1399,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-1400,Launch_Week,Battery,Positive,4,Impressed by Battery performance during Launch_Week.
+REV-1401,Month_3,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-1402,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1403,Launch_Week,Build_Quality,Positive,4,Impressed by Build Quality performance during Launch_Week.
+REV-1404,Launch_Week,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-1405,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1406,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-1407,Launch_Week,Camera,Negative,2,Dissatisfied with Camera reliability issue.
+REV-1408,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-1409,Launch_Week,Display,Positive,4,Impressed by Display performance during Launch_Week.
+REV-1410,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-1411,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-1412,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1413,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-1414,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-1415,Month_1,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-1416,Month_1,After_Sales,Positive,5,Impressed by After Sales performance during Month_1.
+REV-1417,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-1418,Launch_Week,Build_Quality,Negative,1,Dissatisfied with Build Quality reliability issue.
+REV-1419,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-1420,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-1421,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-1422,Month_1,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-1423,Launch_Week,Camera,Negative,2,Dissatisfied with Camera reliability issue.
+REV-1424,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-1425,Launch_Week,Display,Negative,1,Dissatisfied with Display reliability issue.
+REV-1426,Launch_Week,Battery,Positive,5,Impressed by Battery performance during Launch_Week.
+REV-1427,Launch_Week,Display,Neutral,3,Average Display experience relative to price.
+REV-1428,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-1429,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-1430,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1431,Month_3,Display,Negative,1,Dissatisfied with Display reliability issue.
+REV-1432,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-1433,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.
+REV-1434,Launch_Week,After_Sales,Positive,5,Impressed by After Sales performance during Launch_Week.
+REV-1435,Launch_Week,Battery,Neutral,3,Average Battery experience relative to price.
+REV-1436,Launch_Week,Build_Quality,Negative,2,Dissatisfied with Build Quality reliability issue.
+REV-1437,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-1438,Launch_Week,Build_Quality,Negative,2,Dissatisfied with Build Quality reliability issue.
+REV-1439,Month_3,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-1440,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-1441,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-1442,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-1443,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1444,Month_1,Camera,Negative,1,Dissatisfied with Camera reliability issue.
+REV-1445,Month_3,Camera,Neutral,3,Average Camera experience relative to price.
+REV-1446,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-1447,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-1448,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-1449,Month_3,After_Sales,Neutral,3,Average After Sales experience relative to price.
+REV-1450,Launch_Week,Build_Quality,Positive,5,Impressed by Build Quality performance during Launch_Week.
+REV-1451,Month_3,Battery,Positive,4,Impressed by Battery performance during Month_3.
+REV-1452,Month_1,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1453,Month_1,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1454,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-1455,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-1456,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-1457,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-1458,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-1459,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-1460,Month_1,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-1461,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-1462,Launch_Week,Camera,Positive,5,Impressed by Camera performance during Launch_Week.
+REV-1463,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-1464,Month_1,Camera,Neutral,3,Average Camera experience relative to price.
+REV-1465,Month_1,Display,Positive,4,Impressed by Display performance during Month_1.
+REV-1466,Month_3,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_3.
+REV-1467,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-1468,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-1469,Month_3,Battery,Positive,5,Impressed by Battery performance during Month_3.
+REV-1470,Month_1,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-1471,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-1472,Launch_Week,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-1473,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-1474,Month_1,Camera,Positive,4,Impressed by Camera performance during Month_1.
+REV-1475,Month_3,Display,Positive,4,Impressed by Display performance during Month_3.
+REV-1476,Month_3,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1477,Launch_Week,Build_Quality,Neutral,3,Average Build Quality experience relative to price.
+REV-1478,Launch_Week,Battery,Negative,1,Dissatisfied with Battery reliability issue.
+REV-1479,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-1480,Month_1,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_1.
+REV-1481,Launch_Week,Camera,Positive,4,Impressed by Camera performance during Launch_Week.
+REV-1482,Month_3,Battery,Negative,2,Dissatisfied with Battery reliability issue.
+REV-1483,Month_1,After_Sales,Positive,4,Impressed by After Sales performance during Month_1.
+REV-1484,Month_3,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1485,Launch_Week,Display,Positive,5,Impressed by Display performance during Launch_Week.
+REV-1486,Month_1,After_Sales,Negative,2,Dissatisfied with After Sales reliability issue.
+REV-1487,Month_3,Camera,Positive,4,Impressed by Camera performance during Month_3.
+REV-1488,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-1489,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-1490,Month_3,Build_Quality,Positive,4,Impressed by Build Quality performance during Month_3.
+REV-1491,Month_3,Camera,Positive,5,Impressed by Camera performance during Month_3.
+REV-1492,Month_1,Battery,Positive,4,Impressed by Battery performance during Month_1.
+REV-1493,Month_1,Battery,Positive,5,Impressed by Battery performance during Month_1.
+REV-1494,Month_3,After_Sales,Negative,1,Dissatisfied with After Sales reliability issue.
+REV-1495,Month_1,Build_Quality,Positive,5,Impressed by Build Quality performance during Month_1.
+REV-1496,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-1497,Month_1,Display,Positive,5,Impressed by Display performance during Month_1.
+REV-1498,Month_3,Camera,Neutral,3,Average Camera experience relative to price.
+REV-1499,Month_3,Camera,Negative,2,Dissatisfied with Camera reliability issue.
+REV-1500,Month_1,Camera,Positive,5,Impressed by Camera performance during Month_1.

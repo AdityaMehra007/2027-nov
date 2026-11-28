@@ -25,7 +25,7 @@ def benchmark_pyshell(num_commands: int = 500) -> List[BenchmarkResult]:
             for i in range(num_commands):
                 cmd = f"echo 'benchmarking_token_{i}'"
                 t0 = time.perf_counter()
-                out = executor.run_line(cmd)
+                executor.run_line(cmd)
                 builtin_latencies.append((time.perf_counter() - t0) * 1000.0)
 
             total_builtin_time = time.perf_counter() - t0_builtin

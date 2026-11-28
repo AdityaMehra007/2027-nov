@@ -27,7 +27,7 @@ def benchmark_pygit(num_files: int = 150) -> List[BenchmarkResult]:
                 payload = f"content of file {i} with some sample lines of code\n" * 10
                 blob = Blob(payload.encode("utf-8"))
                 t0 = time.perf_counter()
-                sha = hash_object(repo.git_dir, blob, write=True)
+                hash_object(repo.git_dir, blob, write=True)
                 blob_latencies.append((time.perf_counter() - t0) * 1000.0)
 
             total_blob_time = time.perf_counter() - t0_blob

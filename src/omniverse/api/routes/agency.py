@@ -34,6 +34,10 @@ from omniverse.api.routes.agency_ui import (
     render_agency_cockpit_html,
     render_client_portal_html,
 )
+from omniverse.modules.agency.pipeline_runner import (
+    AutonomousAgencyPipelineRunner,
+    AutonomousCampaignResult,
+)
 
 
 # In-memory singletons for operational agency runtime
@@ -51,7 +55,6 @@ crypto_escrow = Web3CryptoEscrow()
 pseo_magnet = ProgrammaticSEOMagnet()
 agency_daemon = AutonomousAgencyDaemon()
 revision_agent = AutonomousRevisionAgent(portal_engine=portal_engine, qa_governor=qa_governor)
-from omniverse.modules.agency.pipeline_runner import AutonomousAgencyPipelineRunner, AutonomousCampaignResult
 pipeline_runner = AutonomousAgencyPipelineRunner()
 
 # State caches

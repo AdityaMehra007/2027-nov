@@ -1,0 +1,3001 @@
+journey_id,touchpoints,path_length,converted,revenue_inr
+JRN-00001,Google_Search -> YouTube -> Email -> Google_Search,4,0,0.0
+JRN-00002,Google_Search -> Google_Search,2,0,0.0
+JRN-00003,Email -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-00004,Email,1,0,0.0
+JRN-00005,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-00006,Google_Search -> Google_Search -> Email -> Google_Search,4,0,0.0
+JRN-00007,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00008,Google_Search -> YouTube,2,0,0.0
+JRN-00009,Email,1,0,0.0
+JRN-00010,Instagram_Ads -> Influencer -> Influencer,3,0,0.0
+JRN-00011,Influencer -> Instagram_Ads -> Google_Search -> Influencer,4,0,0.0
+JRN-00012,Google_Search,1,0,0.0
+JRN-00013,Influencer -> Influencer -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00014,YouTube -> Instagram_Ads,2,0,0.0
+JRN-00015,YouTube,1,0,0.0
+JRN-00016,Influencer -> Instagram_Ads,2,0,0.0
+JRN-00017,YouTube -> Instagram_Ads -> Email,3,0,0.0
+JRN-00018,Google_Search -> YouTube,2,0,0.0
+JRN-00019,YouTube -> Instagram_Ads -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-00020,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-00021,Instagram_Ads -> Google_Search -> Google_Search,3,0,0.0
+JRN-00022,Email,1,0,0.0
+JRN-00023,YouTube -> Email,2,0,0.0
+JRN-00024,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00025,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-00026,Instagram_Ads -> Email -> Google_Search,3,0,0.0
+JRN-00027,Instagram_Ads -> YouTube -> Email -> Google_Search,4,0,0.0
+JRN-00028,Instagram_Ads -> Email,2,0,0.0
+JRN-00029,YouTube -> YouTube -> Instagram_Ads -> YouTube,4,0,0.0
+JRN-00030,Email -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-00031,YouTube -> Email -> YouTube -> Google_Search,4,0,0.0
+JRN-00032,YouTube -> Instagram_Ads -> Influencer -> Google_Search,4,0,0.0
+JRN-00033,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00034,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-00035,Influencer -> Instagram_Ads -> Email,3,0,0.0
+JRN-00036,Instagram_Ads -> Google_Search -> Instagram_Ads -> Email,4,1,3115.87
+JRN-00037,YouTube -> YouTube -> Google_Search,3,1,1813.41
+JRN-00038,Google_Search,1,0,0.0
+JRN-00039,Instagram_Ads -> Google_Search -> Influencer,3,1,2400.76
+JRN-00040,Instagram_Ads -> Google_Search -> Google_Search,3,0,0.0
+JRN-00041,Email,1,0,0.0
+JRN-00042,Influencer -> Instagram_Ads -> Influencer,3,0,0.0
+JRN-00043,Google_Search,1,0,0.0
+JRN-00044,Instagram_Ads,1,0,0.0
+JRN-00045,Google_Search,1,0,0.0
+JRN-00046,YouTube,1,0,0.0
+JRN-00047,Instagram_Ads -> Google_Search -> Google_Search,3,1,3956.15
+JRN-00048,Instagram_Ads -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-00049,Instagram_Ads,1,0,0.0
+JRN-00050,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-00051,Influencer -> Influencer,2,0,0.0
+JRN-00052,YouTube -> Instagram_Ads,2,0,0.0
+JRN-00053,YouTube -> Google_Search,2,0,0.0
+JRN-00054,Google_Search,1,0,0.0
+JRN-00055,Email,1,0,0.0
+JRN-00056,YouTube -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-00057,Instagram_Ads -> Instagram_Ads -> YouTube -> Google_Search,4,1,3940.31
+JRN-00058,YouTube -> Instagram_Ads -> Influencer,3,0,0.0
+JRN-00059,Influencer -> YouTube -> Google_Search -> Google_Search,4,0,0.0
+JRN-00060,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00061,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-00062,YouTube -> Instagram_Ads,2,1,1558.26
+JRN-00063,Influencer -> YouTube -> Email -> Google_Search,4,0,0.0
+JRN-00064,Google_Search -> Influencer -> Google_Search,3,0,0.0
+JRN-00065,Google_Search,1,0,0.0
+JRN-00066,Google_Search -> Google_Search -> Google_Search -> Google_Search,4,1,1755.13
+JRN-00067,Influencer -> Email,2,0,0.0
+JRN-00068,Instagram_Ads -> YouTube -> Google_Search,3,1,4173.41
+JRN-00069,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00070,YouTube,1,0,0.0
+JRN-00071,Google_Search -> Email -> Instagram_Ads -> Google_Search,4,1,2775.55
+JRN-00072,Email,1,0,0.0
+JRN-00073,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-00074,Instagram_Ads -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-00075,YouTube -> Google_Search -> Email,3,0,0.0
+JRN-00076,Google_Search,1,0,0.0
+JRN-00077,Instagram_Ads -> Influencer -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00078,Google_Search,1,0,0.0
+JRN-00079,Google_Search -> Email -> YouTube -> Influencer,4,1,1867.1
+JRN-00080,Influencer -> Google_Search -> Google_Search,3,1,3937.04
+JRN-00081,Instagram_Ads -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-00082,Influencer -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00083,Google_Search,1,0,0.0
+JRN-00084,Google_Search -> Google_Search,2,0,0.0
+JRN-00085,YouTube -> Google_Search,2,0,0.0
+JRN-00086,Instagram_Ads -> Google_Search -> Influencer,3,0,0.0
+JRN-00087,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00088,Instagram_Ads -> YouTube -> YouTube -> Google_Search,4,0,0.0
+JRN-00089,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00090,Google_Search,1,0,0.0
+JRN-00091,Google_Search -> Google_Search -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00092,Influencer -> Instagram_Ads,2,0,0.0
+JRN-00093,Instagram_Ads -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-00094,YouTube -> Google_Search,2,0,0.0
+JRN-00095,YouTube -> Influencer -> Influencer -> Email,4,0,0.0
+JRN-00096,Email -> Instagram_Ads -> Email,3,0,0.0
+JRN-00097,Google_Search,1,0,0.0
+JRN-00098,YouTube -> Email -> Google_Search -> Instagram_Ads,4,1,2412.68
+JRN-00099,Instagram_Ads -> Email,2,0,0.0
+JRN-00100,Instagram_Ads -> Email -> Email,3,0,0.0
+JRN-00101,Google_Search -> Instagram_Ads -> YouTube -> Email,4,0,0.0
+JRN-00102,Google_Search -> Instagram_Ads -> Instagram_Ads -> Google_Search,4,1,2916.07
+JRN-00103,Google_Search,1,0,0.0
+JRN-00104,Instagram_Ads -> Email,2,0,0.0
+JRN-00105,Google_Search -> Google_Search -> Google_Search,3,0,0.0
+JRN-00106,Instagram_Ads -> Email -> YouTube -> Influencer,4,0,0.0
+JRN-00107,Influencer -> Google_Search -> YouTube -> Google_Search,4,1,2038.55
+JRN-00108,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00109,Instagram_Ads,1,0,0.0
+JRN-00110,Influencer -> YouTube -> Email -> Instagram_Ads,4,0,0.0
+JRN-00111,Influencer,1,0,0.0
+JRN-00112,Email,1,0,0.0
+JRN-00113,Instagram_Ads -> Email -> Instagram_Ads -> YouTube,4,0,0.0
+JRN-00114,Instagram_Ads -> Email,2,0,0.0
+JRN-00115,Influencer -> Google_Search -> Google_Search,3,0,0.0
+JRN-00116,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00117,Influencer -> Google_Search,2,1,3641.25
+JRN-00118,Google_Search -> Google_Search,2,0,0.0
+JRN-00119,YouTube -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-00120,Influencer,1,0,0.0
+JRN-00121,YouTube -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-00122,YouTube -> Email -> Email -> Influencer,4,0,0.0
+JRN-00123,YouTube -> Google_Search,2,0,0.0
+JRN-00124,Instagram_Ads -> Influencer -> Email -> Email,4,0,0.0
+JRN-00125,Influencer -> Email,2,0,0.0
+JRN-00126,Google_Search -> Google_Search,2,0,0.0
+JRN-00127,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-00128,Instagram_Ads -> Influencer -> Influencer -> Influencer,4,0,0.0
+JRN-00129,Instagram_Ads -> Google_Search -> Google_Search,3,0,0.0
+JRN-00130,Instagram_Ads -> Instagram_Ads -> Google_Search,3,1,1794.4
+JRN-00131,Google_Search -> Email -> Google_Search,3,0,0.0
+JRN-00132,Email,1,0,0.0
+JRN-00133,Influencer -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-00134,Instagram_Ads,1,1,2108.37
+JRN-00135,Instagram_Ads -> Influencer -> Google_Search,3,0,0.0
+JRN-00136,Instagram_Ads -> Google_Search,2,1,1910.0
+JRN-00137,Instagram_Ads -> YouTube -> Email -> Email,4,0,0.0
+JRN-00138,YouTube -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-00139,Influencer,1,0,0.0
+JRN-00140,YouTube -> Influencer,2,1,4097.22
+JRN-00141,Email -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00142,YouTube -> Instagram_Ads -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00143,Influencer -> Influencer -> Instagram_Ads -> Influencer,4,0,0.0
+JRN-00144,Instagram_Ads -> YouTube -> YouTube -> Google_Search,4,0,0.0
+JRN-00145,Google_Search -> YouTube,2,0,0.0
+JRN-00146,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00147,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00148,Google_Search -> Instagram_Ads -> Email,3,0,0.0
+JRN-00149,YouTube,1,0,0.0
+JRN-00150,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00151,Instagram_Ads,1,0,0.0
+JRN-00152,YouTube -> Instagram_Ads,2,1,4016.28
+JRN-00153,YouTube -> Google_Search,2,1,3193.27
+JRN-00154,Instagram_Ads -> Influencer,2,0,0.0
+JRN-00155,Influencer -> Influencer,2,0,0.0
+JRN-00156,Influencer -> Instagram_Ads -> Google_Search -> Google_Search,4,1,1849.48
+JRN-00157,Google_Search,1,0,0.0
+JRN-00158,Instagram_Ads,1,0,0.0
+JRN-00159,Google_Search -> Google_Search -> Email -> Instagram_Ads,4,0,0.0
+JRN-00160,Google_Search -> Google_Search -> Google_Search,3,0,0.0
+JRN-00161,YouTube -> Influencer -> Google_Search,3,1,2108.79
+JRN-00162,Google_Search -> Instagram_Ads -> Email,3,0,0.0
+JRN-00163,YouTube -> Google_Search,2,0,0.0
+JRN-00164,Google_Search -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-00165,Influencer -> Influencer -> Email -> Google_Search,4,1,2738.44
+JRN-00166,Instagram_Ads,1,0,0.0
+JRN-00167,YouTube -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-00168,Email -> Google_Search -> YouTube -> Google_Search,4,0,0.0
+JRN-00169,Influencer -> YouTube -> Google_Search,3,0,0.0
+JRN-00170,Email -> Google_Search,2,0,0.0
+JRN-00171,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00172,YouTube -> Instagram_Ads -> YouTube -> Instagram_Ads,4,0,0.0
+JRN-00173,Instagram_Ads -> Influencer -> Google_Search,3,0,0.0
+JRN-00174,Google_Search,1,0,0.0
+JRN-00175,Email -> YouTube -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00176,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00177,Instagram_Ads -> YouTube -> Google_Search -> Google_Search,4,0,0.0
+JRN-00178,YouTube -> Instagram_Ads,2,0,0.0
+JRN-00179,Instagram_Ads -> Instagram_Ads -> Influencer -> YouTube,4,0,0.0
+JRN-00180,Influencer -> Google_Search -> Google_Search,3,1,3504.12
+JRN-00181,Instagram_Ads -> Instagram_Ads -> Google_Search,3,1,2175.65
+JRN-00182,Instagram_Ads -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-00183,Google_Search -> YouTube -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-00184,Instagram_Ads,1,0,0.0
+JRN-00185,YouTube -> YouTube -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-00186,Instagram_Ads -> Influencer -> Google_Search,3,0,0.0
+JRN-00187,Influencer -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-00188,Instagram_Ads -> Influencer,2,0,0.0
+JRN-00189,Google_Search,1,0,0.0
+JRN-00190,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00191,YouTube -> Email,2,1,2472.71
+JRN-00192,YouTube -> Email -> YouTube -> Google_Search,4,0,0.0
+JRN-00193,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00194,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-00195,Instagram_Ads -> Google_Search -> Google_Search -> Email,4,0,0.0
+JRN-00196,Email,1,0,0.0
+JRN-00197,Google_Search -> YouTube -> Instagram_Ads -> Email,4,0,0.0
+JRN-00198,Google_Search -> YouTube -> Email -> Google_Search,4,0,0.0
+JRN-00199,Influencer -> Instagram_Ads,2,0,0.0
+JRN-00200,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00201,Instagram_Ads -> Email,2,1,3368.97
+JRN-00202,Instagram_Ads -> Instagram_Ads -> Google_Search,3,1,3265.09
+JRN-00203,Instagram_Ads -> Email -> YouTube,3,0,0.0
+JRN-00204,YouTube,1,1,1917.53
+JRN-00205,Influencer -> Influencer -> Email,3,0,0.0
+JRN-00206,Instagram_Ads,1,0,0.0
+JRN-00207,YouTube -> Google_Search -> Email -> Google_Search,4,0,0.0
+JRN-00208,Email -> Influencer -> Google_Search -> Email,4,0,0.0
+JRN-00209,Email,1,0,0.0
+JRN-00210,YouTube -> Influencer,2,0,0.0
+JRN-00211,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00212,YouTube -> Email -> Google_Search,3,0,0.0
+JRN-00213,Email,1,0,0.0
+JRN-00214,YouTube -> Email,2,0,0.0
+JRN-00215,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00216,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00217,Instagram_Ads -> YouTube,2,0,0.0
+JRN-00218,YouTube -> Email -> Google_Search,3,0,0.0
+JRN-00219,YouTube -> Influencer -> Instagram_Ads,3,1,3821.73
+JRN-00220,Influencer -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-00221,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-00222,YouTube -> Instagram_Ads,2,0,0.0
+JRN-00223,Instagram_Ads -> YouTube -> Google_Search -> Influencer,4,0,0.0
+JRN-00224,YouTube -> Google_Search -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00225,YouTube -> Instagram_Ads,2,0,0.0
+JRN-00226,YouTube -> YouTube -> Email,3,0,0.0
+JRN-00227,Google_Search,1,1,1954.39
+JRN-00228,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00229,YouTube -> Influencer,2,0,0.0
+JRN-00230,Instagram_Ads -> Instagram_Ads -> Instagram_Ads,3,1,1496.99
+JRN-00231,Instagram_Ads -> Instagram_Ads -> YouTube -> Google_Search,4,0,0.0
+JRN-00232,Google_Search -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-00233,YouTube -> Instagram_Ads -> Google_Search -> Email,4,1,3466.95
+JRN-00234,Influencer,1,0,0.0
+JRN-00235,YouTube -> Email,2,0,0.0
+JRN-00236,Instagram_Ads -> Instagram_Ads -> Google_Search,3,1,3946.06
+JRN-00237,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00238,YouTube -> Google_Search -> Email,3,0,0.0
+JRN-00239,Instagram_Ads -> Email -> Instagram_Ads,3,0,0.0
+JRN-00240,YouTube -> Instagram_Ads,2,0,0.0
+JRN-00241,YouTube -> Instagram_Ads -> Email -> YouTube,4,1,3370.46
+JRN-00242,Instagram_Ads -> Email,2,1,2922.0
+JRN-00243,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00244,Influencer -> Email -> YouTube -> Google_Search,4,0,0.0
+JRN-00245,Instagram_Ads,1,0,0.0
+JRN-00246,YouTube -> YouTube -> YouTube -> Email,4,0,0.0
+JRN-00247,Instagram_Ads,1,0,0.0
+JRN-00248,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00249,Email,1,0,0.0
+JRN-00250,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00251,Google_Search -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-00252,YouTube,1,0,0.0
+JRN-00253,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-00254,Instagram_Ads,1,1,3707.54
+JRN-00255,Google_Search -> YouTube,2,0,0.0
+JRN-00256,YouTube -> Influencer -> Email,3,1,2824.49
+JRN-00257,Influencer,1,0,0.0
+JRN-00258,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00259,Google_Search -> Email,2,0,0.0
+JRN-00260,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-00261,Influencer -> Influencer -> Google_Search,3,0,0.0
+JRN-00262,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00263,Instagram_Ads -> YouTube -> Instagram_Ads -> Email,4,0,0.0
+JRN-00264,Instagram_Ads -> Instagram_Ads,2,1,3989.17
+JRN-00265,Google_Search -> Google_Search,2,0,0.0
+JRN-00266,Influencer -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00267,Instagram_Ads -> Google_Search -> Google_Search,3,0,0.0
+JRN-00268,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00269,Google_Search,1,0,0.0
+JRN-00270,Email,1,0,0.0
+JRN-00271,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00272,Email,1,0,0.0
+JRN-00273,Instagram_Ads -> Google_Search -> Google_Search,3,0,0.0
+JRN-00274,YouTube -> Google_Search -> Instagram_Ads -> YouTube,4,0,0.0
+JRN-00275,Google_Search,1,0,0.0
+JRN-00276,YouTube -> Google_Search,2,1,2713.99
+JRN-00277,Google_Search -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-00278,Instagram_Ads -> Influencer -> Google_Search,3,0,0.0
+JRN-00279,Google_Search,1,1,3800.59
+JRN-00280,Google_Search,1,0,0.0
+JRN-00281,Google_Search,1,0,0.0
+JRN-00282,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00283,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-00284,YouTube -> Instagram_Ads -> Email,3,0,0.0
+JRN-00285,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00286,Influencer -> Google_Search,2,0,0.0
+JRN-00287,Instagram_Ads -> Instagram_Ads -> Instagram_Ads -> Google_Search,4,1,3015.67
+JRN-00288,YouTube -> Influencer -> Instagram_Ads -> Influencer,4,0,0.0
+JRN-00289,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00290,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-00291,YouTube -> Google_Search,2,0,0.0
+JRN-00292,Influencer -> Instagram_Ads,2,0,0.0
+JRN-00293,Email -> Google_Search,2,0,0.0
+JRN-00294,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00295,YouTube -> Influencer -> Google_Search -> Email,4,1,1839.2
+JRN-00296,Instagram_Ads -> Influencer -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00297,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00298,Influencer -> Google_Search -> Email -> Instagram_Ads,4,1,3941.06
+JRN-00299,Influencer -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00300,Email -> Email -> YouTube -> YouTube,4,0,0.0
+JRN-00301,Instagram_Ads,1,0,0.0
+JRN-00302,YouTube -> Google_Search,2,0,0.0
+JRN-00303,Instagram_Ads -> YouTube,2,0,0.0
+JRN-00304,Instagram_Ads -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-00305,Google_Search -> YouTube -> Email,3,0,0.0
+JRN-00306,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00307,Google_Search,1,0,0.0
+JRN-00308,Instagram_Ads,1,0,0.0
+JRN-00309,Influencer -> Google_Search,2,0,0.0
+JRN-00310,Email -> Google_Search -> Email -> Google_Search,4,0,0.0
+JRN-00311,Google_Search -> Email,2,1,1452.74
+JRN-00312,Instagram_Ads -> Google_Search -> Email,3,0,0.0
+JRN-00313,Google_Search,1,0,0.0
+JRN-00314,YouTube -> Instagram_Ads,2,0,0.0
+JRN-00315,YouTube -> YouTube,2,0,0.0
+JRN-00316,Instagram_Ads -> Email -> Influencer -> Instagram_Ads,4,0,0.0
+JRN-00317,Google_Search -> Google_Search,2,0,0.0
+JRN-00318,YouTube -> Instagram_Ads,2,0,0.0
+JRN-00319,Instagram_Ads,1,0,0.0
+JRN-00320,Google_Search -> Email,2,0,0.0
+JRN-00321,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00322,Influencer -> Email,2,0,0.0
+JRN-00323,Google_Search -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00324,YouTube -> YouTube,2,0,0.0
+JRN-00325,Google_Search -> Influencer,2,0,0.0
+JRN-00326,Instagram_Ads -> Instagram_Ads -> YouTube -> Google_Search,4,0,0.0
+JRN-00327,Influencer -> Email,2,0,0.0
+JRN-00328,Instagram_Ads -> Google_Search,2,1,2598.72
+JRN-00329,Influencer -> Email -> Email,3,0,0.0
+JRN-00330,Influencer -> Influencer -> Google_Search,3,0,0.0
+JRN-00331,YouTube -> Influencer -> Instagram_Ads -> Email,4,0,0.0
+JRN-00332,Google_Search -> YouTube -> Google_Search,3,0,0.0
+JRN-00333,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00334,Google_Search,1,0,0.0
+JRN-00335,Influencer -> Instagram_Ads -> Email -> Email,4,0,0.0
+JRN-00336,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00337,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00338,YouTube -> Google_Search,2,0,0.0
+JRN-00339,Google_Search -> Email,2,0,0.0
+JRN-00340,Email,1,0,0.0
+JRN-00341,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00342,Instagram_Ads -> Influencer -> Email -> Google_Search,4,0,0.0
+JRN-00343,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00344,YouTube -> Google_Search,2,0,0.0
+JRN-00345,YouTube -> Email -> Google_Search,3,0,0.0
+JRN-00346,Instagram_Ads -> Email -> Google_Search -> Google_Search,4,1,2219.18
+JRN-00347,YouTube -> Influencer -> Google_Search,3,0,0.0
+JRN-00348,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00349,Google_Search -> Google_Search,2,0,0.0
+JRN-00350,Instagram_Ads,1,0,0.0
+JRN-00351,Instagram_Ads -> Email -> Google_Search,3,1,3224.21
+JRN-00352,Instagram_Ads -> Influencer -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00353,Google_Search -> Google_Search,2,1,3658.51
+JRN-00354,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00355,Email,1,0,0.0
+JRN-00356,Instagram_Ads -> Influencer -> Google_Search -> Google_Search,4,0,0.0
+JRN-00357,Influencer -> Email -> Google_Search,3,0,0.0
+JRN-00358,Instagram_Ads -> Email -> Instagram_Ads,3,0,0.0
+JRN-00359,Instagram_Ads,1,0,0.0
+JRN-00360,Instagram_Ads -> Influencer -> YouTube -> Google_Search,4,1,3170.9
+JRN-00361,Google_Search -> Google_Search -> Email,3,0,0.0
+JRN-00362,Google_Search,1,0,0.0
+JRN-00363,Google_Search,1,0,0.0
+JRN-00364,Influencer -> Email,2,0,0.0
+JRN-00365,Instagram_Ads -> YouTube -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00366,Influencer -> Email,2,0,0.0
+JRN-00367,YouTube -> Google_Search -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-00368,Influencer -> Instagram_Ads -> Email -> Google_Search,4,0,0.0
+JRN-00369,YouTube -> YouTube -> Email,3,0,0.0
+JRN-00370,Instagram_Ads -> YouTube,2,0,0.0
+JRN-00371,Instagram_Ads -> Influencer -> Email,3,0,0.0
+JRN-00372,Email,1,0,0.0
+JRN-00373,YouTube -> Email -> Instagram_Ads,3,0,0.0
+JRN-00374,Google_Search -> Influencer -> Instagram_Ads -> Influencer,4,1,1497.89
+JRN-00375,Influencer -> Influencer -> Google_Search,3,0,0.0
+JRN-00376,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00377,Instagram_Ads -> YouTube -> Influencer -> Google_Search,4,0,0.0
+JRN-00378,Google_Search -> Google_Search,2,0,0.0
+JRN-00379,Instagram_Ads -> Influencer -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00380,Influencer -> Google_Search,2,0,0.0
+JRN-00381,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00382,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00383,Google_Search -> Google_Search,2,1,3146.73
+JRN-00384,Google_Search -> Google_Search,2,0,0.0
+JRN-00385,Instagram_Ads,1,0,0.0
+JRN-00386,Google_Search,1,0,0.0
+JRN-00387,Influencer -> Email -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00388,Influencer -> Email,2,0,0.0
+JRN-00389,Influencer -> Google_Search,2,1,2204.03
+JRN-00390,YouTube -> Google_Search,2,0,0.0
+JRN-00391,YouTube -> Instagram_Ads -> Influencer,3,0,0.0
+JRN-00392,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00393,Instagram_Ads -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-00394,Instagram_Ads -> Instagram_Ads -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00395,Google_Search -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00396,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-00397,YouTube -> Instagram_Ads,2,1,1464.58
+JRN-00398,Instagram_Ads -> Influencer -> YouTube -> Google_Search,4,0,0.0
+JRN-00399,Influencer -> Instagram_Ads -> Instagram_Ads -> Email,4,0,0.0
+JRN-00400,Google_Search -> Google_Search,2,0,0.0
+JRN-00401,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-00402,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00403,YouTube -> Email -> Instagram_Ads -> Email,4,0,0.0
+JRN-00404,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-00405,Google_Search -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-00406,Instagram_Ads -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-00407,Instagram_Ads -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-00408,YouTube -> Instagram_Ads -> Instagram_Ads,3,1,2921.56
+JRN-00409,YouTube -> YouTube -> Email -> Email,4,0,0.0
+JRN-00410,YouTube -> Google_Search,2,1,2574.15
+JRN-00411,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00412,YouTube -> Email,2,0,0.0
+JRN-00413,YouTube -> YouTube -> Email -> Google_Search,4,0,0.0
+JRN-00414,YouTube -> Google_Search,2,0,0.0
+JRN-00415,YouTube,1,0,0.0
+JRN-00416,YouTube -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-00417,Instagram_Ads -> YouTube -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00418,Email,1,0,0.0
+JRN-00419,Google_Search -> YouTube -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00420,Instagram_Ads -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-00421,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-00422,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00423,Google_Search,1,0,0.0
+JRN-00424,YouTube -> Influencer,2,0,0.0
+JRN-00425,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00426,Influencer -> Google_Search,2,0,0.0
+JRN-00427,Instagram_Ads -> Influencer -> YouTube,3,0,0.0
+JRN-00428,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00429,YouTube -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-00430,Instagram_Ads,1,0,0.0
+JRN-00431,YouTube -> Instagram_Ads,2,0,0.0
+JRN-00432,Google_Search -> Google_Search,2,0,0.0
+JRN-00433,Instagram_Ads -> Influencer,2,0,0.0
+JRN-00434,Instagram_Ads,1,0,0.0
+JRN-00435,Google_Search -> Google_Search,2,0,0.0
+JRN-00436,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-00437,Influencer -> Email,2,0,0.0
+JRN-00438,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00439,Email,1,0,0.0
+JRN-00440,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00441,Instagram_Ads -> Email,2,0,0.0
+JRN-00442,Influencer -> Email,2,0,0.0
+JRN-00443,Influencer -> Google_Search,2,1,3405.12
+JRN-00444,Google_Search,1,0,0.0
+JRN-00445,Email,1,0,0.0
+JRN-00446,Instagram_Ads -> Email -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-00447,Instagram_Ads -> Google_Search -> YouTube -> Google_Search,4,0,0.0
+JRN-00448,Google_Search -> Google_Search,2,0,0.0
+JRN-00449,Influencer,1,0,0.0
+JRN-00450,Influencer -> Influencer -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-00451,Instagram_Ads -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-00452,Influencer -> YouTube -> Google_Search,3,0,0.0
+JRN-00453,YouTube -> Google_Search,2,0,0.0
+JRN-00454,Influencer -> Google_Search,2,0,0.0
+JRN-00455,Influencer -> YouTube,2,1,3362.44
+JRN-00456,YouTube,1,0,0.0
+JRN-00457,YouTube -> Google_Search -> Google_Search,3,1,2805.42
+JRN-00458,Instagram_Ads,1,0,0.0
+JRN-00459,YouTube,1,0,0.0
+JRN-00460,Google_Search -> YouTube -> Google_Search,3,1,2980.66
+JRN-00461,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00462,YouTube -> Email -> Instagram_Ads,3,0,0.0
+JRN-00463,Influencer -> Google_Search -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-00464,Instagram_Ads -> Email,2,0,0.0
+JRN-00465,Google_Search,1,0,0.0
+JRN-00466,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-00467,YouTube -> Email -> Instagram_Ads -> YouTube,4,0,0.0
+JRN-00468,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-00469,Influencer -> YouTube -> Google_Search,3,0,0.0
+JRN-00470,Google_Search -> Google_Search,2,1,2837.67
+JRN-00471,Influencer -> Google_Search -> Google_Search,3,0,0.0
+JRN-00472,Instagram_Ads -> Influencer -> Google_Search -> Google_Search,4,0,0.0
+JRN-00473,YouTube -> YouTube -> Email,3,0,0.0
+JRN-00474,Instagram_Ads -> Google_Search,2,1,3555.88
+JRN-00475,YouTube -> Influencer -> Instagram_Ads -> Influencer,4,0,0.0
+JRN-00476,Instagram_Ads -> YouTube -> Influencer -> Google_Search,4,0,0.0
+JRN-00477,Google_Search,1,0,0.0
+JRN-00478,Google_Search,1,1,2437.16
+JRN-00479,YouTube -> Google_Search,2,0,0.0
+JRN-00480,YouTube -> Influencer -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00481,YouTube -> Email -> Google_Search,3,0,0.0
+JRN-00482,Instagram_Ads -> YouTube -> Email -> Influencer,4,0,0.0
+JRN-00483,Email,1,0,0.0
+JRN-00484,Instagram_Ads,1,0,0.0
+JRN-00485,Google_Search -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-00486,Instagram_Ads -> Email -> Instagram_Ads,3,0,0.0
+JRN-00487,Google_Search,1,1,2421.8
+JRN-00488,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-00489,YouTube -> YouTube -> Email,3,0,0.0
+JRN-00490,Instagram_Ads -> Influencer,2,1,3016.78
+JRN-00491,Google_Search -> Email -> Influencer,3,0,0.0
+JRN-00492,YouTube -> Email,2,0,0.0
+JRN-00493,YouTube -> Email -> Google_Search,3,0,0.0
+JRN-00494,Influencer -> Instagram_Ads,2,0,0.0
+JRN-00495,Email -> Instagram_Ads -> Influencer,3,0,0.0
+JRN-00496,Instagram_Ads -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-00497,Email -> Google_Search,2,0,0.0
+JRN-00498,YouTube -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-00499,Google_Search -> Email,2,0,0.0
+JRN-00500,Google_Search,1,0,0.0
+JRN-00501,YouTube -> Email,2,0,0.0
+JRN-00502,Instagram_Ads -> YouTube -> Influencer -> Email,4,0,0.0
+JRN-00503,Email,1,1,2766.75
+JRN-00504,Google_Search,1,0,0.0
+JRN-00505,YouTube -> Email -> Google_Search -> Email,4,0,0.0
+JRN-00506,Email,1,0,0.0
+JRN-00507,Influencer -> Email,2,0,0.0
+JRN-00508,Instagram_Ads -> Influencer,2,0,0.0
+JRN-00509,Google_Search -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-00510,YouTube -> Instagram_Ads -> YouTube -> Instagram_Ads,4,0,0.0
+JRN-00511,YouTube -> Google_Search,2,0,0.0
+JRN-00512,YouTube -> Google_Search,2,0,0.0
+JRN-00513,Google_Search -> YouTube -> Instagram_Ads -> Email,4,0,0.0
+JRN-00514,YouTube -> Influencer,2,1,3671.07
+JRN-00515,YouTube -> Google_Search,2,0,0.0
+JRN-00516,Google_Search,1,1,1921.95
+JRN-00517,Influencer -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-00518,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00519,YouTube -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-00520,Instagram_Ads -> Google_Search,2,1,3880.51
+JRN-00521,Google_Search,1,0,0.0
+JRN-00522,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-00523,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-00524,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00525,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00526,YouTube -> Google_Search,2,0,0.0
+JRN-00527,Email,1,0,0.0
+JRN-00528,Instagram_Ads -> Influencer,2,0,0.0
+JRN-00529,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00530,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-00531,Email -> Influencer -> YouTube -> Google_Search,4,0,0.0
+JRN-00532,Google_Search -> Google_Search,2,0,0.0
+JRN-00533,Influencer -> Instagram_Ads,2,0,0.0
+JRN-00534,Instagram_Ads -> Instagram_Ads -> YouTube -> Email,4,0,0.0
+JRN-00535,Influencer -> Google_Search,2,0,0.0
+JRN-00536,Google_Search,1,0,0.0
+JRN-00537,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00538,Google_Search,1,0,0.0
+JRN-00539,Instagram_Ads,1,0,0.0
+JRN-00540,Instagram_Ads -> Google_Search -> Email,3,0,0.0
+JRN-00541,Influencer -> Email -> Instagram_Ads,3,0,0.0
+JRN-00542,YouTube -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-00543,Instagram_Ads -> YouTube -> YouTube -> Google_Search,4,0,0.0
+JRN-00544,Instagram_Ads -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-00545,Instagram_Ads,1,0,0.0
+JRN-00546,Influencer -> Instagram_Ads,2,0,0.0
+JRN-00547,Influencer -> Instagram_Ads,2,0,0.0
+JRN-00548,YouTube,1,0,0.0
+JRN-00549,Influencer -> Google_Search -> Instagram_Ads -> Email,4,0,0.0
+JRN-00550,YouTube,1,0,0.0
+JRN-00551,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00552,Influencer -> Google_Search -> YouTube,3,0,0.0
+JRN-00553,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-00554,Influencer -> Instagram_Ads,2,0,0.0
+JRN-00555,Google_Search -> Email,2,0,0.0
+JRN-00556,Instagram_Ads -> Email,2,0,0.0
+JRN-00557,Influencer,1,0,0.0
+JRN-00558,Google_Search -> YouTube -> Instagram_Ads,3,1,2246.14
+JRN-00559,Google_Search -> Email -> Instagram_Ads -> Email,4,0,0.0
+JRN-00560,Influencer -> Instagram_Ads,2,0,0.0
+JRN-00561,YouTube -> Google_Search,2,0,0.0
+JRN-00562,YouTube -> Email -> Google_Search,3,0,0.0
+JRN-00563,Instagram_Ads -> Influencer -> Influencer,3,0,0.0
+JRN-00564,Instagram_Ads -> Instagram_Ads -> Influencer,3,1,1612.72
+JRN-00565,YouTube -> Email -> YouTube,3,0,0.0
+JRN-00566,YouTube -> Instagram_Ads,2,0,0.0
+JRN-00567,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-00568,YouTube -> YouTube -> YouTube -> Google_Search,4,0,0.0
+JRN-00569,Influencer -> Google_Search,2,0,0.0
+JRN-00570,YouTube -> Email -> Instagram_Ads,3,0,0.0
+JRN-00571,Instagram_Ads -> Email -> Google_Search,3,0,0.0
+JRN-00572,Instagram_Ads,1,0,0.0
+JRN-00573,Email -> Google_Search,2,0,0.0
+JRN-00574,Instagram_Ads -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-00575,Email,1,0,0.0
+JRN-00576,Influencer -> Google_Search,2,1,3710.95
+JRN-00577,YouTube -> Instagram_Ads -> Instagram_Ads -> Email,4,1,3282.56
+JRN-00578,Google_Search -> Email -> Influencer,3,0,0.0
+JRN-00579,Google_Search,1,0,0.0
+JRN-00580,YouTube -> Email,2,0,0.0
+JRN-00581,Influencer -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-00582,Instagram_Ads -> Google_Search -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00583,Instagram_Ads -> Google_Search -> YouTube -> Google_Search,4,0,0.0
+JRN-00584,Instagram_Ads -> Influencer,2,0,0.0
+JRN-00585,Instagram_Ads,1,0,0.0
+JRN-00586,Google_Search -> Google_Search,2,0,0.0
+JRN-00587,Google_Search -> Instagram_Ads -> Instagram_Ads,3,1,1550.54
+JRN-00588,Instagram_Ads -> Email -> Google_Search -> YouTube,4,1,2223.59
+JRN-00589,Google_Search,1,0,0.0
+JRN-00590,Instagram_Ads -> Email,2,0,0.0
+JRN-00591,YouTube -> Google_Search,2,0,0.0
+JRN-00592,Google_Search,1,0,0.0
+JRN-00593,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-00594,Google_Search,1,0,0.0
+JRN-00595,YouTube -> Email -> Google_Search,3,1,1641.98
+JRN-00596,Instagram_Ads,1,0,0.0
+JRN-00597,YouTube,1,0,0.0
+JRN-00598,Google_Search,1,0,0.0
+JRN-00599,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-00600,Instagram_Ads -> Google_Search -> Email,3,0,0.0
+JRN-00601,YouTube -> Instagram_Ads -> Influencer,3,0,0.0
+JRN-00602,Influencer -> YouTube -> Google_Search,3,0,0.0
+JRN-00603,Instagram_Ads -> YouTube -> Email,3,1,3604.43
+JRN-00604,YouTube -> Email -> Instagram_Ads,3,0,0.0
+JRN-00605,Influencer -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-00606,Instagram_Ads,1,0,0.0
+JRN-00607,YouTube -> Email -> Instagram_Ads,3,0,0.0
+JRN-00608,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00609,Google_Search,1,0,0.0
+JRN-00610,YouTube -> Email -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00611,Influencer -> YouTube -> Google_Search,3,1,2964.73
+JRN-00612,Google_Search,1,0,0.0
+JRN-00613,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00614,Google_Search -> YouTube -> YouTube,3,0,0.0
+JRN-00615,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00616,YouTube -> Email,2,0,0.0
+JRN-00617,Instagram_Ads -> YouTube -> Google_Search -> Email,4,0,0.0
+JRN-00618,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-00619,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-00620,Instagram_Ads -> Influencer -> Email,3,0,0.0
+JRN-00621,Influencer -> Google_Search,2,0,0.0
+JRN-00622,Instagram_Ads -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-00623,Influencer -> Influencer -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-00624,Instagram_Ads -> Influencer,2,0,0.0
+JRN-00625,Email,1,0,0.0
+JRN-00626,Instagram_Ads -> Influencer,2,0,0.0
+JRN-00627,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-00628,Google_Search -> Instagram_Ads -> Email,3,0,0.0
+JRN-00629,Google_Search -> Google_Search -> Email,3,0,0.0
+JRN-00630,Email -> Google_Search,2,0,0.0
+JRN-00631,Influencer -> Google_Search,2,0,0.0
+JRN-00632,Email -> Google_Search -> Google_Search,3,0,0.0
+JRN-00633,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00634,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00635,Instagram_Ads -> Influencer -> Email -> Google_Search,4,0,0.0
+JRN-00636,YouTube -> Email,2,0,0.0
+JRN-00637,YouTube -> YouTube -> Google_Search,3,1,3279.65
+JRN-00638,Instagram_Ads -> Google_Search -> Influencer -> Influencer,4,0,0.0
+JRN-00639,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00640,Instagram_Ads -> Email,2,0,0.0
+JRN-00641,Instagram_Ads -> Email,2,0,0.0
+JRN-00642,Instagram_Ads -> Email,2,0,0.0
+JRN-00643,Instagram_Ads -> Google_Search -> Google_Search,3,0,0.0
+JRN-00644,Google_Search,1,0,0.0
+JRN-00645,Google_Search,1,0,0.0
+JRN-00646,Influencer -> Email,2,0,0.0
+JRN-00647,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00648,Instagram_Ads,1,0,0.0
+JRN-00649,Instagram_Ads -> Email,2,0,0.0
+JRN-00650,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00651,Google_Search -> Google_Search,2,0,0.0
+JRN-00652,YouTube -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-00653,Influencer -> Google_Search -> Google_Search -> Google_Search,4,0,0.0
+JRN-00654,Instagram_Ads -> YouTube -> Influencer -> Instagram_Ads,4,0,0.0
+JRN-00655,YouTube -> Email -> Email,3,0,0.0
+JRN-00656,Instagram_Ads -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-00657,Instagram_Ads -> Email,2,0,0.0
+JRN-00658,YouTube -> Google_Search,2,0,0.0
+JRN-00659,YouTube,1,0,0.0
+JRN-00660,Instagram_Ads,1,0,0.0
+JRN-00661,Google_Search -> Google_Search -> Influencer,3,1,2021.31
+JRN-00662,YouTube -> YouTube -> YouTube,3,0,0.0
+JRN-00663,YouTube -> Email,2,0,0.0
+JRN-00664,Instagram_Ads,1,0,0.0
+JRN-00665,Influencer -> Google_Search -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00666,Google_Search -> Google_Search -> YouTube,3,0,0.0
+JRN-00667,Instagram_Ads -> YouTube -> Email,3,0,0.0
+JRN-00668,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00669,YouTube -> Email,2,0,0.0
+JRN-00670,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00671,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00672,Instagram_Ads -> Influencer -> Google_Search -> Email,4,0,0.0
+JRN-00673,Instagram_Ads -> YouTube -> Email -> Influencer,4,0,0.0
+JRN-00674,Instagram_Ads -> Instagram_Ads -> Instagram_Ads -> Email,4,0,0.0
+JRN-00675,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00676,Influencer -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-00677,Google_Search,1,0,0.0
+JRN-00678,Instagram_Ads -> Google_Search -> Google_Search -> Email,4,0,0.0
+JRN-00679,Email,1,0,0.0
+JRN-00680,Instagram_Ads -> Google_Search,2,1,3359.35
+JRN-00681,Google_Search,1,0,0.0
+JRN-00682,Instagram_Ads,1,1,1435.18
+JRN-00683,Instagram_Ads -> Email -> Email -> Google_Search,4,0,0.0
+JRN-00684,Email -> Google_Search,2,0,0.0
+JRN-00685,Email,1,0,0.0
+JRN-00686,YouTube -> Influencer -> Email,3,0,0.0
+JRN-00687,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-00688,Instagram_Ads -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-00689,Influencer -> Email,2,0,0.0
+JRN-00690,Google_Search -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00691,Google_Search -> Google_Search,2,0,0.0
+JRN-00692,Instagram_Ads -> Google_Search -> Google_Search,3,0,0.0
+JRN-00693,Influencer -> Google_Search,2,0,0.0
+JRN-00694,Email,1,0,0.0
+JRN-00695,Google_Search,1,0,0.0
+JRN-00696,YouTube -> Instagram_Ads -> YouTube -> YouTube,4,0,0.0
+JRN-00697,Instagram_Ads -> Google_Search -> YouTube -> Google_Search,4,0,0.0
+JRN-00698,Google_Search -> Instagram_Ads -> Email,3,0,0.0
+JRN-00699,Google_Search -> Influencer -> YouTube -> Influencer,4,0,0.0
+JRN-00700,YouTube -> Instagram_Ads -> Influencer -> Google_Search,4,0,0.0
+JRN-00701,Google_Search,1,0,0.0
+JRN-00702,Google_Search -> YouTube,2,0,0.0
+JRN-00703,Google_Search,1,0,0.0
+JRN-00704,Instagram_Ads,1,0,0.0
+JRN-00705,Google_Search -> Influencer -> Influencer,3,1,1794.74
+JRN-00706,Instagram_Ads -> Instagram_Ads -> YouTube -> Instagram_Ads,4,0,0.0
+JRN-00707,Email -> Email -> YouTube -> Google_Search,4,0,0.0
+JRN-00708,Influencer -> Instagram_Ads -> YouTube -> Instagram_Ads,4,0,0.0
+JRN-00709,Google_Search,1,0,0.0
+JRN-00710,Instagram_Ads -> Google_Search,2,1,1491.23
+JRN-00711,Instagram_Ads -> Influencer,2,0,0.0
+JRN-00712,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00713,Google_Search,1,0,0.0
+JRN-00714,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-00715,Influencer -> Influencer -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00716,Influencer -> YouTube,2,0,0.0
+JRN-00717,Instagram_Ads,1,0,0.0
+JRN-00718,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-00719,YouTube -> Influencer -> Google_Search,3,0,0.0
+JRN-00720,Email -> YouTube -> Google_Search,3,0,0.0
+JRN-00721,Instagram_Ads -> Email -> Email -> Email,4,0,0.0
+JRN-00722,YouTube -> YouTube,2,1,2889.8
+JRN-00723,Influencer -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00724,YouTube -> Google_Search,2,0,0.0
+JRN-00725,Google_Search,1,0,0.0
+JRN-00726,Influencer -> Instagram_Ads -> Influencer -> Google_Search,4,0,0.0
+JRN-00727,YouTube -> Google_Search,2,1,2475.33
+JRN-00728,Google_Search -> YouTube -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00729,Influencer -> Instagram_Ads,2,0,0.0
+JRN-00730,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00731,Email -> YouTube -> Influencer,3,0,0.0
+JRN-00732,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-00733,Google_Search,1,0,0.0
+JRN-00734,Influencer -> YouTube -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-00735,YouTube -> YouTube,2,0,0.0
+JRN-00736,Instagram_Ads -> Google_Search -> Email,3,1,2960.13
+JRN-00737,Google_Search -> YouTube -> Google_Search,3,0,0.0
+JRN-00738,Instagram_Ads -> YouTube,2,0,0.0
+JRN-00739,Google_Search -> YouTube,2,0,0.0
+JRN-00740,Google_Search,1,0,0.0
+JRN-00741,Influencer -> Instagram_Ads -> Email -> Email,4,0,0.0
+JRN-00742,Google_Search -> YouTube -> YouTube,3,0,0.0
+JRN-00743,Influencer -> Influencer -> Email,3,0,0.0
+JRN-00744,Instagram_Ads -> Instagram_Ads -> YouTube,3,1,3272.87
+JRN-00745,Instagram_Ads -> Google_Search -> YouTube,3,0,0.0
+JRN-00746,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-00747,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00748,YouTube -> Instagram_Ads,2,0,0.0
+JRN-00749,YouTube -> Google_Search,2,0,0.0
+JRN-00750,Google_Search,1,0,0.0
+JRN-00751,Instagram_Ads -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-00752,Instagram_Ads -> Influencer,2,0,0.0
+JRN-00753,Instagram_Ads -> Email,2,0,0.0
+JRN-00754,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-00755,YouTube -> Instagram_Ads -> Google_Search -> Influencer,4,0,0.0
+JRN-00756,YouTube -> YouTube -> Email,3,0,0.0
+JRN-00757,Influencer -> Email,2,0,0.0
+JRN-00758,Google_Search,1,0,0.0
+JRN-00759,YouTube -> Email -> Google_Search,3,0,0.0
+JRN-00760,YouTube -> Instagram_Ads -> Google_Search -> Google_Search,4,0,0.0
+JRN-00761,YouTube -> Google_Search,2,0,0.0
+JRN-00762,Google_Search -> Email -> Email,3,0,0.0
+JRN-00763,Influencer -> Google_Search -> YouTube -> Email,4,0,0.0
+JRN-00764,Instagram_Ads -> YouTube,2,0,0.0
+JRN-00765,Email -> Instagram_Ads -> Email,3,0,0.0
+JRN-00766,YouTube -> Instagram_Ads,2,0,0.0
+JRN-00767,YouTube -> Google_Search,2,0,0.0
+JRN-00768,Influencer -> YouTube -> Google_Search,3,0,0.0
+JRN-00769,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00770,Instagram_Ads -> Influencer -> Influencer,3,1,3598.68
+JRN-00771,YouTube -> Google_Search -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00772,Instagram_Ads -> Influencer -> Google_Search,3,0,0.0
+JRN-00773,Google_Search -> Email,2,0,0.0
+JRN-00774,YouTube -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-00775,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-00776,Influencer -> Instagram_Ads -> Influencer -> Google_Search,4,0,0.0
+JRN-00777,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00778,Email,1,0,0.0
+JRN-00779,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00780,YouTube -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-00781,Google_Search,1,0,0.0
+JRN-00782,YouTube -> Email,2,0,0.0
+JRN-00783,Google_Search -> Google_Search,2,1,2379.12
+JRN-00784,Email,1,0,0.0
+JRN-00785,YouTube -> YouTube -> Influencer -> Influencer,4,0,0.0
+JRN-00786,Influencer -> YouTube -> YouTube,3,0,0.0
+JRN-00787,Email,1,0,0.0
+JRN-00788,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00789,YouTube -> Instagram_Ads -> Email -> Google_Search,4,0,0.0
+JRN-00790,Google_Search -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00791,Influencer -> Google_Search -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-00792,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00793,Google_Search -> Google_Search -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-00794,YouTube -> Instagram_Ads,2,0,0.0
+JRN-00795,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00796,Influencer -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00797,Google_Search -> Google_Search,2,0,0.0
+JRN-00798,Google_Search,1,0,0.0
+JRN-00799,Google_Search -> YouTube -> YouTube -> Google_Search,4,0,0.0
+JRN-00800,YouTube -> Google_Search -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00801,YouTube -> Email -> Email,3,0,0.0
+JRN-00802,Google_Search,1,0,0.0
+JRN-00803,Google_Search,1,0,0.0
+JRN-00804,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-00805,Google_Search -> Google_Search,2,0,0.0
+JRN-00806,Instagram_Ads,1,0,0.0
+JRN-00807,YouTube -> Instagram_Ads -> Email,3,0,0.0
+JRN-00808,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00809,Email -> Influencer -> Instagram_Ads -> YouTube,4,0,0.0
+JRN-00810,YouTube -> Email,2,0,0.0
+JRN-00811,Influencer -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00812,Influencer -> Google_Search,2,0,0.0
+JRN-00813,Instagram_Ads -> Instagram_Ads -> Google_Search -> Influencer,4,0,0.0
+JRN-00814,Instagram_Ads,1,0,0.0
+JRN-00815,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00816,Instagram_Ads,1,1,2551.58
+JRN-00817,Instagram_Ads,1,1,2160.7
+JRN-00818,Instagram_Ads -> YouTube -> Influencer -> Email,4,0,0.0
+JRN-00819,Google_Search -> Google_Search,2,0,0.0
+JRN-00820,YouTube -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-00821,Google_Search,1,0,0.0
+JRN-00822,YouTube -> Instagram_Ads -> YouTube -> Google_Search,4,0,0.0
+JRN-00823,YouTube -> Google_Search,2,1,3258.97
+JRN-00824,Google_Search -> Influencer -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00825,Email,1,1,3862.01
+JRN-00826,Google_Search,1,0,0.0
+JRN-00827,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-00828,Google_Search -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00829,Instagram_Ads -> Instagram_Ads -> Google_Search -> Email,4,0,0.0
+JRN-00830,Instagram_Ads -> Influencer,2,0,0.0
+JRN-00831,Influencer,1,0,0.0
+JRN-00832,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-00833,Instagram_Ads -> Influencer -> Google_Search,3,0,0.0
+JRN-00834,Influencer -> Instagram_Ads,2,1,1418.33
+JRN-00835,Instagram_Ads -> Influencer -> Instagram_Ads -> Google_Search,4,1,2754.47
+JRN-00836,Google_Search -> Instagram_Ads -> Email -> Instagram_Ads,4,0,0.0
+JRN-00837,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00838,Google_Search -> YouTube -> Google_Search,3,0,0.0
+JRN-00839,Email,1,0,0.0
+JRN-00840,YouTube -> Influencer -> Google_Search,3,0,0.0
+JRN-00841,Email,1,0,0.0
+JRN-00842,Instagram_Ads -> Google_Search -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-00843,Google_Search -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00844,Email,1,0,0.0
+JRN-00845,YouTube -> Google_Search -> Google_Search -> Email,4,0,0.0
+JRN-00846,Instagram_Ads -> Google_Search -> Google_Search,3,0,0.0
+JRN-00847,Influencer -> YouTube,2,0,0.0
+JRN-00848,Instagram_Ads -> Influencer,2,0,0.0
+JRN-00849,YouTube -> Instagram_Ads,2,0,0.0
+JRN-00850,Google_Search -> Google_Search,2,1,3833.78
+JRN-00851,Instagram_Ads -> Influencer -> Influencer -> Instagram_Ads,4,0,0.0
+JRN-00852,Email,1,0,0.0
+JRN-00853,Influencer -> Instagram_Ads -> Influencer,3,0,0.0
+JRN-00854,Instagram_Ads -> Influencer,2,0,0.0
+JRN-00855,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00856,Instagram_Ads -> Email -> Google_Search,3,0,0.0
+JRN-00857,Google_Search -> Influencer -> Email -> Instagram_Ads,4,0,0.0
+JRN-00858,Google_Search -> Google_Search,2,0,0.0
+JRN-00859,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00860,Email,1,1,2928.24
+JRN-00861,Instagram_Ads -> YouTube -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00862,Influencer -> Email,2,0,0.0
+JRN-00863,Instagram_Ads -> Email -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-00864,Google_Search -> YouTube -> Influencer -> Google_Search,4,0,0.0
+JRN-00865,Instagram_Ads -> Email -> YouTube -> Email,4,0,0.0
+JRN-00866,Influencer,1,0,0.0
+JRN-00867,Instagram_Ads -> Email,2,0,0.0
+JRN-00868,YouTube -> Google_Search -> Influencer,3,0,0.0
+JRN-00869,Google_Search,1,0,0.0
+JRN-00870,Email -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-00871,Instagram_Ads -> Influencer -> Email,3,0,0.0
+JRN-00872,Instagram_Ads -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-00873,Google_Search -> YouTube -> Google_Search,3,0,0.0
+JRN-00874,YouTube -> YouTube,2,0,0.0
+JRN-00875,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00876,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-00877,Influencer -> Influencer -> Google_Search,3,0,0.0
+JRN-00878,Google_Search -> Google_Search,2,0,0.0
+JRN-00879,YouTube -> Google_Search,2,0,0.0
+JRN-00880,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00881,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-00882,Instagram_Ads,1,0,0.0
+JRN-00883,Influencer -> Email,2,1,3306.47
+JRN-00884,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-00885,Instagram_Ads -> Instagram_Ads -> Influencer -> Google_Search,4,0,0.0
+JRN-00886,YouTube,1,0,0.0
+JRN-00887,YouTube -> Influencer,2,0,0.0
+JRN-00888,Google_Search,1,0,0.0
+JRN-00889,YouTube -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-00890,Instagram_Ads -> Instagram_Ads -> Google_Search,3,1,2194.88
+JRN-00891,Instagram_Ads,1,0,0.0
+JRN-00892,YouTube -> Instagram_Ads,2,0,0.0
+JRN-00893,Instagram_Ads -> Google_Search -> Email -> Google_Search,4,0,0.0
+JRN-00894,Email -> Google_Search,2,0,0.0
+JRN-00895,Influencer,1,0,0.0
+JRN-00896,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-00897,Google_Search,1,0,0.0
+JRN-00898,Email,1,0,0.0
+JRN-00899,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00900,Influencer -> Google_Search,2,0,0.0
+JRN-00901,YouTube -> Email,2,0,0.0
+JRN-00902,YouTube,1,0,0.0
+JRN-00903,Instagram_Ads -> Email -> Instagram_Ads,3,0,0.0
+JRN-00904,Instagram_Ads -> Influencer -> Google_Search,3,0,0.0
+JRN-00905,YouTube -> Instagram_Ads,2,0,0.0
+JRN-00906,YouTube,1,0,0.0
+JRN-00907,Influencer -> Email -> Google_Search,3,0,0.0
+JRN-00908,Influencer -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-00909,YouTube -> Email,2,0,0.0
+JRN-00910,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00911,Email,1,0,0.0
+JRN-00912,Email -> Google_Search -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-00913,Influencer -> Google_Search -> Influencer,3,0,0.0
+JRN-00914,Instagram_Ads -> Email -> Email,3,0,0.0
+JRN-00915,YouTube -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-00916,YouTube,1,0,0.0
+JRN-00917,Instagram_Ads -> Influencer -> Email -> Instagram_Ads,4,0,0.0
+JRN-00918,YouTube -> Email,2,0,0.0
+JRN-00919,YouTube -> Google_Search,2,0,0.0
+JRN-00920,Influencer -> Google_Search,2,1,4186.0
+JRN-00921,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-00922,Google_Search -> Google_Search,2,0,0.0
+JRN-00923,Instagram_Ads -> Instagram_Ads -> Google_Search -> Google_Search,4,0,0.0
+JRN-00924,Instagram_Ads,1,0,0.0
+JRN-00925,Instagram_Ads -> Email,2,0,0.0
+JRN-00926,Email -> Google_Search,2,0,0.0
+JRN-00927,Instagram_Ads -> Instagram_Ads -> Email -> Email,4,0,0.0
+JRN-00928,YouTube -> Google_Search,2,0,0.0
+JRN-00929,Google_Search -> Google_Search,2,0,0.0
+JRN-00930,Instagram_Ads -> Instagram_Ads -> YouTube -> YouTube,4,1,3573.37
+JRN-00931,Instagram_Ads -> YouTube,2,0,0.0
+JRN-00932,Instagram_Ads -> Email -> YouTube,3,0,0.0
+JRN-00933,Google_Search -> YouTube -> Google_Search,3,0,0.0
+JRN-00934,Instagram_Ads -> Influencer -> Google_Search,3,1,2543.73
+JRN-00935,Email -> Google_Search,2,0,0.0
+JRN-00936,Influencer -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-00937,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-00938,Email,1,0,0.0
+JRN-00939,Influencer -> Google_Search,2,0,0.0
+JRN-00940,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-00941,Google_Search,1,0,0.0
+JRN-00942,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00943,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00944,Google_Search -> Email,2,0,0.0
+JRN-00945,YouTube -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-00946,Google_Search,1,0,0.0
+JRN-00947,Instagram_Ads -> Influencer,2,0,0.0
+JRN-00948,Influencer -> Google_Search -> Google_Search,3,0,0.0
+JRN-00949,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00950,Google_Search,1,0,0.0
+JRN-00951,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00952,YouTube -> Google_Search -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-00953,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-00954,YouTube -> Influencer -> Email,3,0,0.0
+JRN-00955,YouTube -> Email -> Google_Search,3,0,0.0
+JRN-00956,Email,1,0,0.0
+JRN-00957,YouTube -> Instagram_Ads,2,0,0.0
+JRN-00958,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00959,Instagram_Ads -> Influencer -> Google_Search,3,0,0.0
+JRN-00960,Google_Search,1,0,0.0
+JRN-00961,Instagram_Ads -> Google_Search -> Email,3,0,0.0
+JRN-00962,Influencer -> Google_Search -> Instagram_Ads -> Google_Search,4,1,2448.63
+JRN-00963,Google_Search -> Email,2,0,0.0
+JRN-00964,YouTube -> Google_Search -> Email,3,0,0.0
+JRN-00965,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-00966,Google_Search,1,0,0.0
+JRN-00967,Google_Search -> Google_Search -> Google_Search,3,0,0.0
+JRN-00968,Influencer -> Email -> Email -> Google_Search,4,0,0.0
+JRN-00969,Email,1,0,0.0
+JRN-00970,Instagram_Ads -> Influencer -> Google_Search,3,0,0.0
+JRN-00971,Influencer -> YouTube,2,0,0.0
+JRN-00972,Influencer -> YouTube -> Influencer,3,0,0.0
+JRN-00973,Influencer -> Email,2,0,0.0
+JRN-00974,YouTube -> Email,2,0,0.0
+JRN-00975,Instagram_Ads -> Email,2,0,0.0
+JRN-00976,Google_Search -> Google_Search,2,0,0.0
+JRN-00977,Instagram_Ads -> Email -> Google_Search,3,1,1551.35
+JRN-00978,Instagram_Ads -> Email,2,0,0.0
+JRN-00979,Google_Search -> Google_Search,2,0,0.0
+JRN-00980,Influencer -> Instagram_Ads -> Influencer -> Google_Search,4,0,0.0
+JRN-00981,Google_Search,1,0,0.0
+JRN-00982,Instagram_Ads -> Google_Search -> Google_Search,3,0,0.0
+JRN-00983,Influencer -> YouTube -> Email,3,0,0.0
+JRN-00984,YouTube -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-00985,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00986,Google_Search -> Google_Search,2,0,0.0
+JRN-00987,Email -> Email -> Instagram_Ads,3,0,0.0
+JRN-00988,YouTube -> Instagram_Ads -> Email -> Google_Search,4,0,0.0
+JRN-00989,Google_Search,1,0,0.0
+JRN-00990,YouTube -> Google_Search,2,1,3906.96
+JRN-00991,Instagram_Ads -> Influencer -> YouTube -> YouTube,4,0,0.0
+JRN-00992,Instagram_Ads,1,0,0.0
+JRN-00993,Instagram_Ads -> Google_Search,2,1,2843.09
+JRN-00994,YouTube -> Google_Search,2,0,0.0
+JRN-00995,Instagram_Ads -> Google_Search -> Email -> Instagram_Ads,4,0,0.0
+JRN-00996,Instagram_Ads -> Google_Search,2,1,1921.34
+JRN-00997,Google_Search -> Google_Search,2,0,0.0
+JRN-00998,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-00999,Instagram_Ads -> YouTube -> Influencer -> Influencer,4,1,3566.88
+JRN-01000,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-01001,YouTube -> Influencer -> Email,3,1,2048.5
+JRN-01002,YouTube -> Instagram_Ads,2,0,0.0
+JRN-01003,Influencer -> Email,2,0,0.0
+JRN-01004,Email,1,0,0.0
+JRN-01005,Influencer -> YouTube -> YouTube -> Influencer,4,0,0.0
+JRN-01006,Email -> Instagram_Ads,2,0,0.0
+JRN-01007,Google_Search -> Instagram_Ads -> Google_Search -> Google_Search,4,0,0.0
+JRN-01008,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-01009,Email -> Google_Search -> Google_Search -> Influencer,4,0,0.0
+JRN-01010,Email -> Instagram_Ads -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-01011,Influencer -> YouTube -> Influencer,3,0,0.0
+JRN-01012,Instagram_Ads -> Influencer -> Instagram_Ads,3,1,3772.78
+JRN-01013,Email -> Influencer -> YouTube,3,0,0.0
+JRN-01014,Instagram_Ads -> Google_Search -> YouTube -> Instagram_Ads,4,0,0.0
+JRN-01015,YouTube -> Email,2,0,0.0
+JRN-01016,YouTube -> Email -> Email,3,0,0.0
+JRN-01017,YouTube -> Email,2,0,0.0
+JRN-01018,Instagram_Ads -> YouTube -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-01019,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01020,Email -> Instagram_Ads -> Google_Search,3,1,2170.18
+JRN-01021,YouTube -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-01022,Instagram_Ads -> YouTube -> Google_Search -> Google_Search,4,0,0.0
+JRN-01023,Google_Search -> Google_Search -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-01024,Google_Search,1,0,0.0
+JRN-01025,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-01026,YouTube -> Google_Search,2,0,0.0
+JRN-01027,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-01028,Influencer -> Instagram_Ads,2,0,0.0
+JRN-01029,Google_Search,1,0,0.0
+JRN-01030,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-01031,Google_Search,1,0,0.0
+JRN-01032,Instagram_Ads -> Google_Search -> Google_Search -> YouTube,4,0,0.0
+JRN-01033,Google_Search,1,0,0.0
+JRN-01034,YouTube -> Email -> Email,3,0,0.0
+JRN-01035,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01036,YouTube -> YouTube -> Influencer -> Google_Search,4,0,0.0
+JRN-01037,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01038,Influencer -> Email,2,0,0.0
+JRN-01039,Instagram_Ads,1,0,0.0
+JRN-01040,Instagram_Ads -> Instagram_Ads -> Google_Search,3,1,3056.66
+JRN-01041,Instagram_Ads -> Email,2,0,0.0
+JRN-01042,Instagram_Ads -> Email,2,1,4197.38
+JRN-01043,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-01044,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01045,YouTube -> Google_Search,2,0,0.0
+JRN-01046,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-01047,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-01048,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01049,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01050,Influencer -> Google_Search,2,0,0.0
+JRN-01051,Google_Search,1,0,0.0
+JRN-01052,Google_Search -> Email,2,0,0.0
+JRN-01053,Email -> YouTube -> Google_Search,3,0,0.0
+JRN-01054,Instagram_Ads,1,0,0.0
+JRN-01055,Google_Search -> Email,2,0,0.0
+JRN-01056,Email -> Google_Search -> Google_Search,3,0,0.0
+JRN-01057,Instagram_Ads -> Email -> Google_Search,3,0,0.0
+JRN-01058,YouTube -> Instagram_Ads,2,0,0.0
+JRN-01059,YouTube -> YouTube -> Google_Search,3,1,2830.48
+JRN-01060,Email -> Google_Search,2,0,0.0
+JRN-01061,YouTube -> Instagram_Ads -> Email -> YouTube,4,0,0.0
+JRN-01062,Instagram_Ads -> YouTube -> Google_Search,3,1,3961.07
+JRN-01063,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-01064,Influencer -> Instagram_Ads -> Email -> Google_Search,4,0,0.0
+JRN-01065,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-01066,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01067,Google_Search -> Instagram_Ads,2,1,2399.89
+JRN-01068,Instagram_Ads -> Instagram_Ads -> Google_Search -> Email,4,0,0.0
+JRN-01069,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-01070,Google_Search,1,0,0.0
+JRN-01071,Email -> YouTube -> Google_Search,3,0,0.0
+JRN-01072,Instagram_Ads -> YouTube -> Email -> Google_Search,4,0,0.0
+JRN-01073,Influencer -> Instagram_Ads,2,0,0.0
+JRN-01074,Google_Search,1,0,0.0
+JRN-01075,YouTube,1,1,1931.87
+JRN-01076,Google_Search -> Influencer -> YouTube,3,0,0.0
+JRN-01077,YouTube -> Google_Search,2,1,2260.06
+JRN-01078,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01079,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01080,Google_Search -> Email,2,0,0.0
+JRN-01081,Influencer -> Google_Search,2,0,0.0
+JRN-01082,Influencer -> Google_Search,2,0,0.0
+JRN-01083,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-01084,Email,1,0,0.0
+JRN-01085,Instagram_Ads -> YouTube -> YouTube,3,0,0.0
+JRN-01086,YouTube -> Google_Search,2,0,0.0
+JRN-01087,Influencer,1,0,0.0
+JRN-01088,Instagram_Ads -> Instagram_Ads -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01089,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01090,Instagram_Ads,1,0,0.0
+JRN-01091,YouTube -> YouTube -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01092,Instagram_Ads -> YouTube -> Google_Search -> Google_Search,4,0,0.0
+JRN-01093,Instagram_Ads -> Email -> Influencer,3,0,0.0
+JRN-01094,Instagram_Ads -> Google_Search -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-01095,Instagram_Ads -> YouTube -> Email,3,0,0.0
+JRN-01096,Email,1,0,0.0
+JRN-01097,Instagram_Ads -> YouTube,2,0,0.0
+JRN-01098,Google_Search -> Google_Search -> Influencer -> Google_Search,4,0,0.0
+JRN-01099,Influencer -> Email -> Instagram_Ads -> Email,4,1,1629.17
+JRN-01100,YouTube -> YouTube -> Email -> Google_Search,4,0,0.0
+JRN-01101,Instagram_Ads -> Instagram_Ads -> YouTube -> Instagram_Ads,4,0,0.0
+JRN-01102,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01103,Google_Search,1,0,0.0
+JRN-01104,Influencer -> Email -> Influencer,3,0,0.0
+JRN-01105,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01106,Instagram_Ads -> Instagram_Ads -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-01107,Influencer -> Google_Search,2,0,0.0
+JRN-01108,YouTube -> Email -> Google_Search -> Google_Search,4,0,0.0
+JRN-01109,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01110,Google_Search,1,1,3003.75
+JRN-01111,YouTube -> YouTube -> Email,3,0,0.0
+JRN-01112,Influencer -> Instagram_Ads,2,1,1647.04
+JRN-01113,YouTube,1,0,0.0
+JRN-01114,YouTube -> Google_Search,2,0,0.0
+JRN-01115,Instagram_Ads -> Google_Search -> Email -> Google_Search,4,0,0.0
+JRN-01116,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01117,Influencer -> YouTube,2,1,3428.48
+JRN-01118,YouTube -> Email -> Google_Search,3,0,0.0
+JRN-01119,Influencer -> Google_Search,2,0,0.0
+JRN-01120,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01121,Influencer -> Instagram_Ads,2,0,0.0
+JRN-01122,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01123,Email,1,0,0.0
+JRN-01124,YouTube -> Google_Search,2,0,0.0
+JRN-01125,Influencer -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-01126,YouTube -> Email -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-01127,Influencer -> Instagram_Ads,2,0,0.0
+JRN-01128,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-01129,YouTube -> Google_Search -> YouTube,3,1,2553.35
+JRN-01130,Instagram_Ads -> Google_Search,2,1,2387.24
+JRN-01131,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-01132,YouTube -> Influencer -> Google_Search,3,0,0.0
+JRN-01133,Influencer -> Google_Search,2,0,0.0
+JRN-01134,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01135,Instagram_Ads -> Email -> YouTube -> Influencer,4,0,0.0
+JRN-01136,Instagram_Ads -> Email -> Google_Search,3,0,0.0
+JRN-01137,Instagram_Ads -> Google_Search -> Google_Search,3,0,0.0
+JRN-01138,Google_Search,1,0,0.0
+JRN-01139,YouTube -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-01140,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01141,Google_Search,1,0,0.0
+JRN-01142,Influencer -> YouTube -> Instagram_Ads,3,1,2269.78
+JRN-01143,Email -> Google_Search,2,0,0.0
+JRN-01144,Influencer -> Email -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01145,YouTube -> Instagram_Ads -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01146,Instagram_Ads -> YouTube,2,1,2542.78
+JRN-01147,YouTube -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-01148,Influencer -> Instagram_Ads -> Google_Search,3,1,3906.89
+JRN-01149,Instagram_Ads -> Email -> Google_Search -> Google_Search,4,0,0.0
+JRN-01150,Instagram_Ads -> Instagram_Ads -> Email -> Instagram_Ads,4,0,0.0
+JRN-01151,Google_Search -> Email -> Google_Search -> Google_Search,4,0,0.0
+JRN-01152,Instagram_Ads -> Google_Search -> YouTube,3,0,0.0
+JRN-01153,Email -> Google_Search,2,1,2130.08
+JRN-01154,Instagram_Ads -> Instagram_Ads -> YouTube -> Email,4,1,3258.08
+JRN-01155,Google_Search -> Google_Search -> YouTube -> Google_Search,4,0,0.0
+JRN-01156,Email -> Google_Search,2,0,0.0
+JRN-01157,Instagram_Ads -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-01158,Instagram_Ads,1,0,0.0
+JRN-01159,Influencer -> Instagram_Ads -> Influencer,3,0,0.0
+JRN-01160,YouTube -> Email -> Google_Search,3,1,1663.77
+JRN-01161,YouTube -> Google_Search,2,1,2935.26
+JRN-01162,Google_Search -> Instagram_Ads -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01163,YouTube -> YouTube,2,0,0.0
+JRN-01164,YouTube -> Instagram_Ads -> Influencer,3,0,0.0
+JRN-01165,Google_Search -> Influencer -> Google_Search,3,0,0.0
+JRN-01166,Email,1,0,0.0
+JRN-01167,Instagram_Ads -> YouTube -> Instagram_Ads,3,1,4012.41
+JRN-01168,YouTube -> YouTube -> Email,3,0,0.0
+JRN-01169,Google_Search -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-01170,Instagram_Ads -> Google_Search -> YouTube,3,1,1518.51
+JRN-01171,Google_Search,1,0,0.0
+JRN-01172,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-01173,Instagram_Ads -> Google_Search -> Email -> Email,4,0,0.0
+JRN-01174,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-01175,Google_Search -> Email -> Email,3,0,0.0
+JRN-01176,Influencer -> Google_Search -> Influencer -> Influencer,4,0,0.0
+JRN-01177,YouTube -> Email -> YouTube,3,0,0.0
+JRN-01178,YouTube -> Email -> Email,3,0,0.0
+JRN-01179,Influencer -> Influencer,2,0,0.0
+JRN-01180,Google_Search,1,0,0.0
+JRN-01181,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-01182,Instagram_Ads -> Google_Search -> YouTube -> Influencer,4,0,0.0
+JRN-01183,Influencer -> Google_Search,2,0,0.0
+JRN-01184,YouTube -> Google_Search,2,0,0.0
+JRN-01185,YouTube -> Google_Search -> Email,3,0,0.0
+JRN-01186,Google_Search -> Google_Search,2,0,0.0
+JRN-01187,Google_Search,1,0,0.0
+JRN-01188,Instagram_Ads -> YouTube -> YouTube -> Google_Search,4,0,0.0
+JRN-01189,YouTube -> Email,2,0,0.0
+JRN-01190,Email -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-01191,Instagram_Ads -> Instagram_Ads -> YouTube -> Google_Search,4,0,0.0
+JRN-01192,Google_Search -> Google_Search,2,0,0.0
+JRN-01193,Instagram_Ads -> Instagram_Ads -> Email -> YouTube,4,1,1736.53
+JRN-01194,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01195,Google_Search -> Email -> YouTube -> Google_Search,4,0,0.0
+JRN-01196,Google_Search -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01197,YouTube -> Google_Search,2,0,0.0
+JRN-01198,Google_Search -> YouTube -> Google_Search,3,0,0.0
+JRN-01199,Google_Search,1,0,0.0
+JRN-01200,Influencer -> Google_Search -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01201,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-01202,Influencer -> YouTube,2,0,0.0
+JRN-01203,Google_Search,1,0,0.0
+JRN-01204,Influencer -> Instagram_Ads -> Email,3,0,0.0
+JRN-01205,YouTube -> Google_Search,2,0,0.0
+JRN-01206,Google_Search -> YouTube,2,0,0.0
+JRN-01207,Google_Search -> YouTube -> Email -> Google_Search,4,0,0.0
+JRN-01208,Google_Search,1,1,2961.91
+JRN-01209,YouTube -> Influencer,2,0,0.0
+JRN-01210,YouTube -> Google_Search,2,0,0.0
+JRN-01211,YouTube -> Email -> Email,3,1,3827.02
+JRN-01212,Influencer -> YouTube -> Google_Search,3,1,2847.83
+JRN-01213,Instagram_Ads -> YouTube -> YouTube,3,0,0.0
+JRN-01214,Instagram_Ads -> Google_Search -> Instagram_Ads,3,1,2293.97
+JRN-01215,YouTube -> Instagram_Ads,2,1,3367.52
+JRN-01216,YouTube -> Google_Search,2,1,2977.67
+JRN-01217,Influencer -> Instagram_Ads,2,0,0.0
+JRN-01218,Google_Search -> YouTube -> Influencer,3,0,0.0
+JRN-01219,Instagram_Ads -> Instagram_Ads,2,1,3490.28
+JRN-01220,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-01221,Instagram_Ads -> Email,2,0,0.0
+JRN-01222,Influencer -> Google_Search -> Google_Search,3,1,3251.03
+JRN-01223,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01224,Influencer -> YouTube -> Influencer,3,0,0.0
+JRN-01225,Email,1,1,3530.97
+JRN-01226,Instagram_Ads -> YouTube -> YouTube,3,0,0.0
+JRN-01227,Google_Search,1,0,0.0
+JRN-01228,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-01229,Google_Search,1,0,0.0
+JRN-01230,Email,1,1,1745.46
+JRN-01231,Influencer -> Email,2,0,0.0
+JRN-01232,Instagram_Ads -> YouTube -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-01233,Google_Search -> YouTube,2,0,0.0
+JRN-01234,Instagram_Ads -> Google_Search -> Google_Search,3,1,4021.27
+JRN-01235,Instagram_Ads -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-01236,Instagram_Ads,1,0,0.0
+JRN-01237,Google_Search,1,0,0.0
+JRN-01238,Instagram_Ads -> Email -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-01239,Instagram_Ads -> Instagram_Ads -> Google_Search,3,1,3051.51
+JRN-01240,Instagram_Ads -> Instagram_Ads -> Instagram_Ads -> Email,4,0,0.0
+JRN-01241,Instagram_Ads -> Google_Search -> Instagram_Ads,3,1,2721.58
+JRN-01242,Instagram_Ads,1,0,0.0
+JRN-01243,YouTube -> YouTube -> YouTube,3,0,0.0
+JRN-01244,Google_Search,1,1,1519.77
+JRN-01245,Influencer,1,0,0.0
+JRN-01246,Instagram_Ads -> Influencer -> Email,3,0,0.0
+JRN-01247,Google_Search -> Instagram_Ads -> Google_Search,3,1,1722.13
+JRN-01248,YouTube,1,0,0.0
+JRN-01249,Google_Search,1,0,0.0
+JRN-01250,YouTube,1,0,0.0
+JRN-01251,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01252,Instagram_Ads -> YouTube -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01253,Instagram_Ads -> Email -> Influencer -> Google_Search,4,0,0.0
+JRN-01254,YouTube -> Influencer -> Google_Search,3,0,0.0
+JRN-01255,Google_Search -> Email -> Influencer -> Google_Search,4,0,0.0
+JRN-01256,YouTube -> Google_Search -> Influencer,3,0,0.0
+JRN-01257,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01258,Influencer,1,0,0.0
+JRN-01259,YouTube -> Email -> Instagram_Ads -> Email,4,0,0.0
+JRN-01260,Influencer -> Email -> Google_Search,3,0,0.0
+JRN-01261,Google_Search,1,0,0.0
+JRN-01262,YouTube -> Instagram_Ads -> Google_Search -> YouTube,4,0,0.0
+JRN-01263,Influencer -> YouTube,2,0,0.0
+JRN-01264,Instagram_Ads -> Email -> Google_Search -> Google_Search,4,0,0.0
+JRN-01265,Google_Search -> Google_Search,2,0,0.0
+JRN-01266,Google_Search,1,1,1824.48
+JRN-01267,Instagram_Ads -> Google_Search -> Google_Search,3,1,2037.04
+JRN-01268,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-01269,YouTube -> YouTube,2,0,0.0
+JRN-01270,Instagram_Ads -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-01271,Google_Search -> Google_Search -> Instagram_Ads -> Influencer,4,0,0.0
+JRN-01272,YouTube -> Email -> Email -> Google_Search,4,0,0.0
+JRN-01273,Instagram_Ads -> Influencer,2,0,0.0
+JRN-01274,Influencer -> YouTube,2,0,0.0
+JRN-01275,Email -> YouTube,2,0,0.0
+JRN-01276,Instagram_Ads -> YouTube,2,0,0.0
+JRN-01277,Influencer -> YouTube -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-01278,Google_Search -> Instagram_Ads,2,1,2511.0
+JRN-01279,Influencer -> Google_Search -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-01280,YouTube -> Email -> Google_Search,3,1,2586.38
+JRN-01281,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-01282,Instagram_Ads -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-01283,Instagram_Ads -> Instagram_Ads -> YouTube,3,1,2688.97
+JRN-01284,Google_Search,1,0,0.0
+JRN-01285,Google_Search,1,0,0.0
+JRN-01286,Google_Search -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01287,Google_Search -> Influencer -> YouTube -> Email,4,1,1582.13
+JRN-01288,YouTube -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-01289,Email -> Google_Search -> Google_Search,3,0,0.0
+JRN-01290,Instagram_Ads,1,0,0.0
+JRN-01291,Email,1,0,0.0
+JRN-01292,Instagram_Ads -> Email,2,0,0.0
+JRN-01293,Instagram_Ads -> Google_Search -> YouTube,3,0,0.0
+JRN-01294,YouTube -> Google_Search,2,0,0.0
+JRN-01295,Google_Search,1,0,0.0
+JRN-01296,Influencer -> YouTube -> YouTube -> Influencer,4,1,1882.5
+JRN-01297,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01298,Google_Search -> Email -> Google_Search,3,0,0.0
+JRN-01299,Google_Search,1,0,0.0
+JRN-01300,Influencer -> Instagram_Ads -> YouTube -> Google_Search,4,0,0.0
+JRN-01301,Influencer,1,0,0.0
+JRN-01302,Instagram_Ads,1,0,0.0
+JRN-01303,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01304,YouTube -> Email -> Email -> Instagram_Ads,4,0,0.0
+JRN-01305,YouTube -> YouTube -> Google_Search -> Google_Search,4,0,0.0
+JRN-01306,Instagram_Ads -> Instagram_Ads -> Instagram_Ads -> Influencer,4,0,0.0
+JRN-01307,Google_Search,1,0,0.0
+JRN-01308,YouTube -> Influencer,2,0,0.0
+JRN-01309,YouTube -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-01310,Email -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01311,Google_Search -> Instagram_Ads -> YouTube,3,1,3161.94
+JRN-01312,YouTube -> Instagram_Ads,2,0,0.0
+JRN-01313,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01314,Instagram_Ads -> Instagram_Ads -> Google_Search,3,1,2465.03
+JRN-01315,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01316,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01317,Google_Search -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01318,YouTube -> Instagram_Ads -> Email,3,0,0.0
+JRN-01319,Email -> Google_Search -> Influencer -> Instagram_Ads,4,0,0.0
+JRN-01320,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01321,Instagram_Ads -> YouTube,2,1,1704.24
+JRN-01322,Email,1,0,0.0
+JRN-01323,YouTube -> YouTube -> YouTube -> Email,4,0,0.0
+JRN-01324,Google_Search -> Google_Search,2,1,3359.62
+JRN-01325,YouTube -> Influencer -> Google_Search,3,1,2083.54
+JRN-01326,Email -> Instagram_Ads -> Email,3,0,0.0
+JRN-01327,Google_Search,1,0,0.0
+JRN-01328,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01329,Influencer -> Instagram_Ads,2,0,0.0
+JRN-01330,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01331,YouTube -> Google_Search -> Email -> Google_Search,4,0,0.0
+JRN-01332,Google_Search,1,0,0.0
+JRN-01333,YouTube -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-01334,YouTube -> Google_Search,2,0,0.0
+JRN-01335,Google_Search,1,0,0.0
+JRN-01336,Instagram_Ads -> Google_Search -> Google_Search,3,0,0.0
+JRN-01337,Google_Search -> Influencer -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01338,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-01339,Email -> Google_Search,2,1,2898.17
+JRN-01340,Instagram_Ads -> YouTube -> Email,3,0,0.0
+JRN-01341,YouTube -> Influencer -> YouTube,3,0,0.0
+JRN-01342,Google_Search -> Google_Search,2,1,3033.98
+JRN-01343,YouTube -> Email -> Google_Search,3,1,2412.37
+JRN-01344,YouTube -> Google_Search,2,0,0.0
+JRN-01345,Google_Search -> Email -> Google_Search,3,0,0.0
+JRN-01346,YouTube -> Email,2,1,3222.62
+JRN-01347,Email -> Google_Search,2,0,0.0
+JRN-01348,YouTube -> YouTube,2,0,0.0
+JRN-01349,Instagram_Ads -> YouTube -> YouTube -> Google_Search,4,0,0.0
+JRN-01350,YouTube -> YouTube,2,0,0.0
+JRN-01351,Google_Search -> Instagram_Ads -> Email -> Google_Search,4,0,0.0
+JRN-01352,YouTube -> Google_Search,2,0,0.0
+JRN-01353,YouTube -> YouTube -> Influencer -> Email,4,0,0.0
+JRN-01354,Google_Search -> Instagram_Ads -> Google_Search,3,1,3055.55
+JRN-01355,YouTube -> Email,2,0,0.0
+JRN-01356,Influencer -> Email -> Email,3,0,0.0
+JRN-01357,Google_Search -> Influencer -> Google_Search,3,0,0.0
+JRN-01358,Google_Search -> Instagram_Ads -> Email,3,0,0.0
+JRN-01359,Email -> YouTube -> Influencer -> Google_Search,4,0,0.0
+JRN-01360,Influencer -> Instagram_Ads,2,0,0.0
+JRN-01361,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-01362,Instagram_Ads -> Instagram_Ads -> YouTube -> Google_Search,4,0,0.0
+JRN-01363,Instagram_Ads -> YouTube -> Influencer -> Google_Search,4,0,0.0
+JRN-01364,Influencer -> Google_Search -> Email,3,0,0.0
+JRN-01365,Instagram_Ads -> YouTube -> YouTube -> Email,4,0,0.0
+JRN-01366,Instagram_Ads -> YouTube -> Influencer,3,0,0.0
+JRN-01367,Instagram_Ads -> YouTube -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01368,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01369,Instagram_Ads -> Email,2,1,1576.76
+JRN-01370,YouTube -> Instagram_Ads,2,0,0.0
+JRN-01371,Instagram_Ads -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-01372,Instagram_Ads,1,0,0.0
+JRN-01373,Influencer,1,0,0.0
+JRN-01374,Email -> Email,2,0,0.0
+JRN-01375,YouTube -> Instagram_Ads,2,0,0.0
+JRN-01376,Instagram_Ads -> Email,2,0,0.0
+JRN-01377,Instagram_Ads -> YouTube -> Influencer,3,0,0.0
+JRN-01378,Influencer -> Google_Search -> Google_Search,3,0,0.0
+JRN-01379,YouTube -> YouTube -> Email,3,0,0.0
+JRN-01380,YouTube -> Email -> Google_Search,3,0,0.0
+JRN-01381,Instagram_Ads,1,0,0.0
+JRN-01382,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01383,YouTube -> Influencer -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-01384,Email,1,0,0.0
+JRN-01385,Instagram_Ads -> Google_Search -> Influencer -> Instagram_Ads,4,1,2851.13
+JRN-01386,Influencer -> Google_Search,2,0,0.0
+JRN-01387,YouTube -> YouTube -> Influencer -> Google_Search,4,0,0.0
+JRN-01388,YouTube -> Google_Search -> Email,3,0,0.0
+JRN-01389,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01390,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-01391,Instagram_Ads -> Email,2,0,0.0
+JRN-01392,YouTube -> Google_Search,2,0,0.0
+JRN-01393,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01394,Influencer -> Instagram_Ads,2,0,0.0
+JRN-01395,Google_Search -> Email,2,0,0.0
+JRN-01396,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-01397,YouTube -> Email -> Google_Search,3,0,0.0
+JRN-01398,Instagram_Ads -> YouTube -> YouTube,3,1,2432.17
+JRN-01399,Google_Search,1,0,0.0
+JRN-01400,Email -> Google_Search -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-01401,YouTube -> Email -> Google_Search -> Google_Search,4,1,3933.6
+JRN-01402,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01403,Instagram_Ads -> Influencer -> YouTube -> Google_Search,4,0,0.0
+JRN-01404,Google_Search,1,0,0.0
+JRN-01405,Google_Search,1,0,0.0
+JRN-01406,Influencer -> Google_Search,2,0,0.0
+JRN-01407,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01408,Instagram_Ads -> Google_Search -> Email -> YouTube,4,0,0.0
+JRN-01409,YouTube -> Instagram_Ads -> Instagram_Ads -> YouTube,4,0,0.0
+JRN-01410,Instagram_Ads -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-01411,YouTube -> Google_Search,2,0,0.0
+JRN-01412,Instagram_Ads -> Instagram_Ads -> Influencer,3,0,0.0
+JRN-01413,Google_Search -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01414,Influencer -> Email -> Google_Search -> Google_Search,4,0,0.0
+JRN-01415,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01416,YouTube -> YouTube -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01417,Influencer -> Influencer -> Google_Search -> Instagram_Ads,4,1,3473.23
+JRN-01418,Google_Search,1,0,0.0
+JRN-01419,Instagram_Ads -> Google_Search -> Influencer,3,0,0.0
+JRN-01420,Email -> Google_Search -> Google_Search,3,0,0.0
+JRN-01421,YouTube -> Influencer -> Google_Search,3,0,0.0
+JRN-01422,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01423,Instagram_Ads -> Influencer -> Influencer,3,0,0.0
+JRN-01424,Influencer -> Email -> Instagram_Ads,3,0,0.0
+JRN-01425,Influencer -> YouTube -> Email,3,0,0.0
+JRN-01426,YouTube -> Email -> Influencer -> Email,4,0,0.0
+JRN-01427,Influencer -> Google_Search,2,0,0.0
+JRN-01428,Instagram_Ads -> Email,2,1,2856.21
+JRN-01429,Influencer -> Email,2,0,0.0
+JRN-01430,Influencer -> Google_Search -> Google_Search,3,0,0.0
+JRN-01431,Google_Search,1,0,0.0
+JRN-01432,YouTube -> YouTube -> Google_Search,3,1,2042.51
+JRN-01433,Influencer -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01434,YouTube -> Instagram_Ads,2,0,0.0
+JRN-01435,Instagram_Ads,1,0,0.0
+JRN-01436,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-01437,Instagram_Ads -> Email -> YouTube -> Google_Search,4,0,0.0
+JRN-01438,Instagram_Ads -> Influencer,2,0,0.0
+JRN-01439,YouTube -> Instagram_Ads,2,0,0.0
+JRN-01440,Instagram_Ads -> YouTube,2,0,0.0
+JRN-01441,YouTube -> Instagram_Ads,2,1,2484.36
+JRN-01442,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-01443,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01444,Google_Search -> YouTube -> Email,3,0,0.0
+JRN-01445,Instagram_Ads -> Influencer -> Google_Search,3,0,0.0
+JRN-01446,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-01447,Influencer -> Influencer -> Email -> Google_Search,4,0,0.0
+JRN-01448,Instagram_Ads,1,1,3024.74
+JRN-01449,YouTube -> Influencer -> Email -> Google_Search,4,0,0.0
+JRN-01450,Email -> Instagram_Ads,2,0,0.0
+JRN-01451,Google_Search -> Email,2,0,0.0
+JRN-01452,Instagram_Ads -> Instagram_Ads -> YouTube -> Google_Search,4,0,0.0
+JRN-01453,Instagram_Ads,1,0,0.0
+JRN-01454,YouTube -> Email -> YouTube,3,1,2921.33
+JRN-01455,Influencer -> YouTube -> Instagram_Ads,3,1,1852.01
+JRN-01456,YouTube -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-01457,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01458,Google_Search,1,0,0.0
+JRN-01459,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01460,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01461,Instagram_Ads,1,0,0.0
+JRN-01462,Influencer,1,0,0.0
+JRN-01463,YouTube -> Instagram_Ads -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01464,Google_Search -> Google_Search -> Google_Search,3,0,0.0
+JRN-01465,Instagram_Ads -> YouTube,2,0,0.0
+JRN-01466,Instagram_Ads -> Google_Search,2,1,4024.41
+JRN-01467,YouTube -> Email -> Email,3,0,0.0
+JRN-01468,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-01469,Influencer,1,0,0.0
+JRN-01470,Influencer -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-01471,Influencer -> YouTube -> Instagram_Ads -> Google_Search,4,1,3655.6
+JRN-01472,Influencer,1,0,0.0
+JRN-01473,Instagram_Ads -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-01474,Google_Search,1,0,0.0
+JRN-01475,Instagram_Ads -> Instagram_Ads -> Google_Search,3,1,1680.59
+JRN-01476,Instagram_Ads -> Email,2,0,0.0
+JRN-01477,Instagram_Ads -> Email,2,0,0.0
+JRN-01478,Email -> Google_Search,2,0,0.0
+JRN-01479,YouTube,1,0,0.0
+JRN-01480,Instagram_Ads -> Google_Search -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01481,Instagram_Ads -> YouTube -> Influencer -> Instagram_Ads,4,0,0.0
+JRN-01482,Instagram_Ads -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-01483,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-01484,Influencer -> Google_Search,2,0,0.0
+JRN-01485,YouTube -> Google_Search,2,0,0.0
+JRN-01486,Google_Search,1,0,0.0
+JRN-01487,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-01488,YouTube -> Google_Search,2,0,0.0
+JRN-01489,Google_Search,1,0,0.0
+JRN-01490,YouTube -> Instagram_Ads,2,0,0.0
+JRN-01491,YouTube -> Email -> YouTube -> Email,4,0,0.0
+JRN-01492,Instagram_Ads -> Influencer -> Email,3,0,0.0
+JRN-01493,Instagram_Ads -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-01494,Instagram_Ads -> Email -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01495,Instagram_Ads -> Google_Search -> YouTube -> Google_Search,4,0,0.0
+JRN-01496,YouTube -> Email,2,0,0.0
+JRN-01497,Instagram_Ads -> Email -> YouTube -> Google_Search,4,0,0.0
+JRN-01498,YouTube -> Email -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01499,YouTube -> Email,2,0,0.0
+JRN-01500,Google_Search -> YouTube -> Google_Search,3,0,0.0
+JRN-01501,Influencer -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-01502,YouTube -> Instagram_Ads,2,0,0.0
+JRN-01503,Instagram_Ads -> Instagram_Ads -> Influencer -> Instagram_Ads,4,1,1809.46
+JRN-01504,Instagram_Ads -> Email -> Google_Search,3,0,0.0
+JRN-01505,Influencer -> Google_Search -> Influencer,3,0,0.0
+JRN-01506,Instagram_Ads -> Influencer -> Email -> Instagram_Ads,4,0,0.0
+JRN-01507,Instagram_Ads,1,0,0.0
+JRN-01508,Instagram_Ads -> YouTube,2,0,0.0
+JRN-01509,Influencer,1,0,0.0
+JRN-01510,Instagram_Ads -> Email,2,0,0.0
+JRN-01511,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01512,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01513,Instagram_Ads,1,0,0.0
+JRN-01514,Google_Search,1,0,0.0
+JRN-01515,Instagram_Ads -> Email -> Instagram_Ads,3,0,0.0
+JRN-01516,Google_Search -> Email -> Influencer,3,0,0.0
+JRN-01517,Email -> YouTube -> Google_Search,3,0,0.0
+JRN-01518,Email,1,0,0.0
+JRN-01519,Influencer -> Google_Search -> Google_Search,3,0,0.0
+JRN-01520,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01521,Instagram_Ads -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-01522,YouTube -> Google_Search -> YouTube -> Google_Search,4,0,0.0
+JRN-01523,Google_Search -> Google_Search,2,1,2222.02
+JRN-01524,Google_Search -> Influencer -> Email,3,0,0.0
+JRN-01525,Influencer -> Google_Search,2,0,0.0
+JRN-01526,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01527,Google_Search -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-01528,Google_Search,1,0,0.0
+JRN-01529,Email -> Google_Search -> Google_Search,3,0,0.0
+JRN-01530,Influencer -> YouTube -> Email,3,0,0.0
+JRN-01531,YouTube -> Instagram_Ads -> Google_Search -> Google_Search,4,0,0.0
+JRN-01532,YouTube -> Email,2,0,0.0
+JRN-01533,Email,1,0,0.0
+JRN-01534,Instagram_Ads -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-01535,Instagram_Ads -> Instagram_Ads -> Email -> Google_Search,4,1,4005.03
+JRN-01536,Instagram_Ads,1,0,0.0
+JRN-01537,Email -> Email,2,0,0.0
+JRN-01538,YouTube -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-01539,YouTube,1,0,0.0
+JRN-01540,Influencer -> Email -> Google_Search,3,1,4130.01
+JRN-01541,Instagram_Ads -> Google_Search -> Influencer -> Google_Search,4,0,0.0
+JRN-01542,Influencer -> Google_Search -> Google_Search,3,0,0.0
+JRN-01543,Influencer -> YouTube -> Influencer,3,0,0.0
+JRN-01544,YouTube -> Google_Search,2,0,0.0
+JRN-01545,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-01546,Influencer -> Email -> Google_Search,3,0,0.0
+JRN-01547,Instagram_Ads -> Email -> Instagram_Ads,3,0,0.0
+JRN-01548,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01549,Influencer,1,0,0.0
+JRN-01550,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-01551,Google_Search -> Google_Search -> Email -> YouTube,4,0,0.0
+JRN-01552,Instagram_Ads -> Instagram_Ads -> Instagram_Ads -> Email,4,0,0.0
+JRN-01553,YouTube,1,0,0.0
+JRN-01554,Influencer -> Google_Search,2,0,0.0
+JRN-01555,Instagram_Ads -> Influencer -> Google_Search -> Google_Search,4,0,0.0
+JRN-01556,Instagram_Ads -> Google_Search -> Influencer -> Google_Search,4,0,0.0
+JRN-01557,Google_Search -> Instagram_Ads -> Email,3,0,0.0
+JRN-01558,Instagram_Ads,1,0,0.0
+JRN-01559,Google_Search -> Google_Search -> Google_Search,3,0,0.0
+JRN-01560,Instagram_Ads -> Instagram_Ads -> Google_Search -> Google_Search,4,0,0.0
+JRN-01561,Google_Search,1,0,0.0
+JRN-01562,Instagram_Ads -> Instagram_Ads -> Influencer,3,1,2252.04
+JRN-01563,Email -> Email -> Google_Search -> Google_Search,4,0,0.0
+JRN-01564,Google_Search,1,0,0.0
+JRN-01565,YouTube -> YouTube -> Instagram_Ads,3,1,3467.61
+JRN-01566,Instagram_Ads -> Email -> Email,3,1,1769.94
+JRN-01567,Instagram_Ads -> Email,2,0,0.0
+JRN-01568,YouTube -> Influencer,2,1,3116.16
+JRN-01569,Influencer -> Email -> Instagram_Ads,3,0,0.0
+JRN-01570,YouTube -> Instagram_Ads -> Instagram_Ads -> YouTube,4,0,0.0
+JRN-01571,Google_Search -> Google_Search,2,0,0.0
+JRN-01572,Google_Search -> Google_Search -> Google_Search,3,0,0.0
+JRN-01573,Google_Search -> Email,2,0,0.0
+JRN-01574,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01575,Email -> Instagram_Ads -> YouTube -> Google_Search,4,0,0.0
+JRN-01576,YouTube -> Email,2,0,0.0
+JRN-01577,Google_Search -> Instagram_Ads -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-01578,Email,1,0,0.0
+JRN-01579,Instagram_Ads,1,0,0.0
+JRN-01580,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01581,Instagram_Ads,1,0,0.0
+JRN-01582,YouTube -> Google_Search,2,0,0.0
+JRN-01583,Google_Search,1,0,0.0
+JRN-01584,Instagram_Ads -> Instagram_Ads -> Instagram_Ads,3,1,3042.15
+JRN-01585,Instagram_Ads -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-01586,YouTube -> Google_Search,2,0,0.0
+JRN-01587,Instagram_Ads -> Email -> YouTube -> Google_Search,4,1,2491.99
+JRN-01588,Email -> Google_Search,2,1,3720.46
+JRN-01589,YouTube -> YouTube -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01590,Instagram_Ads -> YouTube,2,0,0.0
+JRN-01591,Instagram_Ads -> Email,2,1,2410.05
+JRN-01592,Google_Search -> Influencer -> Google_Search,3,0,0.0
+JRN-01593,Influencer -> Google_Search -> Google_Search,3,0,0.0
+JRN-01594,Influencer -> Google_Search,2,1,3820.79
+JRN-01595,YouTube -> Instagram_Ads,2,0,0.0
+JRN-01596,Influencer -> Instagram_Ads,2,0,0.0
+JRN-01597,Influencer -> Email -> Email -> Google_Search,4,0,0.0
+JRN-01598,Influencer -> Instagram_Ads -> YouTube -> Email,4,0,0.0
+JRN-01599,YouTube -> Instagram_Ads -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01600,Google_Search,1,0,0.0
+JRN-01601,Instagram_Ads,1,0,0.0
+JRN-01602,Influencer -> Google_Search,2,1,2590.99
+JRN-01603,Google_Search,1,0,0.0
+JRN-01604,Influencer -> Instagram_Ads,2,0,0.0
+JRN-01605,Google_Search -> Instagram_Ads -> Email -> Email,4,1,2170.24
+JRN-01606,Google_Search -> Instagram_Ads -> Google_Search -> Influencer,4,0,0.0
+JRN-01607,Instagram_Ads -> Email -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-01608,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-01609,YouTube -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-01610,Instagram_Ads,1,0,0.0
+JRN-01611,YouTube,1,1,2736.65
+JRN-01612,YouTube -> Google_Search -> Email,3,0,0.0
+JRN-01613,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01614,YouTube -> Google_Search -> Influencer,3,1,2366.38
+JRN-01615,Instagram_Ads -> Email,2,0,0.0
+JRN-01616,Instagram_Ads -> Google_Search -> Influencer,3,0,0.0
+JRN-01617,Instagram_Ads,1,0,0.0
+JRN-01618,YouTube -> Google_Search,2,1,1435.65
+JRN-01619,Google_Search,1,0,0.0
+JRN-01620,Google_Search,1,0,0.0
+JRN-01621,Influencer -> Google_Search,2,0,0.0
+JRN-01622,Google_Search -> Email,2,1,1457.77
+JRN-01623,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-01624,Instagram_Ads,1,0,0.0
+JRN-01625,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-01626,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-01627,Influencer -> Instagram_Ads -> YouTube -> Email,4,0,0.0
+JRN-01628,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-01629,YouTube -> Email -> Influencer,3,0,0.0
+JRN-01630,Influencer -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-01631,Instagram_Ads -> Email -> Influencer -> Google_Search,4,0,0.0
+JRN-01632,YouTube -> Google_Search -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01633,Instagram_Ads -> Email -> Email -> Instagram_Ads,4,0,0.0
+JRN-01634,Email -> Instagram_Ads -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01635,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-01636,Instagram_Ads -> YouTube -> Influencer -> Instagram_Ads,4,0,0.0
+JRN-01637,Email -> Instagram_Ads -> YouTube -> Email,4,0,0.0
+JRN-01638,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-01639,Email,1,1,4026.62
+JRN-01640,YouTube -> Email,2,0,0.0
+JRN-01641,YouTube -> YouTube,2,0,0.0
+JRN-01642,Google_Search -> Email -> YouTube -> Instagram_Ads,4,0,0.0
+JRN-01643,Instagram_Ads -> Google_Search -> Email,3,0,0.0
+JRN-01644,Google_Search,1,1,3789.8
+JRN-01645,YouTube -> YouTube,2,0,0.0
+JRN-01646,Google_Search,1,1,1867.76
+JRN-01647,YouTube -> Google_Search,2,0,0.0
+JRN-01648,Google_Search -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01649,YouTube -> Influencer -> YouTube -> YouTube,4,0,0.0
+JRN-01650,Influencer -> Instagram_Ads,2,0,0.0
+JRN-01651,Influencer -> Instagram_Ads,2,1,2382.7
+JRN-01652,YouTube -> Google_Search -> Email -> Instagram_Ads,4,0,0.0
+JRN-01653,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-01654,Instagram_Ads -> YouTube -> Influencer -> Instagram_Ads,4,1,3467.55
+JRN-01655,Instagram_Ads -> Email,2,0,0.0
+JRN-01656,YouTube -> Google_Search,2,0,0.0
+JRN-01657,Google_Search -> Instagram_Ads -> Google_Search,3,1,2276.6
+JRN-01658,Google_Search,1,0,0.0
+JRN-01659,Influencer -> Email -> Google_Search,3,0,0.0
+JRN-01660,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-01661,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01662,Google_Search,1,0,0.0
+JRN-01663,YouTube -> Instagram_Ads,2,1,1448.96
+JRN-01664,Instagram_Ads,1,0,0.0
+JRN-01665,YouTube,1,0,0.0
+JRN-01666,YouTube -> Email -> Influencer,3,0,0.0
+JRN-01667,Google_Search,1,0,0.0
+JRN-01668,Influencer -> Instagram_Ads -> YouTube -> Instagram_Ads,4,0,0.0
+JRN-01669,YouTube,1,0,0.0
+JRN-01670,Influencer -> Email -> YouTube -> Instagram_Ads,4,0,0.0
+JRN-01671,YouTube -> Email -> Influencer -> Google_Search,4,0,0.0
+JRN-01672,Influencer -> Influencer -> Google_Search,3,0,0.0
+JRN-01673,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01674,Instagram_Ads -> Influencer -> Google_Search -> Instagram_Ads,4,1,4026.1
+JRN-01675,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01676,Email -> YouTube -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01677,YouTube -> Google_Search,2,0,0.0
+JRN-01678,Influencer -> Google_Search -> Email -> Google_Search,4,0,0.0
+JRN-01679,Influencer -> Email,2,0,0.0
+JRN-01680,YouTube,1,0,0.0
+JRN-01681,YouTube -> Instagram_Ads,2,0,0.0
+JRN-01682,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01683,Instagram_Ads -> Instagram_Ads -> Instagram_Ads -> Influencer,4,0,0.0
+JRN-01684,Instagram_Ads -> Google_Search,2,1,2825.28
+JRN-01685,Instagram_Ads -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-01686,Google_Search -> Google_Search,2,0,0.0
+JRN-01687,Instagram_Ads -> Google_Search,2,1,1432.75
+JRN-01688,Instagram_Ads,1,0,0.0
+JRN-01689,YouTube -> YouTube -> Google_Search -> YouTube,4,0,0.0
+JRN-01690,Influencer -> Google_Search,2,1,1753.74
+JRN-01691,Instagram_Ads -> YouTube,2,0,0.0
+JRN-01692,Instagram_Ads -> Email,2,0,0.0
+JRN-01693,Instagram_Ads -> Google_Search,2,1,3726.66
+JRN-01694,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01695,YouTube -> Influencer -> Google_Search -> Google_Search,4,1,3032.09
+JRN-01696,YouTube -> YouTube -> Email -> Google_Search,4,0,0.0
+JRN-01697,Instagram_Ads -> Email -> Email,3,1,3193.4
+JRN-01698,Email,1,0,0.0
+JRN-01699,YouTube -> Influencer -> Email,3,0,0.0
+JRN-01700,YouTube -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-01701,Influencer -> Email -> Google_Search,3,0,0.0
+JRN-01702,Influencer -> Google_Search,2,0,0.0
+JRN-01703,Email,1,0,0.0
+JRN-01704,Instagram_Ads -> Email -> Instagram_Ads -> Google_Search,4,1,1989.14
+JRN-01705,Email,1,0,0.0
+JRN-01706,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-01707,Email,1,1,2860.36
+JRN-01708,Instagram_Ads -> Influencer -> Google_Search,3,0,0.0
+JRN-01709,Influencer -> YouTube -> Google_Search,3,0,0.0
+JRN-01710,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-01711,YouTube -> Google_Search -> Google_Search -> Google_Search,4,0,0.0
+JRN-01712,Google_Search -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-01713,Influencer -> Google_Search -> Google_Search,3,0,0.0
+JRN-01714,Google_Search,1,0,0.0
+JRN-01715,Google_Search,1,0,0.0
+JRN-01716,Influencer -> Influencer -> Influencer -> Google_Search,4,0,0.0
+JRN-01717,YouTube -> Google_Search,2,0,0.0
+JRN-01718,Influencer -> Email -> Google_Search -> YouTube,4,1,4199.47
+JRN-01719,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-01720,Instagram_Ads -> YouTube,2,0,0.0
+JRN-01721,Google_Search,1,1,3245.99
+JRN-01722,YouTube -> YouTube -> YouTube -> Google_Search,4,0,0.0
+JRN-01723,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-01724,Google_Search -> Email,2,0,0.0
+JRN-01725,YouTube -> Google_Search -> Email,3,0,0.0
+JRN-01726,Instagram_Ads -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-01727,Google_Search -> Google_Search,2,0,0.0
+JRN-01728,Google_Search -> YouTube,2,0,0.0
+JRN-01729,YouTube -> Instagram_Ads -> Influencer,3,1,3241.82
+JRN-01730,Google_Search -> YouTube -> Google_Search,3,0,0.0
+JRN-01731,Influencer -> Email,2,0,0.0
+JRN-01732,Instagram_Ads -> Influencer -> Google_Search,3,0,0.0
+JRN-01733,Google_Search -> Influencer,2,1,2142.51
+JRN-01734,YouTube -> Email,2,0,0.0
+JRN-01735,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01736,Google_Search -> YouTube,2,1,1481.93
+JRN-01737,Google_Search -> Influencer -> Google_Search,3,0,0.0
+JRN-01738,Email,1,0,0.0
+JRN-01739,Influencer -> Email -> YouTube -> YouTube,4,0,0.0
+JRN-01740,Email -> Instagram_Ads,2,0,0.0
+JRN-01741,Influencer -> YouTube -> Google_Search -> Influencer,4,0,0.0
+JRN-01742,Influencer -> Instagram_Ads,2,0,0.0
+JRN-01743,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01744,Email,1,0,0.0
+JRN-01745,Google_Search -> Influencer -> Email,3,1,2508.18
+JRN-01746,Influencer -> Email -> Google_Search,3,0,0.0
+JRN-01747,Instagram_Ads -> Email -> Email,3,0,0.0
+JRN-01748,Instagram_Ads -> YouTube,2,0,0.0
+JRN-01749,YouTube -> Instagram_Ads,2,0,0.0
+JRN-01750,Google_Search -> YouTube -> Google_Search -> Influencer,4,0,0.0
+JRN-01751,Email -> Instagram_Ads,2,0,0.0
+JRN-01752,Influencer -> Google_Search,2,0,0.0
+JRN-01753,YouTube -> Google_Search,2,0,0.0
+JRN-01754,Influencer -> Influencer,2,1,1778.03
+JRN-01755,YouTube -> Google_Search,2,0,0.0
+JRN-01756,YouTube -> Google_Search,2,0,0.0
+JRN-01757,YouTube -> Email,2,1,3663.93
+JRN-01758,Influencer -> Email -> Google_Search -> Google_Search,4,0,0.0
+JRN-01759,Email -> Email -> Instagram_Ads,3,0,0.0
+JRN-01760,Google_Search,1,0,0.0
+JRN-01761,Influencer -> Instagram_Ads,2,0,0.0
+JRN-01762,Instagram_Ads -> Instagram_Ads -> Email -> Email,4,0,0.0
+JRN-01763,Instagram_Ads -> Influencer,2,1,3717.0
+JRN-01764,Instagram_Ads -> Instagram_Ads -> Email -> Email,4,0,0.0
+JRN-01765,Instagram_Ads -> Instagram_Ads -> Influencer,3,0,0.0
+JRN-01766,YouTube -> YouTube -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-01767,Instagram_Ads -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-01768,Google_Search,1,1,2407.58
+JRN-01769,Google_Search -> Email -> Google_Search,3,0,0.0
+JRN-01770,YouTube -> Email,2,0,0.0
+JRN-01771,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-01772,YouTube -> Google_Search -> Email,3,0,0.0
+JRN-01773,Influencer -> YouTube -> Google_Search,3,0,0.0
+JRN-01774,YouTube -> Instagram_Ads -> Email,3,0,0.0
+JRN-01775,Google_Search -> Google_Search -> Instagram_Ads -> Email,4,0,0.0
+JRN-01776,Influencer -> Google_Search,2,0,0.0
+JRN-01777,YouTube -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-01778,YouTube -> Google_Search -> Instagram_Ads -> Google_Search,4,1,3932.11
+JRN-01779,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01780,YouTube -> Influencer -> YouTube,3,0,0.0
+JRN-01781,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01782,YouTube -> Email -> Google_Search -> Email,4,0,0.0
+JRN-01783,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01784,YouTube -> Instagram_Ads,2,1,2636.3
+JRN-01785,Google_Search,1,0,0.0
+JRN-01786,YouTube -> Influencer,2,0,0.0
+JRN-01787,YouTube -> Google_Search,2,1,2634.42
+JRN-01788,Google_Search -> Influencer -> Google_Search -> Email,4,0,0.0
+JRN-01789,Influencer -> YouTube -> Google_Search,3,0,0.0
+JRN-01790,YouTube -> Google_Search,2,0,0.0
+JRN-01791,Google_Search -> Google_Search,2,0,0.0
+JRN-01792,Instagram_Ads,1,0,0.0
+JRN-01793,Email -> Email -> Google_Search,3,1,3009.83
+JRN-01794,Google_Search,1,0,0.0
+JRN-01795,Instagram_Ads -> Instagram_Ads -> YouTube -> Email,4,0,0.0
+JRN-01796,YouTube -> Email,2,0,0.0
+JRN-01797,Instagram_Ads -> Email -> Google_Search,3,0,0.0
+JRN-01798,Influencer -> Google_Search,2,1,3865.36
+JRN-01799,YouTube -> Email -> Instagram_Ads,3,0,0.0
+JRN-01800,Instagram_Ads -> Instagram_Ads -> Email -> Google_Search,4,0,0.0
+JRN-01801,Google_Search -> Email,2,0,0.0
+JRN-01802,Influencer -> Google_Search -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-01803,YouTube -> Google_Search -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-01804,Email -> Google_Search -> Email,3,0,0.0
+JRN-01805,Google_Search -> Google_Search -> Google_Search,3,0,0.0
+JRN-01806,Instagram_Ads -> Instagram_Ads -> Email -> Google_Search,4,0,0.0
+JRN-01807,Instagram_Ads -> Google_Search -> Instagram_Ads -> Influencer,4,0,0.0
+JRN-01808,Instagram_Ads -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-01809,YouTube -> Email -> Google_Search,3,0,0.0
+JRN-01810,Google_Search -> Email,2,0,0.0
+JRN-01811,YouTube -> Instagram_Ads,2,0,0.0
+JRN-01812,YouTube -> YouTube,2,0,0.0
+JRN-01813,Instagram_Ads -> Instagram_Ads -> YouTube -> Influencer,4,0,0.0
+JRN-01814,YouTube -> Google_Search,2,0,0.0
+JRN-01815,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-01816,Google_Search -> Google_Search -> Google_Search,3,0,0.0
+JRN-01817,Influencer -> YouTube -> YouTube,3,0,0.0
+JRN-01818,YouTube -> Google_Search -> Instagram_Ads -> Instagram_Ads,4,1,3063.94
+JRN-01819,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-01820,YouTube -> Email,2,0,0.0
+JRN-01821,YouTube -> Email -> Google_Search,3,0,0.0
+JRN-01822,YouTube -> Google_Search -> Email,3,0,0.0
+JRN-01823,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01824,YouTube -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-01825,Instagram_Ads,1,0,0.0
+JRN-01826,Google_Search,1,0,0.0
+JRN-01827,YouTube,1,0,0.0
+JRN-01828,Instagram_Ads -> Influencer,2,0,0.0
+JRN-01829,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-01830,YouTube -> Google_Search,2,0,0.0
+JRN-01831,Email,1,0,0.0
+JRN-01832,Instagram_Ads -> Instagram_Ads -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01833,Google_Search,1,0,0.0
+JRN-01834,YouTube -> Instagram_Ads -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01835,Google_Search,1,0,0.0
+JRN-01836,Influencer -> Google_Search,2,0,0.0
+JRN-01837,Influencer -> Influencer -> Google_Search,3,1,2774.58
+JRN-01838,Influencer -> Email -> Google_Search -> Email,4,0,0.0
+JRN-01839,Influencer -> Instagram_Ads -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01840,Instagram_Ads -> YouTube -> YouTube -> Google_Search,4,0,0.0
+JRN-01841,Instagram_Ads -> Influencer -> YouTube -> Google_Search,4,0,0.0
+JRN-01842,YouTube -> Email -> Google_Search,3,1,2840.91
+JRN-01843,Influencer -> Email,2,0,0.0
+JRN-01844,Instagram_Ads,1,1,3802.23
+JRN-01845,YouTube -> Google_Search -> Google_Search,3,1,2136.97
+JRN-01846,Instagram_Ads,1,0,0.0
+JRN-01847,Google_Search,1,0,0.0
+JRN-01848,Instagram_Ads -> Influencer,2,0,0.0
+JRN-01849,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-01850,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01851,Influencer -> YouTube,2,0,0.0
+JRN-01852,Google_Search -> YouTube -> Google_Search,3,0,0.0
+JRN-01853,Google_Search -> Influencer,2,0,0.0
+JRN-01854,Email -> Google_Search,2,0,0.0
+JRN-01855,Google_Search,1,0,0.0
+JRN-01856,Instagram_Ads -> Instagram_Ads -> Email -> Google_Search,4,1,3960.54
+JRN-01857,Influencer -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-01858,YouTube -> YouTube -> Instagram_Ads -> Email,4,0,0.0
+JRN-01859,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-01860,YouTube -> Google_Search,2,0,0.0
+JRN-01861,Google_Search -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-01862,Instagram_Ads -> Instagram_Ads -> Influencer -> Google_Search,4,1,2041.89
+JRN-01863,YouTube -> Instagram_Ads,2,1,1685.8
+JRN-01864,YouTube -> Influencer,2,0,0.0
+JRN-01865,YouTube -> Google_Search,2,0,0.0
+JRN-01866,Instagram_Ads -> YouTube -> Influencer -> Google_Search,4,0,0.0
+JRN-01867,Instagram_Ads -> Email -> Google_Search,3,0,0.0
+JRN-01868,YouTube -> Google_Search,2,0,0.0
+JRN-01869,YouTube -> Instagram_Ads,2,0,0.0
+JRN-01870,YouTube -> Email,2,1,2926.73
+JRN-01871,Instagram_Ads -> Email -> Influencer -> Email,4,0,0.0
+JRN-01872,Google_Search,1,0,0.0
+JRN-01873,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01874,YouTube -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-01875,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-01876,Email,1,0,0.0
+JRN-01877,Google_Search,1,0,0.0
+JRN-01878,Influencer -> Instagram_Ads -> Email,3,0,0.0
+JRN-01879,Google_Search -> Google_Search,2,0,0.0
+JRN-01880,Instagram_Ads -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-01881,Google_Search -> Google_Search,2,1,3212.4
+JRN-01882,YouTube -> Instagram_Ads,2,0,0.0
+JRN-01883,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-01884,Influencer -> Email -> Google_Search,3,0,0.0
+JRN-01885,Google_Search,1,0,0.0
+JRN-01886,YouTube -> Google_Search,2,0,0.0
+JRN-01887,Instagram_Ads -> YouTube -> Influencer,3,0,0.0
+JRN-01888,Google_Search -> YouTube,2,0,0.0
+JRN-01889,YouTube -> Influencer,2,0,0.0
+JRN-01890,Influencer -> Instagram_Ads,2,0,0.0
+JRN-01891,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-01892,Instagram_Ads -> Google_Search -> Google_Search,3,0,0.0
+JRN-01893,YouTube -> Influencer -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-01894,YouTube -> Instagram_Ads,2,0,0.0
+JRN-01895,Google_Search,1,0,0.0
+JRN-01896,Google_Search -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01897,Instagram_Ads -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-01898,Google_Search -> Email,2,0,0.0
+JRN-01899,Google_Search -> Google_Search,2,0,0.0
+JRN-01900,Instagram_Ads -> Email,2,0,0.0
+JRN-01901,Influencer -> Instagram_Ads -> YouTube -> Google_Search,4,0,0.0
+JRN-01902,Instagram_Ads,1,0,0.0
+JRN-01903,YouTube -> YouTube -> Influencer -> Google_Search,4,0,0.0
+JRN-01904,YouTube -> Google_Search,2,0,0.0
+JRN-01905,Influencer -> Google_Search -> Google_Search,3,0,0.0
+JRN-01906,YouTube -> Email,2,1,3298.87
+JRN-01907,Google_Search,1,0,0.0
+JRN-01908,Instagram_Ads -> Email -> Influencer -> Google_Search,4,0,0.0
+JRN-01909,Instagram_Ads -> Influencer -> Email -> Google_Search,4,0,0.0
+JRN-01910,Instagram_Ads -> Instagram_Ads -> Google_Search -> Email,4,1,1607.7
+JRN-01911,Instagram_Ads -> Instagram_Ads -> Email -> Google_Search,4,0,0.0
+JRN-01912,Influencer -> Google_Search,2,0,0.0
+JRN-01913,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-01914,Google_Search -> Instagram_Ads -> Email,3,0,0.0
+JRN-01915,Instagram_Ads -> Google_Search -> Google_Search,3,0,0.0
+JRN-01916,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-01917,YouTube -> Instagram_Ads -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01918,Email,1,0,0.0
+JRN-01919,Google_Search -> Google_Search,2,0,0.0
+JRN-01920,Instagram_Ads -> Influencer -> Google_Search -> YouTube,4,1,2132.68
+JRN-01921,Instagram_Ads -> YouTube -> Influencer,3,0,0.0
+JRN-01922,Instagram_Ads -> YouTube -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-01923,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-01924,Influencer -> Email -> Google_Search,3,0,0.0
+JRN-01925,YouTube -> Influencer,2,0,0.0
+JRN-01926,Influencer -> Influencer,2,0,0.0
+JRN-01927,Influencer -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01928,YouTube,1,0,0.0
+JRN-01929,YouTube -> YouTube -> Email,3,0,0.0
+JRN-01930,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-01931,Google_Search -> Instagram_Ads,2,1,1755.47
+JRN-01932,Google_Search,1,0,0.0
+JRN-01933,Influencer -> Email,2,0,0.0
+JRN-01934,YouTube -> Influencer -> Google_Search,3,0,0.0
+JRN-01935,Google_Search -> Google_Search,2,1,3127.52
+JRN-01936,Instagram_Ads -> Instagram_Ads -> Google_Search -> Google_Search,4,0,0.0
+JRN-01937,Google_Search -> Google_Search,2,1,3785.63
+JRN-01938,YouTube -> Instagram_Ads,2,0,0.0
+JRN-01939,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-01940,Instagram_Ads -> Influencer -> Email,3,0,0.0
+JRN-01941,YouTube -> Google_Search -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-01942,Instagram_Ads -> Google_Search -> Google_Search,3,0,0.0
+JRN-01943,Email -> Google_Search,2,0,0.0
+JRN-01944,Instagram_Ads -> YouTube,2,0,0.0
+JRN-01945,YouTube -> Email -> Google_Search,3,0,0.0
+JRN-01946,Google_Search -> Influencer,2,0,0.0
+JRN-01947,YouTube -> Google_Search,2,0,0.0
+JRN-01948,Instagram_Ads -> Google_Search -> Google_Search,3,0,0.0
+JRN-01949,Instagram_Ads -> Email -> Instagram_Ads,3,1,2298.9
+JRN-01950,YouTube -> Google_Search -> Email -> Google_Search,4,0,0.0
+JRN-01951,Instagram_Ads,1,0,0.0
+JRN-01952,Email -> Google_Search,2,0,0.0
+JRN-01953,Google_Search -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-01954,YouTube -> Influencer -> Google_Search,3,0,0.0
+JRN-01955,Instagram_Ads,1,0,0.0
+JRN-01956,YouTube -> Email -> Instagram_Ads -> YouTube,4,0,0.0
+JRN-01957,Google_Search -> Influencer -> Influencer -> YouTube,4,0,0.0
+JRN-01958,Email,1,0,0.0
+JRN-01959,Instagram_Ads -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-01960,YouTube -> YouTube -> Email -> Email,4,0,0.0
+JRN-01961,Email,1,0,0.0
+JRN-01962,YouTube -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-01963,Influencer,1,0,0.0
+JRN-01964,Influencer -> Google_Search -> Google_Search,3,0,0.0
+JRN-01965,YouTube -> Google_Search,2,0,0.0
+JRN-01966,Instagram_Ads,1,0,0.0
+JRN-01967,Influencer -> Google_Search,2,0,0.0
+JRN-01968,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-01969,YouTube -> Google_Search,2,0,0.0
+JRN-01970,Google_Search -> Google_Search,2,0,0.0
+JRN-01971,Google_Search,1,0,0.0
+JRN-01972,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-01973,Instagram_Ads -> Email -> Google_Search,3,0,0.0
+JRN-01974,Email,1,0,0.0
+JRN-01975,YouTube -> Google_Search -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-01976,YouTube -> Google_Search,2,0,0.0
+JRN-01977,YouTube -> Google_Search,2,0,0.0
+JRN-01978,Instagram_Ads,1,0,0.0
+JRN-01979,YouTube -> Instagram_Ads,2,0,0.0
+JRN-01980,Influencer -> Email,2,0,0.0
+JRN-01981,Instagram_Ads -> Email -> Influencer,3,0,0.0
+JRN-01982,Influencer -> Google_Search -> Email -> Google_Search,4,0,0.0
+JRN-01983,Instagram_Ads -> Instagram_Ads -> Instagram_Ads -> Instagram_Ads,4,1,3086.43
+JRN-01984,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-01985,Google_Search -> Google_Search,2,0,0.0
+JRN-01986,Email -> Influencer,2,0,0.0
+JRN-01987,Instagram_Ads -> Email -> Google_Search -> Email,4,0,0.0
+JRN-01988,Instagram_Ads -> YouTube -> Google_Search -> Influencer,4,0,0.0
+JRN-01989,Google_Search -> YouTube,2,0,0.0
+JRN-01990,Influencer -> Influencer -> YouTube -> Email,4,0,0.0
+JRN-01991,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-01992,Google_Search,1,0,0.0
+JRN-01993,Google_Search -> Instagram_Ads -> YouTube -> Google_Search,4,1,3414.61
+JRN-01994,Google_Search -> Influencer -> Google_Search,3,0,0.0
+JRN-01995,YouTube -> Email,2,1,3510.14
+JRN-01996,Influencer -> YouTube -> Google_Search,3,1,2371.95
+JRN-01997,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-01998,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-01999,Instagram_Ads -> Google_Search -> YouTube,3,0,0.0
+JRN-02000,YouTube -> YouTube,2,0,0.0
+JRN-02001,Instagram_Ads -> Influencer,2,0,0.0
+JRN-02002,Google_Search -> Email -> Instagram_Ads -> Email,4,0,0.0
+JRN-02003,Google_Search -> Email -> Google_Search -> YouTube,4,0,0.0
+JRN-02004,YouTube -> Google_Search -> YouTube -> Google_Search,4,0,0.0
+JRN-02005,Google_Search,1,0,0.0
+JRN-02006,Instagram_Ads -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-02007,Google_Search -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02008,Instagram_Ads -> Google_Search -> Google_Search -> YouTube,4,1,3472.63
+JRN-02009,Instagram_Ads -> Google_Search -> Influencer,3,0,0.0
+JRN-02010,Influencer -> YouTube -> Google_Search,3,0,0.0
+JRN-02011,Google_Search,1,0,0.0
+JRN-02012,YouTube -> Google_Search -> Email -> Google_Search,4,1,3912.42
+JRN-02013,Influencer -> Email,2,0,0.0
+JRN-02014,Google_Search -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-02015,Influencer -> Google_Search -> Email,3,0,0.0
+JRN-02016,YouTube -> Influencer -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-02017,Instagram_Ads -> Influencer -> YouTube -> Email,4,0,0.0
+JRN-02018,Email -> Influencer -> YouTube -> Google_Search,4,1,2421.53
+JRN-02019,Email -> Google_Search,2,0,0.0
+JRN-02020,Instagram_Ads,1,0,0.0
+JRN-02021,YouTube -> YouTube -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-02022,Instagram_Ads -> Email -> Google_Search,3,1,1938.76
+JRN-02023,YouTube -> YouTube,2,0,0.0
+JRN-02024,YouTube -> Instagram_Ads,2,0,0.0
+JRN-02025,Instagram_Ads -> Email -> Influencer,3,0,0.0
+JRN-02026,Google_Search,1,0,0.0
+JRN-02027,Email,1,0,0.0
+JRN-02028,Instagram_Ads -> Email,2,0,0.0
+JRN-02029,YouTube -> Google_Search,2,0,0.0
+JRN-02030,Instagram_Ads -> Instagram_Ads,2,1,1505.21
+JRN-02031,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-02032,Influencer,1,0,0.0
+JRN-02033,Google_Search,1,0,0.0
+JRN-02034,Google_Search,1,0,0.0
+JRN-02035,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02036,Influencer -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-02037,Instagram_Ads -> Google_Search,2,1,3060.6
+JRN-02038,Instagram_Ads -> YouTube -> Influencer,3,1,3577.42
+JRN-02039,Instagram_Ads -> Instagram_Ads,2,1,3313.3
+JRN-02040,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02041,Email,1,0,0.0
+JRN-02042,YouTube -> Influencer -> Email,3,0,0.0
+JRN-02043,YouTube -> Instagram_Ads,2,0,0.0
+JRN-02044,YouTube -> Google_Search,2,0,0.0
+JRN-02045,Email -> YouTube -> Google_Search,3,0,0.0
+JRN-02046,YouTube -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-02047,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02048,Instagram_Ads,1,1,3993.16
+JRN-02049,Instagram_Ads,1,0,0.0
+JRN-02050,Instagram_Ads -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-02051,Google_Search -> Google_Search,2,0,0.0
+JRN-02052,YouTube -> Instagram_Ads,2,0,0.0
+JRN-02053,Instagram_Ads,1,0,0.0
+JRN-02054,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-02055,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-02056,Google_Search -> Instagram_Ads -> Influencer,3,0,0.0
+JRN-02057,Influencer -> Instagram_Ads,2,0,0.0
+JRN-02058,YouTube -> Email,2,0,0.0
+JRN-02059,YouTube -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-02060,Influencer -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02061,YouTube,1,0,0.0
+JRN-02062,Influencer -> Influencer -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-02063,Google_Search -> YouTube -> YouTube -> Instagram_Ads,4,1,3197.0
+JRN-02064,Instagram_Ads -> Influencer -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-02065,YouTube -> Instagram_Ads,2,0,0.0
+JRN-02066,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-02067,Instagram_Ads -> Influencer -> Google_Search,3,0,0.0
+JRN-02068,YouTube -> Google_Search,2,0,0.0
+JRN-02069,Instagram_Ads -> Google_Search -> Email -> Instagram_Ads,4,0,0.0
+JRN-02070,Influencer -> Email,2,0,0.0
+JRN-02071,Google_Search -> Google_Search -> Influencer,3,0,0.0
+JRN-02072,Influencer -> Instagram_Ads,2,0,0.0
+JRN-02073,Email -> Instagram_Ads,2,0,0.0
+JRN-02074,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-02075,YouTube -> Google_Search,2,0,0.0
+JRN-02076,Instagram_Ads -> Google_Search -> Email -> Google_Search,4,1,2444.78
+JRN-02077,Instagram_Ads -> Email -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-02078,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-02079,Instagram_Ads -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-02080,Email -> Google_Search -> Influencer -> Google_Search,4,0,0.0
+JRN-02081,Google_Search -> Influencer,2,0,0.0
+JRN-02082,Google_Search -> Influencer -> Google_Search -> Email,4,0,0.0
+JRN-02083,Influencer -> Google_Search,2,0,0.0
+JRN-02084,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-02085,Instagram_Ads -> Influencer -> Email,3,0,0.0
+JRN-02086,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02087,Google_Search,1,0,0.0
+JRN-02088,YouTube -> Google_Search -> Email,3,0,0.0
+JRN-02089,YouTube -> Google_Search -> YouTube,3,0,0.0
+JRN-02090,Instagram_Ads -> Email,2,0,0.0
+JRN-02091,Google_Search -> Influencer -> Google_Search,3,0,0.0
+JRN-02092,YouTube -> Google_Search,2,0,0.0
+JRN-02093,Email -> Email,2,0,0.0
+JRN-02094,Email,1,1,2451.13
+JRN-02095,Instagram_Ads -> YouTube -> YouTube -> Email,4,0,0.0
+JRN-02096,Influencer,1,0,0.0
+JRN-02097,Instagram_Ads -> Google_Search,2,1,1439.52
+JRN-02098,Influencer -> YouTube,2,0,0.0
+JRN-02099,Instagram_Ads -> Influencer -> YouTube -> Google_Search,4,0,0.0
+JRN-02100,Instagram_Ads -> Instagram_Ads -> Email,3,1,2251.1
+JRN-02101,Google_Search -> YouTube,2,0,0.0
+JRN-02102,YouTube -> Email -> Instagram_Ads,3,0,0.0
+JRN-02103,Email -> Email -> Email,3,0,0.0
+JRN-02104,Google_Search,1,0,0.0
+JRN-02105,YouTube -> Google_Search -> YouTube -> Email,4,0,0.0
+JRN-02106,Influencer -> Email,2,1,2323.24
+JRN-02107,Google_Search,1,0,0.0
+JRN-02108,YouTube -> Instagram_Ads -> YouTube -> Instagram_Ads,4,1,3218.37
+JRN-02109,Google_Search -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-02110,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-02111,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02112,Google_Search -> YouTube -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-02113,Instagram_Ads -> Instagram_Ads -> Email -> Google_Search,4,0,0.0
+JRN-02114,YouTube -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-02115,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-02116,YouTube -> Google_Search,2,1,2358.48
+JRN-02117,YouTube -> Instagram_Ads -> Instagram_Ads -> Email,4,0,0.0
+JRN-02118,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-02119,Influencer -> YouTube -> Google_Search,3,1,3838.15
+JRN-02120,YouTube -> Google_Search,2,0,0.0
+JRN-02121,Google_Search,1,0,0.0
+JRN-02122,Google_Search -> Google_Search -> YouTube,3,1,2406.16
+JRN-02123,Influencer -> Instagram_Ads -> Google_Search,3,1,3291.95
+JRN-02124,Instagram_Ads,1,0,0.0
+JRN-02125,Instagram_Ads -> Google_Search,2,1,4085.02
+JRN-02126,Email -> Email -> Google_Search,3,0,0.0
+JRN-02127,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-02128,Email -> Google_Search,2,0,0.0
+JRN-02129,Instagram_Ads,1,0,0.0
+JRN-02130,Instagram_Ads -> YouTube -> Influencer,3,0,0.0
+JRN-02131,YouTube -> Email -> Influencer -> Email,4,0,0.0
+JRN-02132,Email,1,0,0.0
+JRN-02133,Email,1,0,0.0
+JRN-02134,Influencer -> Google_Search -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-02135,Email -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-02136,Email -> YouTube,2,0,0.0
+JRN-02137,Instagram_Ads -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-02138,Instagram_Ads,1,0,0.0
+JRN-02139,Google_Search,1,0,0.0
+JRN-02140,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-02141,Instagram_Ads -> Influencer,2,0,0.0
+JRN-02142,YouTube -> Influencer -> YouTube -> Instagram_Ads,4,0,0.0
+JRN-02143,Instagram_Ads -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-02144,Instagram_Ads -> Instagram_Ads -> Influencer -> Google_Search,4,0,0.0
+JRN-02145,Email -> Google_Search -> Email,3,0,0.0
+JRN-02146,Email,1,0,0.0
+JRN-02147,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-02148,Influencer -> Instagram_Ads,2,0,0.0
+JRN-02149,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02150,Influencer -> Google_Search,2,0,0.0
+JRN-02151,Instagram_Ads -> YouTube,2,0,0.0
+JRN-02152,Influencer -> Instagram_Ads -> Google_Search -> Email,4,0,0.0
+JRN-02153,Instagram_Ads -> Google_Search -> YouTube,3,0,0.0
+JRN-02154,YouTube -> Google_Search,2,0,0.0
+JRN-02155,Instagram_Ads -> Influencer -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-02156,Google_Search -> Email,2,0,0.0
+JRN-02157,Email,1,1,3297.16
+JRN-02158,Influencer -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02159,Google_Search -> Google_Search,2,0,0.0
+JRN-02160,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02161,Google_Search,1,0,0.0
+JRN-02162,Instagram_Ads -> Email,2,0,0.0
+JRN-02163,Instagram_Ads -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-02164,Instagram_Ads,1,0,0.0
+JRN-02165,Google_Search -> Google_Search -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-02166,Google_Search -> Email,2,0,0.0
+JRN-02167,Google_Search,1,0,0.0
+JRN-02168,Instagram_Ads -> Google_Search -> YouTube -> Google_Search,4,0,0.0
+JRN-02169,Google_Search -> Google_Search -> YouTube,3,0,0.0
+JRN-02170,Instagram_Ads -> Instagram_Ads -> Google_Search -> Google_Search,4,0,0.0
+JRN-02171,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-02172,Email,1,0,0.0
+JRN-02173,YouTube -> Email,2,0,0.0
+JRN-02174,Email,1,0,0.0
+JRN-02175,Email -> Google_Search,2,0,0.0
+JRN-02176,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-02177,Instagram_Ads -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-02178,Google_Search,1,1,3839.46
+JRN-02179,Influencer -> Google_Search,2,0,0.0
+JRN-02180,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02181,Google_Search,1,0,0.0
+JRN-02182,Instagram_Ads,1,0,0.0
+JRN-02183,Email -> Google_Search,2,0,0.0
+JRN-02184,Google_Search -> Google_Search,2,0,0.0
+JRN-02185,Instagram_Ads -> Email,2,0,0.0
+JRN-02186,Google_Search -> Google_Search,2,0,0.0
+JRN-02187,Instagram_Ads -> Email -> Instagram_Ads -> Google_Search,4,1,3002.13
+JRN-02188,YouTube -> Instagram_Ads,2,0,0.0
+JRN-02189,Instagram_Ads -> Google_Search -> YouTube,3,0,0.0
+JRN-02190,Instagram_Ads -> YouTube -> Email -> Email,4,0,0.0
+JRN-02191,YouTube -> Google_Search -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-02192,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02193,Influencer -> YouTube -> Influencer,3,0,0.0
+JRN-02194,Instagram_Ads -> Instagram_Ads -> YouTube -> Email,4,0,0.0
+JRN-02195,Instagram_Ads -> Email,2,0,0.0
+JRN-02196,Instagram_Ads -> Google_Search -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-02197,YouTube -> Instagram_Ads -> YouTube -> Google_Search,4,0,0.0
+JRN-02198,Instagram_Ads -> Instagram_Ads -> Influencer -> Influencer,4,0,0.0
+JRN-02199,Instagram_Ads -> Google_Search,2,1,4065.28
+JRN-02200,Email -> Instagram_Ads -> Email -> Google_Search,4,0,0.0
+JRN-02201,Instagram_Ads -> Email,2,0,0.0
+JRN-02202,Influencer -> Email -> Instagram_Ads -> Email,4,0,0.0
+JRN-02203,Influencer,1,0,0.0
+JRN-02204,Instagram_Ads -> Instagram_Ads -> Instagram_Ads -> Email,4,0,0.0
+JRN-02205,Influencer -> YouTube,2,1,3599.9
+JRN-02206,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02207,Influencer -> Influencer -> Google_Search -> Google_Search,4,0,0.0
+JRN-02208,Instagram_Ads -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-02209,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-02210,Google_Search,1,0,0.0
+JRN-02211,Google_Search -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-02212,YouTube -> Email,2,0,0.0
+JRN-02213,Google_Search -> Email,2,0,0.0
+JRN-02214,Instagram_Ads -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-02215,Influencer -> Google_Search,2,0,0.0
+JRN-02216,Instagram_Ads -> Instagram_Ads -> Influencer -> Email,4,0,0.0
+JRN-02217,Instagram_Ads -> Google_Search -> Google_Search,3,0,0.0
+JRN-02218,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-02219,Google_Search,1,0,0.0
+JRN-02220,Google_Search,1,0,0.0
+JRN-02221,Influencer -> Email,2,0,0.0
+JRN-02222,YouTube -> Google_Search,2,0,0.0
+JRN-02223,YouTube -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-02224,Google_Search -> Influencer -> Google_Search,3,0,0.0
+JRN-02225,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02226,Instagram_Ads -> YouTube,2,0,0.0
+JRN-02227,YouTube -> Influencer -> Google_Search -> Google_Search,4,0,0.0
+JRN-02228,Google_Search -> Instagram_Ads -> Instagram_Ads,3,1,2512.17
+JRN-02229,Google_Search -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-02230,Google_Search -> Email,2,1,4076.62
+JRN-02231,Instagram_Ads -> Google_Search -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-02232,Instagram_Ads,1,0,0.0
+JRN-02233,Influencer -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02234,Influencer -> Email -> Email -> Google_Search,4,0,0.0
+JRN-02235,YouTube -> Instagram_Ads,2,0,0.0
+JRN-02236,Google_Search,1,0,0.0
+JRN-02237,Email -> Email,2,0,0.0
+JRN-02238,Instagram_Ads -> YouTube -> YouTube -> Instagram_Ads,4,0,0.0
+JRN-02239,Email,1,0,0.0
+JRN-02240,YouTube -> Instagram_Ads -> Google_Search,3,1,2601.03
+JRN-02241,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02242,Instagram_Ads,1,0,0.0
+JRN-02243,YouTube -> Instagram_Ads,2,0,0.0
+JRN-02244,YouTube -> Email -> Instagram_Ads,3,0,0.0
+JRN-02245,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-02246,YouTube -> Influencer -> Influencer,3,1,1927.35
+JRN-02247,Influencer -> YouTube -> Influencer,3,1,3739.67
+JRN-02248,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-02249,Influencer -> Google_Search -> YouTube,3,0,0.0
+JRN-02250,Instagram_Ads -> YouTube -> Influencer,3,0,0.0
+JRN-02251,YouTube -> Email,2,0,0.0
+JRN-02252,Email,1,0,0.0
+JRN-02253,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02254,YouTube -> Instagram_Ads -> Instagram_Ads -> Google_Search,4,1,3575.19
+JRN-02255,Google_Search,1,0,0.0
+JRN-02256,Influencer -> Instagram_Ads,2,0,0.0
+JRN-02257,Google_Search -> Email -> Google_Search -> Google_Search,4,0,0.0
+JRN-02258,Google_Search -> Email -> YouTube,3,0,0.0
+JRN-02259,Influencer -> YouTube,2,0,0.0
+JRN-02260,Instagram_Ads -> Google_Search -> Influencer,3,1,2555.9
+JRN-02261,Email -> YouTube -> Email,3,0,0.0
+JRN-02262,Google_Search -> Google_Search -> Influencer -> YouTube,4,0,0.0
+JRN-02263,YouTube -> Email,2,0,0.0
+JRN-02264,Google_Search,1,0,0.0
+JRN-02265,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-02266,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-02267,Influencer -> YouTube,2,0,0.0
+JRN-02268,Instagram_Ads -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-02269,Google_Search,1,1,1738.98
+JRN-02270,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02271,Influencer -> YouTube -> Email -> Google_Search,4,0,0.0
+JRN-02272,Google_Search,1,0,0.0
+JRN-02273,Google_Search -> Google_Search,2,0,0.0
+JRN-02274,Google_Search,1,0,0.0
+JRN-02275,Google_Search -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02276,Instagram_Ads -> YouTube,2,0,0.0
+JRN-02277,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-02278,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02279,Instagram_Ads -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-02280,Google_Search -> Instagram_Ads -> Google_Search -> Google_Search,4,0,0.0
+JRN-02281,Influencer -> Google_Search,2,0,0.0
+JRN-02282,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-02283,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02284,Google_Search,1,0,0.0
+JRN-02285,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02286,Google_Search,1,0,0.0
+JRN-02287,Influencer -> Email,2,0,0.0
+JRN-02288,Instagram_Ads -> Google_Search -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-02289,Instagram_Ads -> YouTube -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-02290,Instagram_Ads -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-02291,Google_Search -> Email -> Email -> Google_Search,4,0,0.0
+JRN-02292,YouTube,1,0,0.0
+JRN-02293,Google_Search -> Google_Search -> Email -> Google_Search,4,1,2858.66
+JRN-02294,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02295,YouTube -> Instagram_Ads,2,0,0.0
+JRN-02296,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02297,Instagram_Ads -> Google_Search -> Google_Search -> Google_Search,4,0,0.0
+JRN-02298,Email,1,0,0.0
+JRN-02299,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02300,YouTube -> Email,2,0,0.0
+JRN-02301,YouTube -> Influencer,2,1,3134.85
+JRN-02302,Instagram_Ads -> Email -> Influencer,3,0,0.0
+JRN-02303,Google_Search -> Instagram_Ads -> Email,3,0,0.0
+JRN-02304,YouTube -> Email -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-02305,Email -> Instagram_Ads -> Google_Search -> Google_Search,4,0,0.0
+JRN-02306,Influencer,1,0,0.0
+JRN-02307,Instagram_Ads -> Google_Search -> Google_Search,3,0,0.0
+JRN-02308,Google_Search -> Google_Search,2,0,0.0
+JRN-02309,Google_Search,1,0,0.0
+JRN-02310,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-02311,Influencer -> YouTube -> YouTube -> Email,4,1,2366.4
+JRN-02312,YouTube -> Instagram_Ads -> Email,3,0,0.0
+JRN-02313,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02314,Instagram_Ads,1,0,0.0
+JRN-02315,Google_Search -> YouTube -> Influencer -> Email,4,0,0.0
+JRN-02316,Google_Search -> Google_Search,2,1,3168.53
+JRN-02317,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02318,YouTube -> Google_Search -> YouTube -> Google_Search,4,0,0.0
+JRN-02319,Google_Search -> Email -> Google_Search,3,0,0.0
+JRN-02320,Google_Search,1,0,0.0
+JRN-02321,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02322,Google_Search -> Google_Search,2,0,0.0
+JRN-02323,Influencer -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02324,Instagram_Ads -> Instagram_Ads -> Influencer,3,0,0.0
+JRN-02325,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02326,YouTube -> Google_Search -> Email -> Instagram_Ads,4,0,0.0
+JRN-02327,Instagram_Ads -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-02328,YouTube -> Email -> Email,3,0,0.0
+JRN-02329,Google_Search -> Google_Search -> Instagram_Ads,3,1,3815.13
+JRN-02330,Influencer -> Google_Search -> Email,3,0,0.0
+JRN-02331,YouTube -> Instagram_Ads -> Instagram_Ads -> Email,4,1,3415.68
+JRN-02332,YouTube -> Instagram_Ads -> YouTube -> Google_Search,4,0,0.0
+JRN-02333,YouTube -> Google_Search,2,0,0.0
+JRN-02334,Google_Search,1,0,0.0
+JRN-02335,YouTube -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-02336,Instagram_Ads -> Instagram_Ads -> Influencer,3,0,0.0
+JRN-02337,Instagram_Ads -> YouTube,2,0,0.0
+JRN-02338,Influencer -> YouTube -> Google_Search,3,0,0.0
+JRN-02339,YouTube -> Google_Search -> Email,3,0,0.0
+JRN-02340,Instagram_Ads -> YouTube,2,0,0.0
+JRN-02341,Email -> YouTube -> Google_Search,3,0,0.0
+JRN-02342,Influencer -> YouTube -> Email,3,0,0.0
+JRN-02343,Influencer -> Google_Search,2,0,0.0
+JRN-02344,Google_Search -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02345,YouTube -> Google_Search,2,0,0.0
+JRN-02346,Google_Search,1,0,0.0
+JRN-02347,Instagram_Ads -> Email,2,0,0.0
+JRN-02348,Instagram_Ads -> Email,2,0,0.0
+JRN-02349,Instagram_Ads -> Google_Search -> Google_Search -> YouTube,4,0,0.0
+JRN-02350,Email -> Email -> Influencer,3,0,0.0
+JRN-02351,Google_Search,1,0,0.0
+JRN-02352,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02353,Instagram_Ads -> Email,2,0,0.0
+JRN-02354,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02355,YouTube -> Email -> Instagram_Ads,3,0,0.0
+JRN-02356,Influencer -> Influencer,2,0,0.0
+JRN-02357,Instagram_Ads -> Instagram_Ads -> Google_Search -> Google_Search,4,0,0.0
+JRN-02358,Instagram_Ads -> Google_Search -> Instagram_Ads -> YouTube,4,0,0.0
+JRN-02359,YouTube,1,0,0.0
+JRN-02360,YouTube,1,0,0.0
+JRN-02361,Instagram_Ads -> Google_Search,2,1,2466.84
+JRN-02362,YouTube -> Instagram_Ads -> Influencer,3,0,0.0
+JRN-02363,Email -> YouTube,2,0,0.0
+JRN-02364,YouTube -> Google_Search,2,0,0.0
+JRN-02365,Influencer -> Instagram_Ads -> Influencer -> Google_Search,4,0,0.0
+JRN-02366,Influencer -> Influencer,2,0,0.0
+JRN-02367,Influencer -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02368,Google_Search -> Email,2,0,0.0
+JRN-02369,YouTube -> Google_Search,2,0,0.0
+JRN-02370,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02371,YouTube -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-02372,Instagram_Ads -> Email,2,0,0.0
+JRN-02373,Google_Search -> Email,2,0,0.0
+JRN-02374,Instagram_Ads -> YouTube -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-02375,YouTube -> Google_Search,2,0,0.0
+JRN-02376,Google_Search -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02377,Instagram_Ads -> Influencer -> Google_Search,3,0,0.0
+JRN-02378,YouTube -> Google_Search -> YouTube,3,0,0.0
+JRN-02379,Instagram_Ads -> Google_Search -> YouTube,3,0,0.0
+JRN-02380,Instagram_Ads -> Influencer,2,1,1446.79
+JRN-02381,Google_Search,1,0,0.0
+JRN-02382,Influencer -> Google_Search,2,0,0.0
+JRN-02383,Email -> Google_Search,2,0,0.0
+JRN-02384,Instagram_Ads,1,1,3400.68
+JRN-02385,YouTube -> YouTube,2,1,2298.27
+JRN-02386,Influencer -> YouTube -> Google_Search,3,0,0.0
+JRN-02387,Google_Search,1,0,0.0
+JRN-02388,Google_Search -> Google_Search,2,1,3665.97
+JRN-02389,Instagram_Ads -> Email -> Google_Search,3,0,0.0
+JRN-02390,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02391,Influencer -> Instagram_Ads -> YouTube -> Google_Search,4,0,0.0
+JRN-02392,Google_Search -> Email,2,0,0.0
+JRN-02393,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02394,Influencer -> Google_Search,2,0,0.0
+JRN-02395,YouTube -> Google_Search,2,0,0.0
+JRN-02396,Email,1,0,0.0
+JRN-02397,Email -> Instagram_Ads -> YouTube -> Instagram_Ads,4,0,0.0
+JRN-02398,Influencer -> YouTube -> YouTube -> Google_Search,4,0,0.0
+JRN-02399,Google_Search,1,0,0.0
+JRN-02400,Instagram_Ads -> Google_Search,2,1,2414.46
+JRN-02401,Google_Search -> Google_Search,2,0,0.0
+JRN-02402,YouTube -> Google_Search,2,0,0.0
+JRN-02403,Google_Search,1,0,0.0
+JRN-02404,YouTube -> Google_Search -> YouTube -> Instagram_Ads,4,0,0.0
+JRN-02405,Instagram_Ads -> Google_Search,2,1,2505.7
+JRN-02406,Instagram_Ads -> YouTube,2,0,0.0
+JRN-02407,Google_Search,1,0,0.0
+JRN-02408,Influencer -> Google_Search -> Instagram_Ads,3,1,3936.33
+JRN-02409,Instagram_Ads -> Influencer -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-02410,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02411,YouTube -> Google_Search -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-02412,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02413,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-02414,YouTube -> Influencer -> Instagram_Ads,3,1,1501.24
+JRN-02415,Influencer -> Google_Search -> Google_Search,3,0,0.0
+JRN-02416,YouTube -> Email -> Google_Search,3,0,0.0
+JRN-02417,Email -> Email -> Email,3,0,0.0
+JRN-02418,Instagram_Ads -> Email -> Google_Search -> Google_Search,4,0,0.0
+JRN-02419,Google_Search,1,1,2351.49
+JRN-02420,Email,1,0,0.0
+JRN-02421,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02422,Instagram_Ads -> Google_Search,2,1,4021.14
+JRN-02423,Influencer -> YouTube -> Email,3,0,0.0
+JRN-02424,Google_Search -> YouTube -> Google_Search,3,0,0.0
+JRN-02425,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02426,Influencer -> Instagram_Ads -> Email,3,0,0.0
+JRN-02427,YouTube -> Email,2,0,0.0
+JRN-02428,Google_Search -> Google_Search,2,0,0.0
+JRN-02429,Google_Search -> Google_Search,2,0,0.0
+JRN-02430,Instagram_Ads -> Instagram_Ads -> Email -> Email,4,1,2434.33
+JRN-02431,Google_Search -> Email -> Google_Search,3,0,0.0
+JRN-02432,Instagram_Ads -> Instagram_Ads -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-02433,YouTube -> Google_Search -> Instagram_Ads,3,1,3404.72
+JRN-02434,Google_Search,1,0,0.0
+JRN-02435,Instagram_Ads -> Influencer -> Google_Search,3,1,2753.0
+JRN-02436,Influencer -> Email -> Google_Search,3,1,2609.1
+JRN-02437,YouTube -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-02438,Instagram_Ads -> Email -> Instagram_Ads -> Influencer,4,0,0.0
+JRN-02439,Email,1,0,0.0
+JRN-02440,Google_Search -> Google_Search,2,0,0.0
+JRN-02441,Google_Search,1,0,0.0
+JRN-02442,YouTube -> Google_Search,2,0,0.0
+JRN-02443,YouTube -> Google_Search,2,0,0.0
+JRN-02444,Instagram_Ads -> Influencer,2,0,0.0
+JRN-02445,Influencer -> Google_Search,2,0,0.0
+JRN-02446,Instagram_Ads,1,0,0.0
+JRN-02447,YouTube -> Google_Search,2,0,0.0
+JRN-02448,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02449,YouTube -> Instagram_Ads -> Google_Search -> Google_Search,4,0,0.0
+JRN-02450,YouTube -> Email -> Email,3,0,0.0
+JRN-02451,Instagram_Ads -> Email -> Instagram_Ads,3,0,0.0
+JRN-02452,Influencer -> YouTube,2,1,1519.16
+JRN-02453,YouTube -> Instagram_Ads -> Email,3,0,0.0
+JRN-02454,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02455,YouTube -> Influencer -> Google_Search -> Instagram_Ads,4,0,0.0
+JRN-02456,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02457,Google_Search -> YouTube -> Email,3,0,0.0
+JRN-02458,YouTube -> Email -> Email -> Email,4,0,0.0
+JRN-02459,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-02460,Influencer -> Google_Search,2,0,0.0
+JRN-02461,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02462,Influencer -> Influencer -> Email -> Email,4,0,0.0
+JRN-02463,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-02464,Influencer -> Influencer -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-02465,YouTube -> Instagram_Ads,2,0,0.0
+JRN-02466,Instagram_Ads -> YouTube -> YouTube -> Google_Search,4,0,0.0
+JRN-02467,Instagram_Ads -> Email -> Google_Search,3,0,0.0
+JRN-02468,YouTube -> Instagram_Ads,2,0,0.0
+JRN-02469,Instagram_Ads -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-02470,Google_Search -> Google_Search,2,0,0.0
+JRN-02471,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02472,Influencer -> Google_Search,2,1,3524.82
+JRN-02473,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-02474,YouTube -> Influencer,2,0,0.0
+JRN-02475,Instagram_Ads -> Google_Search -> Email,3,0,0.0
+JRN-02476,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-02477,Instagram_Ads -> Influencer -> Instagram_Ads -> Influencer,4,0,0.0
+JRN-02478,YouTube -> Influencer -> Influencer -> Google_Search,4,1,1557.09
+JRN-02479,Email -> Email,2,0,0.0
+JRN-02480,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02481,Google_Search -> Google_Search -> Google_Search,3,0,0.0
+JRN-02482,Influencer -> Google_Search,2,0,0.0
+JRN-02483,Instagram_Ads -> Email -> Influencer,3,0,0.0
+JRN-02484,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02485,YouTube -> Influencer -> Influencer,3,0,0.0
+JRN-02486,Instagram_Ads -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-02487,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-02488,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-02489,Instagram_Ads,1,0,0.0
+JRN-02490,Influencer -> Email -> YouTube -> Google_Search,4,0,0.0
+JRN-02491,YouTube -> Instagram_Ads -> YouTube -> Google_Search,4,0,0.0
+JRN-02492,Google_Search -> Instagram_Ads,2,1,2515.32
+JRN-02493,Google_Search,1,0,0.0
+JRN-02494,Google_Search -> Instagram_Ads -> Influencer -> Google_Search,4,0,0.0
+JRN-02495,Instagram_Ads,1,0,0.0
+JRN-02496,YouTube -> YouTube -> Google_Search -> Google_Search,4,0,0.0
+JRN-02497,YouTube -> Google_Search,2,1,2686.58
+JRN-02498,Influencer -> YouTube,2,1,2839.52
+JRN-02499,YouTube -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-02500,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-02501,YouTube -> Instagram_Ads -> Influencer,3,0,0.0
+JRN-02502,Instagram_Ads -> YouTube -> Google_Search -> Google_Search,4,1,3104.33
+JRN-02503,YouTube -> Google_Search,2,0,0.0
+JRN-02504,Instagram_Ads -> Influencer -> YouTube,3,0,0.0
+JRN-02505,YouTube -> Google_Search,2,0,0.0
+JRN-02506,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02507,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-02508,Instagram_Ads -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-02509,Google_Search,1,0,0.0
+JRN-02510,YouTube -> YouTube,2,0,0.0
+JRN-02511,Instagram_Ads -> Influencer -> Email,3,0,0.0
+JRN-02512,Instagram_Ads -> Influencer -> Google_Search,3,1,2236.83
+JRN-02513,Instagram_Ads -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-02514,YouTube -> Instagram_Ads -> Instagram_Ads,3,1,3939.46
+JRN-02515,YouTube -> Instagram_Ads,2,1,3734.54
+JRN-02516,YouTube -> Instagram_Ads -> Email,3,1,1609.17
+JRN-02517,Influencer -> Google_Search,2,0,0.0
+JRN-02518,Instagram_Ads -> Influencer -> Google_Search,3,1,1608.01
+JRN-02519,Instagram_Ads -> Influencer -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-02520,Influencer -> Influencer -> Google_Search,3,0,0.0
+JRN-02521,YouTube -> Instagram_Ads,2,0,0.0
+JRN-02522,Email,1,1,1522.66
+JRN-02523,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02524,Instagram_Ads -> YouTube,2,0,0.0
+JRN-02525,Email -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-02526,Email,1,0,0.0
+JRN-02527,Influencer -> Email -> Google_Search,3,0,0.0
+JRN-02528,Instagram_Ads,1,1,2246.61
+JRN-02529,YouTube -> Google_Search,2,1,1858.12
+JRN-02530,Instagram_Ads -> Instagram_Ads,2,1,1858.95
+JRN-02531,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02532,Instagram_Ads -> Google_Search,2,1,2017.76
+JRN-02533,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02534,YouTube -> Email -> Instagram_Ads,3,0,0.0
+JRN-02535,Google_Search,1,0,0.0
+JRN-02536,Instagram_Ads -> Influencer -> Influencer,3,0,0.0
+JRN-02537,Influencer,1,0,0.0
+JRN-02538,Google_Search -> Email,2,0,0.0
+JRN-02539,Instagram_Ads -> Google_Search -> Google_Search,3,0,0.0
+JRN-02540,YouTube -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-02541,Instagram_Ads -> Email -> Google_Search,3,0,0.0
+JRN-02542,Instagram_Ads,1,0,0.0
+JRN-02543,Instagram_Ads,1,0,0.0
+JRN-02544,Instagram_Ads -> Email -> Instagram_Ads,3,1,1827.35
+JRN-02545,Google_Search -> Google_Search,2,0,0.0
+JRN-02546,Google_Search -> Google_Search,2,0,0.0
+JRN-02547,YouTube -> Google_Search,2,0,0.0
+JRN-02548,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02549,Influencer -> Influencer -> Google_Search,3,0,0.0
+JRN-02550,YouTube -> Influencer -> YouTube,3,0,0.0
+JRN-02551,Influencer -> YouTube -> Email -> Email,4,1,3104.26
+JRN-02552,Influencer -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02553,Influencer -> Instagram_Ads,2,0,0.0
+JRN-02554,Influencer -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-02555,Influencer -> Instagram_Ads,2,0,0.0
+JRN-02556,Email -> Google_Search,2,1,2982.84
+JRN-02557,Google_Search -> Google_Search -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-02558,YouTube,1,0,0.0
+JRN-02559,YouTube -> YouTube -> Google_Search,3,1,1461.7
+JRN-02560,Email -> Instagram_Ads -> Instagram_Ads,3,1,2368.63
+JRN-02561,Influencer -> Google_Search,2,0,0.0
+JRN-02562,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-02563,Instagram_Ads -> YouTube,2,0,0.0
+JRN-02564,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02565,Instagram_Ads -> Email,2,0,0.0
+JRN-02566,Instagram_Ads,1,0,0.0
+JRN-02567,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-02568,Instagram_Ads -> Email -> Email,3,0,0.0
+JRN-02569,Instagram_Ads -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-02570,Instagram_Ads -> Email,2,0,0.0
+JRN-02571,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02572,Instagram_Ads -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-02573,Instagram_Ads -> Influencer -> Google_Search,3,0,0.0
+JRN-02574,YouTube,1,0,0.0
+JRN-02575,YouTube -> YouTube -> Email,3,0,0.0
+JRN-02576,YouTube,1,0,0.0
+JRN-02577,Instagram_Ads -> Influencer -> Email -> Email,4,0,0.0
+JRN-02578,Instagram_Ads -> Influencer -> YouTube,3,0,0.0
+JRN-02579,Google_Search -> Google_Search,2,0,0.0
+JRN-02580,Influencer -> Google_Search,2,0,0.0
+JRN-02581,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02582,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02583,Google_Search -> Instagram_Ads -> Email -> Instagram_Ads,4,0,0.0
+JRN-02584,Instagram_Ads -> Influencer -> Influencer -> Influencer,4,1,3765.44
+JRN-02585,YouTube -> YouTube -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-02586,YouTube -> Email -> Google_Search,3,0,0.0
+JRN-02587,Google_Search -> Email -> Google_Search,3,0,0.0
+JRN-02588,Email -> Influencer,2,0,0.0
+JRN-02589,YouTube -> Google_Search -> YouTube -> Email,4,0,0.0
+JRN-02590,Google_Search,1,0,0.0
+JRN-02591,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02592,Instagram_Ads -> YouTube,2,0,0.0
+JRN-02593,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02594,Influencer -> Email -> Influencer -> Google_Search,4,0,0.0
+JRN-02595,Instagram_Ads -> Influencer -> Google_Search,3,0,0.0
+JRN-02596,Email,1,0,0.0
+JRN-02597,YouTube -> Email,2,0,0.0
+JRN-02598,Google_Search,1,1,2486.31
+JRN-02599,Instagram_Ads -> Email,2,0,0.0
+JRN-02600,Email,1,0,0.0
+JRN-02601,Instagram_Ads -> Email,2,0,0.0
+JRN-02602,Influencer -> Google_Search,2,1,2691.64
+JRN-02603,YouTube -> Email,2,0,0.0
+JRN-02604,Influencer -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-02605,YouTube -> Google_Search -> YouTube,3,0,0.0
+JRN-02606,YouTube -> Google_Search -> Google_Search,3,1,3870.48
+JRN-02607,YouTube -> Email -> Google_Search,3,0,0.0
+JRN-02608,Email -> Email -> Instagram_Ads,3,0,0.0
+JRN-02609,Google_Search -> Email,2,0,0.0
+JRN-02610,YouTube -> Email -> Google_Search -> Email,4,0,0.0
+JRN-02611,YouTube,1,0,0.0
+JRN-02612,Instagram_Ads -> Google_Search -> YouTube,3,0,0.0
+JRN-02613,Instagram_Ads -> Instagram_Ads -> Google_Search -> Email,4,0,0.0
+JRN-02614,YouTube -> Email -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-02615,YouTube -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-02616,Google_Search -> Google_Search -> Google_Search,3,0,0.0
+JRN-02617,Influencer -> YouTube -> Influencer -> Google_Search,4,1,2653.23
+JRN-02618,Google_Search -> YouTube -> Email,3,1,1798.38
+JRN-02619,Instagram_Ads -> Instagram_Ads -> Google_Search,3,1,1722.32
+JRN-02620,YouTube -> Influencer -> YouTube,3,0,0.0
+JRN-02621,Instagram_Ads -> Google_Search -> Instagram_Ads -> Email,4,0,0.0
+JRN-02622,Influencer -> Instagram_Ads -> Instagram_Ads -> Email,4,0,0.0
+JRN-02623,YouTube -> Google_Search,2,1,2679.4
+JRN-02624,Google_Search,1,0,0.0
+JRN-02625,Email,1,0,0.0
+JRN-02626,Instagram_Ads -> Influencer -> Google_Search -> Google_Search,4,0,0.0
+JRN-02627,Instagram_Ads -> Email,2,0,0.0
+JRN-02628,Influencer -> Instagram_Ads,2,0,0.0
+JRN-02629,Google_Search -> Google_Search,2,0,0.0
+JRN-02630,Google_Search,1,1,1443.74
+JRN-02631,Influencer -> Google_Search,2,0,0.0
+JRN-02632,Influencer -> Google_Search,2,0,0.0
+JRN-02633,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02634,YouTube -> Influencer,2,0,0.0
+JRN-02635,Influencer -> Google_Search -> Google_Search,3,0,0.0
+JRN-02636,Email -> Instagram_Ads,2,0,0.0
+JRN-02637,Email -> Influencer -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-02638,Influencer -> Instagram_Ads -> Email -> Google_Search,4,0,0.0
+JRN-02639,Influencer -> Email,2,0,0.0
+JRN-02640,Email -> Instagram_Ads -> Email,3,1,2638.9
+JRN-02641,Google_Search,1,0,0.0
+JRN-02642,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-02643,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02644,Instagram_Ads -> Google_Search -> Influencer -> Google_Search,4,0,0.0
+JRN-02645,Instagram_Ads -> Google_Search,2,1,3544.22
+JRN-02646,Instagram_Ads -> Google_Search,2,1,2327.4
+JRN-02647,Google_Search -> Instagram_Ads -> Instagram_Ads,3,1,2043.06
+JRN-02648,Influencer -> Influencer,2,1,1859.47
+JRN-02649,Influencer -> Google_Search -> YouTube -> Email,4,0,0.0
+JRN-02650,Email,1,0,0.0
+JRN-02651,Email,1,0,0.0
+JRN-02652,Email,1,0,0.0
+JRN-02653,Google_Search -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02654,Google_Search -> Google_Search,2,0,0.0
+JRN-02655,Google_Search,1,0,0.0
+JRN-02656,Influencer -> Email -> Google_Search -> YouTube,4,0,0.0
+JRN-02657,YouTube,1,0,0.0
+JRN-02658,Instagram_Ads -> Google_Search -> YouTube,3,1,2907.46
+JRN-02659,Google_Search,1,0,0.0
+JRN-02660,YouTube -> YouTube -> Email -> Email,4,1,2498.91
+JRN-02661,Email -> Google_Search -> Influencer -> Influencer,4,0,0.0
+JRN-02662,YouTube -> Instagram_Ads -> YouTube -> Email,4,0,0.0
+JRN-02663,Google_Search -> Influencer -> Email,3,0,0.0
+JRN-02664,Instagram_Ads -> Influencer,2,0,0.0
+JRN-02665,YouTube -> Email -> Google_Search -> Google_Search,4,0,0.0
+JRN-02666,Instagram_Ads -> Google_Search -> Google_Search,3,0,0.0
+JRN-02667,Influencer -> Email,2,0,0.0
+JRN-02668,Instagram_Ads -> Email,2,0,0.0
+JRN-02669,YouTube -> YouTube -> Google_Search,3,0,0.0
+JRN-02670,YouTube -> YouTube,2,0,0.0
+JRN-02671,YouTube -> Email,2,0,0.0
+JRN-02672,YouTube -> Influencer -> Google_Search,3,1,1498.58
+JRN-02673,Instagram_Ads,1,0,0.0
+JRN-02674,Google_Search -> Google_Search,2,0,0.0
+JRN-02675,Google_Search -> Google_Search,2,0,0.0
+JRN-02676,Instagram_Ads,1,0,0.0
+JRN-02677,Influencer,1,0,0.0
+JRN-02678,YouTube -> Instagram_Ads -> Email,3,0,0.0
+JRN-02679,YouTube -> Google_Search,2,0,0.0
+JRN-02680,Email -> Google_Search,2,0,0.0
+JRN-02681,Instagram_Ads -> Instagram_Ads -> Instagram_Ads -> Influencer,4,0,0.0
+JRN-02682,Instagram_Ads -> Email -> Email -> Instagram_Ads,4,0,0.0
+JRN-02683,Influencer -> Google_Search,2,0,0.0
+JRN-02684,Influencer -> Email,2,0,0.0
+JRN-02685,Email -> Email -> Google_Search,3,0,0.0
+JRN-02686,Email -> Google_Search -> Google_Search,3,0,0.0
+JRN-02687,Google_Search,1,1,3039.69
+JRN-02688,Influencer -> Influencer,2,0,0.0
+JRN-02689,Email,1,0,0.0
+JRN-02690,Instagram_Ads -> Email -> Instagram_Ads -> Email,4,0,0.0
+JRN-02691,Instagram_Ads -> Instagram_Ads -> Email -> Google_Search,4,0,0.0
+JRN-02692,Google_Search,1,0,0.0
+JRN-02693,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-02694,Instagram_Ads -> Instagram_Ads -> Google_Search -> YouTube,4,0,0.0
+JRN-02695,Google_Search,1,0,0.0
+JRN-02696,Google_Search -> Google_Search -> Email,3,0,0.0
+JRN-02697,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02698,Google_Search -> YouTube -> Google_Search,3,0,0.0
+JRN-02699,Google_Search,1,0,0.0
+JRN-02700,YouTube -> Email -> YouTube -> YouTube,4,0,0.0
+JRN-02701,Instagram_Ads -> Email -> Email,3,1,3112.08
+JRN-02702,Influencer -> Email -> Google_Search,3,1,2730.4
+JRN-02703,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02704,Influencer,1,1,3863.35
+JRN-02705,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-02706,Instagram_Ads -> Instagram_Ads -> Influencer,3,0,0.0
+JRN-02707,Google_Search,1,0,0.0
+JRN-02708,Google_Search,1,0,0.0
+JRN-02709,Google_Search -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-02710,YouTube -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-02711,Google_Search,1,0,0.0
+JRN-02712,Email -> Email,2,0,0.0
+JRN-02713,Instagram_Ads,1,0,0.0
+JRN-02714,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-02715,YouTube,1,0,0.0
+JRN-02716,Instagram_Ads -> Email,2,0,0.0
+JRN-02717,Google_Search,1,0,0.0
+JRN-02718,Google_Search,1,0,0.0
+JRN-02719,YouTube,1,0,0.0
+JRN-02720,Instagram_Ads,1,0,0.0
+JRN-02721,Influencer -> Email,2,1,3410.85
+JRN-02722,Influencer -> Google_Search,2,0,0.0
+JRN-02723,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-02724,Email -> Influencer -> Email,3,0,0.0
+JRN-02725,Influencer -> Google_Search,2,0,0.0
+JRN-02726,Google_Search -> Google_Search,2,1,2469.29
+JRN-02727,Influencer -> Google_Search -> Influencer,3,0,0.0
+JRN-02728,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02729,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02730,Influencer,1,0,0.0
+JRN-02731,Google_Search,1,0,0.0
+JRN-02732,Google_Search -> Google_Search,2,1,3074.19
+JRN-02733,Google_Search,1,0,0.0
+JRN-02734,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02735,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02736,YouTube -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-02737,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02738,Google_Search,1,0,0.0
+JRN-02739,Google_Search -> Instagram_Ads -> Influencer,3,0,0.0
+JRN-02740,Influencer -> Instagram_Ads,2,0,0.0
+JRN-02741,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02742,Instagram_Ads -> YouTube -> Influencer,3,0,0.0
+JRN-02743,Instagram_Ads,1,0,0.0
+JRN-02744,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-02745,Instagram_Ads -> Influencer,2,0,0.0
+JRN-02746,Instagram_Ads -> Email -> Instagram_Ads,3,0,0.0
+JRN-02747,Influencer -> Google_Search,2,0,0.0
+JRN-02748,Google_Search -> Instagram_Ads -> Email -> Google_Search,4,0,0.0
+JRN-02749,YouTube -> Google_Search,2,0,0.0
+JRN-02750,Instagram_Ads -> Influencer -> Instagram_Ads -> Influencer,4,0,0.0
+JRN-02751,YouTube -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-02752,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-02753,Google_Search -> Instagram_Ads -> Influencer,3,1,3640.9
+JRN-02754,Google_Search,1,0,0.0
+JRN-02755,Influencer -> Email,2,1,1664.99
+JRN-02756,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02757,Influencer -> Google_Search -> Email -> Email,4,0,0.0
+JRN-02758,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02759,Instagram_Ads -> Influencer,2,0,0.0
+JRN-02760,Google_Search -> YouTube,2,0,0.0
+JRN-02761,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02762,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-02763,Influencer,1,0,0.0
+JRN-02764,YouTube -> YouTube -> YouTube -> Instagram_Ads,4,0,0.0
+JRN-02765,Google_Search -> Google_Search -> Instagram_Ads -> YouTube,4,0,0.0
+JRN-02766,Google_Search -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02767,YouTube -> Influencer -> YouTube -> Google_Search,4,0,0.0
+JRN-02768,Instagram_Ads -> Email -> Instagram_Ads -> YouTube,4,0,0.0
+JRN-02769,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-02770,YouTube -> Google_Search -> Google_Search,3,1,2620.24
+JRN-02771,Google_Search,1,0,0.0
+JRN-02772,Influencer -> YouTube -> Email -> Instagram_Ads,4,0,0.0
+JRN-02773,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02774,Google_Search,1,0,0.0
+JRN-02775,Email -> Email,2,0,0.0
+JRN-02776,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02777,Instagram_Ads -> YouTube -> YouTube,3,1,4099.04
+JRN-02778,Google_Search,1,0,0.0
+JRN-02779,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-02780,Google_Search,1,0,0.0
+JRN-02781,Instagram_Ads -> Influencer,2,0,0.0
+JRN-02782,Instagram_Ads -> Instagram_Ads -> Influencer,3,0,0.0
+JRN-02783,YouTube -> Google_Search -> Influencer,3,0,0.0
+JRN-02784,YouTube -> Google_Search,2,1,3992.27
+JRN-02785,YouTube -> Google_Search,2,0,0.0
+JRN-02786,Google_Search -> Google_Search,2,0,0.0
+JRN-02787,Instagram_Ads,1,0,0.0
+JRN-02788,Instagram_Ads -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-02789,YouTube -> Google_Search,2,0,0.0
+JRN-02790,Instagram_Ads -> Email -> Google_Search,3,0,0.0
+JRN-02791,YouTube -> Google_Search,2,1,3726.91
+JRN-02792,YouTube -> YouTube -> Influencer,3,0,0.0
+JRN-02793,Influencer,1,1,1443.29
+JRN-02794,YouTube,1,0,0.0
+JRN-02795,Google_Search,1,0,0.0
+JRN-02796,YouTube -> Instagram_Ads -> Email -> Google_Search,4,0,0.0
+JRN-02797,Google_Search,1,0,0.0
+JRN-02798,Instagram_Ads -> YouTube -> Google_Search,3,0,0.0
+JRN-02799,Instagram_Ads -> Google_Search,2,1,1515.67
+JRN-02800,Instagram_Ads -> Instagram_Ads -> Email -> Google_Search,4,0,0.0
+JRN-02801,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-02802,Influencer -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02803,YouTube -> Google_Search,2,0,0.0
+JRN-02804,Google_Search,1,0,0.0
+JRN-02805,Google_Search -> Google_Search,2,0,0.0
+JRN-02806,Instagram_Ads -> Email,2,0,0.0
+JRN-02807,Instagram_Ads -> Email -> YouTube,3,0,0.0
+JRN-02808,YouTube -> Email,2,0,0.0
+JRN-02809,Instagram_Ads -> Influencer -> YouTube,3,0,0.0
+JRN-02810,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-02811,Instagram_Ads -> Email,2,0,0.0
+JRN-02812,YouTube -> YouTube -> Influencer -> YouTube,4,0,0.0
+JRN-02813,YouTube -> Influencer,2,0,0.0
+JRN-02814,YouTube -> Google_Search,2,0,0.0
+JRN-02815,Influencer -> Instagram_Ads,2,0,0.0
+JRN-02816,YouTube -> Instagram_Ads -> Influencer -> Email,4,0,0.0
+JRN-02817,YouTube -> Instagram_Ads -> Google_Search,3,1,2728.91
+JRN-02818,YouTube -> Google_Search,2,0,0.0
+JRN-02819,Email -> Email -> Influencer,3,0,0.0
+JRN-02820,Influencer,1,0,0.0
+JRN-02821,Instagram_Ads -> Influencer -> Email,3,0,0.0
+JRN-02822,Email -> Google_Search,2,0,0.0
+JRN-02823,YouTube -> Google_Search,2,1,2907.74
+JRN-02824,Influencer -> Google_Search,2,0,0.0
+JRN-02825,Instagram_Ads -> Instagram_Ads -> Email,3,0,0.0
+JRN-02826,YouTube -> Email -> Instagram_Ads,3,0,0.0
+JRN-02827,Google_Search -> Google_Search -> Google_Search,3,0,0.0
+JRN-02828,YouTube,1,0,0.0
+JRN-02829,YouTube -> Google_Search,2,0,0.0
+JRN-02830,YouTube -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-02831,Influencer -> Email -> Instagram_Ads,3,0,0.0
+JRN-02832,Instagram_Ads,1,0,0.0
+JRN-02833,Instagram_Ads -> Instagram_Ads -> Google_Search -> Google_Search,4,0,0.0
+JRN-02834,YouTube -> Google_Search -> Influencer,3,1,1509.64
+JRN-02835,Influencer -> YouTube -> YouTube,3,0,0.0
+JRN-02836,Email -> Instagram_Ads,2,0,0.0
+JRN-02837,Google_Search -> Influencer -> Influencer -> Instagram_Ads,4,0,0.0
+JRN-02838,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02839,Email,1,0,0.0
+JRN-02840,Instagram_Ads -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-02841,Google_Search -> Email -> Email -> Influencer,4,0,0.0
+JRN-02842,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-02843,YouTube -> Google_Search -> Instagram_Ads -> YouTube,4,0,0.0
+JRN-02844,Google_Search,1,0,0.0
+JRN-02845,Instagram_Ads -> Instagram_Ads -> Influencer -> Instagram_Ads,4,0,0.0
+JRN-02846,Instagram_Ads -> YouTube -> Email,3,0,0.0
+JRN-02847,Instagram_Ads,1,1,2975.17
+JRN-02848,YouTube -> Email -> Instagram_Ads,3,0,0.0
+JRN-02849,Influencer -> Google_Search,2,0,0.0
+JRN-02850,YouTube -> YouTube -> Instagram_Ads,3,0,0.0
+JRN-02851,Instagram_Ads,1,0,0.0
+JRN-02852,Instagram_Ads -> Instagram_Ads,2,0,0.0
+JRN-02853,Instagram_Ads -> Google_Search -> YouTube -> Email,4,0,0.0
+JRN-02854,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02855,YouTube -> Instagram_Ads -> Google_Search -> Google_Search,4,0,0.0
+JRN-02856,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-02857,Influencer -> Instagram_Ads,2,1,3241.25
+JRN-02858,Influencer -> Google_Search -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-02859,Influencer -> Instagram_Ads,2,0,0.0
+JRN-02860,Instagram_Ads -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02861,Google_Search,1,0,0.0
+JRN-02862,YouTube -> Email,2,0,0.0
+JRN-02863,Influencer -> Google_Search -> Google_Search,3,0,0.0
+JRN-02864,Google_Search,1,0,0.0
+JRN-02865,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02866,Email -> Google_Search,2,1,3054.94
+JRN-02867,Google_Search,1,0,0.0
+JRN-02868,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-02869,YouTube -> Google_Search,2,0,0.0
+JRN-02870,Influencer -> Email,2,0,0.0
+JRN-02871,Instagram_Ads -> Google_Search -> YouTube -> YouTube,4,0,0.0
+JRN-02872,Instagram_Ads -> Google_Search -> Google_Search,3,0,0.0
+JRN-02873,YouTube -> Google_Search,2,0,0.0
+JRN-02874,YouTube,1,0,0.0
+JRN-02875,Influencer,1,0,0.0
+JRN-02876,Email -> Google_Search,2,0,0.0
+JRN-02877,Email -> YouTube -> Google_Search,3,0,0.0
+JRN-02878,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02879,Influencer,1,0,0.0
+JRN-02880,Instagram_Ads -> Google_Search -> Influencer,3,0,0.0
+JRN-02881,Google_Search,1,0,0.0
+JRN-02882,YouTube -> Instagram_Ads -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-02883,Instagram_Ads,1,0,0.0
+JRN-02884,Influencer -> YouTube -> Google_Search -> Google_Search,4,0,0.0
+JRN-02885,YouTube -> Instagram_Ads,2,1,1611.73
+JRN-02886,Influencer,1,0,0.0
+JRN-02887,Google_Search,1,0,0.0
+JRN-02888,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02889,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02890,Google_Search,1,0,0.0
+JRN-02891,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02892,YouTube -> Email -> YouTube -> Google_Search,4,0,0.0
+JRN-02893,Google_Search -> Email,2,0,0.0
+JRN-02894,YouTube -> Instagram_Ads,2,0,0.0
+JRN-02895,Email,1,0,0.0
+JRN-02896,YouTube,1,0,0.0
+JRN-02897,Instagram_Ads -> Email -> YouTube,3,1,1499.74
+JRN-02898,Influencer -> Instagram_Ads -> Instagram_Ads -> Google_Search,4,1,2305.97
+JRN-02899,Instagram_Ads -> Email -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-02900,Instagram_Ads -> Google_Search -> Email -> Email,4,0,0.0
+JRN-02901,Google_Search -> Influencer -> Google_Search,3,0,0.0
+JRN-02902,Instagram_Ads -> Influencer,2,0,0.0
+JRN-02903,Google_Search -> Instagram_Ads -> Email -> Email,4,0,0.0
+JRN-02904,YouTube -> Email -> Instagram_Ads -> Instagram_Ads,4,0,0.0
+JRN-02905,Influencer,1,1,2999.7
+JRN-02906,YouTube -> Google_Search,2,0,0.0
+JRN-02907,Instagram_Ads -> Google_Search -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-02908,Instagram_Ads -> Google_Search -> Email -> Influencer,4,0,0.0
+JRN-02909,Influencer -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-02910,Instagram_Ads -> Email -> YouTube,3,0,0.0
+JRN-02911,Influencer -> Email,2,0,0.0
+JRN-02912,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02913,Influencer -> Email -> Influencer,3,0,0.0
+JRN-02914,Instagram_Ads -> Email -> YouTube -> Google_Search,4,1,2910.61
+JRN-02915,Google_Search -> Google_Search,2,0,0.0
+JRN-02916,Influencer -> Instagram_Ads -> Email,3,0,0.0
+JRN-02917,Google_Search -> Google_Search,2,0,0.0
+JRN-02918,Instagram_Ads,1,0,0.0
+JRN-02919,Influencer -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02920,YouTube -> Instagram_Ads,2,0,0.0
+JRN-02921,Influencer -> Email -> Google_Search,3,0,0.0
+JRN-02922,Google_Search,1,0,0.0
+JRN-02923,Google_Search -> Google_Search,2,0,0.0
+JRN-02924,Google_Search -> Influencer -> Google_Search,3,0,0.0
+JRN-02925,YouTube -> Instagram_Ads -> Instagram_Ads -> YouTube,4,0,0.0
+JRN-02926,Influencer -> Google_Search -> Google_Search -> YouTube,4,0,0.0
+JRN-02927,Email,1,0,0.0
+JRN-02928,YouTube -> Google_Search,2,0,0.0
+JRN-02929,Influencer -> YouTube,2,0,0.0
+JRN-02930,Influencer -> YouTube -> YouTube -> Google_Search,4,0,0.0
+JRN-02931,Google_Search -> Email -> Google_Search,3,0,0.0
+JRN-02932,Instagram_Ads,1,0,0.0
+JRN-02933,Instagram_Ads -> Email,2,0,0.0
+JRN-02934,Instagram_Ads -> Influencer -> Influencer,3,0,0.0
+JRN-02935,Google_Search -> Instagram_Ads,2,0,0.0
+JRN-02936,YouTube,1,0,0.0
+JRN-02937,Influencer -> Instagram_Ads -> YouTube,3,0,0.0
+JRN-02938,Instagram_Ads -> Influencer -> Email,3,0,0.0
+JRN-02939,Google_Search,1,0,0.0
+JRN-02940,YouTube -> Email -> YouTube -> Email,4,0,0.0
+JRN-02941,YouTube -> YouTube -> YouTube,3,0,0.0
+JRN-02942,Google_Search -> Influencer -> Instagram_Ads -> Google_Search,4,0,0.0
+JRN-02943,Instagram_Ads -> Instagram_Ads -> Email -> Email,4,0,0.0
+JRN-02944,Google_Search,1,0,0.0
+JRN-02945,Instagram_Ads -> Google_Search -> Email,3,0,0.0
+JRN-02946,YouTube -> Instagram_Ads,2,1,1711.67
+JRN-02947,Instagram_Ads -> YouTube,2,0,0.0
+JRN-02948,YouTube,1,0,0.0
+JRN-02949,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02950,Influencer -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-02951,Instagram_Ads -> Google_Search -> Email,3,1,1907.0
+JRN-02952,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02953,Google_Search -> Instagram_Ads,2,1,2574.69
+JRN-02954,YouTube,1,0,0.0
+JRN-02955,Instagram_Ads -> Email -> Instagram_Ads -> YouTube,4,1,1502.49
+JRN-02956,Instagram_Ads,1,0,0.0
+JRN-02957,Google_Search,1,0,0.0
+JRN-02958,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02959,Google_Search -> Google_Search -> Instagram_Ads,3,0,0.0
+JRN-02960,Instagram_Ads -> YouTube -> YouTube -> Google_Search,4,0,0.0
+JRN-02961,Influencer -> Influencer -> Google_Search,3,0,0.0
+JRN-02962,Instagram_Ads -> Google_Search -> Email,3,0,0.0
+JRN-02963,Google_Search,1,0,0.0
+JRN-02964,Instagram_Ads,1,0,0.0
+JRN-02965,Instagram_Ads,1,1,4110.57
+JRN-02966,Instagram_Ads -> Instagram_Ads -> YouTube -> Google_Search,4,0,0.0
+JRN-02967,Google_Search -> Instagram_Ads -> Email -> Google_Search,4,0,0.0
+JRN-02968,Google_Search -> Influencer,2,0,0.0
+JRN-02969,Email -> Google_Search -> Google_Search -> Email,4,1,2161.1
+JRN-02970,YouTube -> Google_Search -> Email -> Google_Search,4,0,0.0
+JRN-02971,Influencer -> YouTube -> YouTube,3,0,0.0
+JRN-02972,Google_Search,1,0,0.0
+JRN-02973,Email,1,0,0.0
+JRN-02974,YouTube -> Google_Search,2,0,0.0
+JRN-02975,Influencer -> Instagram_Ads -> Instagram_Ads,3,0,0.0
+JRN-02976,Instagram_Ads -> Email -> Google_Search,3,0,0.0
+JRN-02977,YouTube -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02978,Google_Search,1,0,0.0
+JRN-02979,Google_Search,1,0,0.0
+JRN-02980,YouTube,1,0,0.0
+JRN-02981,Google_Search -> Email -> Email -> Influencer,4,0,0.0
+JRN-02982,YouTube,1,1,1848.73
+JRN-02983,Influencer -> Email,2,1,3206.73
+JRN-02984,YouTube -> YouTube -> Instagram_Ads -> YouTube,4,0,0.0
+JRN-02985,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02986,Instagram_Ads -> Google_Search,2,0,0.0
+JRN-02987,Instagram_Ads,1,0,0.0
+JRN-02988,Instagram_Ads -> Instagram_Ads -> Google_Search -> Google_Search,4,0,0.0
+JRN-02989,Google_Search -> Influencer -> Instagram_Ads,3,0,0.0
+JRN-02990,Instagram_Ads -> Google_Search -> Google_Search -> Google_Search,4,0,0.0
+JRN-02991,YouTube -> Google_Search -> Instagram_Ads -> Influencer,4,0,0.0
+JRN-02992,Influencer,1,0,0.0
+JRN-02993,Influencer -> Email -> Google_Search,3,0,0.0
+JRN-02994,Instagram_Ads -> Google_Search -> Google_Search,3,0,0.0
+JRN-02995,YouTube -> Google_Search -> Google_Search,3,0,0.0
+JRN-02996,Email -> Instagram_Ads -> Google_Search,3,0,0.0
+JRN-02997,YouTube -> Google_Search -> YouTube -> Instagram_Ads,4,0,0.0
+JRN-02998,Google_Search,1,0,0.0
+JRN-02999,Instagram_Ads -> Google_Search,2,1,3563.12
+JRN-03000,Influencer -> Google_Search,2,0,0.0

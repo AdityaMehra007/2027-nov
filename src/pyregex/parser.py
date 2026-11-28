@@ -6,7 +6,6 @@ def insert_explicit_concat(regex: str) -> str:
         return ""
 
     result = []
-    unary_ops = {'*', '+', '?'}
 
     for i in range(len(regex)):
         c1 = regex[i]

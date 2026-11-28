@@ -1,111 +1,111 @@
 {
-  "timestamp": 1794849105.6378794,
-  "wall_time_sec": 13.553,
+  "timestamp": 1795655962.9485834,
+  "wall_time_sec": 16.277,
   "total_benchmarks": 23,
   "results": [
     {
       "name": "PyRedis Concurrent SET",
-      "total_ops": 20,
-      "duration_sec": 0.0262,
-      "ops_per_sec": 764.76,
+      "total_ops": 500,
+      "duration_sec": 0.0956,
+      "ops_per_sec": 5228.09,
       "latency_ms": {
-        "p50": 4.544,
-        "p95": 11.912,
-        "p99": 11.912,
-        "min": 1.706,
-        "max": 12.537,
-        "mean": 6.402
+        "p50": 1.496,
+        "p95": 2.925,
+        "p99": 3.696,
+        "min": 1.169,
+        "max": 5.143,
+        "mean": 1.729
       },
       "metadata": {
         "concurrency": 10,
-        "key_count": 20
+        "key_count": 500
       }
     },
     {
       "name": "PyRedis Pipelined GET (50-op batch)",
-      "total_ops": 0,
-      "duration_sec": 0.0,
-      "ops_per_sec": 0.0,
+      "total_ops": 10,
+      "duration_sec": 0.0091,
+      "ops_per_sec": 1095.27,
       "latency_ms": {
-        "p50": 0.0,
-        "p95": 0.0,
-        "p99": 0.0,
-        "min": 0.0,
-        "max": 0.0,
-        "mean": 0.0
+        "p50": 0.975,
+        "p95": 1.083,
+        "p99": 1.083,
+        "min": 0.549,
+        "max": 1.191,
+        "mean": 0.867
       },
       "metadata": {
         "batch_size": 50,
-        "total_pipelined_commands": 0
+        "total_pipelined_commands": 500
       }
     },
     {
       "name": "PyDB Row Insertion",
-      "total_ops": 20,
-      "duration_sec": 0.006,
-      "ops_per_sec": 3342.75,
+      "total_ops": 500,
+      "duration_sec": 0.0609,
+      "ops_per_sec": 8212.37,
       "latency_ms": {
-        "p50": 0.162,
-        "p95": 1.188,
-        "p99": 1.188,
-        "min": 0.088,
-        "max": 1.201,
-        "mean": 0.29
+        "p50": 0.119,
+        "p95": 0.183,
+        "p99": 0.243,
+        "min": 0.063,
+        "max": 0.311,
+        "mean": 0.116
       },
       "metadata": {
-        "rows_inserted": 20,
-        "pages_allocated": 2,
-        "avg_bytes_per_row": 409.6
+        "rows_inserted": 500,
+        "pages_allocated": 5,
+        "avg_bytes_per_row": 41.0
       }
     },
     {
       "name": "PyDB SELECT WHERE Query",
       "total_ops": 200,
-      "duration_sec": 0.0505,
-      "ops_per_sec": 3960.35,
+      "duration_sec": 0.5947,
+      "ops_per_sec": 336.3,
       "latency_ms": {
-        "p50": 0.258,
-        "p95": 0.327,
-        "p99": 0.41,
-        "min": 0.09,
-        "max": 0.988,
-        "mean": 0.25
+        "p50": 2.798,
+        "p95": 4.479,
+        "p99": 4.868,
+        "min": 1.296,
+        "max": 6.015,
+        "mean": 2.97
       },
       "metadata": {
-        "table_size": 20,
+        "table_size": 500,
         "queries_executed": 200
       }
     },
     {
       "name": "PyWeb HTTP/1.1 JSON Request",
-      "total_ops": 10,
-      "duration_sec": 0.0161,
-      "ops_per_sec": 621.41,
+      "total_ops": 300,
+      "duration_sec": 0.2885,
+      "ops_per_sec": 1039.76,
       "latency_ms": {
-        "p50": 2.914,
-        "p95": 4.69,
-        "p99": 4.69,
-        "min": 1.619,
-        "max": 5.461,
-        "mean": 3.23
+        "p50": 1.858,
+        "p95": 2.825,
+        "p99": 3.114,
+        "min": 1.274,
+        "max": 4.832,
+        "mean": 1.981
       },
       "metadata": {
         "concurrency": 5,
-        "total_requests": 10
+        "total_requests": 300
       }
     },
     {
       "name": "PyWeb WebSocket Frame Roundtrip",
       "total_ops": 200,
-      "duration_sec": 0.0574,
-      "ops_per_sec": 3482.75,
+      "duration_sec": 0.0391,
+      "ops_per_sec": 5114.25,
       "latency_ms": {
-        "p50": 0.274,
-        "p95": 0.359,
-        "p99": 0.483,
-        "min": 0.165,
-        "max": 0.657,
-        "mean": 0.272
+        "p50": 0.17,
+        "p95": 0.287,
+        "p99": 0.377,
+        "min": 0.139,
+        "max": 0.54,
+        "mean": 0.186
       },
       "metadata": {
         "frames_exchanged": 200
@@ -113,102 +113,102 @@
     },
     {
       "name": "PyGit Object Hashing & zlib Compression",
-      "total_ops": 10,
-      "duration_sec": 0.01,
-      "ops_per_sec": 996.41,
+      "total_ops": 100,
+      "duration_sec": 0.0939,
+      "ops_per_sec": 1064.94,
       "latency_ms": {
-        "p50": 0.837,
-        "p95": 1.605,
-        "p99": 1.605,
-        "min": 0.559,
-        "max": 1.95,
-        "mean": 0.991
+        "p50": 0.751,
+        "p95": 1.028,
+        "p99": 1.456,
+        "min": 0.539,
+        "max": 15.119,
+        "mean": 0.93
       },
       "metadata": {
-        "objects_created": 10
+        "objects_created": 100
       }
     },
     {
       "name": "PyGit Index Staging (150 files)",
-      "total_ops": 10,
-      "duration_sec": 0.0259,
-      "ops_per_sec": 386.65,
+      "total_ops": 100,
+      "duration_sec": 1.0777,
+      "ops_per_sec": 92.79,
       "latency_ms": {
-        "p50": 2.586,
-        "p95": 2.586,
-        "p99": 2.586,
+        "p50": 10.777,
+        "p95": 10.777,
+        "p99": 10.777,
         "min": 0.0,
-        "max": 25.863,
-        "mean": 2.586
+        "max": 1077.706,
+        "mean": 10.777
       },
       "metadata": {
-        "files_staged": 10
+        "files_staged": 100
       }
     },
     {
       "name": "PyGit Tree Construction & Commit",
       "total_ops": 1,
-      "duration_sec": 0.0159,
-      "ops_per_sec": 62.84,
+      "duration_sec": 0.0273,
+      "ops_per_sec": 36.6,
       "latency_ms": {
-        "p50": 15.913,
-        "p95": 15.913,
-        "p99": 15.913,
-        "min": 15.913,
-        "max": 15.913,
-        "mean": 15.913
+        "p50": 27.324,
+        "p95": 27.324,
+        "p99": 27.324,
+        "min": 27.324,
+        "max": 27.324,
+        "mean": 27.324
       },
       "metadata": {
-        "commit_sha": "81f3f8e2b711899602a1ff1f977c563fd89d2e07",
-        "files_in_tree": 10
+        "commit_sha": "0df520d9635fba0295ac7cac2ffcc92aafa4bbb1",
+        "files_in_tree": 100
       }
     },
     {
       "name": "PyShell Built-in Execution (echo)",
-      "total_ops": 20,
-      "duration_sec": 0.0005,
-      "ops_per_sec": 38066.24,
+      "total_ops": 300,
+      "duration_sec": 0.0368,
+      "ops_per_sec": 8149.43,
       "latency_ms": {
-        "p50": 0.023,
-        "p95": 0.031,
-        "p99": 0.031,
-        "min": 0.023,
-        "max": 0.06,
-        "mean": 0.026
+        "p50": 0.057,
+        "p95": 0.081,
+        "p99": 0.119,
+        "min": 0.02,
+        "max": 21.195,
+        "mean": 0.122
       },
       "metadata": {
-        "iterations": 20
+        "iterations": 300
       }
     },
     {
       "name": "PyShell File Redirection (>>)",
-      "total_ops": 20,
-      "duration_sec": 0.0063,
-      "ops_per_sec": 3160.81,
+      "total_ops": 300,
+      "duration_sec": 0.0868,
+      "ops_per_sec": 3457.78,
       "latency_ms": {
-        "p50": 0.31,
-        "p95": 0.446,
-        "p99": 0.446,
-        "min": 0.212,
-        "max": 0.512,
-        "mean": 0.314
+        "p50": 0.284,
+        "p95": 0.399,
+        "p99": 0.468,
+        "min": 0.178,
+        "max": 0.526,
+        "mean": 0.287
       },
       "metadata": {
-        "lines_written": 20
+        "lines_written": 300
       }
     },
     {
       "name": "PyTransformer Autograd Graph Backprop",
       "total_ops": 200,
-      "duration_sec": 0.0322,
-      "ops_per_sec": 6218.07,
+      "duration_sec": 0.0293,
+      "ops_per_sec": 6830.16,
       "latency_ms": {
-        "p50": 0.039,
-        "p95": 0.062,
-        "p99": 0.47,
-        "min": 0.017,
-        "max": 0.593,
-        "mean": 0.053
+        "p50": 0.034,
+        "p95": 0.058,
+        "p99": 0.413,
+        "min": 0.015,
+        "max": 0.506,
+        "mean": 0.046
       },
       "metadata": {
         "graph_evaluations": 200,
@@ -218,50 +218,50 @@
     {
       "name": "PyTransformer Autoregressive Token Generation",
       "total_ops": 15,
-      "duration_sec": 13.238,
-      "ops_per_sec": 1.13,
+      "duration_sec": 13.5071,
+      "ops_per_sec": 1.11,
       "latency_ms": {
-        "p50": 864.439,
-        "p95": 1558.166,
-        "p99": 1558.166,
-        "min": 66.953,
-        "max": 1873.494,
-        "mean": 882.529
+        "p50": 1024.19,
+        "p95": 1638.151,
+        "p99": 1638.151,
+        "min": 59.736,
+        "max": 1736.643,
+        "mean": 900.471
       },
       "metadata": {
         "tokens_generated": 15,
-        "tokens_per_sec": 1.13
+        "tokens_per_sec": 1.11
       }
     },
     {
       "name": "PyChain Transaction Ingestion",
-      "total_ops": 10,
-      "duration_sec": 0.0001,
-      "ops_per_sec": 110132.17,
+      "total_ops": 100,
+      "duration_sec": 0.0027,
+      "ops_per_sec": 37116.77,
       "latency_ms": {
-        "p50": 0.008,
-        "p95": 0.01,
-        "p99": 0.01,
-        "min": 0.007,
-        "max": 0.014,
-        "mean": 0.009
+        "p50": 0.025,
+        "p95": 0.049,
+        "p99": 0.069,
+        "min": 0.01,
+        "max": 0.133,
+        "mean": 0.027
       },
       "metadata": {
-        "tx_count": 10
+        "tx_count": 100
       }
     },
     {
       "name": "PyChain Block Mining (Diff=1)",
       "total_ops": 2,
-      "duration_sec": 0.0004,
-      "ops_per_sec": 4511.62,
+      "duration_sec": 0.0036,
+      "ops_per_sec": 552.47,
       "latency_ms": {
-        "p50": 0.071,
-        "p95": 0.071,
-        "p99": 0.071,
-        "min": 0.071,
-        "max": 0.37,
-        "mean": 0.221
+        "p50": 0.11,
+        "p95": 0.11,
+        "p99": 0.11,
+        "min": 0.11,
+        "max": 3.504,
+        "mean": 1.807
       },
       "metadata": {
         "blocks_mined": 2,
@@ -271,15 +271,15 @@
     {
       "name": "PyChain Full Chain Verification",
       "total_ops": 1,
-      "duration_sec": 0.0002,
-      "ops_per_sec": 4411.12,
+      "duration_sec": 0.0017,
+      "ops_per_sec": 575.47,
       "latency_ms": {
-        "p50": 0.227,
-        "p95": 0.227,
-        "p99": 0.227,
-        "min": 0.227,
-        "max": 0.227,
-        "mean": 0.227
+        "p50": 1.738,
+        "p95": 1.738,
+        "p99": 1.738,
+        "min": 1.738,
+        "max": 1.738,
+        "mean": 1.738
       },
       "metadata": {
         "chain_length": 4
@@ -287,34 +287,34 @@
     },
     {
       "name": "PySearch Document Indexing",
-      "total_ops": 20,
-      "duration_sec": 0.0004,
-      "ops_per_sec": 48007.68,
+      "total_ops": 300,
+      "duration_sec": 0.0116,
+      "ops_per_sec": 25964.36,
       "latency_ms": {
-        "p50": 0.019,
-        "p95": 0.026,
-        "p99": 0.026,
-        "min": 0.017,
-        "max": 0.037,
-        "mean": 0.02
+        "p50": 0.035,
+        "p95": 0.07,
+        "p99": 0.104,
+        "min": 0.014,
+        "max": 0.456,
+        "mean": 0.037
       },
       "metadata": {
-        "docs_indexed": 20,
-        "total_postings": 54
+        "docs_indexed": 300,
+        "total_postings": 334
       }
     },
     {
       "name": "PySearch BM25 Ranking Queries",
       "total_ops": 150,
-      "duration_sec": 0.0049,
-      "ops_per_sec": 30410.54,
+      "duration_sec": 0.0199,
+      "ops_per_sec": 7537.23,
       "latency_ms": {
-        "p50": 0.025,
-        "p95": 0.047,
-        "p99": 0.068,
-        "min": 0.021,
-        "max": 0.092,
-        "mean": 0.032
+        "p50": 0.103,
+        "p95": 0.323,
+        "p99": 0.46,
+        "min": 0.08,
+        "max": 0.694,
+        "mean": 0.132
       },
       "metadata": {
         "queries_evaluated": 150,
@@ -323,89 +323,89 @@
     },
     {
       "name": "PyVM Two-Pass Assembly",
-      "total_ops": 20,
-      "duration_sec": 0.0021,
-      "ops_per_sec": 9454.92,
+      "total_ops": 300,
+      "duration_sec": 0.0506,
+      "ops_per_sec": 5928.2,
       "latency_ms": {
-        "p50": 0.102,
-        "p95": 0.111,
-        "p99": 0.111,
-        "min": 0.1,
-        "max": 0.153,
-        "mean": 0.105
+        "p50": 0.139,
+        "p95": 0.28,
+        "p99": 0.385,
+        "min": 0.108,
+        "max": 1.039,
+        "mean": 0.168
       },
       "metadata": {
-        "programs_assembled": 20
+        "programs_assembled": 300
       }
     },
     {
       "name": "PyVM Factorial(10) Execution",
-      "total_ops": 20,
-      "duration_sec": 0.0024,
-      "ops_per_sec": 8355.61,
+      "total_ops": 300,
+      "duration_sec": 0.0532,
+      "ops_per_sec": 5634.0,
       "latency_ms": {
-        "p50": 0.118,
-        "p95": 0.121,
-        "p99": 0.121,
-        "min": 0.118,
-        "max": 0.133,
-        "mean": 0.119
+        "p50": 0.167,
+        "p95": 0.328,
+        "p99": 0.542,
+        "min": 0.095,
+        "max": 0.812,
+        "mean": 0.177
       },
       "metadata": {
-        "runs": 20,
+        "runs": 300,
         "computed_factorial": 3628800
       }
     },
     {
       "name": "PyControlPlane End-to-End Invocations",
-      "total_ops": 10,
-      "duration_sec": 0.0052,
-      "ops_per_sec": 1935.81,
+      "total_ops": 150,
+      "duration_sec": 0.0144,
+      "ops_per_sec": 10421.95,
       "latency_ms": {
-        "p50": 0.056,
-        "p95": 0.114,
-        "p99": 0.114,
-        "min": 0.053,
-        "max": 4.548,
-        "mean": 0.513
+        "p50": 0.053,
+        "p95": 0.1,
+        "p99": 0.163,
+        "min": 0.051,
+        "max": 4.87,
+        "mean": 0.093
       },
       "metadata": {
-        "requests": 10
+        "requests": 150
       }
     },
     {
       "name": "PyControlPlane Semantic Vector Lookups",
-      "total_ops": 10,
-      "duration_sec": 0.0,
-      "ops_per_sec": 367647.01,
+      "total_ops": 150,
+      "duration_sec": 0.0004,
+      "ops_per_sec": 337381.92,
       "latency_ms": {
         "p50": 0.002,
         "p95": 0.003,
-        "p99": 0.003,
+        "p99": 0.005,
         "min": 0.002,
-        "max": 0.004,
-        "mean": 0.002
+        "max": 0.017,
+        "mean": 0.003
       },
       "metadata": {
         "cached_entries": 100,
-        "lookups": 10
+        "lookups": 150
       }
     },
     {
       "name": "PyControlPlane Merkle Audit SHA-256 Chaining",
-      "total_ops": 10,
-      "duration_sec": 0.0001,
-      "ops_per_sec": 87489.07,
+      "total_ops": 150,
+      "duration_sec": 0.0021,
+      "ops_per_sec": 71066.47,
       "latency_ms": {
-        "p50": 0.009,
-        "p95": 0.014,
-        "p99": 0.014,
-        "min": 0.009,
-        "max": 0.023,
-        "mean": 0.011
+        "p50": 0.011,
+        "p95": 0.028,
+        "p99": 0.044,
+        "min": 0.01,
+        "max": 0.081,
+        "mean": 0.014
       },
       "metadata": {
-        "blocks_chained": 10
+        "blocks_chained": 150
       }
     }
   ]

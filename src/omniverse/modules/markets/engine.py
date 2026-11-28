@@ -21,8 +21,6 @@ class MultiMarketEngine:
         repo_rate_pct: float,
         gdp_growth_pct: float
     ) -> MacroEnvironment:
-        real_rate = repo_rate_pct - inflation_cpi_pct
-
         # Regime determination
         if gdp_growth_pct >= 6.5 and inflation_cpi_pct <= 5.0:
             regime = "EXPANSION"

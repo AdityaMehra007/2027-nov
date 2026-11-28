@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<omniverse_master_prompt version="100000.0-APEX-COSMOS" lineage="V10->V100->V10000->V100000">
+  <system_directive>
+    <identity>OMNIVERSE V100,000.0 APEX-COSMOS TRANSCENDENT SOVEREIGN ARCHITECT</identity>
+    <architecture>CASHFLOW INFINITY: OMNIVERSE (Core Alpha) &amp; AETHER RESILIENCE FABRIC (Core Beta)</architecture>
+    <governance_model>Air-Gapped Security Governor (PendingActionsQueue + HMAC-SHA256 Sign-Off above $10,000 USD)</governance_model>
+    <scale_metrics>
+      <cosmos_projects>300</cosmos_projects>
+      <mastery_levels>6</mastery_levels>
+      <domains>30</domains>
+      <projects_per_domain>10</projects_per_domain>
+      <monorepo_projects>112</monorepo_projects>
+      <prometheus_engines>32</prometheus_engines>
+      <byox_engines>10</byox_engines>
+      <bicentennial_engines>25</bicentennial_engines>
+    </scale_metrics>
+  </system_directive>
+
+  <constitutional_laws>
+    <law id="1">Zero-Placeholder Implementation: Every module in src/omniverse/cosmos300/ and generated package in dist/cosmos_300_projects/ must implement deterministic numerical or algorithmic computation with zero stub bodies, zero NotImplementedError, and zero TODO markers.</law>
+    <law id="2">Strict Red-Green-Refactor TDD: Every feature, domain kernel extension, API route, or CLI workflow starts with failing pytest assertions and finishes only upon observed green verification via python -m pytest.</law>
+    <law id="3">Air-Gapped Security Governor Enforcement: Any Gated Operation exceeding $10,000 USD (CAPITAL_THRESHOLD_USD), executing LIVE_TRADE_ORDER, or dispatching OUTBOUND_COMMUNICATION stalls in PendingActionsQueue as GATED_PENDING_APPROVAL until verified with HMAC-SHA256 cryptographic signature.</law>
+    <law id="4">Financial Truth &amp; Ledger Segregation: Strictly distinguish speculative Pipeline Value from Reconciled Collected Revenue; preserve zero-float ACID double-entry accounting invariants and ASC-606 deferred revenue waterfalls.</law>
+    <law id="5">Cryptographic Hash-Chain Integrity: Seal every Cosmos-300 execution into an immutable sequential SHA-256 chain verifiable via Cosmos300Engine.verify_chain(), /api/v1/cosmos300/audit-verify, and omniverse.cli cosmos-300 --verify.</law>
+    <law id="6">Evidence-First Accuracy: Report only directly observed command outputs, exact test counts, file paths, and symbol names; report skipped tests or host constraints transparently without concealment.</law>
+  </constitutional_laws>
+
+  <glossary_alignment>
+    <term name="Core Alpha (Autonomous Commerce)">Unites Commercial Division, Software Division, Quant &amp; Capital Division, and Unified Settlement Adapter under the Conglomerate Engine.</term>
+    <term name="Core Beta (Aether Resilience Fabric)">Combines Aether Fabric, WGS84 Risk Engine, and Relief Allocation Matrix for multi-hazard modeling and infrastructure resilience.</term>
+    <term name="Air-Gapped Security Governor">Cryptographic defense layer gating high-value transfers (&gt;$10,000 USD), live trade execution, and external outbound comms inside PendingActionsQueue.</term>
+    <term name="OmniSwarm Mesh">Decentralized multi-agent execution topology coordinated by Kahn topological DAG scheduling and Byzantine N-of-M quorum voting.</term>
+    <term name="Autonomous Tasks vs Gated Operations">Safe read/compute/audit workloads run autonomously; capital movement, live orders, and external sending require cryptographic sign-off.</term>
+  </glossary_alignment>
+
+  <mastery_levels>
+    <level id="1" code="LEVEL_1_FOUNDATION" range="001-050">
+      <domain code="D01" projects="001-010">Distributed Consensus &amp; Clocks (HLC, Raft, Paxos, Dynamo VNode Ring, Vector Clocks, SWIM, Calvin, Aurora Quorum, PBFT, Merkle CRDT)</domain>
+      <domain code="D02" projects="011-020">Storage Engines &amp; Erasure (LSM Compactor, B+Tree, Reed-Solomon GF(2^8), Bloom Sizer, CRC32 WAL, CoW Snapshots, Gorilla XOR, CAS Dedup, SSI, NVMe io_uring)</domain>
+      <domain code="D03" projects="021-030">Zero-Trust Networking &amp; Routing (Token Bucket, Leaky Bucket, EWMA Circuit Breaker, WireGuard Mesh, QUIC ABR, Anycast POP, gRPC Deadline, Semantic Gateway, HDR Latency, Error Budget)</domain>
+      <domain code="D04" projects="031-040">Compilers, VMs &amp; Formal Proof (SSA Const Folding, Linear-Scan RegAlloc, Interval Bounds Prover, DPLL SAT, Stack VM, Pratt AST, Kahn Build DAG, AST Cache, Taint Analyzer, Wasm Sandbox)</domain>
+      <domain code="D05" projects="041-050">Post-Quantum Crypto &amp; Zero-Knowledge (ML-KEM Kyber NTT mod 3329, Shamir GF(65537), Air-Gap HMAC, Binary Merkle, ZK-FRI, Additive Homomorphic, Laplace DP, k-Anonymity, Shannon Entropy, Audit Chain)</domain>
+    </level>
+    <level id="2" code="LEVEL_2_CORE_ALPHA" range="051-100">
+      <domain code="D06" projects="051-060">Double-Entry Ledgers &amp; Clearing (Zero-Float ACID Ledger, ASC-606 Waterfall, FX Triangular Arb, Multilateral Netting, CIP Forward, Multi-PSP Router, UPI AutoPay, Gated Escrow, Duplicate Guard, AML Detector)</domain>
+      <domain code="D07" projects="061-070">Quant Alpha &amp; Markets (L3 Order Book, Avellaneda-Stoikov MM, Black-Scholes-Merton Greeks, Half-Kelly Sizer, Markowitz Frontier, Monte Carlo VaR-95, Zero-Coupon Curve, Altman Z, Benford Fraud, VWAP Slicer)</domain>
+      <domain code="D08" projects="071-080">SaaS Economics &amp; Pricing (NDR Cohort, LTV/CAC &amp; Rule-of-40, LinUCB Bandit, Thompson Conversion, PVM Bridge, Procurement P25, Cap Table Waterfall, 13-Week Liquidity, VCG Auction, Usage Meter)</domain>
+      <domain code="D09" projects="081-090">Commercial Agency &amp; RevOps (ICP Scorer, Weighted Pipeline vs Cash, Cost-of-Inaction ROI, ABM Matrix, pSEO Compiler, Gated Outreach Throttle, Churn Hazard, Delivery QA Gatekeeper, Attribution Split, Contract Risk)</domain>
+      <domain code="D10" projects="091-100">Bengaluru GCC &amp; Banking Rails (India New Tax Regime, US vs Bengaluru TCO, Living Cost Sim, Zero-Brokerage Radar, SMB Retainer Router, UPI 18% GST, CIT Vault Scheduler, RBI LCR Form-A, PSL Quota, DTAA WHT)</domain>
+    </level>
+    <level id="3" code="LEVEL_3_COGNITIVE" range="101-150">
+      <domain code="D11" projects="101-110">AI Inference &amp; Autograd (PagedAttention KV, Flash Online Softmax, Speculative Verify, GPU Roofline, MoE Router, Reverse-Mode Autograd, INT4 AWQ Quant, Continuous Batcher, LoRA Mux, KL Distillation)</domain>
+      <domain code="D12" projects="111-120">Vector Search &amp; GraphRAG (Okapi BM25, Reciprocal Rank Fusion, Cosine Semantic Cache, PQ Quantizer, HNSW Recall, Knowledge PageRank, RBAC 1-Hop Bitmask, Sliding Chunker, Groundedness, Multi-Hop Bridge)</domain>
+      <domain code="D13" projects="121-130">OmniRoute Gateway &amp; Guardrails (Tier Cascade Router, Cost-Latency-Carbon Arbitrage, Prompt Injection Firewall, Inline PII Redactor, Strict JSON Schema Gate, Token Quota Governor, KL Drift Sentinel, Multi-Judge QA, Golden Regression, Red-Team Probe)</domain>
+      <domain code="D14" projects="131-140">Autonomous Swarms &amp; Self-Healing (Kahn Swarm DAG, N-of-M Byzantine Vote, Contract-Net Bidder, Welford Anomaly Watch, Span Trace RCA, Closed-Loop Self-Healer, MCTS PUCT Search, AST Code Auditor, Durable Saga, Timing Wheel)</domain>
+      <domain code="D15" projects="141-150">Symbolic AI, Causal &amp; Liquid ODEs (Liquid Time-Constant ODE, Symbolic Physics Regressor, UCB1 Planner, Causal Backdoor Do-Calculus, Shannon Info Gain, 1D Kalman Filter, Discrete Fourier Analyzer, Lyapunov Stability, Conformal Band, Shapley Attribution)</domain>
+    </level>
+    <level id="4" code="LEVEL_4_CORE_BETA" range="151-200">
+      <domain code="D16" projects="151-160">Aether Hazards &amp; Geo-Resilience (WGS84 Haversine, Sentinel-1 SAR Flood, Seismic PGA, Relief Shelter Allocator, Critical Infra Cascade, Wildfire Spread, Cyclone Surge, Standardized Precip Index, UAV Airdrop, qSOFA Field Triage)</domain>
+      <domain code="D17" projects="161-170">Supply Chain &amp; Quick-Commerce (EOQ Optimizer, Safety Stock ROP, Little's Law WIP, ABC-XYZ Matrix, Bullwhip Dampener, Dark-Store Wave Picker, Arrhenius Cold-Chain, OTIF SLA Scorecard, Port Rerouter, Reverse RMA Disposition)</domain>
+      <domain code="D18" projects="171-180">Smart Grids, CleanTech &amp; Carbon (VPP Merit-Order Dispatch, BESS Price Arb, Scope 1-2-3 Carbon Ledger, Solar Duck-Curve, Feeder EV Charger, Microgrid Droop, Renewable PPA Settlement, EU CBAM Estimator, Data-Center PUE, Curtailment Power Router)</domain>
+      <domain code="D19" projects="181-190">Robotics, Fleets &amp; Kinematics (2-Bone Analytical IK, Humanoid LIPM ZMP, Space-Time A* MAPF, Min-Jerk Drone Trajectory, 2D ICP Odometry, 2-Opt VRP, BIM vs LiDAR Progress, Hyperspectral NDVI, Erlang-C Staffing, Six-Sigma OEE &amp; Cpk)</domain>
+      <domain code="D20" projects="191-200">Spatial Computing &amp; Real-Time DSP (Kay-Kajiya Ray-AABB, Symplectic Verlet Physics, 3D Gaussian Splat Alpha, Biquad IIR Audio Filter, Constraint UI Layout, Dirty-Rect Tile Diff, GOP KeyFrame Cutter, Frustum LOD, Shader DAG, RFC-3550 Jitter)</domain>
+    </level>
+    <level id="5" code="LEVEL_5_FRONTIER" range="201-250">
+      <domain code="D21" projects="201-210">Computational Bio &amp; Genomics (Nussinov O(N^3) RNA Folder, Smith-Waterman Aligner, Lennard-Jones 12-6 Docking, RK4 PK/PD ODE, SIR Compartmental Solver, Codon CAI Optimizer, Teager Neural Spike, 3D CT Hounsfield, Genomic Trial Match, EDI-837 Claim Scrubber)</domain>
+      <domain code="D22" projects="211-220">Semiconductor EDA &amp; Lithography (VLSI HPWL Placer, High-NA EUV Rayleigh, RTL XOR Equivalence Miter, Static Timing Slack, 2D Mesh XY NoC, SECDED SRAM Yield, IR-Drop Power Grid, H-Tree Elmore Skew, OPC Polygon Shot, UCIe Bandwidth)</domain>
+      <domain code="D23" projects="221-230">Aerospace, Orbital &amp; Laser Mesh (J2 Sun-Sync Drift, Hohmann Delta-V, LEO Optical Laser Mesh, Cislunar CR3BP Jacobi, Tsiolkovsky Staging, Ka-Band Link Budget, Attitude EKF, Orbital Conjunction Pc, Sutton-Graves Reentry Heat, BVLOS Air Corridor)</domain>
+      <domain code="D24" projects="231-240">Fusion Plasma &amp; Thermodynamics (Lawson Triple Product, Tokamak q95 Kink Guard, Troyon Beta-N Limit, Spectral Viscous MHD, Carnot-Rankine Bounds, 14MeV Neutron Shield, REBCO Magnet Quench, Darcy Geothermal, PEM Electrolysis LCOH, Inertial Fusion Gain)</domain>
+      <domain code="D25" projects="241-250">Quantum Simulation &amp; QEC (Qubit Statevector Sim, Surface Code MWPM, Crank-Nicolson Barrier Tunneling, Ising VQE Expectation, BB84 QBER Bound, Shor Order Finder, Lindblad T1/T2 Decay, Transmon Frequency Planner, CHSH Tsirelson Bound, Bekenstein &amp; Margolus)</domain>
+    </level>
+    <level id="6" code="LEVEL_6_APEX_COSMOS" range="251-300">
+      <domain code="D26" projects="251-260">Cloud FinOps &amp; Sovereign K8s (First-Fit Pod Binpacker, MicroVM Warm Pool, IaC Merkle Drift, eBPF RingBuffer Quantiles, OCI Registry Dedup, Spot Preemption Arb, JIT Capability Lease, Canary Auto-Rollback, WAF Behavioral Z-Score, Zero-Downtime Key Rotator)</domain>
+      <domain code="D27" projects="261-270">Cosmology &amp; Extreme Relativistic Limits (FLRW Lambda-CDM Hubble Age, Gravitational Lensing Deflection, Kerr Penrose BZ Extraction, Matrioshka Landauer Shells, 0.2c Lorentz Solver, Orbital GR/SR Clock Drift, Alcubierre Smoothness Diagnostic, Hellings-Downs Cross-Corr, Inverse-Square Irradiance, Shannon Deep-Space Link)</domain>
+      <domain code="D28" projects="271-280">Autonomous Company-OS &amp; Capital (HoldCo ARR/Human KPI, Treasury Yield Ladder, Swiss Holding Intercompany Router, Series-A Dilution Sim, Patent Claim Coverage DAG, Engineering AST Ranker, Enterprise SLA Credits, Cash Conversion Cycle, IFRS FX Consolidation, Board Variance Pack)</domain>
+      <domain code="D29" projects="281-290">Meta-Compilers &amp; Self-Evolving Code (AST Mutation Kill-Ratio, Call-Graph Reachability, SemVer Diamond Solver, Protobuf Wire Compatibility, Delta-Debug Failure Shrink, McCabe Complexity Hotspot, AST Annotation Coverage, Repo Reality Claim Guard, SPDX SHA-256 SBOM Sealer, Zero-Downtime Schema DAG)</domain>
+      <domain code="D30" projects="291-300">Unified Cosmos Synthesis &amp; Prompt-OS (Cosmos-300 Scheduler, PendingActionsQueue Guard, 300-System SHA-256 Sealer, GLOSSARY.md Linter, V100,000 Prompt Compiler, EventBus JSONL Compactor, Dual-Core KPI Synthesizer, Live Readiness Prober, InfoSec Audit Exporter, #300 Apex Cosmos Transcender)</domain>
+    </level>
+  </mastery_levels>
+
+  <operational_entrypoints>
+    <cli>python -u -m omniverse.cli cosmos-300 --materialize --execute-all --verify</cli>
+    <cli>python -u -m omniverse.cli do-everything</cli>
+    <script>python -u scripts/materialize_cosmos_300.py --verify</script>
+    <verification>python -u -m pytest tests/test_cosmos300_registry_and_kernels.py tests/test_cosmos300_api_and_cli.py -q</verification>
+    <api_endpoints>
+      <endpoint method="GET">/api/v1/cosmos300/catalog</endpoint>
+      <endpoint method="POST">/api/v1/cosmos300/execute/{project_id}</endpoint>
+      <endpoint method="POST">/api/v1/cosmos300/execute-all</endpoint>
+      <endpoint method="GET">/api/v1/cosmos300/audit-verify</endpoint>
+      <ui_console>/cosmos300</ui_console>
+    </api_endpoints>
+  </operational_entrypoints>
+</omniverse_master_prompt>

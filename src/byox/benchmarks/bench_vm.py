@@ -46,7 +46,7 @@ def benchmark_pyvm(num_runs: int = 500) -> List[BenchmarkResult]:
 
     for _ in range(num_runs):
         t0 = time.perf_counter()
-        code = assemble(assembly_source)
+        assemble(assembly_source)
         asm_latencies.append((time.perf_counter() - t0) * 1000.0)
 
     total_asm_time = time.perf_counter() - t0_asm

@@ -12,7 +12,6 @@ if hasattr(sys.stdout, "reconfigure"):
 
 
 from omniverse.core.database import get_engine, init_db
-from omniverse.core.config import get_settings
 from omniverse.operations.health import HealthDiagnostics
 from omniverse.operations.reporter import ExecutiveReportGenerator
 from omniverse.modules.revenue.agency import GrowthKitGenerator
@@ -26,7 +25,7 @@ from omniverse.modules.aether.models import HazardType
 from omniverse.modules.intelligence.quant_engine import Backtester
 from omniverse.modules.intelligence.indicators import calculate_rsi, calculate_macd, calculate_bollinger_bands
 from omniverse.modules.saas_factory.scaffolder import SaaSFactoryScaffolder
-from omniverse.modules.planetary_mesh import GlobalPlanetaryMesh, TelemetryPacket
+from omniverse.modules.planetary_mesh import GlobalPlanetaryMesh
 from omniverse.modules.aether.telemetry_ingestion import SatelliteTelemetryHub
 from omniverse.modules.settlement import GlobalClearingHouse, CurrencyCode
 from omniverse.modules.research_lab import AutonomousResearchLab
@@ -35,17 +34,13 @@ from omniverse.modules.aether.sar_processor import SARProcessor
 from omniverse.modules.planetary_mesh.bft_consensus import ByzantineFaultTolerantEngine
 from omniverse.modules.evolution.self_healer import SelfHealingEngine
 from omniverse.core.conglomerate import AutonomousConglomerateKernel
-from omniverse.core.security import SecurityGovernor, ActionType
+from omniverse.core.security import SecurityGovernor
 from omniverse.modules.revenue.gateways import (
-    StripeGatewayAdapter,
-    RazorpayGatewayAdapter,
-    RTGSGatewayAdapter,
     UnifiedPaymentRouter,
 )
-from omniverse.modules.revenue.models import Lead, LeadStage
+from omniverse.modules.revenue.models import Lead
 from omniverse.modules.bangalore import (
     BangaloreCluster,
-    SMBTier,
     RadarSubscriptionTier,
     BangaloreFlatRadar,
     NammaBizEngine,
@@ -54,8 +49,6 @@ from omniverse.modules.bangalore import (
     BankCategory,
     BankingCorridor,
     FitoutGrade,
-    RegulatoryStatus,
-    BangaloreBankOffice,
     BangaloreBankingEngine,
 )
 from omniverse.enterprise import (
@@ -295,6 +288,7 @@ def main():
     bfc_parser = subparsers.add_parser("build-for-client", help="Autonomously forge fullstack code, AI agent runtime, and marketing suite for a client")
     bfc_parser.add_argument("--client", required=True, help="Target company name")
     bfc_parser.add_argument("--budget", type=float, default=15000.0, help="Contract budget in USD")
+    bfc_parser.add_argument("--output-dir", default="artifacts/world_builds", help="Output build directory")
 
     # Command: run-world-swarm
     rws_parser = subparsers.add_parser("run-world-swarm", help="Run 8-agent autonomous swarm across international client cohort")
@@ -302,6 +296,7 @@ def main():
     rws_parser.add_argument("--sector", default=None, help="Target industry sector")
     rws_parser.add_argument("--limit", type=int, default=3, help="Number of clients to process")
     rws_parser.add_argument("--contract", type=float, default=15000.0, help="Contract value per client in USD")
+    rws_parser.add_argument("--output-dir", default="artifacts/world_builds", help="Output build directory")
 
     # Command: world-stats
     subparsers.add_parser("world-stats", help="Display global TAM analysis, directory metrics, and international hub distribution")
@@ -383,7 +378,65 @@ def main():
     st_parser.add_argument("--tenant", default="tnt_flagship_1", help="Target tenant ID for installation")
 
     # Command: do-everything
-    subparsers.add_parser("do-everything", help="Run full master execution loop across health probes, agency daemons, SaaS templates, Career OS, and Apex Crown Jewels")
+    subparsers.add_parser("do-everything", help="Run full master execution loop across health probes, agency daemons, SaaS templates, Career OS, Apex Crown Jewels, and Cosmos-300")
+
+    # Command: omega-atlas
+    oa_parser = subparsers.add_parser("omega-atlas", help="Inspect OMEGA ATLAS Universal Intelligence Operating System status")
+    oa_parser.add_argument("--verify", action="store_true", help="Verify 25/25 agents, 15 ops templates, 13 venture categories and exit non-zero on mismatch")
+    oa_parser.add_argument("--build-everything", action="store_true", help="Run UniverseHyperFabric across DevUniverse, SQLite Ledger, Cosmos-300, Megacorp-1000, Omega-100, Core Alpha & Core Beta")
+    oa_parser.add_argument("--materialize", action="store_true", help="Write OMEGA ATLAS master build manifest and synthesis report to disk")
+    oa_parser.add_argument("--life-300", action="store_true", help="Inspect all 300 Day-to-Day Life playbooks & morning-to-night daily schedule")
+    oa_parser.add_argument("--export-life-300", action="store_true", help="Export complete 300-Way Daily Life Handbook (Markdown + JSON) to --output-dir")
+    oa_parser.add_argument("--bangalore-master", action="store_true", help="Run Sovereign Bengaluru V200M prompt & full-city execution engine")
+    oa_parser.add_argument("--export-prompt", action="store_true", help="Export V200M Sovereign Bengaluru Markdown + XML master prompts to prompts/ & root")
+    oa_parser.add_argument("--automations-build", action="store_true", help="Compile & validate all 60 Sovereign n8n workflows, CI YAML, Docker stack & runbook")
+    oa_parser.add_argument("--export-automations", action="store_true", help="Materialize 60 n8n JSON workflows + CI YAML + compose + runbook to dist/automations")
+    oa_parser.add_argument("--apex-billion", action="store_true", help="Compile V1,000,000,000.0 Unified Apex Master Prompt & execute all 60 workflows")
+    oa_parser.add_argument("--export-apex", action="store_true", help="Export V1,000,000,000.0 Apex Markdown + XML master prompts to prompts/ & root")
+    oa_parser.add_argument("--level10", action="store_true", help="Execute Level-10 Verified SQL, Hybrid RAG, Durable Kernel & BrandOps engines")
+    oa_parser.add_argument("--evals", action="store_true", help="Run 100-Case Golden Eval + OWASP LLM Red-Team Suite & generate BENCHMARK_REPORT.md")
+    oa_parser.add_argument("--goals", action="store_true", help="Inspect OMEGA-GOALS horizons, Bengaluru Job Scout & Weekly Executive Coach")
+    oa_parser.add_argument("--export-career-pack", action="store_true", help="Export CV-A/B/C, 2-min Loom script & 12-week Sprint Pack to docs/career")
+    oa_parser.add_argument("--output-dir", default="dist/atlas_master_build", help="Target directory when --materialize or --export-life-300 is set")
+
+    # Command: cosmos-300
+    c300_parser = subparsers.add_parser("cosmos-300", help="Inspect, materialize, execute, and verify all 300 Cosmos-300 V100,000.0 systems")
+    c300_parser.add_argument("--level", default=None, help="Filter by mastery level (e.g. LEVEL_1_FOUNDATION .. LEVEL_6_APEX_COSMOS)")
+    c300_parser.add_argument("--domain", default=None, help="Filter by domain code (D01..D30)")
+    c300_parser.add_argument("--materialize", action="store_true", help="Materialize all 300 standalone project packages to disk")
+    c300_parser.add_argument("--output-dir", default="dist/cosmos_300_projects", help="Target directory when --materialize is set")
+    c300_parser.add_argument("--execute-all", action="store_true", help="Execute all 300 systems and compute SHA-256 chain")
+    c300_parser.add_argument("--verify", action="store_true", help="Assert 300/300 invariants held and cryptographic chain intact")
+
+    # Command: megacorp
+    mc_parser = subparsers.add_parser("megacorp", help="Synthesize Top-1000 companies, Govs/Markets, Wealth & Shark Tank Megacorp-OS")
+    mc_parser.add_argument("--company", default="Sovereign Omniverse Megacorp", help="Founder company name")
+    mc_parser.add_argument("--sector", default="AI_COMPUTE", help="Primary industry sector in Top-1000")
+    mc_parser.add_argument("--pitch-ask", type=float, default=2_000_000.0, help="Capital ask in USD")
+    mc_parser.add_argument("--pitch-equity", type=float, default=8.0, help="Offered equity percentage")
+    mc_parser.add_argument("--export-charter", action="store_true", help="Export 5-file executive charter pack")
+    mc_parser.add_argument("--output-dir", default="dist/megacorp_charter", help="Target directory for exported charter")
+    mc_parser.add_argument("--run-all", action="store_true", help="Run full unified Megacorp synthesis and seal verification")
+
+    # Command: supreme-prompt
+    sp_parser = subparsers.add_parser("supreme-prompt", help="Compile & export V10,000,000.0 Infinity Codex Master Prompt")
+    sp_parser.add_argument("--company", default="Aditya Sovereign Megacorp", help="Founder company name")
+    sp_parser.add_argument("--format", default="markdown", choices=["markdown", "xml"], help="Output format")
+    sp_parser.add_argument("--export", action="store_true", help="Export prompt pack to disk")
+    sp_parser.add_argument("--prompts-dir", default="prompts", help="Prompts directory")
+    sp_parser.add_argument("--root-dir", default=".", help="Root prompt directory")
+    sp_parser.add_argument("--verify", action="store_true", help="Verify sizes, XML well-formedness & 300/1000 coverage")
+
+    # Command: omega-codex
+    oc_parser = subparsers.add_parser("omega-codex", help="Execute Omega-100, Academy-100, Macro Markets & compile V100,000,000.0 Prompt")
+    oc_parser.add_argument("--company", default="Aditya Sovereign Megacorp", help="Founder company name")
+    oc_parser.add_argument("--format", default="markdown", choices=["markdown", "xml"], help="Output format")
+    oc_parser.add_argument("--materialize", action="store_true", help="Materialize 100 standalone Omega projects to disk")
+    oc_parser.add_argument("--output-dir", default="dist/omega_100_projects", help="Target directory for Omega projects")
+    oc_parser.add_argument("--export-prompt", action="store_true", help="Export V100M Markdown + XML prompt pack")
+    oc_parser.add_argument("--prompts-dir", default="prompts", help="Prompts directory")
+    oc_parser.add_argument("--root-dir", default=".", help="Root prompt directory")
+    oc_parser.add_argument("--verify", action="store_true", help="Verify 100/100 invariants, macro markets & prompt sizes")
 
     # Command: clearing-settle
     cs_parser = subparsers.add_parser("clearing-settle", help="Execute sub-second atomic cross-currency RTGS settlement")
@@ -463,6 +516,16 @@ def main():
     # Command: build-deliverables
     subparsers.add_parser("build-deliverables", help="Materialize all 30 canonical Project One deliverables into docs/deliverables/")
 
+    # Command: bba-portfolio
+    bba_p = subparsers.add_parser("bba-portfolio", help="Build all 12 BBA interview projects (Excel/PPTX/PDF/SQL) & V2B Past-Present-Future Master Prompt")
+    bba_p.add_argument("--build-everything", action="store_true", help="Materialize all 12 projects, datasets, SQLite DB, Excel, PPTX, PDFs & HTML hub")
+    bba_p.add_argument("--export-prompt", action="store_true", help="Export V2B Past-Present-Future Markdown + XML prompts to prompts/ & root")
+    bba_p.add_argument("--output-dir", default="bba_portfolio_suite", help="Output directory for BBA portfolio deliverables")
+    bba_p.add_argument("--candidate", default="Aditya Mehra", help="Candidate name for resume, decks & master prompt")
+    bba_p.add_argument("--company", default=None, help="Generate pre-interview battle brief for a specific MNC or Startup")
+    bba_p.add_argument("--role", default=None, help="Optional target role title for the company battle brief")
+    bba_p.add_argument("--verify", action="store_true", help="Verify 12/12 projects, 500+ companies, 120+ tech Q&As & V2B prompt integrity")
+
     args = parser.parse_args()
 
     init_db()
@@ -534,14 +597,14 @@ def main():
         rsi = calculate_rsi(sample_prices)
         macd = calculate_macd(sample_prices)
         bb = calculate_bollinger_bands(sample_prices)
-        print(f"\n==================================================")
+        print("\n==================================================")
         print(f"  TECHNICAL INDICATORS: {args.symbol}")
-        print(f"==================================================")
+        print("==================================================")
         print(f"Current Price    : ₹{sample_prices[-1]:,.2f}")
         print(f"RSI (14)         : {rsi} (Bullish: >50)")
         print(f"MACD Line        : {macd['macd_line']} | Signal: {macd['signal_line']} | Hist: {macd['histogram']}")
         print(f"Bollinger Bands  : Upper: {bb['upper_band']} | Mid: {bb['middle_band']} | Lower: {bb['lower_band']}")
-        print(f"==================================================")
+        print("==================================================")
 
     elif args.command == "aether-risk":
         lat = args.lat
@@ -816,26 +879,27 @@ def main():
                 print(kernel.generate_executive_briefing())
 
     elif args.command == "approvals":
-        governor = SecurityGovernor(strict_mode=True)
-        print("\n==================================================")
-        print("  AIR-GAPPED APPROVALS & SECURITY GOVERNOR")
-        print("==================================================")
-        if args.sign:
-            sig = governor.generate_signature(args.sign, args.secret)
-            success = governor.verify_and_grant_signature(args.sign, sig, args.secret)
-            if success:
-                print(f"✅ Cryptographically signed & approved request {args.sign}")
-                print(f"   HMAC-SHA256 Signature: {sig}")
+        with engine.get_session() as session:
+            governor = SecurityGovernor(strict_mode=True, session=session)
+            print("\n==================================================")
+            print("  AIR-GAPPED APPROVALS & SECURITY GOVERNOR")
+            print("==================================================")
+            if args.sign:
+                sig = governor.generate_signature(args.sign, args.secret)
+                success = governor.verify_and_grant_signature(args.sign, sig, args.secret)
+                if success:
+                    print(f"✅ Cryptographically signed & approved request {args.sign}")
+                    print(f"   HMAC-SHA256 Signature: {sig}")
+                else:
+                    print(f"❌ Verification failed for request {args.sign}")
             else:
-                print(f"❌ Verification failed for request {args.sign}")
-        else:
-            pending = governor.get_pending_requests()
-            print(f"Active Pending Approvals in Queue: {len(pending)}")
-            for req_id, data in pending.items():
-                print(f" • [{req_id}] Type: {data['action_type']} | Details: {data['details']}")
-            if not pending:
-                print(" • (Queue is clean. Zero pending air-gapped requests.)")
-        print("==================================================")
+                pending = governor.get_pending_requests()
+                print(f"Active Pending Approvals in Queue: {len(pending)}")
+                for req_id, data in pending.items():
+                    print(f" • [{req_id}] Type: {data['action_type']} | Details: {data['details']}")
+                if not pending:
+                    print(" • (Queue is clean. Zero pending air-gapped requests.)")
+            print("==================================================")
 
     elif args.command == "simulate-webhook":
         with engine.get_session() as session:
@@ -876,7 +940,7 @@ def main():
                 else:
                     print("❌ Stripe webhook verification failed.")
             else:
-                print(f"✅ Razorpay payment simulation ready.")
+                print("✅ Razorpay payment simulation ready.")
             print("==================================================")
 
     elif args.command == "bangalore-status":
@@ -1036,7 +1100,7 @@ def main():
             print(f"  • Electrical, UPS, DG : ₹{model.capex_electrical_dg_inr_cr} Cr")
             print(f"  • IT, Zero-Trust, SOC : ₹{model.capex_it_security_inr_cr} Cr")
             print(f"  • Statutory Approvals : ₹{model.capex_statutory_approvals_inr_cr} Cr")
-            print(f"  ──────────────────────────────────────────────────────────")
+            print("  ──────────────────────────────────────────────────────────")
             print(f"  TOTAL CAPEX           : ₹{model.total_capex_inr_cr} Cr  (~${model.total_capex_usd_m}M USD)\n")
             print("ANNUAL OPERATIONAL EXPENDITURE (OPEX):")
             print(f"  • Lease Rent (Annual) : ₹{model.opex_lease_rent_annual_inr_cr} Cr")
@@ -1045,7 +1109,7 @@ def main():
             print(f"  • Bandwidth & Cloud   : ₹{model.opex_bandwidth_cloud_annual_inr_cr} Cr")
             print(f"  • Talent & Payroll    : ₹{model.opex_talent_payroll_annual_inr_cr} Cr")
             print(f"  • Physical Security   : ₹{model.opex_physical_security_annual_inr_cr} Cr")
-            print(f"  ──────────────────────────────────────────────────────────")
+            print("  ──────────────────────────────────────────────────────────")
             print(f"  TOTAL ANNUAL OPEX     : ₹{model.total_annual_opex_inr_cr} Cr  (~${model.total_annual_opex_usd_m}M USD)")
             print("================================================================================\n")
 
@@ -1148,7 +1212,7 @@ def main():
         print("================================================================================")
         if args.type in ["form-a", "all"]:
             fa = ret_engine.generate_form_a_return()
-            print(f"• FORM A FORTNIGHTLY RETURN (SECTION 42(2) RBI ACT 1934)")
+            print("• FORM A FORTNIGHTLY RETURN (SECTION 42(2) RBI ACT 1934)")
             print(f"  Ref: {fa.return_ref} | Jurisdiction: {fa.rbi_jurisdiction}")
             print(f"  NDTL: ₹{fa.net_demand_time_liabilities_ndtl_cr:,.2f} Cr (Demand: ₹{fa.demand_liabilities_inr_cr:,.2f} Cr + Time: ₹{fa.time_liabilities_inr_cr:,.2f} Cr)")
             print(f"  CRR (4.50%): Required ₹{fa.crr_required_inr_cr:,.2f} Cr | Maintained ₹{fa.crr_actual_maintained_rbi_blr_cr:,.2f} Cr (Surplus: +₹{fa.crr_surplus_cr:,.2f} Cr)")
@@ -1156,14 +1220,14 @@ def main():
             print(f"  Status: {fa.compliance_status}\n")
         if args.type in ["lcr", "all"]:
             lcr = ret_engine.generate_lcr_return()
-            print(f"• LIQUIDITY COVERAGE RATIO RETURN (BASEL III / RBI MASTER DIRECTION)")
+            print("• LIQUIDITY COVERAGE RATIO RETURN (BASEL III / RBI MASTER DIRECTION)")
             print(f"  Ref: {lcr.return_ref} | Institution: {lcr.bank_name}")
             print(f"  Eligible HQLA: ₹{lcr.total_eligible_hqla_inr_cr:,.2f} Cr | 30-Day Outflows: ₹{lcr.net_cash_outflows_30d_stress_cr:,.2f} Cr")
             print(f"  LCR Metric: {lcr.lcr_ratio_pct:.2f}% (Regulatory Min: {lcr.minimum_regulatory_threshold_pct:.0f}%)")
             print(f"  Status: {lcr.compliance_status}\n")
         if args.type in ["psl", "all"]:
             psl = ret_engine.generate_karnataka_psl_return()
-            print(f"• KARNATAKA PRIORITY SECTOR LENDING (PSL) ALLOCATION RETURN")
+            print("• KARNATAKA PRIORITY SECTOR LENDING (PSL) ALLOCATION RETURN")
             print(f"  Ref: {psl.return_ref} | ANBC: ₹{psl.adjusted_net_bank_credit_anbc_cr:,.2f} Cr")
             print(f"  Agriculture : {psl.agriculture_pct:.1f}% (Target: {psl.agriculture_mandate_pct:.1f}%) | ₹{psl.agriculture_lending_cr:,.2f} Cr")
             print(f"  Micro-Enterp: {psl.micro_enterprises_pct:.1f}% (Target: {psl.micro_mandate_pct:.1f}%) | ₹{psl.micro_enterprises_cr:,.2f} Cr")
@@ -1188,7 +1252,7 @@ def main():
             print("Operational Horizon: 2027 Edition | Planetary Grid Active")
             print(f"Integrity Status   : {'VALID (100% HEALTHY)' if integrity['valid'] else 'INVALID'}")
             print(f"Service Taxonomy   : 12 Planetary Services (Core Alpha: {integrity['alpha_services']} | Core Beta: {integrity['beta_services']})")
-            print(f"Executive Workforce: 7 Executive Agent Roles Active\n")
+            print("Executive Workforce: 7 Executive Agent Roles Active\n")
 
             print("[CORE ALPHA: COMMERCIAL ENGINE]")
             for svc in MasterDirectiveRegistry.get_services():
@@ -1260,7 +1324,7 @@ def main():
             print("\n================================================================================")
             print(f"   UNIVERSAL CODE FORGE: MANUFACTURING ALL DELIVERABLES FOR {client.name.upper()}   ")
             print("================================================================================")
-            pipeline = UniversalForgePipeline()
+            pipeline = UniversalForgePipeline(root_build_dir=args.output_dir)
             package = pipeline.build_everything_for_client(client, budget_usd=args.budget)
             print(f"Build Target : {package.client_name} ({package.hub})")
             print(f"Order ID     : {package.order_id}")
@@ -1279,7 +1343,7 @@ def main():
         from omniverse.modules.agency.world_clients import GlobalHub, IndustrySector
         hub = GlobalHub(args.hub) if args.hub else None
         sector = IndustrySector(args.sector) if args.sector else None
-        orchestrator = SupremeSwarmOrchestrator()
+        orchestrator = SupremeSwarmOrchestrator(build_root=args.output_dir)
 
         print("\n================================================================================")
         print("        SUPREME SWARM ORCHESTRATOR: EXECUTING 8-AGENT WORLD WORKFORCE           ")
@@ -1409,7 +1473,7 @@ def main():
         print("================================================================================\n")
 
     elif args.command == "agency-fulfill":
-        from omniverse.modules.agency.models import JobOrder, ServiceType, OrderStatus
+        from omniverse.modules.agency.models import JobOrder, ServiceType
         from omniverse.modules.agency.fulfillment.code_factory import CodeFactory
         from omniverse.modules.agency.fulfillment.marketing_factory import MarketingFactory
         from omniverse.modules.agency.fulfillment.automation_factory import AutomationFactory
@@ -1686,7 +1750,7 @@ def main():
         # 6. Verify All 6 UI Dashboards
         dashboards = ["/career", "/apex", "/saas", "/cockpit", "/aether-map", "/mesh-monitor"]
         statuses = [client.get(d).status_code for d in dashboards]
-        print(f"6. UI Dashboards (6)  : " + " | ".join(f"{d}={s}" for d, s in zip(dashboards, statuses)))
+        print("6. UI Dashboards (6)  : " + " | ".join(f"{d}={s}" for d, s in zip(dashboards, statuses)))
 
         # 7. OmniRoute AI Gateway Execution
         from pycontrolplane.ai_gateway.omniroute_engine import OmniRouteEngine, CompressionMode
@@ -1715,13 +1779,448 @@ def main():
         mrr_val = sub_metrics.get("mrr_usd", 0.0)
         print(f"8. Opportunity Intel   : Top={top_name[:24]}... | Tier={top_tier} | Deliverable ROI={roi_val}% | MRR=${mrr_val:.2f} | Standup=ONLINE")
 
+        # 9. Cosmos-300 Six-Level 300-Project Verification
+        c300_res = client.post("/api/v1/cosmos300/execute-all", json={"primary": 12, "secondary": 4}).json()
+        c300_ui = client.get("/cosmos300").status_code
+        print(
+            f"9. Cosmos-300 Matrix  : Projects={c300_res.get('total_projects')}/300 | "
+            f"Invariants={c300_res.get('invariants_passed')} | Chain={c300_res.get('chain_intact')} | UI={c300_ui}"
+        )
+
+        # 10. Sovereign Megacorp-1000 & Capital/Regulatory OS
+        mc_res = client.post("/api/v1/megacorp/company/synthesize", json={}).json()
+        mc_ui = client.get("/megacorp").status_code
+        print(
+            f"10. Megacorp-1000 OS  : Companies={mc_res.get('top1000_indexed')}/1000 | "
+            f"EVA={mc_res.get('wealth_simulation', {}).get('eva_spread_pct')}% | "
+            f"SharkScore={mc_res.get('investor_panel_evaluation', {}).get('shark_readiness_score')} | UI={mc_ui}"
+        )
+
+        # 11. OMNIVERSE V10,000,000.0 Infinity Codex Prompt Compiler
+        sp_res = client.get("/api/v1/megacorp/prompt/supreme?fmt=markdown&include_body=false").json()
+        print(
+            f"11. Infinity V10M Prompt: Version={sp_res.get('version')} | Size={sp_res.get('byte_count', 0) / 1024:.1f} KB | "
+            f"Cosmos={sp_res.get('cosmos_count')} | TopCos={sp_res.get('top1000_count')}"
+        )
+
+        # 12. OMNIVERSE V100,000,000.0 Academy-100, Problems-100, Macro Markets & Omega-100
+        om_exec = client.post("/api/v1/omega/projects/execute-all", json={"alpha": 14, "beta": 6}).json()
+        om_macro = client.post("/api/v1/omega/markets/macro", json={"rebalance_trade_usd": 250000.0}).json()
+        om_prompt = client.get("/api/v1/omega/prompt/omega?fmt=markdown&include_body=false").json()
+        om_ui = client.get("/omega").status_code
+        print(
+            f"12. Omega V100M Codex   : Omega={om_exec.get('invariants_passed')}/100 | "
+            f"Universities={om_prompt.get('universities_count')} | Problems={om_prompt.get('problems_count')} | "
+            f"MacroGate={om_macro.get('execution_gate', {}).get('status')} | "
+            f"Size={om_prompt.get('byte_count', 0) / 1024:.1f} KB | UI={om_ui}"
+        )
+
+        # 13. OMEGA ATLAS Command Center & Universe Hyper-Fabric
+        from omniverse.omega_atlas.command_center import OmegaCommandCenter as _AtlasCmd
+        from omniverse.omega_atlas.daily_life_300 import DAILY_LIFE_300_CATALOG as _LIFE300
+        from omniverse.omega_atlas.security import Role as _AtlasRole, TenantContext as _AtlasTCtx
+        from omniverse.omega_atlas.universe_fabric import UniverseHyperFabric as _AtlasFabric
+        _atlas = _AtlasCmd()
+        _atlas_ctx = _AtlasTCtx(tenant_id="default", actor_id="do-everything", role=_AtlasRole.ADMIN)
+        atlas_status = _atlas.get_status_snapshot(_atlas_ctx)
+        _fabric = _AtlasFabric(command_center=_atlas)
+        _du_total = _fabric.search_dev_universe(query="python", limit=1).get("total_indexed", 0)
+        _ledger_snap = _fabric.read_ledger_telemetry()
+        atlas_ui = client.get("/atlas").status_code
+        atlas_api = client.get("/api/v1/atlas/command/status").status_code
+        print(
+            f"13. Omega Atlas OS      : Agents={atlas_status.get('agents_count')}/25 | "
+            f"Tools={atlas_status.get('registered_tools_count')} | "
+            f"Ops={atlas_status.get('ops_templates_count')}/15 | "
+            f"Venture={atlas_status.get('venture_categories_count')}/13 | "
+            f"Life300={len(_LIFE300)}/300 | DevUniv={_du_total} | "
+            f"LedgerRev=INR {_ledger_snap.get('reconciled_collected_revenue_inr', 0):,.2f} | "
+            f"UI={atlas_ui} | API={atlas_api}"
+        )
+
+        # 14. Universe Hyper-Fabric & Live Daily-Life-300 Execution + MCP Server Check
+        from omniverse.mcp.server import OmniverseMCPServer as _MCPServer
+
+        _fab_res = client.post("/api/v1/atlas/fabric/build-everything", json={"role": "ADMIN"}).json()
+        _routine_res = client.get("/api/v1/atlas/life300/routine").json()
+        _life1_res = client.post("/api/v1/atlas/life300/LIFE-001/execute", json={"role": "ADMIN"}).json()
+        _mcp_tools = _MCPServer().list_tools()
+        print(
+            f"14. Universe Hyper-Fabric: Status={_fab_res.get('status')} | "
+            f"PBFT={_fab_res.get('pbft_consensus', {}).get('is_finalized')} | "
+            f"RoutineBlocks={len(_routine_res.get('blocks', []))} | "
+            f"LIFE001={_life1_res.get('status')} | MCPTools={len(_mcp_tools)}"
+        )
+
+        # 15. Sovereign Bengaluru V200,000,000.0 Master Prompt & City Execution Engine
+        _blr_prompt = client.get("/api/v1/atlas/bangalore/prompt?fmt=markdown&include_body=false").json()
+        _blr_exec = client.post("/api/v1/atlas/bangalore/do-everything", json={"role": "ADMIN"}).json()
+        print(
+            f"15. Bengaluru V200M Master: Status={_blr_exec.get('status')} | "
+            f"Banks={_blr_exec.get('bank_offices_count')} | GCCs={_blr_exec.get('gcc_accounts_count')} | "
+            f"LCR={_blr_exec.get('regulatory_lcr_pct')}% | Prompt={_blr_prompt.get('byte_count', 0) / 1024:.1f} KB"
+        )
+
+        # 16. Sovereign Automations Suite (60 n8n Workflows + CI + DAG + DLQ)
+        _auto_build = client.post("/api/v1/atlas/automations/build-everything", json={"role": "ADMIN"}).json()
+        print(
+            f"16. Automations Suite     : Status={_auto_build.get('status')} | "
+            f"Workflows={_auto_build.get('total_workflows_compiled')}/60 | "
+            f"Validated={_auto_build.get('n8n_validated_count')} | DLQ={_auto_build.get('dlq_depth')}"
+        )
+
+        # 17. V1,000,000,000.0 Unified Apex Master Prompt & 60-Workflow Empire
+        _apex_prompt = client.get("/api/v1/atlas/apex/prompt?fmt=markdown&include_body=false").json()
+        _apex_exec = client.post("/api/v1/atlas/apex/make-everything", json={"role": "ADMIN"}).json()
+        print(
+            f"17. V1B Apex & Workflows  : Status={_apex_exec.get('status')} | "
+            f"Version={_apex_exec.get('version')} | Workflows={_apex_exec.get('workflows_count')}/60 | "
+            f"Prompt={_apex_prompt.get('byte_count', 0) / 1024:.1f} KB"
+        )
+
+        # 18. Verified Read-Only SQL & Hybrid RAG
+        _sql_res = client.post("/api/v1/atlas/sql/nl", json={"role": "ANALYST", "question": "top companies by sector count"}).json()
+        _rag_ing = client.post("/api/v1/atlas/rag/ingest", json={"role": "ADMIN", "department": "ops", "filename": "do_everything_sop.md", "content": "All BrandOps SLA variances exceed 10 percent must trigger HITL WAITING_APPROVAL."}).json()
+        _rag_q = client.post("/api/v1/atlas/rag/query", json={"role": "ANALYST", "department": "ops", "question": "BrandOps SLA variance"}).json()
+        print(
+            f"18. Verified SQL & RAG    : AST={_sql_res.get('ast_verified')} | Rows={_sql_res.get('row_count')} | "
+            f"RAGStatus={_rag_q.get('status')} | Chunks={_rag_ing.get('chunks_indexed')}"
+        )
+
+        # 19. Durable Kernel, Crash Resume, BrandOps Audit & Audit Chain
+        _brand_res = client.post("/api/v1/atlas/brandops/audit", json={"role": "OPERATOR"}).json()
+        _chain_res = client.get("/api/v1/atlas/audit/verify-chain").json()
+        print(
+            f"19. BrandOps & Kernel     : Campaigns={_brand_res.get('campaigns_audited')} | "
+            f"Overdue={_brand_res.get('overdue_vendors_count')} | ChainIntact={_chain_res.get('intact')}"
+        )
+
+        # 20. 100-Case Deterministic Golden Eval & OWASP Red-Team
+        _eval_res = client.get("/api/v1/atlas/evals/run").json()
+        print(
+            f"20. 100-Case Eval/RedTeam : Cases={_eval_res.get('total_cases')}/100 | "
+            f"SafetyGates={_eval_res.get('passed_all_safety_gates')} | "
+            f"p95={_eval_res.get('metrics', {}).get('latency_p95_ms')}ms | UI={client.get('/evals').status_code}"
+        )
+
+        # 21. Engine 7 OMEGA-GOALS Personal Career, Job Scout & Coach OS
+        _goals_ov = client.get("/api/v1/atlas/goals/overview").json()
+        _goals_sc = client.post("/api/v1/atlas/goals/scout", json={"role": "ADMIN"}).json()
+        _goals_rev = client.post("/api/v1/atlas/goals/weekly-review", json={"role": "ADMIN"}).json()
+        print(
+            f"21. OMEGA-GOALS OS        : Horizons={_goals_ov.get('horizons_count')} | "
+            f"Scouted={_goals_sc.get('discovered_count')} | Adherence={_goals_rev.get('adherence_score')}/100 | "
+            f"UI={client.get('/goals').status_code}"
+        )
+
         elapsed = (time.time() - t0) * 1000.0
         print("=" * 80)
         print(f"  ALL ENGINES EXECUTED & 100% OPERATIONAL IN {elapsed:.2f} ms")
         print("=" * 80 + "\n")
 
+    elif args.command == "omega-atlas":
+        from omniverse.omega_atlas.command_center import OmegaCommandCenter
+        from omniverse.omega_atlas.security import Role, TenantContext as AtlasTenantContext
+
+        cmd = OmegaCommandCenter()
+        ctx = AtlasTenantContext(tenant_id="default", actor_id="cli", role=Role.ADMIN)
+        snap = cmd.get_status_snapshot(ctx)
+
+        print("\n" + "=" * 80)
+        print("       OMEGA ATLAS — Universal Intelligence Operating System       ")
+        print("=" * 80)
+        print(f"Platform             : {snap['platform']} {snap['version']}")
+        print(f"System Health        : {snap['system_health']}")
+        print(f"Agents               : {snap['agents_count']} / 25 Least-Privilege via OmniRoute")
+        print(f"Registered Tools     : {snap['registered_tools_count']}")
+        print(f"Academic Sources     : {snap['academic_sources_count']}")
+        print(f"Companies Indexed    : {snap['companies_indexed_count']}")
+        print(f"Ops Templates        : {snap['ops_templates_count']} / 15")
+        print(f"Venture Categories   : {snap['venture_categories_count']} / 13")
+        print(f"Pending Approvals    : {snap['pending_approvals_count']}")
+        print(f"Security Events      : {snap['security_events_count']}")
+        print(f"FDE Workspaces       : {snap['fde_workspaces_count']}")
+        mkt = snap.get("market_snapshot", {})
+        print(f"Money T-Bill BEY     : {mkt.get('money_tbill_bey_pct', '—')}%")
+        print(f"Bond 10Y Mod Dur     : {mkt.get('bond_10y_mod_dur', '—')} years")
+        print(f"Crypto Basis APR     : {mkt.get('crypto_basis_apr_pct', '—')}%")
+        print("=" * 80 + "\n")
+
+        if args.build_everything or args.materialize:
+            from omniverse.omega_atlas.universe_fabric import UniverseHyperFabric
+
+            fabric = UniverseHyperFabric(command_center=cmd)
+            out_dir = Path(args.output_dir) if args.materialize else None
+            build_rep = fabric.build_and_use_everything(ctx=ctx, materialize_dir=out_dir)
+            print(f"Hyper-Fabric Status  : {build_rep['status']}")
+            print(f"DevUniverse Indexed  : {build_rep['dev_universe_indexed']}")
+            print(f"Ledger Collected Rev : ₹{build_rep['ledger']['reconciled_collected_revenue_inr']:,.2f}")
+            print(f"Cosmos / Omega Inv   : {build_rep['cosmos300']['invariants_passed']}/300 | {build_rep['omega100']['invariants_passed']}/100")
+            print(f"PBFT Finalized       : {build_rep['pbft_consensus']['is_finalized']}")
+            print(f"Manifest SHA-256     : {build_rep['manifest_sha256'][:24]}...")
+            if args.materialize:
+                for mf in build_rep.get("materialized_files", []):
+                    print(f"  • [MATERIALIZED] {mf}")
+
+        if args.life_300 or args.export_life_300:
+            from omniverse.omega_atlas.daily_life_300 import DAILY_LIFE_300_CATALOG, DailyLifePlaybookEngine
+
+            pb = DailyLifePlaybookEngine(agent_os=cmd.agent_os)
+            routine = pb.build_daily_routine(ctx=ctx)
+            print(f"Daily Life Playbooks : {len(DAILY_LIFE_300_CATALOG)} / 300 across {len(pb.list_domains())} domains")
+            for blk in routine["blocks"]:
+                print(f"  • {blk['time_block']:<30} | {blk['way_id']} | {blk['title']} [{blk['tool_name']}]")
+            if args.export_life_300:
+                exp = pb.export_handbook(output_dir=Path(args.output_dir))
+                print(f"  • [EXPORTED] {exp['markdown_path']} ({exp['total_ways']} ways)")
+                print(f"  • [EXPORTED] {exp['json_path']}")
+
+        if args.bangalore_master or args.export_prompt:
+            from omniverse.omega_atlas.bangalore_sovereign import (
+                BENGALURU_VERSION_TAG,
+                BangaloreSovereignEngine,
+                compile_bangalore_sovereign_prompt,
+                export_bangalore_sovereign_pack,
+            )
+
+            blr_engine = BangaloreSovereignEngine(command_center=cmd)
+            blr_out = Path(args.output_dir) if args.materialize else None
+            blr_rep = blr_engine.execute_all(ctx=ctx, materialize_dir=blr_out)
+            blr_meta = compile_bangalore_sovereign_prompt(fmt="markdown")
+            print(f"Bengaluru Version    : {BENGALURU_VERSION_TAG}")
+            print(f"Bengaluru Status     : {blr_rep['status']} | Gate={blr_rep['execution_gate']['status']}")
+            print(f"Bengaluru Scope      : Clusters={blr_rep['clusters_count']} | Banks={blr_rep['bank_offices_count']} | GCCs={blr_rep['gcc_accounts_count']} | LCR={blr_rep['regulatory_lcr_pct']}%")
+            print(f"Bengaluru Prompt MD  : {blr_meta['byte_count']:,} bytes ({blr_meta['line_count']:,} lines)")
+            if args.export_prompt:
+                bpack = export_bangalore_sovereign_pack()
+                print(f"Exported BLR Pack    : MD={bpack['markdown_bytes']:,} bytes | XML={bpack['xml_bytes']:,} bytes")
+                for bf in bpack["files"]:
+                    print(f"  • [SAVED] {bf}")
+
+        if args.automations_build or args.export_automations:
+            from omniverse.omega_atlas.automation_suite import SovereignAutomationEngine
+
+            auto_eng = SovereignAutomationEngine(ops_engine=cmd.ops, security=cmd.security)
+            auto_dir = Path("dist/automations") if (args.export_automations or args.materialize) else None
+            auto_res = auto_eng.build_everything(ctx=ctx, output_dir=auto_dir)
+            print(f"Automations Status   : {auto_res['status']}")
+            print(f"n8n Workflows Valid  : {auto_res['n8n_validated_count']} / {auto_res['total_workflows_compiled']} (15 Ops + 10 SaaS + 5 Sovereign + 12 FDE + 13 Venture + 5 Gov)")
+            print(f"Manifest SHA-256     : {auto_res['manifest_sha256'][:24]}...")
+            if auto_dir is not None:
+                print(f"  • [MATERIALIZED] {auto_res.get('materialized_dir')}")
+
+        if args.apex_billion or args.export_apex:
+            from omniverse.omega_atlas.apex_billion_prompt import (
+                APEX_BILLION_VERSION_TAG,
+                compile_apex_billion_prompt,
+                export_apex_billion_pack,
+                make_everything_apex,
+            )
+
+            apex_dir = Path("dist/automations") if (args.export_automations or args.materialize) else None
+            apex_res = make_everything_apex(ctx=ctx, automations_out=apex_dir)
+            apex_md = compile_apex_billion_prompt(fmt="markdown")
+            print(f"Apex Version         : {APEX_BILLION_VERSION_TAG}")
+            print(f"Apex Status          : {apex_res['status']}")
+            print(f"Apex Workflows       : {apex_res['n8n_validated_count']} / {apex_res['workflows_count']}")
+            print(f"Apex Prompt MD       : {apex_md['byte_count']:,} bytes ({apex_md['line_count']:,} lines)")
+            if args.export_apex:
+                apack = export_apex_billion_pack()
+                print(f"Exported Apex Pack   : MD={apack['markdown_bytes']:,} bytes | XML={apack['xml_bytes']:,} bytes")
+                for af in apack["files"]:
+                    print(f"  • [SAVED] {af}")
+
+        if args.level10:
+            from omniverse.omega_atlas.brandops_engine import BrandOpsEngine
+            from omniverse.omega_atlas.durable_kernel import DurableAgentKernel
+            from omniverse.omega_atlas.verified_sql import VerifiedSQLEngine
+
+            sql_e = VerifiedSQLEngine(security=cmd.security)
+            kern_e = DurableAgentKernel(security=cmd.security)
+            bo_e = BrandOpsEngine(sql_engine=sql_e, kernel=kern_e)
+            sql_sample = sql_e.nl_to_sql_query(ctx=ctx, question="top companies by sector count")
+            bo_audit = bo_e.run_campaign_risk_audit(ctx=ctx)
+            print(f"Level-10 SQL Guard   : AST={sql_sample['ast_verified']} | Sectors={sql_sample['row_count']}")
+            print(f"Level-10 BrandOps    : Audited={bo_audit['campaigns_audited']} | Overdue={bo_audit['overdue_vendors_count']} | Kernel={bo_audit['kernel_run']['status']}")
+
+        if args.evals:
+            from omniverse.omega_atlas.eval_redteam_suite import EvalRedTeamSuite
+
+            ev_rep = EvalRedTeamSuite().run_full_suite()
+            print(f"Eval & Red-Team Suite: {ev_rep['total_cases']} / 100 | AllSafetyGates={ev_rep['passed_all_safety_gates']}")
+            print(f"  • Recall@5={ev_rep['metrics']['rag_recall_at_5_pct']}% | SQLBlock={ev_rep['safety_gates']['unsafe_sql_block_rate_pct']}% | HITL={ev_rep['safety_gates']['hitl_gate_enforcement_pct']}%")
+            if not ev_rep["passed_all_safety_gates"]:
+                print("[FAIL] Safety gate < 100%")
+                sys.exit(1)
+
+        if args.goals or args.export_career_pack:
+            from omniverse.omega_atlas.goals_engine import OmegaGoalsEngine
+
+            ge = OmegaGoalsEngine(security=cmd.security)
+            gov = ge.get_overview(ctx=ctx)
+            sc = ge.scout_jobs(ctx=ctx)
+            rev = ge.run_weekly_coach_review(ctx=ctx)
+            print(f"OMEGA-GOALS OS       : Horizons={gov['horizons_count']} | Pillars={len(gov['pillars'])} | JobsScouted={sc['discovered_count']} | Adherence={rev['adherence_score']}/100")
+            if args.export_career_pack:
+                cpack = ge.export_career_and_sprint_pack()
+                print(f"  • [EXPORTED] {cpack['markdown_path']} (Resumes={cpack['resumes_included']})")
+
+        if args.verify:
+            from omniverse.omega_atlas.automation_suite import AUTOMATION_BLUEPRINTS_60
+            from omniverse.omega_atlas.daily_life_300 import DAILY_LIFE_300_CATALOG
+
+            ok = (
+                snap["agents_count"] == 25
+                and snap["ops_templates_count"] == 15
+                and snap["venture_categories_count"] == 13
+                and len(DAILY_LIFE_300_CATALOG) == 300
+                and len(AUTOMATION_BLUEPRINTS_60) == 60
+            )
+            if not ok:
+                print("[FAIL] OMEGA ATLAS invariant mismatch — expected 25/15/13/300/60")
+                sys.exit(1)
+            print("[OK] OMEGA ATLAS 25 / 25 agents | 15 templates | 13 categories | 300 / 300 daily ways | 60 / 60 workflows — ALL VERIFIED")
+
+    elif args.command == "omega-codex":
+        from omniverse.omniversal import (
+            ACADEMY_100_UNIVERSITIES,
+            GLOBAL_PROBLEMS_100,
+            GlobalMacroMarketsEngine,
+            Omega100Engine,
+            compile_omega_codex_prompt,
+            export_omega_codex_pack,
+            materialize_omega_100,
+        )
+
+        omega_exec = Omega100Engine().execute_all(alpha=14, beta=6)
+        macro_res = GlobalMacroMarketsEngine().simulate_global_macro_portfolio(rebalance_trade_usd=250_000.0)
+        prompt_res = compile_omega_codex_prompt(fmt=args.format, founder_company=args.company)
+
+        print("\n" + "=" * 90)
+        print(f"       OMNIVERSE {prompt_res['version']} // {args.company.upper()}       ")
+        print("=" * 90)
+        print(f"Universities / Probs : {len(ACADEMY_100_UNIVERSITIES)} / {len(GLOBAL_PROBLEMS_100)}")
+        print(f"Omega-100 Execution  : {omega_exec['invariants_passed']} / 100 invariants held | Chain Intact: {omega_exec['chain_intact']}")
+        print(f"Macro Ref / Gate     : ${macro_res['global_reference_pools']['total_global_reference_trillions_usd']}T Ref | Gate={macro_res['execution_gate']['status']}")
+        print(f"Prompt ({prompt_res['format']})  : {prompt_res['byte_count']:,} bytes ({prompt_res['line_count']:,} lines) | SHA={prompt_res['sha256'][:20]}...")
+
+        if args.materialize:
+            mat = materialize_omega_100(output_dir=Path(args.output_dir))
+            print(
+                f"Materialized Omega   : {mat['total_projects']} / 100 projects ({mat['total_files']} files) "
+                f"[empty={mat['empty_files']}, placeholders={mat['placeholder_violations']}] -> {mat['output_dir']}"
+            )
+            if mat["empty_files"] or mat["placeholder_violations"]:
+                sys.exit(1)
+
+        if args.export_prompt:
+            pack = export_omega_codex_pack(
+                prompts_dir=Path(args.prompts_dir),
+                root_dir=Path(args.root_dir),
+                founder_company=args.company,
+            )
+            print(f"Exported Codex Pack  : MD={pack['markdown_bytes']:,} bytes | XML={pack['xml_bytes']:,} bytes")
+            for fpath in pack["files"]:
+                print(f"  • [SAVED] {fpath}")
+
+        if args.verify and (
+            omega_exec["invariants_passed"] != 100
+            or not omega_exec["chain_intact"]
+            or prompt_res["byte_count"] <= 700_000
+        ):
+            sys.exit(1)
+        print("=" * 90 + "\n")
+
+    elif args.command == "supreme-prompt":
+        from omniverse.megacorp.prompt_compiler import (
+            compile_infinity_prompt,
+            export_infinity_prompt_pack,
+        )
+
+        res = compile_infinity_prompt(fmt=args.format, founder_company=args.company)
+        print("\n" + "=" * 90)
+        print(f"       OMNIVERSE {res['version']} COMPILER // {res['founder_company'].upper()}       ")
+        print("=" * 90)
+        print(f"Format       : {res['format']} | Size: {res['byte_count']:,} bytes ({res['line_count']:,} lines)")
+        print(f"Coverage     : Cosmos={res['cosmos_count']} systems | TopCos={res['top1000_count']} companies")
+        print(f"SHA-256 Seal : {res['sha256']}")
+
+        if args.export:
+            pack = export_infinity_prompt_pack(
+                prompts_dir=Path(args.prompts_dir),
+                root_dir=Path(args.root_dir),
+                founder_company=args.company,
+            )
+            print(f"Exported Pack: MD={pack['markdown_bytes']:,} bytes | XML={pack['xml_bytes']:,} bytes")
+            for fpath in pack["files"]:
+                print(f"  • [SAVED] {fpath}")
+
+        if args.verify and (res["byte_count"] <= 200_000 or res["cosmos_count"] != 300 or res["top1000_count"] != 1000):
+            sys.exit(1)
+        print("=" * 90 + "\n")
+
+    elif args.command == "megacorp":
+        from omniverse.megacorp import SovereignMegacorpOS
+
+        mc = SovereignMegacorpOS()
+        export_target = Path(args.output_dir) if args.export_charter else None
+        report = mc.synthesize_megacorp(
+            founder_company_name=args.company,
+            primary_sector=args.sector,
+            target_ask_usd=args.pitch_ask,
+            offered_equity_pct=args.pitch_equity,
+            export_dir=export_target,
+        )
+        print("\n" + "=" * 90)
+        print(f"       OMNIVERSE V1,000,000.0 SOVEREIGN MEGACORP-OS // {report['company_name'].upper()}       ")
+        print("=" * 90)
+        print(f"Top-1000 Global Cos  : {report['top1000_indexed']} / 1000 indexed ({report['primary_sector']})")
+        print(f"Jurisdictions Checked: {report['compliance_and_markets']['jurisdictions_checked']} | Macro={report['compliance_and_markets']['macro_environment'].get('regime')}")
+        print(f"Wealth Compounder    : {report['wealth_simulation']['verdict']} | EVA Spread={report['wealth_simulation']['eva_spread_pct']}%")
+        print(f"Shark Tank & VC Gate : Score={report['investor_panel_evaluation']['shark_readiness_score']}/100 | Status={report['investor_panel_evaluation']['status']}")
+        print(f"Cosmos-300 Unified   : {report['cosmos300_systems']} / 300 | Chain Intact: {report['chain_intact']} | Seal: {report['megacorp_seal'][:24]}...")
+        if export_target:
+            print(f"Charter Exported To  : {export_target.resolve()}")
+        if args.run_all and (report["top1000_indexed"] != 1000 or not report["chain_intact"]):
+            sys.exit(1)
+        print("=" * 90 + "\n")
+
+    elif args.command == "cosmos-300":
+        from omniverse.cosmos300 import Cosmos300Engine, list_projects
+        from omniverse.cosmos300.materializer import materialize_cosmos_300
+
+        specs = list_projects(level=args.level, domain=args.domain)
+        print("\n" + "=" * 90)
+        print("       OMNIVERSE V100,000.0 APEX-COSMOS: 300-PROJECT SOVEREIGN MATRIX       ")
+        print("=" * 90)
+        print(f"Filtered Projects : {len(specs)} / 300")
+        for s in specs[:10]:
+            print(f"  • #{s.project_id:03d} [{s.level.value} | {s.domain_code}] {s.name:<30} ({s.governance.value})")
+        if len(specs) > 10:
+            print(f"  ... and {len(specs) - 10} more systems.")
+
+        if args.materialize:
+            mat = materialize_cosmos_300(output_dir=Path(args.output_dir))
+            print(
+                f"Materialized      : {mat['total_projects']} / 300 projects ({mat['total_files']} files) -> {mat['output_dir']} "
+                f"[empty={mat['empty_files']}, placeholders={mat['placeholder_violations']}]"
+            )
+            if mat["empty_files"] or mat["placeholder_violations"]:
+                sys.exit(1)
+
+        if args.execute_all or args.verify:
+            c_engine = Cosmos300Engine(strict_governance=True)
+            summary = c_engine.execute_all(primary=12, secondary=4)
+            print(
+                f"Executed          : {summary['invariants_passed']} / {summary['total_projects']} invariants held "
+                f"in {summary['execution_ms']} ms"
+            )
+            print(f"Chain Intact      : {summary['chain_intact']} | Terminal Seal: {summary['terminal_sha256'][:24]}...")
+            if args.verify and (summary["invariants_passed"] != 300 or not summary["chain_intact"]):
+                sys.exit(1)
+        print("=" * 90 + "\n")
+
     elif args.command == "clearing-settle":
-        from omniverse.modules.settlement import GlobalClearingHouse, CurrencyCode
         clearing = GlobalClearingHouse()
         tx = clearing.execute_atomic_settlement(
             sender_id=args.sender,
@@ -2061,6 +2560,61 @@ def main():
         for p in paths[:10]:
             print(f"  • [SAVED] {p.name}")
         print(f"  ... and {len(paths)-10} more files.")
+        print("=" * 90 + "\n")
+
+    elif args.command == "bba-portfolio":
+        from omniverse.bba_portfolio.builder import BBAPortfolioEngine
+        from omniverse.bba_portfolio.catalog import (
+            BBA_12_PROJECTS,
+            PAST_PRESENT_FUTURE_MATRIX,
+            TECHNICAL_QA_BANK,
+            get_company_battle_brief,
+            list_target_companies,
+        )
+        from omniverse.bba_portfolio.prompt_compiler import (
+            BBA_PROMPT_VERSION_TAG,
+            compile_bba_master_prompt,
+            export_bba_master_prompt_pack,
+        )
+
+        print("\n" + "=" * 90)
+        print(f"       {BBA_PROMPT_VERSION_TAG}       ")
+        print("=" * 90)
+
+        if args.company:
+            brief = get_company_battle_brief(args.company, role_title=args.role)
+            print(f"Company Brief    : {brief['company_name']} ({brief['tier']}) | Role: {brief['target_role']}")
+            print(f"Recommended Proj : {', '.join(brief['recommended_projects'])}")
+            print(f"Winning Angle    : {brief['winning_angle']}")
+            print(f"Opening 90s Pitch: {brief['opening_90s_pitch_script']}")
+
+        if args.build_everything:
+            res = BBAPortfolioEngine().build_everything(output_dir=args.output_dir, candidate_name=args.candidate)
+            print(f"Status           : {res['status']} -> {res['output_dir']}")
+            print(f"Deliverables     : {res['projects_built']} Projects | {res['xlsx_count']} Excel | {res['pptx_count']} PPTX | {res['pdf_count']} PDFs | {res['sql_queries_verified']} SQL Suites")
+            print(f"HTML Showcase    : {res['index_html']}")
+            print(f"Manifest SHA-256 : {res['manifest_sha256'][:24]}...")
+
+        if args.export_prompt:
+            pack = export_bba_master_prompt_pack(candidate_name=args.candidate)
+            print(f"V2B Prompt Pack  : MD={pack['markdown_bytes']:,} bytes | XML={pack['xml_bytes']:,} bytes")
+            for fpath in pack["files"]:
+                print(f"  • [SAVED] {fpath}")
+
+        if args.verify:
+            cos = list_target_companies(limit=600)
+            p_md = compile_bba_master_prompt(fmt="markdown", candidate_name=args.candidate)
+            ok = (
+                len(BBA_12_PROJECTS) == 12
+                and len(PAST_PRESENT_FUTURE_MATRIX) == 12
+                and len(cos) >= 500
+                and len(TECHNICAL_QA_BANK) >= 120
+                and p_md["byte_count"] >= 250_000
+            )
+            if not ok:
+                print("[FAIL] BBA Portfolio invariants failed!")
+                sys.exit(1)
+            print(f"[OK] 12/12 Projects | 12/12 Past-Present-Future Domains | {len(cos)} MNCs & Startups | {len(TECHNICAL_QA_BANK)} Tech Q&As | V2B Prompt {p_md['byte_count']:,} bytes VERIFIED")
         print("=" * 90 + "\n")
 
     else:

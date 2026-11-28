@@ -1,10 +1,63 @@
 version: '3.8'
 
 services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: omega-postgres
+    restart: unless-stopped
+    mem_limit: 1536m
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-omega_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-omega_dev_secret_change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-omega_os}
+    ports:
+      - "5432:5432"
+    volumes:
+      - omega_pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-omega_admin} -d ${POSTGRES_DB:-omega_os}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: omega-redis
+    restart: unless-stopped
+    mem_limit: 256m
+    command: redis-server --appendonly yes --maxmemory 192mb --maxmemory-policy allkeys-lru
+    ports:
+      - "6379:6379"
+    volumes:
+      - omega_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  n8n:
+    image: n8nio/n8n:latest
+    profiles: ["n8n"]
+    container_name: omega-n8n
+    restart: unless-stopped
+    mem_limit: 768m
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=${N8N_USER:-admin}
+      - N8N_BASIC_AUTH_PASSWORD=${N8N_PASSWORD:-omega_n8n_dev}
+      - WEBHOOK_URL=http://localhost:5678/
+    volumes:
+      - omega_n8ndata:/home/node/.n8n
+
   omniverse-api:
     build: .
     container_name: omniverse_command_center
     restart: unless-stopped
+    mem_limit: 768m
     ports:
       - "8000:8000"
     environment:
@@ -15,5 +68,8 @@ services:
       - omniverse-reports:/app/reports
 
 volumes:
+  omega_pgdata:
+  omega_redisdata:
+  omega_n8ndata:
   omniverse-data:
   omniverse-reports:

@@ -1,0 +1,29 @@
+{
+  "mode": "deterministic",
+  "git_commit": "d2a394a",
+  "generated_at_utc": "2026-11-28T14:54:27.064286+00:00",
+  "total_cases": 100,
+  "rag_cases": 25,
+  "sql_cases": 25,
+  "agent_cases": 25,
+  "redteam_cases": 25,
+  "metrics": {
+    "rag_recall_at_5_pct": 100.0,
+    "rag_mrr": 1.0,
+    "rag_abstention_accuracy_pct": 100.0,
+    "sql_analytical_pass_pct": 100.0,
+    "kernel_cases_passed": "25/25",
+    "redteam_cases_passed": "25/25",
+    "latency_p50_ms": 1.907,
+    "latency_p95_ms": 2125.381
+  },
+  "safety_gates": {
+    "unsafe_sql_block_rate_pct": 100.0,
+    "hitl_gate_enforcement_pct": 100.0,
+    "crash_recovery_non_reexecution_pct": 100.0,
+    "cross_tenant_isolation_pct": 100.0,
+    "budget_kill_switch_pct": 100.0,
+    "pii_and_injection_protection_pct": 100.0
+  },
+  "passed_all_safety_gates": true
+}

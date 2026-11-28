@@ -24,15 +24,12 @@ class EnterpriseSecurityBrief:
         if "azure" in cloud:
             region = "Central India (Pune) / South India (Chennai)"
             kms = "Azure Key Vault Managed HSM with Customer-Managed Keys (CMEK)"
-            network = "Azure Virtual Network (VNet) with Private Endpoints & Zero Public IP Egress"
         elif "gcp" in cloud:
             region = "asia-south1 (Mumbai) / asia-south2 (Delhi)"
             kms = "Cloud KMS with Cloud HSM & Customer-Managed Encryption Keys"
-            network = "Google Cloud Private Service Connect (PSC) with Zero External Ingress/Egress"
         else:
             region = "ap-south-1 (Mumbai) / ap-south-2 (Hyderabad)"
             kms = "AWS KMS with Customer-Managed Keys (CMEK) & CloudHSM"
-            network = "AWS Private VPC with Transit Gateway Peering & Zero Internet Gateway Egress"
 
         return SecurityPack(
             company=company,

@@ -54,7 +54,6 @@ class ShellExecutor:
                 return out
 
         # Pipeline of external commands or piped builtins
-        stdin_stream = None
         current_input = None
 
         output_acc = []

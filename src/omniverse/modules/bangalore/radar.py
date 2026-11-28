@@ -124,7 +124,7 @@ class BangaloreFlatRadar:
         now = time.time()
         active_subs = self.session.exec(
             select(FlatRadarSubscriber).where(
-                FlatRadarSubscriber.is_active == True,
+                FlatRadarSubscriber.is_active,
                 FlatRadarSubscriber.pass_expires_at > now
             )
         ).all()

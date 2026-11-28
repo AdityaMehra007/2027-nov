@@ -5,9 +5,8 @@
 
 import os
 import tempfile
-import pytest
 
-from byox.workbench import WorkbenchServer, BYOXWorkbench
+from byox.workbench import WorkbenchServer
 from byox.benchmarks.bench_chain import benchmark_pychain
 from byox.benchmarks.bench_search import benchmark_pysearch
 from byox.benchmarks.bench_vm import benchmark_pyvm
@@ -65,7 +64,7 @@ def test_byox_controlplane_benchmark():
     assert any("Merkle Audit" in r.name for r in results)
 
 
-def test_byox_runner_smoke():
+def test_byox_runner_smoke(tmp_path):
     data = run_all_benchmarks(
         redis_reqs=20,
         web_reqs=10,
@@ -76,7 +75,11 @@ def test_byox_runner_smoke():
         search_docs=20,
         vm_runs=20,
         cp_reqs=10,
+        output_dir=str(tmp_path),
     )
     assert data["total_benchmarks"] >= 20
     assert len(data["results"]) >= 20
+    assert all(r["total_ops"] > 0 for r in data["results"])
+    assert (tmp_path / "byox_benchmark_results.json").exists()
+    assert (tmp_path / "byox_benchmark_report.md").exists()
     assert data["wall_time_sec"] > 0.0

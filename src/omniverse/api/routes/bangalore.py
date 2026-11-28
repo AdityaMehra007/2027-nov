@@ -157,7 +157,7 @@ def get_bangalore_router(session_factory: Callable[[], Generator[Session, None, 
     ):
         query = select(RentalListing)
         if zero_brokerage_only:
-            query = query.where(RentalListing.is_zero_brokerage == True)
+            query = query.where(RentalListing.is_zero_brokerage)
         if cluster:
             query = query.where(RentalListing.cluster == cluster)
         return session.exec(query.order_by(RentalListing.verified_at.desc())).all()

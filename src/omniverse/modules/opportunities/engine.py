@@ -41,7 +41,6 @@ class GlobalOpportunityEngine:
     ) -> CareerMatch:
         required_skills = ["Python", "FastAPI", "SQLModel", "Distributed Systems", "AI Agents", "Docker"]
         cand_set = {s.lower() for s in candidate_skills}
-        req_set = {s.lower() for s in required_skills}
 
         matching = [s for s in required_skills if s.lower() in cand_set]
         missing = [s for s in required_skills if s.lower() not in cand_set]

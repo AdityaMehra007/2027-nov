@@ -29,6 +29,8 @@ def run_all_benchmarks(
     search_docs: int = 300,
     vm_runs: int = 300,
     cp_reqs: int = 150,
+    export: bool = True,
+    output_dir: str | None = None,
 ) -> Dict[str, Any]:
     print("[*] Running BYOX Unified 10-Engine Benchmark Suite...")
     all_results: List[BenchmarkResult] = []
@@ -94,26 +96,30 @@ def run_all_benchmarks(
         "results": [r.to_dict() for r in all_results],
     }
 
-    # Save to JSON
-    os.makedirs("data", exist_ok=True)
-    json_path = os.path.join("data", "byox_benchmark_results.json")
-    with open(json_path, "w", encoding="utf-8") as f:
-        json.dump(output_data, f, indent=2)
+    if export:
+        json_dir = output_dir if output_dir is not None else "data"
+        md_dir = output_dir if output_dir is not None else "docs"
 
-    # Save to Markdown
-    os.makedirs("docs", exist_ok=True)
-    md_path = os.path.join("docs", "byox_benchmark_report.md")
-    with open(md_path, "w", encoding="utf-8") as f:
-        f.write("# BYOX 10-Engine Multi-System Benchmark Report\n\n")
-        f.write(f"**Generated:** {time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())}  \n")
-        f.write(f"**Total Run Time:** {total_wall_time:.2f} seconds  \n")
-        f.write(f"**Engines Evaluated:** 10 Systems (22 Benchmarks)\n\n")
-        f.write("| Benchmark Target | Total Ops | Duration (s) | Throughput (ops/s) | p50 (ms) | p95 (ms) | p99 (ms) |\n")
-        f.write("|:---|:---:|:---:|:---:|:---:|:---:|:---:|\n")
-        for r in all_results:
-            f.write(
-                f"| **{r.name}** | {r.total_ops:,} | {r.duration_sec:.3f} | {r.ops_per_sec:,.1f} | {r.p50_ms:.2f} | {r.p95_ms:.2f} | {r.p99_ms:.2f} |\n"
-            )
+        # Save to JSON
+        os.makedirs(json_dir, exist_ok=True)
+        json_path = os.path.join(json_dir, "byox_benchmark_results.json")
+        with open(json_path, "w", encoding="utf-8") as f:
+            json.dump(output_data, f, indent=2)
+
+        # Save to Markdown
+        os.makedirs(md_dir, exist_ok=True)
+        md_path = os.path.join(md_dir, "byox_benchmark_report.md")
+        with open(md_path, "w", encoding="utf-8") as f:
+            f.write("# BYOX 10-Engine Multi-System Benchmark Report\n\n")
+            f.write(f"**Generated:** {time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())}  \n")
+            f.write(f"**Total Run Time:** {total_wall_time:.2f} seconds  \n")
+            f.write("**Engines Evaluated:** 10 Systems (22 Benchmarks)\n\n")
+            f.write("| Benchmark Target | Total Ops | Duration (s) | Throughput (ops/s) | p50 (ms) | p95 (ms) | p99 (ms) |\n")
+            f.write("|:---|:---:|:---:|:---:|:---:|:---:|:---:|\n")
+            for r in all_results:
+                f.write(
+                    f"| **{r.name}** | {r.total_ops:,} | {r.duration_sec:.3f} | {r.ops_per_sec:,.1f} | {r.p50_ms:.2f} | {r.p95_ms:.2f} | {r.p99_ms:.2f} |\n"
+                )
 
     return output_data
 

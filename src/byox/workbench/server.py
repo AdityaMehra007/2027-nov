@@ -7,15 +7,15 @@ import asyncio
 import json
 import logging
 import os
-import sys
 import time
-from typing import Any, Dict, List, Optional
+from pathlib import Path
+from typing import Optional
 
 # Import the 6 engines
 from pyredis.commands import CommandDispatcher
 from pyredis.store import DataStore
 from pydb.engine import DatabaseEngine
-from pygit.repository import GitRepository, find_repo, init_repo
+from pygit.repository import GitRepository, init_repo
 from pygit.commands import cmd_log, cmd_status, cmd_branch
 from pyshell.executor import ShellExecutor
 from pytransformer.model import MiniTransformer
@@ -23,11 +23,9 @@ from pytransformer.tokenizer import CharacterTokenizer
 from pyweb.http import HTTPRequest, HTTPResponse
 from pyweb.server import WebServer
 from pyweb.websocket import (
-    WebSocketFrame,
     build_websocket_frame,
     parse_websocket_frame,
 )
-from byox.benchmarks.runner import run_all_benchmarks
 
 logger = logging.getLogger("byox.workbench")
 
@@ -106,10 +104,9 @@ class WorkbenchServer:
         # Static HTML root
         @self.web.route("/", method="GET")
         async def serve_index(req: HTTPRequest) -> HTTPResponse:
-            html_path = os.path.join(os.path.dirname(__file__), "static", "index.html")
-            if os.path.exists(html_path):
-                with open(html_path, "r", encoding="utf-8") as f:
-                    content = f.read()
+            html_path = Path(os.path.dirname(__file__)) / "static" / "index.html"
+            if html_path.exists():
+                content = await asyncio.to_thread(html_path.read_text, encoding="utf-8")
                 return HTTPResponse.html(content)
             return HTTPResponse.text("BYOX Workbench HTML not found", status_code=404)
 
@@ -220,10 +217,10 @@ class WorkbenchServer:
         # API: Benchmarks Results
         @self.web.route("/api/benchmarks", method="GET")
         async def api_benchmarks(req: HTTPRequest) -> HTTPResponse:
-            json_path = os.path.join("data", "byox_benchmark_results.json")
-            if os.path.exists(json_path):
-                with open(json_path, "r", encoding="utf-8") as f:
-                    bench_data = json.load(f)
+            json_path = Path("data") / "byox_benchmark_results.json"
+            if json_path.exists():
+                raw = await asyncio.to_thread(json_path.read_text, encoding="utf-8")
+                bench_data = json.loads(raw)
                 return HTTPResponse.json(bench_data)
             return HTTPResponse.json({"results": [], "message": "No benchmarks executed yet"})
 

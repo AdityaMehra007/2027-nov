@@ -1,31 +1,31 @@
 # BYOX 10-Engine Multi-System Benchmark Report
 
-**Generated:** 2026-11-16 17:11:45 UTC  
-**Total Run Time:** 13.55 seconds  
+**Generated:** 2026-11-26 01:19:22 UTC  
+**Total Run Time:** 16.28 seconds  
 **Engines Evaluated:** 10 Systems (22 Benchmarks)
 
 | Benchmark Target | Total Ops | Duration (s) | Throughput (ops/s) | p50 (ms) | p95 (ms) | p99 (ms) |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|
-| **PyRedis Concurrent SET** | 20 | 0.026 | 764.8 | 4.54 | 11.91 | 11.91 |
-| **PyRedis Pipelined GET (50-op batch)** | 0 | 0.000 | 0.0 | 0.00 | 0.00 | 0.00 |
-| **PyDB Row Insertion** | 20 | 0.006 | 3,342.8 | 0.16 | 1.19 | 1.19 |
-| **PyDB SELECT WHERE Query** | 200 | 0.051 | 3,960.3 | 0.26 | 0.33 | 0.41 |
-| **PyWeb HTTP/1.1 JSON Request** | 10 | 0.016 | 621.4 | 2.91 | 4.69 | 4.69 |
-| **PyWeb WebSocket Frame Roundtrip** | 200 | 0.057 | 3,482.8 | 0.27 | 0.36 | 0.48 |
-| **PyGit Object Hashing & zlib Compression** | 10 | 0.010 | 996.4 | 0.84 | 1.60 | 1.60 |
-| **PyGit Index Staging (150 files)** | 10 | 0.026 | 386.6 | 2.59 | 2.59 | 2.59 |
-| **PyGit Tree Construction & Commit** | 1 | 0.016 | 62.8 | 15.91 | 15.91 | 15.91 |
-| **PyShell Built-in Execution (echo)** | 20 | 0.001 | 38,066.2 | 0.02 | 0.03 | 0.03 |
-| **PyShell File Redirection (>>)** | 20 | 0.006 | 3,160.8 | 0.31 | 0.45 | 0.45 |
-| **PyTransformer Autograd Graph Backprop** | 200 | 0.032 | 6,218.1 | 0.04 | 0.06 | 0.47 |
-| **PyTransformer Autoregressive Token Generation** | 15 | 13.238 | 1.1 | 864.44 | 1558.17 | 1558.17 |
-| **PyChain Transaction Ingestion** | 10 | 0.000 | 110,132.2 | 0.01 | 0.01 | 0.01 |
-| **PyChain Block Mining (Diff=1)** | 2 | 0.000 | 4,511.6 | 0.07 | 0.07 | 0.07 |
-| **PyChain Full Chain Verification** | 1 | 0.000 | 4,411.1 | 0.23 | 0.23 | 0.23 |
-| **PySearch Document Indexing** | 20 | 0.000 | 48,007.7 | 0.02 | 0.03 | 0.03 |
-| **PySearch BM25 Ranking Queries** | 150 | 0.005 | 30,410.5 | 0.03 | 0.05 | 0.07 |
-| **PyVM Two-Pass Assembly** | 20 | 0.002 | 9,454.9 | 0.10 | 0.11 | 0.11 |
-| **PyVM Factorial(10) Execution** | 20 | 0.002 | 8,355.6 | 0.12 | 0.12 | 0.12 |
-| **PyControlPlane End-to-End Invocations** | 10 | 0.005 | 1,935.8 | 0.06 | 0.11 | 0.11 |
-| **PyControlPlane Semantic Vector Lookups** | 10 | 0.000 | 367,647.0 | 0.00 | 0.00 | 0.00 |
-| **PyControlPlane Merkle Audit SHA-256 Chaining** | 10 | 0.000 | 87,489.1 | 0.01 | 0.01 | 0.01 |
+| **PyRedis Concurrent SET** | 500 | 0.096 | 5,228.1 | 1.50 | 2.92 | 3.70 |
+| **PyRedis Pipelined GET (50-op batch)** | 10 | 0.009 | 1,095.3 | 0.97 | 1.08 | 1.08 |
+| **PyDB Row Insertion** | 500 | 0.061 | 8,212.4 | 0.12 | 0.18 | 0.24 |
+| **PyDB SELECT WHERE Query** | 200 | 0.595 | 336.3 | 2.80 | 4.48 | 4.87 |
+| **PyWeb HTTP/1.1 JSON Request** | 300 | 0.288 | 1,039.8 | 1.86 | 2.83 | 3.11 |
+| **PyWeb WebSocket Frame Roundtrip** | 200 | 0.039 | 5,114.2 | 0.17 | 0.29 | 0.38 |
+| **PyGit Object Hashing & zlib Compression** | 100 | 0.094 | 1,064.9 | 0.75 | 1.03 | 1.46 |
+| **PyGit Index Staging (150 files)** | 100 | 1.078 | 92.8 | 10.78 | 10.78 | 10.78 |
+| **PyGit Tree Construction & Commit** | 1 | 0.027 | 36.6 | 27.32 | 27.32 | 27.32 |
+| **PyShell Built-in Execution (echo)** | 300 | 0.037 | 8,149.4 | 0.06 | 0.08 | 0.12 |
+| **PyShell File Redirection (>>)** | 300 | 0.087 | 3,457.8 | 0.28 | 0.40 | 0.47 |
+| **PyTransformer Autograd Graph Backprop** | 200 | 0.029 | 6,830.2 | 0.03 | 0.06 | 0.41 |
+| **PyTransformer Autoregressive Token Generation** | 15 | 13.507 | 1.1 | 1024.19 | 1638.15 | 1638.15 |
+| **PyChain Transaction Ingestion** | 100 | 0.003 | 37,116.8 | 0.03 | 0.05 | 0.07 |
+| **PyChain Block Mining (Diff=1)** | 2 | 0.004 | 552.5 | 0.11 | 0.11 | 0.11 |
+| **PyChain Full Chain Verification** | 1 | 0.002 | 575.5 | 1.74 | 1.74 | 1.74 |
+| **PySearch Document Indexing** | 300 | 0.012 | 25,964.4 | 0.04 | 0.07 | 0.10 |
+| **PySearch BM25 Ranking Queries** | 150 | 0.020 | 7,537.2 | 0.10 | 0.32 | 0.46 |
+| **PyVM Two-Pass Assembly** | 300 | 0.051 | 5,928.2 | 0.14 | 0.28 | 0.39 |
+| **PyVM Factorial(10) Execution** | 300 | 0.053 | 5,634.0 | 0.17 | 0.33 | 0.54 |
+| **PyControlPlane End-to-End Invocations** | 150 | 0.014 | 10,422.0 | 0.05 | 0.10 | 0.16 |
+| **PyControlPlane Semantic Vector Lookups** | 150 | 0.000 | 337,381.9 | 0.00 | 0.00 | 0.01 |
+| **PyControlPlane Merkle Audit SHA-256 Chaining** | 150 | 0.002 | 71,066.5 | 0.01 | 0.03 | 0.04 |

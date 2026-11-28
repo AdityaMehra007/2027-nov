@@ -11,7 +11,8 @@ from fastapi.responses import HTMLResponse
 try:
     from hyperscale_core.engine import collect_live_conglomerate_telemetry
 except ImportError:
-    collect_live_conglomerate_telemetry = lambda: {"status": "HYPERSCALE_NOT_INITIALIZED"}
+    def collect_live_conglomerate_telemetry() -> Dict[str, Any]:
+        return {"status": "HYPERSCALE_NOT_INITIALIZED"}
 
 try:
     import apex_singularity_kernel as ask

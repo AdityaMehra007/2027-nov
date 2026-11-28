@@ -21,4 +21,23 @@ def test_cli_do_everything():
     assert "GODMODE Career OS" in result.stdout
     assert "Apex Singularity" in result.stdout
     assert "Opportunity Intel" in result.stdout
+    assert "Cosmos-300 Matrix" in result.stdout
+    assert "Megacorp-1000 OS" in result.stdout
+    assert "Infinity V10M Prompt" in result.stdout
+    assert "Omega V100M Codex" in result.stdout
+    assert "Omega Atlas OS" in result.stdout
+    assert "Life300=300/300" in result.stdout
+    assert "Universe Hyper-Fabric" in result.stdout
+    assert "BUILD_EVERYTHING_COMPLETE" in result.stdout
+    assert "Bengaluru V200M Master" in result.stdout
+    assert "BENGALURU_DO_EVERYTHING_COMPLETE" in result.stdout
+    assert "Automations Suite" in result.stdout
+    assert "AUTOMATIONS_BUILD_EVERYTHING_COMPLETE" in result.stdout
+    assert "60/60" in result.stdout
+    assert "V1B Apex" in result.stdout
+    assert "APEX_BILLION_AND_ALL_WORKFLOWS_COMPLETE" in result.stdout
+    assert "Verified SQL & RAG" in result.stdout
+    assert "BrandOps & Kernel" in result.stdout
+    assert "100-Case Eval/RedTeam" in result.stdout
+    assert "OMEGA-GOALS OS" in result.stdout
     assert "ALL ENGINES EXECUTED & 100% OPERATIONAL" in result.stdout

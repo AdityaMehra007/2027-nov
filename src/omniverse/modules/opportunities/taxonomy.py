@@ -4,7 +4,7 @@
 """Customer Category Taxonomy & Revenue Model Catalogue (PROJECT ONE)."""
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import List, Dict, Optional
 
 
@@ -15,7 +15,6 @@ class CustomerCategory:
     avg_budget_monthly_usd: float
     core_pain_points: List[str]
     description: str = ""
-    willingness_to_pay_score: float = 7.0
     willingness_to_pay_score: float = 7.0
 
 

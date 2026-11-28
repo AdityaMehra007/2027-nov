@@ -10,7 +10,7 @@ class OmniverseSettings(BaseSettings):
     env: str = Field(default="development", description="development, staging, or production")
     db_url: str = Field(default="sqlite:///./data/omniverse.db", description="Database connection URL")
     allowed_hosts: list[str] | str = Field(
-        default=["127.0.0.1", "localhost", "testserver", "*"],
+        default=["127.0.0.1", "localhost", "testserver"],
         description="Allowed host headers for TrustedHostMiddleware",
     )
 

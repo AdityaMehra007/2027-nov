@@ -1,6 +1,6 @@
 # 24. API Documentation & OpenAPI Specification
 **Project:** PROJECT ONE // REST API Reference  
-**Date:** 2026-11-16  
+**Date:** 2026-11-26  
 
 ## Core Endpoints
 - `GET /healthz` & `GET /readyz`: Kubernetes health and readiness probes.

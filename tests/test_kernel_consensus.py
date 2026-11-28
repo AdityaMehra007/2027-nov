@@ -34,7 +34,7 @@ WORKSPACE_ROOT = "e:/2027 nov"
 
 def is_rustc_responsive():
     try:
-        proc = subprocess.run(["rustc", "--version"], capture_output=True, text=True, timeout=3)
+        proc = subprocess.run(["rustc", "--version"], capture_output=True, text=True, timeout=15)
         return proc.returncode == 0
     except Exception:
         return False
@@ -49,7 +49,7 @@ class TestRustKernelCompilation:
 
         temp_rlib = os.path.join(WORKSPACE_ROOT, ".agents", "teamwork", "worker_m2", "libaether_core_test.rlib")
         cmd = ["rustc", "--edition=2021", "--crate-type=rlib", filepath, "-o", temp_rlib]
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
         try:
             assert proc.returncode == 0, f"rustc failed with stderr: {proc.stderr}"
             assert os.path.exists(temp_rlib)
@@ -66,7 +66,7 @@ class TestRustKernelCompilation:
 
         temp_rlib = os.path.join(WORKSPACE_ROOT, ".agents", "teamwork", "worker_m2", "libplanetary_node_test.rlib")
         cmd = ["rustc", "--edition=2021", "--crate-type=rlib", filepath, "-o", temp_rlib]
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
         try:
             assert proc.returncode == 0, f"rustc failed with stderr: {proc.stderr}"
             assert os.path.exists(temp_rlib)

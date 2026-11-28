@@ -1,4 +1,4 @@
-from typing import List, Dict, Tuple
+from typing import List, Dict, Tuple, Optional
 from omniverse.modules.bangalore.models import (
     CompanyTier,
     TechRole,
@@ -98,7 +98,7 @@ COMPENSATION_MATRIX: Dict[Tuple[CompanyTier, TechRole], Tuple[float, float, floa
 def get_salary_benchmark(
     tier: CompanyTier,
     role: TechRole,
-    experience_years: float = None,
+    experience_years: Optional[float] = None,
 ) -> SalaryBenchmark:
     """Computes a realistic salary benchmark with take-home pay and tax."""
     key = (tier, role)
@@ -141,7 +141,7 @@ def get_salary_benchmark(
     )
 
 
-def compare_tiers(role: TechRole, experience_years: float = None) -> List[SalaryBenchmark]:
+def compare_tiers(role: TechRole, experience_years: Optional[float] = None) -> List[SalaryBenchmark]:
     """Returns salary benchmarks across all 5 company tiers for a given role."""
     tiers = [
         CompanyTier.TIER_1_GCC,

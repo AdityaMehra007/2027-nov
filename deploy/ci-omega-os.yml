@@ -1,0 +1,51 @@
+# OMEGA-OS CI & Deterministic Safety Gate Blueprint
+# Stored under deploy/ per .agents/rules/github-workflow-scope-guardrail.md
+name: omega-os-level10-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: omega_admin
+          POSTGRES_PASSWORD: ${POSTGRES_DEV_PASSWORD}
+          POSTGRES_DB: omega_os
+        ports: ["5432:5432"]
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e ".[dev]"
+      - run: python -m ruff check src/omniverse tests/
+      - run: python -m pytest -q
+
+  safety-and-eval-gate:
+    needs: backend-verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e ".[dev]"
+      - run: python -u scripts/antigravity_orchestrator.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: omega-os-benchmark-and-readiness
+          path: |
+            docs/benchmarks/BENCHMARK_REPORT.md
+            docs/artifacts/SHIP_READINESS_REPORT.md
+            docs/artifacts/chaos-test-report.md
+            docs/artifacts/security-audit-report.md

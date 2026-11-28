@@ -34,12 +34,11 @@ Thumbs.db
 *.lock.hcl
 
 # ─── Runtime Data (tracked selectively) ───
-artifacts/
-data/*.db
-data/*.db-journal
-data/*.db-wal
-data/*.db-shm
-data/workbench_git/
+/artifacts/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
 data/workbench_git/
 
 # ─── Temp / Scratch Files ───

@@ -1,0 +1,115 @@
+{
+  "format": "omega-trace/v1",
+  "payload": {
+    "run_id": "run-1416df4ae007",
+    "trace_id": "trc-2c79f4b27870",
+    "mission_type": "CHAOS_RECOVERY_PROOF",
+    "goal": "Verify crash checkpointing",
+    "status": "COMPLETED",
+    "steps": [
+      {
+        "step_id": "stp-da58fa3e00",
+        "run_id": "run-1416df4ae007",
+        "step_index": 1,
+        "node_name": "SupervisorAgent",
+        "agent_role": "supervisor",
+        "status": "SUCCEEDED",
+        "idempotency_key": "run-1416df4ae007:1",
+        "prompt_version": "1.1.0",
+        "output_json": "{\"step_index\": 1, \"status\": \"SUCCEEDED\", \"summary\": \"SupervisorAgent completed for CHAOS_RECOVERY_PROOF\", \"payload_keys\": []}",
+        "cost_usd": 0.0012,
+        "tokens": 180,
+        "latency_ms": 11,
+        "created_at": "2026-11-28T14:30:29.247761+00:00"
+      },
+      {
+        "step_id": "stp-d17e967e50",
+        "run_id": "run-1416df4ae007",
+        "step_index": 2,
+        "node_name": "ResearcherAgent",
+        "agent_role": "researcher",
+        "status": "SUCCEEDED",
+        "idempotency_key": "run-1416df4ae007:2",
+        "prompt_version": "1.0.0",
+        "output_json": "{\"step_index\": 2, \"status\": \"SUCCEEDED\", \"summary\": \"ResearcherAgent completed for CHAOS_RECOVERY_PROOF\", \"payload_keys\": []}",
+        "cost_usd": 0.0018,
+        "tokens": 260,
+        "latency_ms": 14,
+        "created_at": "2026-11-28T14:30:29.420057+00:00"
+      },
+      {
+        "step_id": "stp-03e1524214",
+        "run_id": "run-1416df4ae007",
+        "step_index": 3,
+        "node_name": "OperatorAgent",
+        "agent_role": "operator",
+        "status": "SUCCEEDED",
+        "idempotency_key": "run-1416df4ae007:3",
+        "prompt_version": "1.0.0",
+        "output_json": "{\"step_index\": 3, \"status\": \"SUCCEEDED\", \"summary\": \"OperatorAgent completed for CHAOS_RECOVERY_PROOF\", \"payload_keys\": []}",
+        "cost_usd": 0.0015,
+        "tokens": 210,
+        "latency_ms": 17,
+        "created_at": "2026-11-28T14:30:29.708951+00:00"
+      },
+      {
+        "step_id": "stp-b8f32b0390",
+        "run_id": "run-1416df4ae007",
+        "step_index": 4,
+        "node_name": "CriticAgent",
+        "agent_role": "critic",
+        "status": "SUCCEEDED",
+        "idempotency_key": "run-1416df4ae007:4",
+        "prompt_version": "1.0.0",
+        "output_json": "{\"step_index\": 4, \"status\": \"SUCCEEDED\", \"summary\": \"CriticAgent completed for CHAOS_RECOVERY_PROOF\", \"payload_keys\": []}",
+        "cost_usd": 0.002,
+        "tokens": 240,
+        "latency_ms": 20,
+        "created_at": "2026-11-28T14:30:29.852315+00:00"
+      }
+    ],
+    "spans": [
+      {
+        "span_id": "sp-3e48a93f",
+        "run_id": "run-1416df4ae007",
+        "trace_id": "trc-2c79f4b27870",
+        "parent_span_id": "sp-run-1416-root",
+        "operation": "node.SupervisorAgent",
+        "start_ms": 0,
+        "duration_ms": 11,
+        "created_at": "2026-11-28T14:30:29.247761+00:00"
+      },
+      {
+        "span_id": "sp-7a7658a3",
+        "run_id": "run-1416df4ae007",
+        "trace_id": "trc-2c79f4b27870",
+        "parent_span_id": "sp-run-1416-root",
+        "operation": "node.OperatorAgent",
+        "start_ms": 0,
+        "duration_ms": 17,
+        "created_at": "2026-11-28T14:30:29.708951+00:00"
+      },
+      {
+        "span_id": "sp-a75a493c",
+        "run_id": "run-1416df4ae007",
+        "trace_id": "trc-2c79f4b27870",
+        "parent_span_id": "sp-run-1416-root",
+        "operation": "node.ResearcherAgent",
+        "start_ms": 11,
+        "duration_ms": 14,
+        "created_at": "2026-11-28T14:30:29.420057+00:00"
+      },
+      {
+        "span_id": "sp-484945ff",
+        "run_id": "run-1416df4ae007",
+        "trace_id": "trc-2c79f4b27870",
+        "parent_span_id": "sp-run-1416-root",
+        "operation": "node.CriticAgent",
+        "start_ms": 17,
+        "duration_ms": 20,
+        "created_at": "2026-11-28T14:30:29.852315+00:00"
+      }
+    ]
+  },
+  "hmac_sha256": "83e2385260be470e92c9852dc7dc14ca8c0f359bbb952373ca2c8de5c73dbf14"
+}

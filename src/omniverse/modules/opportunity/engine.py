@@ -379,52 +379,6 @@ class OpportunityScoringEngine:
             )
         return results
 
-    def get_ranked_opportunities(
-        self,
-        category: Optional[str] = None,
-        min_rubric_score: float = 0.0,
-        validated_only: bool = False,
-        limit: int = 50,
-    ) -> List[Opportunity]:
-        """Alias for rank_opportunities."""
-        return self.rank_opportunities(
-            category=category,
-            min_rubric_score=min_rubric_score,
-            validated_only=validated_only,
-            limit=limit,
-        )
-
-    def get_opportunity_by_id(self, opportunity_id: str) -> Optional[Opportunity]:
-        conn = sqlite3.connect(self.db_path)
-        conn.row_factory = sqlite3.Row
-        cur = conn.cursor()
-        cur.execute("SELECT * FROM opportunities WHERE id = ?", (opportunity_id,))
-        row = cur.fetchone()
-        conn.close()
-        if not row:
-            return None
-        factors_dict = json.loads(row["factors_json"])
-        rubric_dict = json.loads(row["rubric_json"])
-        meta_dict = json.loads(row["metadata_json"])
-        return Opportunity(
-            id=row["id"],
-            title=row["title"],
-            category=row["category"],
-            target_customer=row["target_customer"],
-            economic_buyer=row["economic_buyer"],
-            problem_description=row["problem_description"],
-            proposed_solution=row["proposed_solution"],
-            pricing_model=row["pricing_model"],
-            factors=OpportunityFactorScores(**factors_dict),
-            rubric=OpportunityRubric(**rubric_dict),
-            relative_score=row["relative_score"],
-            rubric_score=row["rubric_score"],
-            evidence_level=EvidenceLevel(row["evidence_level"]),
-            is_commercially_validated=bool(row["is_commercially_validated"]),
-            created_at=row["created_at"],
-            metadata=meta_dict,
-        )
-
     def seed_default_opportunities(self) -> List[Opportunity]:
         """Seeds the 3 primary beachhead opportunities from PROJECT ONE master blueprint."""
         opps = [

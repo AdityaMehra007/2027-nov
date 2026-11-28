@@ -13,7 +13,7 @@ async def benchmark_redis(
     num_requests: int = 2000,
     concurrency: int = 20,
 ) -> List[BenchmarkResult]:
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory():
         server = RedisServer(host="127.0.0.1", port=0)
         await server.start()
         port = server.actual_port
@@ -35,7 +35,7 @@ async def benchmark_redis(
                     t0 = time.perf_counter()
                     w.write(cmd)
                     await w.drain()
-                    resp = await r.read(128)
+                    await r.read(128)
                     elapsed = (time.perf_counter() - t0) * 1000.0
                     latencies_ms.append(elapsed)
 
@@ -58,8 +58,8 @@ async def benchmark_redis(
 
             # 2. Pipelined throughput benchmark
             pipeline_latencies: List[float] = []
-            pipe_batch_size = 50
-            num_batches = num_requests // pipe_batch_size
+            pipe_batch_size = min(50, max(1, num_requests))
+            num_batches = max(1, num_requests // pipe_batch_size)
 
             r_pipe, w_pipe = await asyncio.open_connection("127.0.0.1", port)
             t_pipe_start = time.perf_counter()
@@ -92,7 +92,7 @@ async def benchmark_redis(
 
             results.append(
                 BenchmarkResult.from_latencies(
-                    name="PyRedis Pipelined GET (50-op batch)",
+                    name=f"PyRedis Pipelined GET ({pipe_batch_size}-op batch)",
                     latencies_ms=pipeline_latencies,
                     duration_sec=pipe_duration,
                     metadata={

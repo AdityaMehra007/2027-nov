@@ -31,9 +31,9 @@ from omniverse.modules.agency.models import ClientAuditRecord
 from sqlmodel import select
 
 
-def test_swarm_orchestrator_fleet_registration():
+def test_swarm_orchestrator_fleet_registration(tmp_path: Path):
     """Verify SupremeSwarmOrchestrator registers exactly 8 autonomous agents across functional divisions."""
-    orchestrator = SupremeSwarmOrchestrator()
+    orchestrator = SupremeSwarmOrchestrator(build_root=str(tmp_path))
     fleet = orchestrator.list_fleet()
 
     expected_agents = {
@@ -53,9 +53,9 @@ def test_swarm_orchestrator_fleet_registration():
         assert fleet[name] == div, f"Agent {name} division mismatch: expected {div}, got {fleet[name]}"
 
 
-def test_swarm_orchestrator_single_client_cycle():
+def test_swarm_orchestrator_single_client_cycle(tmp_path: Path):
     """Verify single client pipeline execution runs all 6 phases and produces valid artifacts."""
-    orchestrator = SupremeSwarmOrchestrator()
+    orchestrator = SupremeSwarmOrchestrator(build_root=str(tmp_path))
     directory = WorldClientDirectory()
     client = directory.get_client_by_name("Apex Neural Compute")
     assert client is not None, "Client Apex Neural Compute not found"
@@ -79,9 +79,9 @@ def test_swarm_orchestrator_single_client_cycle():
 
 
 @pytest.mark.parametrize("hub", list(GlobalHub))
-def test_all_8_global_hubs_cohort_execution(hub):
+def test_all_8_global_hubs_cohort_execution(hub, tmp_path: Path):
     """Verify swarm execution successfully processes cohorts across all 8 global hubs."""
-    orchestrator = SupremeSwarmOrchestrator()
+    orchestrator = SupremeSwarmOrchestrator(build_root=str(tmp_path))
     cohort = orchestrator.run_global_cohort(hub=hub, limit=1, contract_value_usd=12000.0)
 
     assert cohort["status"] == "SUCCESS"
@@ -95,9 +95,9 @@ def test_all_8_global_hubs_cohort_execution(hub):
 
 
 @pytest.mark.parametrize("sector", list(IndustrySector))
-def test_all_6_industry_sectors_cohort_execution(sector):
+def test_all_6_industry_sectors_cohort_execution(sector, tmp_path: Path):
     """Verify swarm execution successfully processes cohorts across all 6 industry sectors."""
-    orchestrator = SupremeSwarmOrchestrator()
+    orchestrator = SupremeSwarmOrchestrator(build_root=str(tmp_path))
     cohort = orchestrator.run_global_cohort(sector=sector, limit=1, contract_value_usd=10000.0)
 
     assert cohort["status"] == "SUCCESS"
@@ -246,9 +246,9 @@ def test_sqlite_client_audit_records_integrity():
             assert r.conversion_score > 0
 
 
-def test_stress_edge_case_limit_zero():
+def test_stress_edge_case_limit_zero(tmp_path: Path):
     """Verify cohort processing with limit=0 does not crash and processes 0 clients cleanly."""
-    orchestrator = SupremeSwarmOrchestrator()
+    orchestrator = SupremeSwarmOrchestrator(build_root=str(tmp_path))
     cohort = orchestrator.run_global_cohort(limit=0)
     assert cohort["status"] == "SUCCESS"
     assert cohort["processed_count"] == 0
@@ -257,9 +257,9 @@ def test_stress_edge_case_limit_zero():
     assert len(cohort["cohort_results"]) == 0
 
 
-def test_stress_edge_case_limit_overflow():
+def test_stress_edge_case_limit_overflow(tmp_path: Path):
     """Verify cohort processing with limit exceeding total clients (e.g. 1000) caps at total catalog size without crashing."""
-    orchestrator = SupremeSwarmOrchestrator()
+    orchestrator = SupremeSwarmOrchestrator(build_root=str(tmp_path))
     cohort = orchestrator.run_global_cohort(hub=GlobalHub.SF_BAY_AREA, limit=1000)
     assert cohort["status"] == "SUCCESS"
     # SF_BAY_AREA has 3 clients
@@ -267,9 +267,9 @@ def test_stress_edge_case_limit_overflow():
     assert len(cohort["cohort_results"]) == 3
 
 
-def test_stress_edge_case_negative_limit():
+def test_stress_edge_case_negative_limit(tmp_path: Path):
     """Verify behavior when negative limit is passed."""
-    orchestrator = SupremeSwarmOrchestrator()
+    orchestrator = SupremeSwarmOrchestrator(build_root=str(tmp_path))
     cohort = orchestrator.run_global_cohort(limit=-1)
     assert cohort["status"] == "SUCCESS"
     # Python slicing [: -1] gives all except last client (24 out of 25)
@@ -284,9 +284,9 @@ def test_stress_edge_case_unknown_client_diagnostic():
     assert "not found" in res["message"].lower()
 
 
-def test_stress_edge_case_zero_contract_value():
+def test_stress_edge_case_zero_contract_value(tmp_path: Path):
     """Verify single client pipeline runs when contract value is $0.0."""
-    orchestrator = SupremeSwarmOrchestrator()
+    orchestrator = SupremeSwarmOrchestrator(build_root=str(tmp_path))
     directory = WorldClientDirectory()
     client = directory.get_client_by_name("Apex Neural Compute")
     res = orchestrator.run_pipeline_for_client(client, contract_value_usd=0.0, reconcile=True)
@@ -295,11 +295,9 @@ def test_stress_edge_case_zero_contract_value():
     assert res["settlement"]["settled_amount_usd"] == 0.0
 
 
-def test_stress_concurrent_event_bus_publishing():
+def test_stress_concurrent_event_bus_publishing(tmp_path: Path):
     """Stress test concurrent thread safety of EventBus publishing: verify valid JSON and in-memory retention."""
-    test_log = Path("artifacts/telemetry/test_stress_events.jsonl")
-    if test_log.exists():
-        test_log.unlink()
+    test_log = tmp_path / "test_stress_events.jsonl"
 
     bus = EventBus(log_path=str(test_log))
     thread_count = 10
@@ -331,13 +329,21 @@ def test_stress_concurrent_event_bus_publishing():
         assert parsed["event_name"] == "STRESS_TEST_EVENT"
         assert parsed["payload"]["data"] == "A" * 100
 
-    # Cleanup test file
-    test_log.unlink()
 
-
-def test_cli_run_world_swarm_subprocess():
+def test_cli_run_world_swarm_subprocess(tmp_path: Path):
     """Verify CLI command run-world-swarm executes cleanly in subprocess and returns exit code 0."""
-    cmd = [sys.executable, "-m", "omniverse.cli", "run-world-swarm", "--hub", "SF_BAY_AREA", "--limit", "1"]
+    cmd = [
+        sys.executable,
+        "-m",
+        "omniverse.cli",
+        "run-world-swarm",
+        "--hub",
+        "SF_BAY_AREA",
+        "--limit",
+        "1",
+        "--output-dir",
+        str(tmp_path),
+    ]
     proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
     assert proc.returncode == 0, f"CLI run-world-swarm failed:\nSTDOUT: {proc.stdout}\nSTDERR: {proc.stderr}"
     assert "SUPREME SWARM ORCHESTRATOR" in proc.stdout

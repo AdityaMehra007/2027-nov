@@ -19,6 +19,16 @@ from omniverse.api.routes.clearing import get_clearing_router
 from omniverse.api.routes.finance import get_finance_router
 from omniverse.api.routes.apex import get_apex_router, render_apex_dashboard_html
 from omniverse.api.routes.career import get_career_router
+from omniverse.api.routes.cosmos300 import get_cosmos300_router, render_cosmos300_html_response
+from omniverse.api.routes.megacorp import get_megacorp_router, render_megacorp_html_response
+from omniverse.api.routes.omega import get_omega_router, render_omega_html_response
+from omniverse.api.routes.atlas import (
+    get_atlas_router,
+    render_atlas_html_response,
+    render_evals_html_response,
+    render_goals_html_response,
+)
+from omniverse.api.routes.bba_portfolio import get_bba_portfolio_router, render_bba_portfolio_html_response
 from omniverse.api.routes.omnia import get_omnia_router
 from omniverse.api.routes.opportunities import get_opportunities_router
 from omniverse.ui.career_os_template import render_career_os_html
@@ -50,7 +60,7 @@ def create_app(
         openapi_url=openapi_url,
     )
 
-    raw_allowed_hosts = getattr(app_settings, "allowed_hosts", None) or ["127.0.0.1", "localhost", "testserver", "*"]
+    raw_allowed_hosts = getattr(app_settings, "allowed_hosts", None) or ["127.0.0.1", "localhost", "testserver"]
     if isinstance(raw_allowed_hosts, str):
         allowed_hosts = [h.strip() for h in raw_allowed_hosts.split(",") if h.strip()]
     else:
@@ -99,6 +109,11 @@ def create_app(
     app.include_router(get_career_router(), prefix="/api/v1")
     app.include_router(get_omnia_router(), prefix="/api/v1")
     app.include_router(get_opportunities_router(), prefix="/api/v1")
+    app.include_router(get_cosmos300_router(), prefix="/api/v1")
+    app.include_router(get_megacorp_router(), prefix="/api/v1")
+    app.include_router(get_omega_router(), prefix="/api/v1")
+    app.include_router(get_atlas_router(), prefix="/api/v1")
+    app.include_router(get_bba_portfolio_router(), prefix="/api/v1")
     app.include_router(get_portal_router(get_session))
 
     @app.get("/omnia", response_class=HTMLResponse, tags=["Project Omnia Nexus"])
@@ -164,6 +179,34 @@ def create_app(
     @app.get("/mesh-monitor", include_in_schema=False, response_class=HTMLResponse)
     def mesh_monitor_root():
         return HTMLResponse(content=render_mesh_monitor_html())
+
+    @app.get("/cosmos300", include_in_schema=False, response_class=HTMLResponse)
+    def cosmos300_console_root():
+        return render_cosmos300_html_response()
+
+    @app.get("/megacorp", include_in_schema=False, response_class=HTMLResponse)
+    def megacorp_console_root():
+        return render_megacorp_html_response()
+
+    @app.get("/omega", include_in_schema=False, response_class=HTMLResponse)
+    def omega_console_root():
+        return render_omega_html_response()
+
+    @app.get("/atlas", include_in_schema=False, response_class=HTMLResponse)
+    def atlas_console_root():
+        return render_atlas_html_response()
+
+    @app.get("/goals", include_in_schema=False, response_class=HTMLResponse)
+    def goals_console_root():
+        return render_goals_html_response()
+
+    @app.get("/evals", include_in_schema=False, response_class=HTMLResponse)
+    def evals_console_root():
+        return render_evals_html_response()
+
+    @app.get("/bba-portfolio", include_in_schema=False, response_class=HTMLResponse)
+    def bba_portfolio_console_root():
+        return render_bba_portfolio_html_response()
 
     return app
 

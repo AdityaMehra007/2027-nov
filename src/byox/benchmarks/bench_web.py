@@ -45,7 +45,7 @@ async def benchmark_pyweb(num_requests: int = 1000, concurrency: int = 10) -> Li
                 t0 = time.perf_counter()
                 w.write(req_bytes)
                 await w.drain()
-                resp = await r.read(1024)
+                await r.read(1024)
                 http_latencies.append((time.perf_counter() - t0) * 1000.0)
                 w.close()
                 await w.wait_closed()
@@ -88,7 +88,7 @@ async def benchmark_pyweb(num_requests: int = 1000, concurrency: int = 10) -> Li
             t0 = time.perf_counter()
             w_ws.write(frame)
             await w_ws.drain()
-            resp = await r_ws.read(1024)
+            await r_ws.read(1024)
             ws_latencies.append((time.perf_counter() - t0) * 1000.0)
 
         total_ws_duration = time.perf_counter() - t0_ws

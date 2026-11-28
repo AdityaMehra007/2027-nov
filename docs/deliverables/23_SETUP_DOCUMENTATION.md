@@ -1,6 +1,6 @@
 # 23. Setup Documentation & Dependencies
 **Project:** PROJECT ONE // Prerequisites  
-**Date:** 2026-11-16  
+**Date:** 2026-11-26  
 
 ## Environment Matrix
 - Python Runtime: 3.13.x 64-bit.
