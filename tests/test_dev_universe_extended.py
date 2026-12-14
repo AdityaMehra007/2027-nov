@@ -8,9 +8,15 @@ Tests for OmniDev Universe extended components:
 """
 
 import sqlite3
-import pytest
 from pathlib import Path
-from scripts.index_dev_universe import parse_awesome_selfhosted, parse_developer_roadmaps, DB_PATH
+
+import pytest
+
+from scripts.index_dev_universe import (
+    DB_PATH,
+    parse_awesome_selfhosted,
+    parse_developer_roadmaps,
+)
 from scripts.search_dev_universe import search
 from scripts.selfhosted_launcher import STACKS, generate_stack
 

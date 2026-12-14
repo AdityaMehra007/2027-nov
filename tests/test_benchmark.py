@@ -1,10 +1,9 @@
-import pytest
-from omniverse.operations.benchmark import (
-    OmniverseBenchmarkingSuite,
-    BenchmarkMetric,
-    BenchmarkSuiteReport
-)
 from omniverse.core.telemetry import global_event_bus
+from omniverse.operations.benchmark import (
+    BenchmarkSuiteReport,
+    OmniverseBenchmarkingSuite,
+)
+
 
 def test_benchmark_percentile_math():
     suite = OmniverseBenchmarkingSuite()

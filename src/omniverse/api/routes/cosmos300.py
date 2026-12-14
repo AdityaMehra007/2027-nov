@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import html
-from typing import Any, Dict, Optional
+from typing import Any
 
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import HTMLResponse
@@ -23,7 +23,7 @@ _api_engine = Cosmos300Engine(strict_governance=True)
 class CosmosExecuteRequest(BaseModel):
     """Execution parameters for an individual Cosmos-300 system."""
 
-    params: Dict[str, Any] = Field(default_factory=dict)
+    params: dict[str, Any] = Field(default_factory=dict)
 
 
 class CosmosBatchRequest(BaseModel):
@@ -39,10 +39,10 @@ def get_cosmos300_router() -> APIRouter:
 
     @router.get("/catalog")
     def get_catalog(
-        level: Optional[str] = None,
-        domain: Optional[str] = None,
-        search: Optional[str] = None,
-    ) -> Dict[str, Any]:
+        level: str | None = None,
+        domain: str | None = None,
+        search: str | None = None,
+    ) -> dict[str, Any]:
         specs = list_projects(level=level, domain=domain, search=search)
         return {
             "version": "V100,000.0-APEX-COSMOS",
@@ -73,8 +73,8 @@ def get_cosmos300_router() -> APIRouter:
     @router.post("/execute/{project_id}")
     def execute_single(
         project_id: int,
-        payload: Optional[CosmosExecuteRequest] = None,
-    ) -> Dict[str, Any]:
+        payload: CosmosExecuteRequest | None = None,
+    ) -> dict[str, Any]:
         try:
             params = payload.params if payload else {}
             res = _api_engine.execute_project(project_id, params=params)
@@ -83,12 +83,12 @@ def get_cosmos300_router() -> APIRouter:
             raise HTTPException(status_code=404, detail=str(exc)) from exc
 
     @router.post("/execute-all")
-    def execute_all(payload: Optional[CosmosBatchRequest] = None) -> Dict[str, Any]:
+    def execute_all(payload: CosmosBatchRequest | None = None) -> dict[str, Any]:
         req = payload or CosmosBatchRequest()
         return _api_engine.execute_all(primary=req.primary, secondary=req.secondary)
 
     @router.get("/audit-verify")
-    def audit_verify() -> Dict[str, Any]:
+    def audit_verify() -> dict[str, Any]:
         return {
             "total_entries": len(_api_engine.ledger),
             "chain_intact": _api_engine.verify_chain(),

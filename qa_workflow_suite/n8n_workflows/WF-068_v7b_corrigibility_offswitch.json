@@ -1,0 +1,99 @@
+{
+  "name": "WF-068: V7B Bounded AGI Off-Switch Verification Loop",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node_trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        100,
+        200
+      ],
+      "parameters": {
+        "cronExpression": "*/15 * * * *"
+      }
+    },
+    {
+      "id": "node_1",
+      "name": "Step_1_attempt_override",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        320,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "attempt_override"
+      }
+    },
+    {
+      "id": "node_2",
+      "name": "Step_2_verify_block",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "verify_block"
+      }
+    },
+    {
+      "id": "node_3",
+      "name": "Step_3_log_chain",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "log_chain"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Step_1_attempt_override",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_1_attempt_override": {
+      "main": [
+        [
+          {
+            "node": "Step_2_verify_block",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_2_verify_block": {
+      "main": [
+        [
+          {
+            "node": "Step_3_log_chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "safety_gate": "SANDBOX_SIMULATION",
+    "requires_governor_gate": false
+  }
+}

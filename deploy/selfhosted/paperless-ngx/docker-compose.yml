@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  broker:
+    image: redis:7-alpine
+    restart: always
+
+  webserver:
+    image: ghcr.io/paperless-ngx/paperless-ngx:latest
+    restart: always
+    depends_on:
+      - broker
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      PAPERLESS_REDIS: redis://broker:6379
+      PAPERLESS_SECRET_KEY: ${SECRET_KEY}
+      PAPERLESS_ADMIN_USER: ${ADMIN_USER:-admin}
+      PAPERLESS_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    volumes:
+      - paperless_data:/usr/src/paperless/data
+      - paperless_media:/usr/src/paperless/media
+      - paperless_export:/usr/src/paperless/export
+      - ./consume:/usr/src/paperless/consume
+
+volumes:
+  paperless_data:
+  paperless_media:
+  paperless_export:

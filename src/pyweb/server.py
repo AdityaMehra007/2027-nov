@@ -1,19 +1,14 @@
 """High-concurrency asyncio HTTP/1.1 and WebSocket server."""
 
 from __future__ import annotations
+
 import asyncio
 import logging
-from typing import Callable, Coroutine, Dict, Optional, Tuple
+from collections.abc import Callable, Coroutine
+
 from pyweb.http import HTTPRequest, HTTPResponse, parse_http_request
 from pyweb.websocket import (
-    OPCODE_CLOSE,
-    OPCODE_PING,
-    OPCODE_PONG,
-    OPCODE_TEXT,
-    WebSocketFrame,
-    build_websocket_frame,
     compute_accept_key,
-    parse_websocket_frame,
 )
 
 logger = logging.getLogger("pyweb.server")
@@ -27,9 +22,9 @@ class WebServer:
         self.host = host
         self.port = port
         self.actual_port = port
-        self.routes: Dict[Tuple[str, str], Handler] = {}
-        self.ws_routes: Dict[str, WSHandler] = {}
-        self._server: Optional[asyncio.Server] = None
+        self.routes: dict[tuple[str, str], Handler] = {}
+        self.ws_routes: dict[str, WSHandler] = {}
+        self._server: asyncio.Server | None = None
 
     def route(self, path: str, method: str = "GET"):
         def decorator(fn: Handler):
@@ -106,10 +101,10 @@ class WebServer:
             writer.write(resp.serialize())
             await writer.drain()
 
-        except Exception as e:
+        except (OSError, ValueError, RuntimeError, LookupError, TypeError) as e:
             logger.debug("Connection error: %s", e)
         finally:
             try:
                 writer.close()
-            except Exception:
-                pass
+            except (OSError, RuntimeError) as exc:
+                logger.debug("Failed closing socket writer: %s", exc)

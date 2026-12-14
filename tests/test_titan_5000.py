@@ -1,6 +1,7 @@
 """Automated Verification Suite for Sovereign-Titan-5000 Engine."""
 
 import unittest
+
 from titan_core.engine import (
     BillionaireFirstPrinciplesEngine,
     GlobalConglomeratePortfolioManager,

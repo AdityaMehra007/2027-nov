@@ -15,20 +15,21 @@ import sys
 import threading
 import time
 from pathlib import Path
-import pytest
 
-from omniverse.agents.swarm_orchestrator import SupremeSwarmOrchestrator
-from omniverse.agents.client_diagnostic import ClientDiagnosticAgent
+import pytest
+from sqlmodel import select
+
 from omniverse.agents.base import AgentTask
+from omniverse.agents.client_diagnostic import ClientDiagnosticAgent
+from omniverse.agents.swarm_orchestrator import SupremeSwarmOrchestrator
+from omniverse.core.database import get_session
+from omniverse.core.telemetry import EventBus
+from omniverse.modules.agency.models import ClientAuditRecord
 from omniverse.modules.agency.world_clients import (
     GlobalHub,
     IndustrySector,
     WorldClientDirectory,
 )
-from omniverse.core.telemetry import global_event_bus, EventBus
-from omniverse.core.database import get_session
-from omniverse.modules.agency.models import ClientAuditRecord
-from sqlmodel import select
 
 
 def test_swarm_orchestrator_fleet_registration(tmp_path: Path):
@@ -125,7 +126,7 @@ def test_telemetry_events_jsonl_schema_and_timestamps():
     for i, line in enumerate(lines):
         try:
             data = json.loads(line)
-        except Exception as e:
+        except (json.JSONDecodeError, TypeError, ValueError) as e:
             pytest.fail(f"Line {i+1} is invalid JSON: {e}\nContent: {line}")
 
         assert "timestamp" in data, f"Line {i+1} missing 'timestamp': {data}"
@@ -154,13 +155,7 @@ def test_telemetry_events_jsonl_schema_and_timestamps():
         elif event_name == "SOLUTION_BLUEPRINT_CREATED":
             assert "client" in payload
             assert "solution_name" in payload
-        elif event_name == "CODE_FORGE_COMPLETED":
-            assert "client" in payload
-            assert "artifacts_count" in payload
-        elif event_name == "AGENT_ENGINEERING_COMPLETED":
-            assert "client" in payload
-            assert "artifacts_count" in payload
-        elif event_name == "GROWTH_MARKETING_COMPLETED":
+        elif event_name == "CODE_FORGE_COMPLETED" or event_name == "AGENT_ENGINEERING_COMPLETED" or event_name == "GROWTH_MARKETING_COMPLETED":
             assert "client" in payload
             assert "artifacts_count" in payload
         elif event_name == "COMMERCIAL_PROPOSAL_DISPATCHED":
@@ -344,7 +339,7 @@ def test_cli_run_world_swarm_subprocess(tmp_path: Path):
         "--output-dir",
         str(tmp_path),
     ]
-    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", check=False)
     assert proc.returncode == 0, f"CLI run-world-swarm failed:\nSTDOUT: {proc.stdout}\nSTDERR: {proc.stderr}"
     assert "SUPREME SWARM ORCHESTRATOR" in proc.stdout
     assert "Total Clients Serviced : 1" in proc.stdout
@@ -353,7 +348,7 @@ def test_cli_run_world_swarm_subprocess(tmp_path: Path):
 def test_cli_audit_client_subprocess():
     """Verify CLI command audit-client executes cleanly in subprocess."""
     cmd = [sys.executable, "-m", "omniverse.cli", "audit-client", "--client", "Apex Neural Compute"]
-    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", check=False)
     assert proc.returncode == 0, f"CLI audit-client failed:\nSTDOUT: {proc.stdout}\nSTDERR: {proc.stderr}"
     assert "CLIENT DIAGNOSTIC REPORT: APEX NEURAL COMPUTE" in proc.stdout
     assert "Overall Health" in proc.stdout
@@ -362,7 +357,7 @@ def test_cli_audit_client_subprocess():
 def test_cli_world_stats_subprocess():
     """Verify CLI command world-stats executes cleanly in subprocess."""
     cmd = [sys.executable, "-m", "omniverse.cli", "world-stats"]
-    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", check=False)
     assert proc.returncode == 0, f"CLI world-stats failed:\nSTDOUT: {proc.stdout}\nSTDERR: {proc.stderr}"
     assert "GLOBAL CLIENT MATRIX — TOTAL ADDRESSABLE MARKET" in proc.stdout
     assert "Total Companies Tracked : 25" in proc.stdout
@@ -371,6 +366,6 @@ def test_cli_world_stats_subprocess():
 def test_cli_world_clients_subprocess():
     """Verify CLI command world-clients executes cleanly in subprocess."""
     cmd = [sys.executable, "-m", "omniverse.cli", "world-clients", "--hub", "BERLIN", "--limit", "2"]
-    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", check=False)
     assert proc.returncode == 0, f"CLI world-clients failed:\nSTDOUT: {proc.stdout}\nSTDERR: {proc.stderr}"
     assert "Total Discovered: 2 companies" in proc.stdout

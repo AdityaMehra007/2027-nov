@@ -25,9 +25,9 @@ import json
 import sqlite3
 import time
 import uuid
-from dataclasses import dataclass, field, asdict
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Dict, List, Optional, Any
+from typing import Any
 
 
 class EvidenceLevel(str, enum.Enum):
@@ -68,7 +68,7 @@ class OpportunityRubric:
     time_to_first_paid_pilot: float = 8.0 # max 10
     founder_fit: float = 4.0             # max 5
     defensibility: float = 4.0           # max 5
-    risk_deductions: Dict[str, float] = field(default_factory=dict)
+    risk_deductions: dict[str, float] = field(default_factory=dict)
 
     def compute_rubric_score(self) -> float:
         base = (
@@ -104,9 +104,9 @@ class Opportunity:
     evidence_level: EvidenceLevel
     is_commercially_validated: bool
     created_at: float = field(default_factory=time.time)
-    metadata: Dict[str, Any] = field(default_factory=dict)
+    metadata: dict[str, Any] = field(default_factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
         d["evidence_level"] = self.evidence_level.value
         return d
@@ -115,7 +115,7 @@ class Opportunity:
 class OpportunityScoringEngine:
     """Manages scoring, persistence, ranking, and discovery of business opportunities."""
 
-    def __init__(self, db_path: Optional[Path] = None):
+    def __init__(self, db_path: Path | None = None):
         base_dir = Path(__file__).resolve().parent.parent.parent.parent.parent
         self.db_path = db_path or (base_dir / "data" / "opportunities.db")
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
@@ -158,11 +158,11 @@ class OpportunityScoringEngine:
         problem_description: str,
         proposed_solution: str,
         pricing_model: str,
-        factors: Optional[OpportunityFactorScores] = None,
-        rubric: Optional[OpportunityRubric] = None,
+        factors: OpportunityFactorScores | None = None,
+        rubric: OpportunityRubric | None = None,
         evidence_level: EvidenceLevel = EvidenceLevel.E1_ANECDOTAL,
-        metadata: Optional[Dict[str, Any]] = None,
-        opp_id: Optional[str] = None,
+        metadata: dict[str, Any] | None = None,
+        opp_id: str | None = None,
     ) -> Opportunity:
         f = factors or OpportunityFactorScores()
         r = rubric or OpportunityRubric()
@@ -232,17 +232,17 @@ class OpportunityScoringEngine:
 
     def rank_opportunities(
         self,
-        category: Optional[str] = None,
+        category: str | None = None,
         min_rubric_score: float = 0.0,
         validated_only: bool = False,
         limit: int = 50,
-    ) -> List[Opportunity]:
+    ) -> list[Opportunity]:
         conn = sqlite3.connect(self.db_path)
         conn.row_factory = sqlite3.Row
         cur = conn.cursor()
 
         query = "SELECT * FROM opportunities WHERE rubric_score >= ?"
-        params: List[Any] = [min_rubric_score]
+        params: list[Any] = [min_rubric_score]
 
         if category:
             query += " AND category = ?"
@@ -287,11 +287,11 @@ class OpportunityScoringEngine:
 
     def get_ranked_opportunities(
         self,
-        category: Optional[str] = None,
+        category: str | None = None,
         min_rubric_score: float = 0.0,
         validated_only: bool = False,
         limit: int = 50,
-    ) -> List[Opportunity]:
+    ) -> list[Opportunity]:
         """Alias for rank_opportunities."""
         return self.rank_opportunities(
             category=category,
@@ -300,7 +300,7 @@ class OpportunityScoringEngine:
             limit=limit,
         )
 
-    def get_opportunity_by_id(self, opportunity_id: str) -> Optional[Opportunity]:
+    def get_opportunity_by_id(self, opportunity_id: str) -> Opportunity | None:
         conn = sqlite3.connect(self.db_path)
         conn.row_factory = sqlite3.Row
         cur = conn.cursor()
@@ -331,7 +331,7 @@ class OpportunityScoringEngine:
             metadata=meta_dict,
         )
 
-    def search_opportunities(self, query_text: str, limit: int = 20) -> List[Opportunity]:
+    def search_opportunities(self, query_text: str, limit: int = 20) -> list[Opportunity]:
         conn = sqlite3.connect(self.db_path)
         conn.row_factory = sqlite3.Row
         cur = conn.cursor()
@@ -379,7 +379,7 @@ class OpportunityScoringEngine:
             )
         return results
 
-    def seed_default_opportunities(self) -> List[Opportunity]:
+    def seed_default_opportunities(self) -> list[Opportunity]:
         """Seeds the 3 primary beachhead opportunities from PROJECT ONE master blueprint."""
         opps = [
             # Opportunity 1: B2B Revenue Intelligence & Workflow Auditing

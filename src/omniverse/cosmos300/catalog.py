@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from typing import Dict, List, Optional, Tuple
-
 from omniverse.cosmos300.models import (
     CoreAlignment,
     GovernanceClass,
@@ -17,13 +15,13 @@ from omniverse.cosmos300.models import (
 _A = GovernanceClass.AUTONOMOUS_TASK
 _G = GovernanceClass.GATED_OPERATION
 
-_DOMAIN_DEFINITIONS: Tuple[
-    Tuple[
+_DOMAIN_DEFINITIONS: tuple[
+    tuple[
         str,
         str,
         MasteryLevel,
         CoreAlignment,
-        Tuple[Tuple[str, str, str, str, str, str, GovernanceClass, float], ...],
+        tuple[tuple[str, str, str, str, str, str, GovernanceClass, float], ...],
     ],
     ...,
 ] = (
@@ -587,7 +585,7 @@ _DOMAIN_DEFINITIONS: Tuple[
     ),
 )
 
-COSMOS_300_CATALOG: Tuple[Project300Spec, ...] = tuple(
+COSMOS_300_CATALOG: tuple[Project300Spec, ...] = tuple(
     Project300Spec(
         project_id=(domain_idx * 10) + item_idx + 1,
         slug=slug,
@@ -618,13 +616,13 @@ COSMOS_300_CATALOG: Tuple[Project300Spec, ...] = tuple(
     ) in enumerate(items)
 )
 
-PROJECT_BY_ID: Dict[int, Project300Spec] = {
+PROJECT_BY_ID: dict[int, Project300Spec] = {
     spec.project_id: spec for spec in COSMOS_300_CATALOG
 }
-PROJECT_BY_SLUG: Dict[str, Project300Spec] = {
+PROJECT_BY_SLUG: dict[str, Project300Spec] = {
     spec.slug: spec for spec in COSMOS_300_CATALOG
 }
-DOMAIN_SUMMARIES: Tuple[Dict[str, str], ...] = tuple(
+DOMAIN_SUMMARIES: tuple[dict[str, str], ...] = tuple(
     {
         "domain_code": code,
         "domain_name": dname,
@@ -644,10 +642,10 @@ def get_project_spec(project_id: int) -> Project300Spec:
 
 
 def list_projects(
-    level: Optional[str] = None,
-    domain: Optional[str] = None,
-    search: Optional[str] = None,
-) -> List[Project300Spec]:
+    level: str | None = None,
+    domain: str | None = None,
+    search: str | None = None,
+) -> list[Project300Spec]:
     """Filter Cosmos-300 projects cleanly by mastery level, domain code, or substring."""
     results = list(COSMOS_300_CATALOG)
     if level:

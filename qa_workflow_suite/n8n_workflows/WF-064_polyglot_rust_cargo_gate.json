@@ -1,0 +1,99 @@
+{
+  "name": "WF-064: Polyglot Rust Cargo Check & Clippy Gate",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node_trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        100,
+        200
+      ],
+      "parameters": {
+        "cronExpression": "0 */2 * * *"
+      }
+    },
+    {
+      "id": "node_1",
+      "name": "Step_1_cargo_check",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        320,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "cargo_check"
+      }
+    },
+    {
+      "id": "node_2",
+      "name": "Step_2_verify_rlib",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "verify_rlib"
+      }
+    },
+    {
+      "id": "node_3",
+      "name": "Step_3_hash_receipt",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "hash_receipt"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Step_1_cargo_check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_1_cargo_check": {
+      "main": [
+        [
+          {
+            "node": "Step_2_verify_rlib",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_2_verify_rlib": {
+      "main": [
+        [
+          {
+            "node": "Step_3_hash_receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "safety_gate": "SANDBOX_SIMULATION",
+    "requires_governor_gate": false
+  }
+}

@@ -37,8 +37,6 @@ Dedicated verification suite testing every engine from Engine 01 through Engine 
   32. VCG Truthful Combinatorial Mechanism Design
 """
 
-import math
-import pytest
 import numpy as np
 
 import prometheus_universal_genesis as pug

@@ -4,19 +4,19 @@ from __future__ import annotations
 
 import hashlib
 import math
-from typing import Any, Dict, List, Tuple
+from typing import Any
 
 from omniverse.cosmos300.models import Project300Spec
 
 
-def execute_d26(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d26(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """FFD Kubernetes bin-packing, Firecracker warm pools, Merkle IaC drift & Spot FinOps."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))
     if spec.slug == "ffd-pod-binpacker":
         pods = sorted([6, 5, 4, 3, 3, 2, 2, 1], reverse=True)
         node_cap = max(8, p)
-        bins: List[int] = []
+        bins: list[int] = []
         for cpu in pods:
             placed = False
             for idx, used in enumerate(bins):
@@ -33,7 +33,7 @@ def execute_d26(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     return warm_ms, warm_ms < cold_ms, {"warm_start_ms": warm_ms, "cold_baseline_ms": cold_ms}
 
 
-def execute_d27(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d27(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """FLRW Hubble cosmic age integral, gravitational lensing, Kerr BZ & Lorentz gamma."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))
@@ -65,7 +65,7 @@ def execute_d27(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     return drift_us, drift_us > 0.0, {"net_drift_us_per_day": drift_us, "relativity_mode": "GR+SR", "scale_factor": p + s}
 
 
-def execute_d28(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d28(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """Autonomous Company-OS KPIs, Treasury ladder, Dilution cap table & Cash cycle."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))
@@ -93,7 +93,7 @@ def execute_d28(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     }
 
 
-def execute_d29(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d29(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """Meta-compilers, mutation score, deadcode BFS, SemVer solver & SPDX SBOM."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))
@@ -110,7 +110,7 @@ def execute_d29(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     return coverage, 0.0 <= coverage <= 100.0, {"audit_score_pct": coverage, "modules_scanned": p + s}
 
 
-def execute_d30(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d30(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """Unified Cosmos synthesis, PendingActionsQueue guard & Capstone #300."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))

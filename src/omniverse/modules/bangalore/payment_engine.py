@@ -1,18 +1,21 @@
-import uuid
-import time
-import hmac
 import hashlib
+import hmac
+import time
 import urllib.parse
-from typing import Dict, Any, Optional, Tuple, List
+import uuid
+from typing import Any, ClassVar
+
 from sqlmodel import Session, select
+
+from omniverse.core.telemetry import global_event_bus
 from omniverse.modules.bangalore.models import (
     BangaloreCashTransaction,
     FlatRadarSubscriber,
-    SMBGrowthClient,
     RadarSubscriptionTier,
+    SMBGrowthClient,
 )
 from omniverse.modules.bangalore.qr_generator import BangaloreUPIQRGenerator
-from omniverse.core.telemetry import global_event_bus
+
 
 class BangaloreUPIEngine:
     """Turnkey 24/7 UPI & Digital Payment Engine for Bangalore Cashflow.
@@ -25,19 +28,19 @@ class BangaloreUPIEngine:
     DEFAULT_PAYEE = "Omniverse Bangalore Technologies"
     SECRET_KEY = b"namma-cashflow-secret-key-2027"
 
-    TIER_PRICING = {
+    TIER_PRICING: ClassVar[dict[RadarSubscriptionTier, float]] = {
         RadarSubscriptionTier.SPRINT_HUNTER: 199.0,
         RadarSubscriptionTier.PRO_RELOCATOR: 499.0,
         RadarSubscriptionTier.FOUNDER_VIP: 1499.0,
     }
 
-    TIER_DURATION_DAYS = {
+    TIER_DURATION_DAYS: ClassVar[dict[RadarSubscriptionTier, int]] = {
         RadarSubscriptionTier.SPRINT_HUNTER: 7,
         RadarSubscriptionTier.PRO_RELOCATOR: 30,
         RadarSubscriptionTier.FOUNDER_VIP: 365,
     }
 
-    def __init__(self, session: Session, vpa: Optional[str] = None):
+    def __init__(self, session: Session, vpa: str | None = None):
         self.session = session
         self.vpa = vpa or self.DEFAULT_VPA
 
@@ -67,7 +70,7 @@ class BangaloreUPIEngine:
         target_clusters: str = "HSR Layout,Koramangala,Indiranagar",
         preferred_bhk: int = 2,
         max_budget_inr: float = 35000.0
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Generates instant checkout for Bangalore Flat Radar subscription."""
         amount = self.TIER_PRICING.get(tier, 499.0)
         txn_id = f"BLR-RADAR-{uuid.uuid4().hex[:10].upper()}"
@@ -110,7 +113,7 @@ class BangaloreUPIEngine:
             }
         }
 
-    def create_checkout(self, *args, **kwargs) -> Dict[str, Any]:
+    def create_checkout(self, *args, **kwargs) -> dict[str, Any]:
         """Convenience alias for checkout_radar_subscription."""
         return self.checkout_radar_subscription(*args, **kwargs)
 
@@ -124,8 +127,8 @@ class BangaloreUPIEngine:
         target_clusters: str = "HSR Layout,Koramangala,Indiranagar",
         preferred_bhk: int = 2,
         max_budget_inr: float = 35000.0,
-        gateway_ref: Optional[str] = None
-    ) -> Tuple[BangaloreCashTransaction, FlatRadarSubscriber]:
+        gateway_ref: str | None = None
+    ) -> tuple[BangaloreCashTransaction, FlatRadarSubscriber]:
         """Reconciles payment, logs transaction, and grants active VIP pass."""
         duration_days = self.TIER_DURATION_DAYS.get(tier, 30)
         expires_at = time.time() + (duration_days * 86400)
@@ -187,8 +190,8 @@ class BangaloreUPIEngine:
         self,
         client_id: int,
         amount_inr: float,
-        gateway_ref: Optional[str] = None
-    ) -> Tuple[BangaloreCashTransaction, SMBGrowthClient]:
+        gateway_ref: str | None = None
+    ) -> tuple[BangaloreCashTransaction, SMBGrowthClient]:
         """Settles an SMB client monthly retainer."""
         client = self.session.get(SMBGrowthClient, client_id)
         if not client:

@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import random
-from typing import List, Optional
+from typing import ClassVar
+
 from omniverse.modules.agency.models import (
     AuditReport,
     Lead,
@@ -16,7 +17,7 @@ from omniverse.modules.agency.models import (
 class LeadHunter:
     """Discovers and qualifies business leads across commercial archetypes."""
 
-    SAMPLE_PROSPECTS = [
+    SAMPLE_PROSPECTS: ClassVar[list[dict]] = [
         {"name": "Indiranagar Specialty Roasters", "archetype": ProspectArchetype.LOCAL_SMB, "website": "https://slowcafe-blr.in", "revenue": 300000.0},
         {"name": "Koramangala Fitness Collective", "archetype": ProspectArchetype.LOCAL_SMB, "website": "https://korafit-hub.in", "revenue": 180000.0},
         {"name": "DevScribe AI", "archetype": ProspectArchetype.SAAS_STARTUP, "website": "https://devscribe.ai", "revenue": 1200000.0},
@@ -29,16 +30,16 @@ class LeadHunter:
 
     def discover_leads(
         self,
-        archetype: Optional[ProspectArchetype] = None,
-        city: Optional[str] = None,
+        archetype: ProspectArchetype | None = None,
+        city: str | None = None,
         limit: int = 5,
-    ) -> List[Lead]:
+    ) -> list[Lead]:
         """Discovers qualified leads filtered optionally by target archetype."""
         candidates = self.SAMPLE_PROSPECTS
         if archetype is not None:
             candidates = [p for p in candidates if p["archetype"] == archetype]
 
-        results: List[Lead] = []
+        results: list[Lead] = []
         for item in candidates[:limit]:
             lead = Lead(
                 business_name=item["name"],

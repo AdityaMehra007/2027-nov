@@ -3,18 +3,19 @@ OMEGA-MCP Command-Line Interface (CLI)
 Executable entry point for omega-mcp package.
 """
 
-import click
-import json
 import ast
-import sys
+import json
+
+import click
+
 from .server import OmegaMCPServer
-from .tools import get_registered_tools, execute_tool
+from .tools import execute_tool, get_registered_tools
+
 
 @click.group()
 @click.version_option(version="1.0.0", prog_name="omega-mcp")
 def main():
     """OMEGA-MCP: Model Context Protocol (MCP) Fleet Hub by Aditya Mehra."""
-    pass
 
 @main.command()
 def list():
@@ -34,13 +35,13 @@ def call(tool_name: str, args: str):
     parsed_args = {}
     try:
         parsed_args = json.loads(args)
-    except Exception:
+    except (json.JSONDecodeError, ValueError, TypeError):
         try:
             # Fallback for single-quoted Python / shell dicts
             parsed_args = ast.literal_eval(args)
             if not isinstance(parsed_args, dict):
-                raise ValueError("Arguments must evaluate to a dictionary")
-        except Exception as e:
+                raise TypeError("Arguments must evaluate to a dictionary")
+        except (ValueError, SyntaxError, TypeError, MemoryError) as e:
             click.echo(click.style(f"Error parsing arguments '{args}': {e}", fg="red"))
             return
 

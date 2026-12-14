@@ -1,12 +1,11 @@
-from typing import Dict, Any
 from functools import lru_cache
-import urllib.parse
-import json
+from typing import Any, ClassVar
+
 
 class AetherGeocoder:
     """Geocodes cities, administrative boundaries, and neighborhoods to WGS84 coordinates."""
 
-    _PRESET_HUBS = {
+    _PRESET_HUBS: ClassVar[dict[str, dict[str, Any]]] = {
         "bengaluru": {"lat": 12.9716, "lon": 77.5946, "elevation_meters": 920.0, "display_name": "Bengaluru, Karnataka, India"},
         "bangalore": {"lat": 12.9716, "lon": 77.5946, "elevation_meters": 920.0, "display_name": "Bengaluru, Karnataka, India"},
         "mumbai": {"lat": 19.0760, "lon": 72.8777, "elevation_meters": 14.0, "display_name": "Mumbai, Maharashtra, India"},
@@ -20,13 +19,13 @@ class AetherGeocoder:
 
     @staticmethod
     @lru_cache(maxsize=1024)
-    def _cached_lookup(normalized_query: str) -> Dict[str, Any]:
+    def _cached_lookup(normalized_query: str) -> dict[str, Any]:
         for key, val in AetherGeocoder._PRESET_HUBS.items():
             if key in normalized_query:
                 return val
         return AetherGeocoder._PRESET_HUBS["bengaluru"]
 
-    def geocode(self, query: str) -> Dict[str, Any]:
+    def geocode(self, query: str) -> dict[str, Any]:
         """Geocodes a query string with in-memory LRU caching."""
         normalized = query.lower().strip()
         return self._cached_lookup(normalized)

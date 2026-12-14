@@ -3,10 +3,11 @@ Test Suite for OMEGA-MCP Standalone Package
 Validates tool registry, JSON-RPC 2.0 dispatching, and CLI execution.
 """
 
-import pytest
 import json
+
 from omega_mcp.server import OmegaMCPServer
-from omega_mcp.tools import get_registered_tools, execute_tool
+from omega_mcp.tools import execute_tool, get_registered_tools
+
 
 def test_omega_mcp_tools_registry():
     tools = get_registered_tools()

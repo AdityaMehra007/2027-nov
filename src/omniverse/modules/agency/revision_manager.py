@@ -3,20 +3,19 @@ Parses client feedback, modifies code and marketing assets, re-runs QA gating, a
 """
 
 from pathlib import Path
-from typing import List, Optional
-import json
+
 from pydantic import BaseModel, Field
 
-from omniverse.modules.agency.models import JobOrder, Deliverable, OrderStatus
+from omniverse.modules.agency.models import JobOrder
 from omniverse.modules.agency.portal_engine import AgencyPortalEngine
-from omniverse.modules.agency.qa_governor import QAGovernor, QAVerificationResult
+from omniverse.modules.agency.qa_governor import QAGovernor
 
 
 class RevisionResult(BaseModel):
     """Result of an autonomous revision cycle."""
     order_id: str
     qa_verified: bool
-    files_updated: List[str] = Field(default_factory=list)
+    files_updated: list[str] = Field(default_factory=list)
     summary: str
     zip_bundle_path: str
     quality_score: float = 100.0
@@ -29,8 +28,8 @@ class AutonomousRevisionAgent:
 
     def __init__(
         self,
-        portal_engine: Optional[AgencyPortalEngine] = None,
-        qa_governor: Optional[QAGovernor] = None,
+        portal_engine: AgencyPortalEngine | None = None,
+        qa_governor: QAGovernor | None = None,
     ):
         self.portal = portal_engine or AgencyPortalEngine()
         self.qa = qa_governor or QAGovernor()
@@ -40,8 +39,8 @@ class AutonomousRevisionAgent:
         verify quality with QAGovernor, and repackage client distribution archive.
         """
         feedback_lower = feedback.lower()
-        updated_files: List[str] = []
-        summary_points: List[str] = []
+        updated_files: list[str] = []
+        summary_points: list[str] = []
 
         if not order.deliverables:
             raise ValueError(f"Order {order.order_id} has no deliverables to revise.")

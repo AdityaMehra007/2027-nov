@@ -1,7 +1,8 @@
-from enum import Enum
-from pydantic import BaseModel, Field
-from typing import List, Optional
 import time
+from enum import Enum
+
+from pydantic import BaseModel, Field
+
 
 class HazardType(str, Enum):
     FLOOD = "FLOOD"
@@ -22,6 +23,6 @@ class ResilienceAssessment(BaseModel):
     hazard_type: HazardType
     vulnerability_index: float = Field(..., ge=0.0, le=100.0, description="0 (Invulnerable) to 100 (Extreme Risk)")
     risk_level: RiskLevel
-    critical_infrastructure_nearby: List[str]
-    actionable_recommendations: List[str]
+    critical_infrastructure_nearby: list[str]
+    actionable_recommendations: list[str]
     timestamp: float = Field(default_factory=time.time)

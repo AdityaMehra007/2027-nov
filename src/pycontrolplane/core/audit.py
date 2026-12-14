@@ -1,8 +1,8 @@
-import time
-import json
 import hashlib
-from dataclasses import dataclass, asdict
-from typing import Dict, Any, List, Optional
+import json
+import time
+from dataclasses import dataclass
+from typing import Any
 
 
 @dataclass
@@ -11,7 +11,7 @@ class AuditRecord:
     timestamp: float
     actor: str
     action: str
-    payload: Dict[str, Any]
+    payload: dict[str, Any]
     prev_hash: str
     current_hash: str
 
@@ -22,7 +22,7 @@ class MerkleAuditLedger:
     GENESIS_HASH = "0" * 64
 
     def __init__(self):
-        self.records: List[AuditRecord] = []
+        self.records: list[AuditRecord] = []
 
     def _hash_record(
         self,
@@ -30,14 +30,14 @@ class MerkleAuditLedger:
         timestamp: float,
         actor: str,
         action: str,
-        payload: Dict[str, Any],
+        payload: dict[str, Any],
         prev_hash: str,
     ) -> str:
         serialized_payload = json.dumps(payload, sort_keys=True)
         raw = f"{index}|{timestamp:.6f}|{actor}|{action}|{serialized_payload}|{prev_hash}"
         return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
-    def append_record(self, actor: str, action: str, payload: Dict[str, Any]) -> AuditRecord:
+    def append_record(self, actor: str, action: str, payload: dict[str, Any]) -> AuditRecord:
         index = len(self.records)
         timestamp = time.time()
         prev_hash = self.records[-1].current_hash if self.records else self.GENESIS_HASH

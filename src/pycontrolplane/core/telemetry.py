@@ -1,7 +1,7 @@
+import math
 import time
 import uuid
-import math
-from typing import Dict, Any, List, Optional
+from typing import Any, Optional, Self
 
 
 class LatencyHistogram:
@@ -9,7 +9,7 @@ class LatencyHistogram:
 
     def __init__(self, max_samples: int = 10000):
         self.max_samples = max_samples
-        self.samples: List[float] = []
+        self.samples: list[float] = []
         self._is_sorted = True
         self.count = 0
         self.total_ms = 0.0
@@ -57,7 +57,7 @@ class Span:
         name: str,
         trace_id: str,
         span_id: str,
-        parent_span_id: Optional[str] = None,
+        parent_span_id: str | None = None,
         tracer: Optional["Tracer"] = None,
     ):
         self.name = name
@@ -68,14 +68,14 @@ class Span:
         self.start_time: float = 0.0
         self.end_time: float = 0.0
         self.duration_ms: float = 0.0
-        self.tags: Dict[str, Any] = {}
-        self.events: List[Dict[str, Any]] = []
+        self.tags: dict[str, Any] = {}
+        self.events: list[dict[str, Any]] = []
 
     def set_tag(self, key: str, value: Any) -> "Span":
         self.tags[key] = value
         return self
 
-    def log_event(self, name: str, payload: Optional[Dict[str, Any]] = None) -> None:
+    def log_event(self, name: str, payload: dict[str, Any] | None = None) -> None:
         self.events.append({
             "name": name,
             "timestamp": time.time(),
@@ -92,7 +92,7 @@ class Span:
         if self.tracer:
             self.tracer._record_span(self)
 
-    def __enter__(self) -> "Span":
+    def __enter__(self) -> Self:
         return self.start()
 
     def __exit__(self, exc_type, exc_val, exc_tb) -> None:
@@ -107,13 +107,13 @@ class Tracer:
 
     def __init__(self, service_name: str = "pycontrolplane"):
         self.service_name = service_name
-        self.completed_spans: List[Span] = []
+        self.completed_spans: list[Span] = []
 
     def start_span(
         self,
         name: str,
-        parent: Optional[Span] = None,
-        trace_id: Optional[str] = None,
+        parent: Span | None = None,
+        trace_id: str | None = None,
     ) -> Span:
         if parent:
             active_trace_id = parent.trace_id
@@ -141,9 +141,9 @@ class MetricsRegistry:
     """Central metrics collector for counters, gauges, and histograms."""
 
     def __init__(self):
-        self.counters: Dict[str, float] = {}
-        self.gauges: Dict[str, float] = {}
-        self.histograms: Dict[str, LatencyHistogram] = {}
+        self.counters: dict[str, float] = {}
+        self.gauges: dict[str, float] = {}
+        self.histograms: dict[str, LatencyHistogram] = {}
 
     def inc_counter(self, name: str, value: float = 1.0) -> None:
         self.counters[name] = self.counters.get(name, 0.0) + value
@@ -156,7 +156,7 @@ class MetricsRegistry:
             self.histograms[name] = LatencyHistogram()
         self.histograms[name].record(latency_ms)
 
-    def get_summary(self) -> Dict[str, Any]:
+    def get_summary(self) -> dict[str, Any]:
         return {
             "counters": dict(self.counters),
             "gauges": dict(self.gauges),

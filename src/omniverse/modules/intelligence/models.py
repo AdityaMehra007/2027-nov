@@ -1,8 +1,9 @@
-from sqlmodel import SQLModel, Field
-from pydantic import BaseModel
-from typing import Optional
-from enum import Enum
 import time
+from enum import Enum
+
+from pydantic import BaseModel
+from sqlmodel import Field, SQLModel
+
 
 class TradeDirection(str, Enum):
     BUY = "BUY"
@@ -21,12 +22,12 @@ class CompanyProfile(BaseModel):
 class PaperTrade(SQLModel, table=True):
     __tablename__ = "paper_trades"
     
-    id: Optional[int] = Field(default=None, primary_key=True)
+    id: int | None = Field(default=None, primary_key=True)
     symbol: str
     direction: TradeDirection
     quantity: int
     entry_price: float
-    exit_price: Optional[float] = None
+    exit_price: float | None = None
     status: str = Field(default="OPEN")
-    pnl: Optional[float] = None
+    pnl: float | None = None
     created_at: float = Field(default_factory=time.time)

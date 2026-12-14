@@ -1,8 +1,10 @@
-from fastapi import APIRouter, Depends
+
+from fastapi import APIRouter
 from pydantic import BaseModel
-from typing import List
-from omniverse.modules.intelligence.research import CompanyIntelligenceEngine
+
 from omniverse.modules.intelligence.quant_engine import Backtester
+from omniverse.modules.intelligence.research import CompanyIntelligenceEngine
+
 
 class CompanyAnalysisRequest(BaseModel):
     symbol: str
@@ -13,7 +15,7 @@ class CompanyAnalysisRequest(BaseModel):
     debt_to_equity: float
 
 class BacktestRequest(BaseModel):
-    prices: List[float]
+    prices: list[float]
 
 def get_intel_router():
     router = APIRouter(prefix="/intel", tags=["Intelligence"])

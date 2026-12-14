@@ -10,9 +10,9 @@ rule: no unapproved external outbound communications without founder signoff).
 
 import json
 import time
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Any, Optional
+from typing import Any
 
 from pycontrolplane.cognitive_mesh.consensus import AgentConsensusGovernor
 
@@ -35,7 +35,7 @@ class CandidateOrganization:
 class ProspectStagingEngine:
     """Manages prospect identification, dossier generation, and PendingActionsQueue staging."""
 
-    def __init__(self, governor: Optional[AgentConsensusGovernor] = None):
+    def __init__(self, governor: AgentConsensusGovernor | None = None):
         self.governor = governor or AgentConsensusGovernor(required_quorum=3, approval_ratio=0.66)
         base_dir = Path(__file__).resolve().parent.parent.parent.parent.parent
         self.data_dir = base_dir / "data"
@@ -43,7 +43,7 @@ class ProspectStagingEngine:
         self.data_dir.mkdir(parents=True, exist_ok=True)
         self.artifacts_dir.mkdir(parents=True, exist_ok=True)
 
-    def get_candidate_organizations(self) -> List[CandidateOrganization]:
+    def get_candidate_organizations(self) -> list[CandidateOrganization]:
         """Returns 35 curated candidate organizations across global hubs."""
         hubs_data = [
             # Bengaluru Tech Hub (10)
@@ -127,7 +127,7 @@ class ProspectStagingEngine:
             )
         return prospects
 
-    def stage_all_prospects(self) -> Dict[str, Any]:
+    def stage_all_prospects(self) -> dict[str, Any]:
         """Stages all candidate prospects into PendingActionsQueue and persists to disk."""
         prospects = self.get_candidate_organizations()
         staged_ops = []

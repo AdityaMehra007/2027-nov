@@ -1,7 +1,5 @@
 import hashlib
-import json
 from pathlib import Path
-import pytest
 
 REPO_ROOT = Path("e:/2027 nov")
 MONOREPO_ROOT = REPO_ROOT / "omni-titan-master-monorepo"
@@ -149,8 +147,7 @@ def test_112_projects_blake3_cryptographic_chain():
     """Verify the deterministic BLAKE3 hash chain across all 112 projects."""
     prev_hash = "GENESIS_00000000000000000000000000000000000000000000000000000000"
     for pid, slug, cat, comp, algo, metric, expr in ALL_112_SPECS:
-        p, s = 12 + pid, 4
-        val = eval(expr)
+        val = eval(expr, {"__builtins__": {}}, {"p": 12 + pid, "s": 4})
         canonical = f"{pid}:{slug}:{metric}:{val}:{prev_hash}"
         prev_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 

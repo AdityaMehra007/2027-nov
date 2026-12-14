@@ -7,15 +7,14 @@ Test suite for ATLAS NEXUS Phase III Frontier Missions:
 - Nexus CLI Interface
 """
 
-import pytest
+from src.nexus.cli import main as cli_main
 from src.nexus.engines.ai_gateway import (
+    AgentVote,
+    EpisodicMemoryStore,
     ModelGateway,
     ModelTier,
     SwarmRuntime,
-    AgentVote,
-    EpisodicMemoryStore,
 )
-from src.nexus.engines.world import WorldInfrastructureEngine
 from src.nexus.engines.autonomy import (
     AutonomousWorkflowEngine,
     WorkflowStatus,
@@ -26,7 +25,7 @@ from src.nexus.engines.evolution import (
     RedTeamChallengeResult,
     SystemMaturityScore,
 )
-from src.nexus.cli import main as cli_main
+from src.nexus.engines.world import WorldInfrastructureEngine
 
 
 # --- 1. Mission 03: AI Model Gateway & Swarm Runtime ---
@@ -140,7 +139,7 @@ def test_system_maturity_scoring():
     assert isinstance(score, SystemMaturityScore)
     assert score.overall_score >= 90.0
     assert len(score.department_scores) == 9
-    for dept, s in score.department_scores.items():
+    for s in score.department_scores.values():
         assert s >= 85.0
 
 

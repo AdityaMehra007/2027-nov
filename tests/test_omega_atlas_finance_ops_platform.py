@@ -259,6 +259,7 @@ def test_omega_command_center_api_ui_and_cli_integration():
         capture_output=True,
         text=True,
         encoding="utf-8",
+        check=False,
     )
     assert proc.returncode == 0, f"STDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
     assert "OMEGA ATLAS" in proc.stdout

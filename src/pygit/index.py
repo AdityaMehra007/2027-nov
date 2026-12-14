@@ -1,11 +1,12 @@
 """DIRC v2 Binary Index parser, serializer, and tree construction for Git."""
 
 from __future__ import annotations
-from dataclasses import dataclass
+
 import hashlib
 import os
 import struct
-from typing import Dict, List, Optional
+from dataclasses import dataclass
+
 from pygit.objects import Tree, TreeEntry, hash_object
 
 
@@ -112,7 +113,7 @@ class IndexEntry:
 class GitIndex:
     def __init__(self, index_path: str) -> None:
         self.index_path = index_path
-        self.entries: List[IndexEntry] = []
+        self.entries: list[IndexEntry] = []
 
     def read(self) -> None:
         if not os.path.exists(self.index_path):
@@ -127,12 +128,12 @@ class GitIndex:
             return
 
         # Check signature & version
-        sig, version, count = struct.unpack(">4sII", data[:12])
+        sig, _version, count = struct.unpack(">4sII", data[:12])
         if sig != b"DIRC":
             raise ValueError(f"Invalid git index signature: {sig}")
 
         offset = 12
-        entries: List[IndexEntry] = []
+        entries: list[IndexEntry] = []
         for _ in range(count):
             if offset >= len(data) - 20:
                 break
@@ -172,7 +173,7 @@ class GitIndex:
     def remove_entry(self, path: str) -> None:
         self.entries = [e for e in self.entries if e.path != path]
 
-    def get_entry(self, path: str) -> Optional[IndexEntry]:
+    def get_entry(self, path: str) -> IndexEntry | None:
         for e in self.entries:
             if e.path == path:
                 return e
@@ -198,7 +199,7 @@ class GitIndex:
             curr[parts[-1]] = (mode_oct, entry.sha)
 
         def _build_tree(node: dict) -> str:
-            tree_entries: List[TreeEntry] = []
+            tree_entries: list[TreeEntry] = []
             for name, item in node.items():
                 if isinstance(item, dict):
                     # Directory -> recurse

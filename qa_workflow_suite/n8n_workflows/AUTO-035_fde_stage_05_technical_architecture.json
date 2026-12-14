@@ -1,0 +1,133 @@
+{
+  "name": "AUTO-035 \u2014 FDE Stage 5: Technical architecture",
+  "active": false,
+  "nodes": [
+    {
+      "id": "AUTO-035-trigger",
+      "name": "CronTrigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "cronExpression": "0 */4 * * *"
+        }
+      }
+    },
+    {
+      "id": "AUTO-035-sanitize",
+      "name": "UntrustedDataFirewall",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "jsCode": "return items.map(i => ({json: {...i.json, trustLevel: 'UNTRUSTED_DATA'}}));"
+      }
+    },
+    {
+      "id": "AUTO-035-worker",
+      "name": "AtlasWorkerEndpoint",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        720,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.OMNIVERSE_API_BASE || 'http://127.0.0.1:8000' }}/api/v1/atlas/fde/workspaces",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Service-Auth",
+              "value": "={{ $env.OMNIVERSE_SERVICE_TOKEN }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AUTO-035-governor",
+      "name": "SecurityGovernorCheck",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        960,
+        300
+      ],
+      "parameters": {
+        "requiresGovernorSignOff": false
+      }
+    },
+    {
+      "id": "AUTO-035-dlq",
+      "name": "DeadLetterCapture",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        960,
+        520
+      ],
+      "parameters": {
+        "automationId": "AUTO-035"
+      }
+    }
+  ],
+  "connections": {
+    "CronTrigger": {
+      "main": [
+        [
+          {
+            "node": "UntrustedDataFirewall",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UntrustedDataFirewall": {
+      "main": [
+        [
+          {
+            "node": "AtlasWorkerEndpoint",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AtlasWorkerEndpoint": {
+      "main": [
+        [
+          {
+            "node": "SecurityGovernorCheck",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "meta": {
+    "automationId": "AUTO-035",
+    "sourceTemplateId": "fde_stage_05_technical_architecture",
+    "safetyGate": "SANDBOX_SIMULATION",
+    "steps": [
+      "Enter Technical architecture",
+      "Validate Tenant Isolation",
+      "Record Checklist & Measured ROI"
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: omniverse-perpetual-365
+  labels:
+    app: omniverse-perpetual-365
+    tier: v16b-multi-layer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: omniverse-perpetual-365
+  template:
+    metadata:
+      labels:
+        app: omniverse-perpetual-365
+    spec:
+      containers:
+        - name: perpetual-engine
+          image: omniverse-os:v16b
+          command: ["python", "-u", "-m", "omniverse.cli", "perpetual-ops", "--run-cycles", "0", "--interval-seconds", "60"]
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: omniverse-daily-365-treasury-verify
+spec:
+  schedule: "5 0 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: daily-treasury-verify
+              image: omniverse-os:v16b
+              command: ["python", "-u", "-m", "omniverse.cli", "perpetual-ops", "--simulate-365", "--verify"]

@@ -6,12 +6,12 @@ import asyncio
 import datetime
 import itertools
 from typing import Any
-from omniverse.swarm.models import MessagePriority, SwarmMessage
+
+from omniverse.swarm.models import SwarmMessage
 
 
 class MailboxFullError(Exception):
     """Raised when an actor's bounded mailbox capacity is breached."""
-    pass
 
 
 class DeadLetterQueue:
@@ -29,7 +29,7 @@ class DeadLetterQueue:
             "sender_actor_id": message.sender_actor_id,
             "channel": message.channel,
             "reason": reason,
-            "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "timestamp": datetime.datetime.now(datetime.UTC).isoformat(),
             "payload": message.payload,
         }
         self._entries.append(record)

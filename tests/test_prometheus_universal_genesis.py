@@ -13,15 +13,14 @@ Verifies:
   8. Master Pipeline: execute_prometheus_32_engine_genesis() verifying all 32 engines end-to-end
 """
 
-import math
-import pytest
 import numpy as np
+import pytest
 
 from prometheus_universal_genesis import (
+    AutogradNode,
     Engine26_AutomatedTheoremProverDPLL,
     Engine27_SymbolicRegressionAIPhysicist,
     Engine28_UniversalBytecodeCompilerAndVM,
-    AutogradNode,
     Engine29_MicroAutogradTrainer,
     Engine30_EinsteinGeneralRelativityGeodesics,
     Engine31_FLRWCosmologicalIntegrator,
@@ -209,5 +208,5 @@ def test_execute_prometheus_32_engine_genesis_master_suite():
     # Verify telemetry presence for all 32 engines
     for i in range(1, 33):
         prefix = f"ENGINE_{i:02d}_"
-        matching_keys = [k for k in report["telemetry"].keys() if k.startswith(prefix)]
+        matching_keys = [k for k in report["telemetry"] if k.startswith(prefix)]
         assert len(matching_keys) == 1, f"Missing telemetry for engine index {i:02d}"

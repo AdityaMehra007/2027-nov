@@ -1,10 +1,9 @@
 """Autonomous Code Factory: Generates production web applications, landing pages, and APIs."""
 
 import hashlib
-import os
 from pathlib import Path
-from typing import List
-from omniverse.modules.agency.models import JobOrder, Deliverable
+
+from omniverse.modules.agency.models import Deliverable, JobOrder
 
 
 class CodeFactory:
@@ -14,12 +13,12 @@ class CodeFactory:
         self.output_root = Path(output_root)
         self.output_root.mkdir(parents=True, exist_ok=True)
 
-    def build_project(self, order: JobOrder) -> List[Deliverable]:
+    def build_project(self, order: JobOrder) -> list[Deliverable]:
         """Generate full-stack codebase matching client order specifications."""
         build_dir = self.output_root / order.order_id
         build_dir.mkdir(parents=True, exist_ok=True)
 
-        deliverables: List[Deliverable] = []
+        deliverables: list[Deliverable] = []
 
         # 1. Generate High-Converting Responsive Frontend (index.html)
         html_content = self._render_index_html(order)

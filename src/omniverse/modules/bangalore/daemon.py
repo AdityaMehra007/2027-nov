@@ -1,20 +1,22 @@
+import importlib
+import logging
 import time
-import uuid
-from typing import Dict, Any, List, Optional
-from sqlmodel import Session, select, func
+from typing import Any
+
+from sqlmodel import Session, select
+
+from omniverse.core.telemetry import global_event_bus
 from omniverse.modules.bangalore.models import (
-    BangaloreCluster,
-    SMBGrowthClient,
-    RentalListing,
-    FlatRadarSubscriber,
-    BangaloreCashTransaction,
     BangaloreCashflowSummary,
-    RadarSubscriptionTier,
+    BangaloreCashTransaction,
+    BangaloreCluster,
+    FlatRadarSubscriber,
+    SMBGrowthClient,
 )
+from omniverse.modules.bangalore.payment_engine import BangaloreUPIEngine
 from omniverse.modules.bangalore.radar import BangaloreFlatRadar
 from omniverse.modules.bangalore.smb_engine import NammaBizEngine
-from omniverse.modules.bangalore.payment_engine import BangaloreUPIEngine
-from omniverse.core.telemetry import global_event_bus
+
 
 class Bangalore247CashDaemon:
     """The 24/7 Autonomous Money-Making Engine for Bengaluru.
@@ -27,12 +29,13 @@ class Bangalore247CashDaemon:
         self.session = session
         try:
             from sqlmodel import SQLModel
-            import omniverse.modules.bangalore.models  # ensure models registered
+
+            importlib.import_module("omniverse.modules.bangalore.models")
             bind = session.get_bind()
             if bind is not None:
                 SQLModel.metadata.create_all(bind)
-        except Exception:
-            pass
+        except (ImportError, OSError, RuntimeError) as exc:
+            logging.getLogger(__name__).debug("Skipping table registration init: %s", exc)
 
         self.radar = BangaloreFlatRadar(session)
         self.smb_engine = NammaBizEngine(session)
@@ -44,7 +47,7 @@ class Bangalore247CashDaemon:
         self,
         cluster: BangaloreCluster = BangaloreCluster.HSR_LAYOUT,
         simulate_listings: bool = True
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Executes a single 24/7 revenue & operational cycle in Bengaluru."""
         self.cycles_executed += 1
         cycle_start = time.time()
@@ -54,7 +57,7 @@ class Bangalore247CashDaemon:
 
         # 2. Flat Radar: Ingest listings and match active subscribers
         new_listings_count = 0
-        matched_alerts: List[Dict[str, Any]] = []
+        matched_alerts: list[dict[str, Any]] = []
 
         if simulate_listings:
             listings = self.radar.generate_simulated_bangalore_feed()

@@ -2,10 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Dict, List, Tuple
-
 # 1. 25 Essential Aptitude & Business Math Formulas / Mental Shortcuts
-APTITUDE_FORMULAS_25: Tuple[Tuple[str, str, str], ...] = (
+APTITUDE_FORMULAS_25: tuple[tuple[str, str, str], ...] = (
     ("CAGR", "(Ending / Beginning)^(1/n) - 1", "100 -> 144 over 2 yrs = sqrt(1.44) - 1 = 20% CAGR"),
     ("Rule of 72", "Doubling Years ≈ 72 / Annual Growth %", "At 12% CAGR, revenue doubles in 72 / 12 = 6 years"),
     ("Gross Margin vs Markup", "Margin = (Price - Cost) / Price; Markup = (Price - Cost) / Cost", "25% markup (Cost 100 -> Price 125) = 20% gross margin"),
@@ -35,8 +33,8 @@ APTITUDE_FORMULAS_25: Tuple[Tuple[str, str, str], ...] = (
 
 
 # 2. 50 Group Discussion (GD) Topic Briefs (4 Categories)
-def _build_50_gd_topics() -> Tuple[Dict[str, str], ...]:
-    seeds: Tuple[Tuple[str, str, str, str, str], ...] = (
+def _build_50_gd_topics() -> tuple[dict[str, str], ...]:
+    seeds: tuple[tuple[str, str, str, str, str], ...] = (
         ("Tech & AI", "AI Replacing Entry-Level Analysts vs Augmenting Them", "Automates repetitive Excel/SQL formatting & slide prep", "Raises bar for judgment, client empathy & prompt validation", "80% of tasks transform; BBA grads using AI + business rigor 3x output", "Synthesize: AI replaces manual copy-paste, not domain-backed problem solvers."),
         ("Tech & AI", "DPDP Act & Data Privacy vs Hyper-Personalization", "Consent compliance builds trust & cuts breach fines", "Restricts third-party retargeting efficiency for D2C brands", "Zero-party loyalty programs grow as cookie tracking fades", "Balanced data governance becomes a competitive moat rather than pure tax."),
         ("Tech & AI", "Deepfake & Brand Safety in Digital Marketing", "Synthetic media slashes video production costs 90%", "Unlabeled clones destroy brand credibility overnight", "Mandate cryptographic provenance & disclosure watermarks", "Adopt AI creative velocity inside strict brand ethics guardrails."),
@@ -102,11 +100,11 @@ def _build_50_gd_topics() -> Tuple[Dict[str, str], ...]:
     )
 
 
-GD_TOPIC_BRIEFS: Tuple[Dict[str, str], ...] = _build_50_gd_topics()
+GD_TOPIC_BRIEFS: tuple[dict[str, str], ...] = _build_50_gd_topics()
 
 
 # 3. 20 Worked Consulting Cases & Guesstimates
-CASE_AND_GUESSTIMATE_BANK: Tuple[Dict[str, str], ...] = (
+CASE_AND_GUESSTIMATE_BANK: tuple[dict[str, str], ...] = (
     {"id": "CASE-01", "type": "Profitability", "prompt": "A mid-sized FMCG firm's EBITDA fell 300 bps despite flat revenue. Diagnose.", "mece_structure": "Revenue (Volume x Price x Mix) flat -> Isolate Cost Side: Raw Materials (+inflation), Packaging, Logistics/Freight, SG&A, Working Capital carrying cost.", "answer_summary": "Isolate COGS raw material inflation (+18%) and freight surge; offset via SKU price-pack architecture + vendor diversification (PRJ-01)."},
     {"id": "CASE-02", "type": "Market Entry", "prompt": "Should an Indian FinTech launch B2B merchant payments in Indonesia?", "mece_structure": "1. Bottom-Up TAM/SAM/SOM -> 2. PESTLE/BI Licensing -> 3. Competitive Landscape -> 4. Build vs JV vs Buy -> 5. 36M IRR.", "answer_summary": "Enter via Joint Venture with licensed local telco to bypass 24-month licensing lag; pilot 2 cities first (PRJ-09)."},
     {"id": "CASE-03", "type": "Operations", "prompt": "Festive e-commerce OTIF dropped from 94% to 81%. Fix in 30 days.", "mece_structure": "Order-to-Deliver Stages: Pick -> Pack -> Sort -> Linehaul -> Last-Mile. Measure queue utilization rho & shift handoffs.", "answer_summary": "Pareto proves Pick stage bottleneck during shift change; implement staggered shifts + ABC zone slotting (PRJ-07)."},
@@ -131,8 +129,8 @@ CASE_AND_GUESSTIMATE_BANK: Tuple[Dict[str, str], ...] = (
 
 
 # 4. 120 Technical Domain Q&As (8 Domains x 15 Q&As = 120!)
-def _build_120_technical_qas() -> Tuple[Dict[str, str], ...]:
-    raw: Dict[str, Tuple[Tuple[str, str], ...]] = {
+def _build_120_technical_qas() -> tuple[dict[str, str], ...]:
+    raw: dict[str, tuple[tuple[str, str], ...]] = {
         "Finance": (
             ("Walk me through the 3 financial statements.", "IS shows period profitability (Revenue - Expenses = PAT); BS shows point-in-time Assets = Liabilities + Equity; CFS reconciles accrual PAT to actual Cash flow via CFO, CFI, CFF."),
             ("What is Free Cash Flow to Firm (FCFF) formula?", "FCFF = EBIT*(1 - Tax) + D&A - CapEx - Change in Net Working Capital."),
@@ -271,7 +269,7 @@ def _build_120_technical_qas() -> Tuple[Dict[str, str], ...]:
         ),
     }
 
-    out: List[Dict[str, str]] = []
+    out: list[dict[str, str]] = []
     idx = 1
     for domain, pairs in raw.items():
         for q, a in pairs:
@@ -280,11 +278,11 @@ def _build_120_technical_qas() -> Tuple[Dict[str, str], ...]:
     return tuple(out)
 
 
-TECHNICAL_QA_BANK: Tuple[Dict[str, str], ...] = _build_120_technical_qas()
+TECHNICAL_QA_BANK: tuple[dict[str, str], ...] = _build_120_technical_qas()
 
 
 # 5. 30 Behavioral STAR Stories (16 Amazon LPs + 10 Universal HR + 4 Salary Negotiation)
-BEHAVIORAL_STAR_BANK_30: Tuple[Dict[str, str], ...] = (
+BEHAVIORAL_STAR_BANK_30: tuple[dict[str, str], ...] = (
     {"id": "STAR-01", "category": "Amazon LP: Customer Obsession", "prompt": "Tell me about solving a problem from the customer's perspective.", "star_outline": "S: D2C review rating looked flat at 3.8 | T: Uncover true detractor driver | A: Built PRJ-06 aspect sentiment across 1,500 reviews isolating battery/service pain | R: Prioritized concrete product + SLA fixes over vanity promos."},
     {"id": "STAR-02", "category": "Amazon LP: Ownership", "prompt": "Describe owning an ambiguous initiative end-to-end.", "star_outline": "S: Unstructured SMB invoice pain | T: Validate & pitch Pre-Seed startup | A: Surveyed 60 buyers, modeled 36M cohort burn & 10-slide Sequoia deck (PRJ-12) | R: Delivered investor-grade unit economics >4x LTV:CAC."},
     {"id": "STAR-03", "category": "Amazon LP: Invent and Simplify", "prompt": "How did you simplify a complex manual workflow?", "star_outline": "S: 14-day manual Excel close in manufacturing | T: Cut errors & close lag | A: Mapped As-Is/To-Be O2C & 20-req BRD + 5Y ERP ROI (PRJ-10) | R: Modeled 70% faster close & sub-2-yr payback."},
@@ -319,7 +317,7 @@ BEHAVIORAL_STAR_BANK_30: Tuple[Dict[str, str], ...] = (
 
 
 # 6. 10 Cold Outreach & LinkedIn DM Templates
-OUTREACH_TEMPLATES_10: Tuple[Dict[str, str], ...] = (
+OUTREACH_TEMPLATES_10: tuple[dict[str, str], ...] = (
     {"id": "OUT-01", "channel": "LinkedIn DM", "target": "MNC Hiring Manager", "template": "Hi [Name], saw your team at [Company] is scaling [Function]. As a BBA grad, I built a live [3-Statement DCF / Fulfillment Bottleneck] model tackling [Specific Problem] (link). Would love 2 mins on how freshers break into your team."},
     {"id": "OUT-02", "channel": "Cold Email", "target": "Startup Founder / Chief of Staff", "template": "Subject: Built a 10-min unit-economics & retention teardown for [Startup]\nHi [Name], huge admirer of [Startup]. Instead of sending a blank CV, I built an RFM/Attribution audit showing how [Company] can trim [Pain] (attached 1-pager). Open to a quick 10-min chat for Founder's Office roles?"},
     {"id": "OUT-03", "channel": "LinkedIn DM", "target": "College Alumni at Big 4 / MBB", "template": "Hi [Name], fellow [College] BBA alumnus here! Congratulations on your journey at [Firm]. I've packaged 12 hands-on consulting/finance deliverables (Excel DCF, McKinsey SCR deck, SQL analytics) and would value 10 mins of honest portfolio critique before applying."},
@@ -334,8 +332,8 @@ OUTREACH_TEMPLATES_10: Tuple[Dict[str, str], ...] = (
 
 
 # 7. 25 Master AI Prompts (Past -> Present -> Future Career Accelerator)
-def _build_25_master_prompts() -> Tuple[Dict[str, str], ...]:
-    prompts: Tuple[Tuple[str, str, str], ...] = (
+def _build_25_master_prompts() -> tuple[dict[str, str], ...]:
+    prompts: tuple[tuple[str, str, str], ...] = (
         ("PRM-01", "Past-Present-Future Master Mentor", "Act as McKinsey Partner + Goldman MD + YC Founder. Map my BBA skillset across Past (classical finance/ops), Present (Excel/SQL/BI/unit economics), and Future (2027-2050 AI-native workflows) for [Target Role] at [Company], identifying the 3 highest-leverage projects I should showcase tomorrow."),
         ("PRM-02", "3-Statement Financial Model Architect", "Act as Senior Big 4 Valuation VP. Guide me step-by-step to audit an FMCG 10-K, link IS->BS->CFS with zero balance-check error, expose Working Capital Cash Conversion Cycle leaks, build CAPM WACC + 5Y DCF, and stress-test a 5x5 sensitivity grid."),
         ("PRM-03", "FP&A BvA Variance & Cloud FinOps Auditor", "Act as SaaS CFO. Help me decompose Q3 budget overruns across 5 cost centers into Price vs Volume variance, write crisp executive commentary, and propose governance rules that cut burn without stalling product delivery."),
@@ -368,4 +366,4 @@ def _build_25_master_prompts() -> Tuple[Dict[str, str], ...]:
     )
 
 
-MASTER_AI_PROMPTS_25: Tuple[Dict[str, str], ...] = _build_25_master_prompts()
+MASTER_AI_PROMPTS_25: tuple[dict[str, str], ...] = _build_25_master_prompts()

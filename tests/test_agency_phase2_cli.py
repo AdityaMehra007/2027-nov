@@ -1,6 +1,5 @@
 import subprocess
 import sys
-import pytest
 
 
 def test_cli_agency_upi():
@@ -8,6 +7,7 @@ def test_cli_agency_upi():
         [sys.executable, "-m", "omniverse.cli", "agency-upi", "--order-id", "CLI_TEST_UPI", "--amount-usd", "75.0"],
         capture_output=True,
         text=True,
+        check=False,
     )
     assert result.returncode == 0
     assert "CLI_TEST_UPI" in result.stdout
@@ -20,6 +20,7 @@ def test_cli_agency_crypto():
         [sys.executable, "-m", "omniverse.cli", "agency-crypto", "--order-id", "CLI_TEST_CRYPTO", "--amount-usd", "250.0", "--chain", "BASE"],
         capture_output=True,
         text=True,
+        check=False,
     )
     assert result.returncode == 0
     assert "CLI_TEST_CRYPTO" in result.stdout
@@ -32,6 +33,7 @@ def test_cli_agency_pseo():
         [sys.executable, "-m", "omniverse.cli", "agency-pseo", "--competitor", "Asana", "--our-solution", "Omniverse Ops Swarm", "--service", "AGENT_AUTOMATION"],
         capture_output=True,
         text=True,
+        check=False,
     )
     assert result.returncode == 0
     assert "asana-alternative" in result.stdout
@@ -43,6 +45,7 @@ def test_cli_agency_daemon():
         [sys.executable, "-m", "omniverse.cli", "agency-daemon", "--limit", "1", "--budget", "1500.0"],
         capture_output=True,
         text=True,
+        check=False,
     )
     assert result.returncode == 0
     assert "DAEMON CYCLE" in result.stdout
@@ -54,6 +57,7 @@ def test_cli_agency_revise():
         [sys.executable, "-m", "omniverse.cli", "agency-revise", "--order-id", "CLI_REV_ORDER", "--feedback", "Include money-back guarantee in sales copy"],
         capture_output=True,
         text=True,
+        check=False,
     )
     assert result.returncode == 0
     assert "REVISION AGENT" in result.stdout

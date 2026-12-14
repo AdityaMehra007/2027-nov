@@ -1,11 +1,10 @@
 import sys
-import time
-import json
-from .orchestrator import ControlPlaneOrchestrator, ControlPlaneRequest
-from .ai_gateway.router import ModelTier
+
 from .ai_gateway.gateway_server import OmniRouteGatewayServer
+from .ai_gateway.router import ModelTier
 from .cognitive_mesh.arbitrage import WorkloadObjective
 from .cognitive_mesh.consensus import AgentVote
+from .orchestrator import ControlPlaneOrchestrator, ControlPlaneRequest
 
 
 def run_demo():

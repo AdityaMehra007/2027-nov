@@ -1,5 +1,7 @@
 import time
-from typing import Dict, Any, Callable, List
+from collections.abc import Callable
+from typing import Any
+
 
 class ScheduledJob:
     def __init__(self, name: str, interval_seconds: int, job_func: Callable[[], Any]):
@@ -21,15 +23,15 @@ class OmniverseScheduler:
     """Manages recurring automated routines and audits."""
 
     def __init__(self):
-        self._jobs: Dict[str, ScheduledJob] = {}
+        self._jobs: dict[str, ScheduledJob] = {}
 
     def register_job(self, name: str, interval_seconds: int, job_func: Callable[[], Any]) -> None:
         self._jobs[name] = ScheduledJob(name, interval_seconds, job_func)
 
-    def list_jobs(self) -> List[str]:
+    def list_jobs(self) -> list[str]:
         return list(self._jobs.keys())
 
-    def run_pending(self) -> Dict[str, Any]:
+    def run_pending(self) -> dict[str, Any]:
         now = time.time()
         results = {}
         for name, job in self._jobs.items():
@@ -37,6 +39,6 @@ class OmniverseScheduler:
                 try:
                     res = job.execute(now)
                     results[name] = {"status": "SUCCESS", "result": res}
-                except Exception as e:
+                except (RuntimeError, ValueError, TypeError, OSError, LookupError, ArithmeticError) as e:
                     results[name] = {"status": "FAILED", "error": str(e)}
         return results

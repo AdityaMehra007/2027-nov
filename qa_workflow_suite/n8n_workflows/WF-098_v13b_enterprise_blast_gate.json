@@ -1,0 +1,99 @@
+{
+  "name": "WF-098: V13B Enterprise Campaign Dispatch HITL Gate",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node_trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        100,
+        200
+      ],
+      "parameters": {
+        "path": "/webhook/v13b_enterprise_blast_gate"
+      }
+    },
+    {
+      "id": "node_1",
+      "name": "Step_1_score_icp",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        320,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "score_icp"
+      }
+    },
+    {
+      "id": "node_2",
+      "name": "Step_2_require_hitl_signoff",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "require_hitl_signoff"
+      }
+    },
+    {
+      "id": "node_3",
+      "name": "Step_3_prevent_unapproved_send",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "prevent_unapproved_send"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Step_1_score_icp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_1_score_icp": {
+      "main": [
+        [
+          {
+            "node": "Step_2_require_hitl_signoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_2_require_hitl_signoff": {
+      "main": [
+        [
+          {
+            "node": "Step_3_prevent_unapproved_send",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "safety_gate": "GOVERNOR_HUMAN_APPROVAL",
+    "requires_governor_gate": true
+  }
+}

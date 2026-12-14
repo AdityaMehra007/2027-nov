@@ -1,0 +1,3 @@
+ghost.local {
+    reverse_proxy localhost:2368
+}

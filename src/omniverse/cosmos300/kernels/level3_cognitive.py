@@ -5,12 +5,12 @@ from __future__ import annotations
 import math
 import re
 from collections import deque
-from typing import Any, Dict, List, Tuple
+from typing import Any
 
 from omniverse.cosmos300.models import Project300Spec
 
 
-def execute_d11(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d11(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """PagedAttention, online softmax, GPU roofline & reverse-mode autograd."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))
@@ -37,7 +37,7 @@ def execute_d11(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     return float(blocks), blocks >= 1, {"allocated_kv_blocks": blocks, "block_tokens": 16}
 
 
-def execute_d12(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d12(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """BM25, Reciprocal Rank Fusion, cosine cache, PageRank & RBAC filters."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))
@@ -70,7 +70,7 @@ def execute_d12(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     return round(rrf, 6), rrf > 0.0, {"top_rrf_score": round(rrf, 6), "docs_evaluated": p * s}
 
 
-def execute_d13(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d13(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """OmniRoute arbitrage, prompt injection shield, PII redaction & KL drift."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))
@@ -94,19 +94,19 @@ def execute_d13(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     }
 
 
-def execute_d14(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d14(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """Kahn DAG swarm scheduler, Byzantine consensus, Welford anomaly & MCTS PUCT."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))
     if spec.slug == "kahn-swarm-dag":
         node_count = max(2, int(params.get("nodes", 6)))
-        edges: Dict[int, List[int]] = {i: [] for i in range(node_count)}
+        edges: dict[int, list[int]] = {i: [] for i in range(node_count)}
         indeg = [0] * node_count
         for i in range(node_count - 1):
             edges[i].append(i + 1)
             indeg[i + 1] += 1
         q = deque(i for i in range(node_count) if indeg[i] == 0)
-        order: List[int] = []
+        order: list[int] = []
         while q:
             u = q.popleft()
             order.append(u)
@@ -131,7 +131,7 @@ def execute_d14(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     return round(puct, 4), puct > 0.0, {"puct_score": round(puct, 4), "nodes_explored": p * s}
 
 
-def execute_d15(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d15(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """Liquid Time-Constant ODE, Kalman 1D filter, DFT harmonics & Lyapunov stability."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))

@@ -1,21 +1,22 @@
 """PyControlPlane Resilience, Telemetry, and Semantic Caching Benchmark."""
 
 from __future__ import annotations
+
 import time
-from typing import List
-from pycontrolplane.orchestrator import ControlPlaneOrchestrator, ControlPlaneRequest
+
+from byox.benchmarks.metrics import BenchmarkResult
 from pycontrolplane.ai_gateway.router import ModelTier
 from pycontrolplane.ai_gateway.semantic_cache import SemanticCache
 from pycontrolplane.core.audit import MerkleAuditLedger
-from byox.benchmarks.metrics import BenchmarkResult
+from pycontrolplane.orchestrator import ControlPlaneOrchestrator, ControlPlaneRequest
 
 
-def benchmark_pycontrolplane(num_requests: int = 300) -> List[BenchmarkResult]:
+def benchmark_pycontrolplane(num_requests: int = 300) -> list[BenchmarkResult]:
     cp = ControlPlaneOrchestrator(service_name="bench-cp")
-    results: List[BenchmarkResult] = []
+    results: list[BenchmarkResult] = []
 
     # 1. Full Orchestrated Request Lifecycle
-    req_latencies: List[float] = []
+    req_latencies: list[float] = []
     t0_req = time.perf_counter()
 
     for i in range(num_requests):
@@ -46,12 +47,12 @@ def benchmark_pycontrolplane(num_requests: int = 300) -> List[BenchmarkResult]:
     for i in range(100):
         cache.set(f"Query {i}", f"Response {i}", embedding=[0.5 + i * 0.001, 0.5, 0.0])
 
-    lookup_latencies: List[float] = []
+    lookup_latencies: list[float] = []
     t0_lookup = time.perf_counter()
 
     for _ in range(num_requests):
         t0 = time.perf_counter()
-        hit, _, _ = cache.get("Query 50", embedding=[0.55, 0.5, 0.0])
+        _hit, _, _ = cache.get("Query 50", embedding=[0.55, 0.5, 0.0])
         lookup_latencies.append((time.perf_counter() - t0) * 1000.0)
 
     total_lookup_time = time.perf_counter() - t0_lookup
@@ -66,7 +67,7 @@ def benchmark_pycontrolplane(num_requests: int = 300) -> List[BenchmarkResult]:
 
     # 3. Merkle Audit Ledger Chaining
     ledger = MerkleAuditLedger()
-    audit_latencies: List[float] = []
+    audit_latencies: list[float] = []
     t0_audit = time.perf_counter()
 
     for i in range(num_requests):

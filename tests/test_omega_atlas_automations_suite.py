@@ -113,6 +113,7 @@ def test_automations_api_mcp_ui_and_cli():
         capture_output=True,
         text=True,
         encoding="utf-8",
+        check=False,
     )
     assert proc.returncode == 0, f"STDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
     assert "AUTOMATIONS_BUILD_EVERYTHING_COMPLETE" in proc.stdout

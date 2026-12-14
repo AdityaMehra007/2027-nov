@@ -1,11 +1,10 @@
-import pytest
+from omniverse.modules.agency.models import LeadStage
 from omniverse.modules.agency.world_clients import (
     GlobalHub,
     IndustrySector,
     WorldClient,
     WorldClientDirectory,
 )
-from omniverse.modules.agency.models import LeadStage
 
 
 def test_global_hubs_and_sectors_coverage():

@@ -1,8 +1,10 @@
 import os
 import tempfile
 import unittest
+
 from pygit.index import GitIndex, IndexEntry
 from pygit.objects import Blob, Tree, hash_object, read_object
+
 
 class TestPyGitIndex(unittest.TestCase):
     def setUp(self):

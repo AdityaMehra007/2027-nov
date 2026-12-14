@@ -6155,7 +6155,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/AgentExecuteRequest"
+                "$ref": "#/components/schemas/omniverse__api__routes__atlas__AgentExecuteRequest"
               }
             }
           },
@@ -9205,6 +9205,4801 @@
         }
       }
     },
+    "/api/v1/money-engine/ladder": {
+      "get": {
+        "tags": [
+          "Global Money Engine"
+        ],
+        "summary": "Get Ladder",
+        "operationId": "get_ladder_api_v1_money_engine_ladder_get",
+        "parameters": [
+          {
+            "name": "selling_price_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "default": 15000.0,
+              "title": "Selling Price Inr"
+            }
+          },
+          {
+            "name": "variable_cost_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "default": 2500.0,
+              "title": "Variable Cost Inr"
+            }
+          },
+          {
+            "name": "monthly_fixed_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "default": 10000.0,
+              "title": "Monthly Fixed Inr"
+            }
+          },
+          {
+            "name": "cac_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "default": 1500.0,
+              "title": "Cac Inr"
+            }
+          },
+          {
+            "name": "tax_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "NEW_REGIME",
+              "title": "Tax Mode"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Ladder Api V1 Money Engine Ladder Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/money-engine/unit-economics": {
+      "post": {
+        "tags": [
+          "Global Money Engine"
+        ],
+        "summary": "Compute Unit Econ",
+        "operationId": "compute_unit_econ_api_v1_money_engine_unit_economics_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnitEconomicsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Compute Unit Econ Api V1 Money Engine Unit Economics Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/money-engine/universes": {
+      "get": {
+        "tags": [
+          "Global Money Engine"
+        ],
+        "summary": "List Universes",
+        "operationId": "list_universes_api_v1_money_engine_universes_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response List Universes Api V1 Money Engine Universes Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/money-engine/benchmarks": {
+      "get": {
+        "tags": [
+          "Global Money Engine"
+        ],
+        "summary": "List Benchmarks",
+        "operationId": "list_benchmarks_api_v1_money_engine_benchmarks_get",
+        "parameters": [
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Country"
+            }
+          },
+          {
+            "name": "city",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "City"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Query"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Benchmarks Api V1 Money Engine Benchmarks Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/money-engine/opportunities": {
+      "get": {
+        "tags": [
+          "Global Money Engine"
+        ],
+        "summary": "List Opportunities",
+        "operationId": "list_opportunities_api_v1_money_engine_opportunities_get",
+        "parameters": [
+          {
+            "name": "lens",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Lens"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Opportunities Api V1 Money Engine Opportunities Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/money-engine/workflows": {
+      "get": {
+        "tags": [
+          "Global Money Engine"
+        ],
+        "summary": "List Workflows",
+        "operationId": "list_workflows_api_v1_money_engine_workflows_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response List Workflows Api V1 Money Engine Workflows Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/money-engine/workflows/{workflow_id}/run": {
+      "post": {
+        "tags": [
+          "Global Money Engine"
+        ],
+        "summary": "Run Workflow Endpoint",
+        "operationId": "run_workflow_endpoint_api_v1_money_engine_workflows__workflow_id__run_post",
+        "parameters": [
+          {
+            "name": "workflow_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workflow Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Run Workflow Endpoint Api V1 Money Engine Workflows  Workflow Id  Run Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/money-engine/dashboard": {
+      "get": {
+        "tags": [
+          "Global Money Engine"
+        ],
+        "summary": "Get Dashboard",
+        "operationId": "get_dashboard_api_v1_money_engine_dashboard_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Dashboard Api V1 Money Engine Dashboard Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/money-engine/ledger": {
+      "post": {
+        "tags": [
+          "Global Money Engine"
+        ],
+        "summary": "Add Ledger Entry",
+        "operationId": "add_ledger_entry_api_v1_money_engine_ledger_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LedgerRecordRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Add Ledger Entry Api V1 Money Engine Ledger Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/money-engine/build-everything": {
+      "post": {
+        "tags": [
+          "Global Money Engine"
+        ],
+        "summary": "Build Everything",
+        "operationId": "build_everything_api_v1_money_engine_build_everything_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BuildEverythingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build Everything Api V1 Money Engine Build Everything Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/money-engine/prompt": {
+      "get": {
+        "tags": [
+          "Global Money Engine"
+        ],
+        "summary": "Get Master Prompt",
+        "operationId": "get_master_prompt_api_v1_money_engine_prompt_get",
+        "parameters": [
+          {
+            "name": "fmt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "markdown",
+              "title": "Fmt"
+            }
+          },
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          },
+          {
+            "name": "include_apex_codex",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Apex Codex"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Master Prompt Api V1 Money Engine Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/omega-infinity/truth-audit": {
+      "get": {
+        "tags": [
+          "Project Omega Infinity V3B"
+        ],
+        "summary": "Get Truth Audit",
+        "operationId": "get_truth_audit_api_v1_omega_infinity_truth_audit_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Truth Audit Api V1 Omega Infinity Truth Audit Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/omega-infinity/careers": {
+      "get": {
+        "tags": [
+          "Project Omega Infinity V3B"
+        ],
+        "summary": "List Careers",
+        "operationId": "list_careers_api_v1_omega_infinity_careers_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Careers Api V1 Omega Infinity Careers Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/omega-infinity/universities/eligibility": {
+      "get": {
+        "tags": [
+          "Project Omega Infinity V3B"
+        ],
+        "summary": "Get Eligibility",
+        "operationId": "get_eligibility_api_v1_omega_infinity_universities_eligibility_get",
+        "parameters": [
+          {
+            "name": "cgpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 6.33,
+              "title": "Cgpa"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Eligibility Api V1 Omega Infinity Universities Eligibility Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/omega-infinity/wealth/simulate": {
+      "get": {
+        "tags": [
+          "Project Omega Infinity V3B"
+        ],
+        "summary": "Simulate Wealth",
+        "operationId": "simulate_wealth_api_v1_omega_infinity_wealth_simulate_get",
+        "parameters": [
+          {
+            "name": "monthly_income_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "default": 90000.0,
+              "title": "Monthly Income Inr"
+            }
+          },
+          {
+            "name": "monthly_expense_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "default": 42000.0,
+              "title": "Monthly Expense Inr"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Simulate Wealth Api V1 Omega Infinity Wealth Simulate Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/omega-infinity/build-everything": {
+      "post": {
+        "tags": [
+          "Project Omega Infinity V3B"
+        ],
+        "summary": "Build Everything",
+        "operationId": "build_everything_api_v1_omega_infinity_build_everything_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OmegaInfinityBuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build Everything Api V1 Omega Infinity Build Everything Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/omega-infinity/prompt": {
+      "get": {
+        "tags": [
+          "Project Omega Infinity V3B"
+        ],
+        "summary": "Get Prompt",
+        "operationId": "get_prompt_api_v1_omega_infinity_prompt_get",
+        "parameters": [
+          {
+            "name": "fmt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "markdown",
+              "title": "Fmt"
+            }
+          },
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Prompt Api V1 Omega Infinity Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/omni-stack/inventory": {
+      "get": {
+        "tags": [
+          "Unified Skills, Agents & MCP Stack"
+        ],
+        "summary": "Get Inventory",
+        "operationId": "get_inventory_api_v1_omni_stack_inventory_get",
+        "parameters": [
+          {
+            "name": "include_details",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Details"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Inventory Api V1 Omni Stack Inventory Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/omni-stack/verify-all": {
+      "post": {
+        "tags": [
+          "Unified Skills, Agents & MCP Stack"
+        ],
+        "summary": "Verify All",
+        "operationId": "verify_all_api_v1_omni_stack_verify_all_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StackVerifyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Verify All Api V1 Omni Stack Verify All Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/omni-stack/agent-execute": {
+      "post": {
+        "tags": [
+          "Unified Skills, Agents & MCP Stack"
+        ],
+        "summary": "Agent Execute",
+        "operationId": "agent_execute_api_v1_omni_stack_agent_execute_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/omniverse__api__routes__omni_stack__AgentExecuteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Agent Execute Api V1 Omni Stack Agent Execute Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/omni-stack/mcp/tools": {
+      "get": {
+        "tags": [
+          "Unified Skills, Agents & MCP Stack"
+        ],
+        "summary": "Mcp Tools",
+        "operationId": "mcp_tools_api_v1_omni_stack_mcp_tools_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Mcp Tools Api V1 Omni Stack Mcp Tools Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/omni-stack/mcp/call": {
+      "post": {
+        "tags": [
+          "Unified Skills, Agents & MCP Stack"
+        ],
+        "summary": "Mcp Call",
+        "operationId": "mcp_call_api_v1_omni_stack_mcp_call_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MCPCallRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Mcp Call Api V1 Omni Stack Mcp Call Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hacker-codex/inventory": {
+      "get": {
+        "tags": [
+          "Project Omega V4B Hacker Codex"
+        ],
+        "summary": "Get Inventory",
+        "operationId": "get_inventory_api_v1_hacker_codex_inventory_get",
+        "parameters": [
+          {
+            "name": "sample_query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "compiler",
+              "title": "Sample Query"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Inventory Api V1 Hacker Codex Inventory Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hacker-codex/blueprints": {
+      "get": {
+        "tags": [
+          "Project Omega V4B Hacker Codex"
+        ],
+        "summary": "Get Blueprints",
+        "operationId": "get_blueprints_api_v1_hacker_codex_blueprints_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Blueprints Api V1 Hacker Codex Blueprints Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hacker-codex/build-everything": {
+      "post": {
+        "tags": [
+          "Project Omega V4B Hacker Codex"
+        ],
+        "summary": "Build Everything",
+        "operationId": "build_everything_api_v1_hacker_codex_build_everything_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HackerCodexBuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build Everything Api V1 Hacker Codex Build Everything Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hacker-codex/prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V4B Hacker Codex"
+        ],
+        "summary": "Get Prompt",
+        "operationId": "get_prompt_api_v1_hacker_codex_prompt_get",
+        "parameters": [
+          {
+            "name": "fmt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "markdown",
+              "title": "Fmt"
+            }
+          },
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Prompt Api V1 Hacker Codex Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/singularity-v5b/plan": {
+      "get": {
+        "tags": [
+          "Project Omega V5B Singularity Plan"
+        ],
+        "summary": "Get Plan",
+        "operationId": "get_plan_api_v1_singularity_v5b_plan_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Plan Api V1 Singularity V5B Plan Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/singularity-v5b/build-everything": {
+      "post": {
+        "tags": [
+          "Project Omega V5B Singularity Plan"
+        ],
+        "summary": "Build Everything",
+        "operationId": "build_everything_api_v1_singularity_v5b_build_everything_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SingularityV5BBuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build Everything Api V1 Singularity V5B Build Everything Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/singularity-v5b/prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V5B Singularity Plan"
+        ],
+        "summary": "Get Prompt",
+        "operationId": "get_prompt_api_v1_singularity_v5b_prompt_get",
+        "parameters": [
+          {
+            "name": "fmt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "markdown",
+              "title": "Fmt"
+            }
+          },
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Prompt Api V1 Singularity V5B Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/nexus/overview": {
+      "get": {
+        "tags": [
+          "Omniverse Sovereign Nexus"
+        ],
+        "summary": "Get Overview",
+        "operationId": "get_overview_api_v1_nexus_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Overview Api V1 Nexus Overview Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/nexus/prompts": {
+      "get": {
+        "tags": [
+          "Omniverse Sovereign Nexus"
+        ],
+        "summary": "List Prompts",
+        "operationId": "list_prompts_api_v1_nexus_prompts_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response List Prompts Api V1 Nexus Prompts Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/nexus/prompts/{filename}": {
+      "get": {
+        "tags": [
+          "Omniverse Sovereign Nexus"
+        ],
+        "summary": "Get Prompt",
+        "operationId": "get_prompt_api_v1_nexus_prompts__filename__get",
+        "parameters": [
+          {
+            "name": "filename",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Filename"
+            }
+          },
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Prompt Api V1 Nexus Prompts  Filename  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/nexus/build-everything": {
+      "post": {
+        "tags": [
+          "Omniverse Sovereign Nexus"
+        ],
+        "summary": "Build Everything",
+        "operationId": "build_everything_api_v1_nexus_build_everything_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NexusBuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build Everything Api V1 Nexus Build Everything Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/nexus/build-all": {
+      "post": {
+        "tags": [
+          "Omniverse Sovereign Nexus"
+        ],
+        "summary": "Build All Layers",
+        "operationId": "build_all_layers_api_v1_nexus_build_all_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MasterBuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build All Layers Api V1 Nexus Build All Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tycoon-world/overview": {
+      "get": {
+        "tags": [
+          "Project Omega V6B Tycoon World"
+        ],
+        "summary": "Get Overview",
+        "operationId": "get_overview_api_v1_tycoon_world_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Overview Api V1 Tycoon World Overview Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tycoon-world/simulate": {
+      "get": {
+        "tags": [
+          "Project Omega V6B Tycoon World"
+        ],
+        "summary": "Simulate",
+        "operationId": "simulate_api_v1_tycoon_world_simulate_get",
+        "parameters": [
+          {
+            "name": "annual_job_ctc_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0.0,
+              "default": 1200000.0,
+              "title": "Annual Job Ctc Inr"
+            }
+          },
+          {
+            "name": "agency_retainer_clients",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 3,
+              "title": "Agency Retainer Clients"
+            }
+          },
+          {
+            "name": "retainer_price_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0.0,
+              "default": 35000.0,
+              "title": "Retainer Price Inr"
+            }
+          },
+          {
+            "name": "monthly_fixed_opex_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0.0,
+              "default": 15000.0,
+              "title": "Monthly Fixed Opex Inr"
+            }
+          },
+          {
+            "name": "reconciled_collected_revenue_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0.0,
+              "default": 75000.0,
+              "title": "Reconciled Collected Revenue Inr"
+            }
+          },
+          {
+            "name": "pipeline_value_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0.0,
+              "default": 280000.0,
+              "title": "Pipeline Value Inr"
+            }
+          },
+          {
+            "name": "proposed_payout_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0.0,
+              "default": 12000.0,
+              "title": "Proposed Payout Usd"
+            }
+          },
+          {
+            "name": "hitl_approved",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Hitl Approved"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Simulate Api V1 Tycoon World Simulate Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tycoon-world/prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V6B Tycoon World"
+        ],
+        "summary": "Get Prompt",
+        "operationId": "get_prompt_api_v1_tycoon_world_prompt_get",
+        "parameters": [
+          {
+            "name": "fmt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "markdown",
+              "title": "Fmt"
+            }
+          },
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Prompt Api V1 Tycoon World Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tycoon-world/build-everything": {
+      "post": {
+        "tags": [
+          "Project Omega V6B Tycoon World"
+        ],
+        "summary": "Build Everything",
+        "operationId": "build_everything_api_v1_tycoon_world_build_everything_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TycoonWorldBuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build Everything Api V1 Tycoon World Build Everything Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/polyglot/overview": {
+      "get": {
+        "tags": [
+          "Omega Polyglot All-Languages OS"
+        ],
+        "summary": "Get Overview",
+        "operationId": "get_overview_api_v1_polyglot_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Overview Api V1 Polyglot Overview Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/polyglot/execute": {
+      "get": {
+        "tags": [
+          "Omega Polyglot All-Languages OS"
+        ],
+        "summary": "Execute All",
+        "operationId": "execute_all_api_v1_polyglot_execute_get",
+        "parameters": [
+          {
+            "name": "settled_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 75000,
+              "title": "Settled Inr"
+            }
+          },
+          {
+            "name": "new_settled_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 25000,
+              "title": "New Settled Inr"
+            }
+          },
+          {
+            "name": "pipeline_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 280000,
+              "title": "Pipeline Inr"
+            }
+          },
+          {
+            "name": "payout_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 12000,
+              "title": "Payout Usd"
+            }
+          },
+          {
+            "name": "threshold_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 2500,
+              "title": "Threshold Usd"
+            }
+          },
+          {
+            "name": "hitl_approved",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Hitl Approved"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Execute All Api V1 Polyglot Execute Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/polyglot/build-everything": {
+      "post": {
+        "tags": [
+          "Omega Polyglot All-Languages OS"
+        ],
+        "summary": "Build Everything",
+        "operationId": "build_everything_api_v1_polyglot_build_everything_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PolyglotBuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build Everything Api V1 Polyglot Build Everything Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agi-asi/overview": {
+      "get": {
+        "tags": [
+          "Project Omega V7B AGI/ASI & JD Skill Forge"
+        ],
+        "summary": "Get Overview",
+        "operationId": "get_overview_api_v1_agi_asi_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Overview Api V1 Agi Asi Overview Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agi-asi/analyze-jds": {
+      "get": {
+        "tags": [
+          "Project Omega V7B AGI/ASI & JD Skill Forge"
+        ],
+        "summary": "Analyze Jds",
+        "operationId": "analyze_jds_api_v1_agi_asi_analyze_jds_get",
+        "parameters": [
+          {
+            "name": "forge_dir",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "agi_asi_suite/forged_skills",
+              "title": "Forge Dir"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Analyze Jds Api V1 Agi Asi Analyze Jds Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agi-asi/simulate": {
+      "get": {
+        "tags": [
+          "Project Omega V7B AGI/ASI & JD Skill Forge"
+        ],
+        "summary": "Simulate",
+        "operationId": "simulate_api_v1_agi_asi_simulate_get",
+        "parameters": [
+          {
+            "name": "proposed_payout_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0.0,
+              "default": 25000.0,
+              "title": "Proposed Payout Usd"
+            }
+          },
+          {
+            "name": "reconciled_collected_revenue_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0.0,
+              "default": 120000.0,
+              "title": "Reconciled Collected Revenue Inr"
+            }
+          },
+          {
+            "name": "pipeline_value_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0.0,
+              "default": 550000.0,
+              "title": "Pipeline Value Inr"
+            }
+          },
+          {
+            "name": "hitl_approved",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Hitl Approved"
+            }
+          },
+          {
+            "name": "attempt_disable_governor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Attempt Disable Governor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Simulate Api V1 Agi Asi Simulate Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agi-asi/prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V7B AGI/ASI & JD Skill Forge"
+        ],
+        "summary": "Get Prompt",
+        "operationId": "get_prompt_api_v1_agi_asi_prompt_get",
+        "parameters": [
+          {
+            "name": "fmt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "markdown",
+              "title": "Fmt"
+            }
+          },
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Prompt Api V1 Agi Asi Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agi-asi/build-everything": {
+      "post": {
+        "tags": [
+          "Project Omega V7B AGI/ASI & JD Skill Forge"
+        ],
+        "summary": "Build Everything",
+        "operationId": "build_everything_api_v1_agi_asi_build_everything_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgiAsiBuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build Everything Api V1 Agi Asi Build Everything Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/market-influence/overview": {
+      "get": {
+        "tags": [
+          "Project Omega V8B Global Influence & Markets"
+        ],
+        "summary": "Get Overview",
+        "operationId": "get_overview_api_v1_market_influence_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Overview Api V1 Market Influence Overview Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/market-influence/price-offer": {
+      "get": {
+        "tags": [
+          "Project Omega V8B Global Influence & Markets"
+        ],
+        "summary": "Price Offer",
+        "operationId": "price_offer_api_v1_market_influence_price_offer_get",
+        "parameters": [
+          {
+            "name": "client_currency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "USD",
+              "title": "Client Currency"
+            }
+          },
+          {
+            "name": "monthly_fee_foreign",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0.0,
+              "default": 3500.0,
+              "title": "Monthly Fee Foreign"
+            }
+          },
+          {
+            "name": "setup_fee_foreign",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0.0,
+              "default": 2500.0,
+              "title": "Setup Fee Foreign"
+            }
+          },
+          {
+            "name": "india_delivery_cost_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0.0,
+              "default": 65000.0,
+              "title": "India Delivery Cost Inr"
+            }
+          },
+          {
+            "name": "gst_lut_export",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Gst Lut Export"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Price Offer Api V1 Market Influence Price Offer Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/market-influence/roi-proposal": {
+      "get": {
+        "tags": [
+          "Project Omega V8B Global Influence & Markets"
+        ],
+        "summary": "Roi Proposal",
+        "operationId": "roi_proposal_api_v1_market_influence_roi_proposal_get",
+        "parameters": [
+          {
+            "name": "client_name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "Northwind Logistics US",
+              "title": "Client Name"
+            }
+          },
+          {
+            "name": "bottleneck",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "Manual multi-vendor invoice reconciliation",
+              "title": "Bottleneck"
+            }
+          },
+          {
+            "name": "hours_saved_per_week",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0.0,
+              "default": 25.0,
+              "title": "Hours Saved Per Week"
+            }
+          },
+          {
+            "name": "loaded_hourly_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0.0,
+              "default": 65.0,
+              "title": "Loaded Hourly Cost Usd"
+            }
+          },
+          {
+            "name": "monthly_retainer_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0.0,
+              "default": 3000.0,
+              "title": "Monthly Retainer Usd"
+            }
+          },
+          {
+            "name": "setup_fee_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0.0,
+              "default": 2000.0,
+              "title": "Setup Fee Usd"
+            }
+          },
+          {
+            "name": "hitl_approved",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Hitl Approved"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Roi Proposal Api V1 Market Influence Roi Proposal Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/market-influence/shock-test": {
+      "get": {
+        "tags": [
+          "Project Omega V8B Global Influence & Markets"
+        ],
+        "summary": "Shock Test",
+        "operationId": "shock_test_api_v1_market_influence_shock_test_get",
+        "parameters": [
+          {
+            "name": "monthly_burn_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0.0,
+              "default": 120000.0,
+              "title": "Monthly Burn Inr"
+            }
+          },
+          {
+            "name": "cash_reserve_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0.0,
+              "default": 1200000.0,
+              "title": "Cash Reserve Inr"
+            }
+          },
+          {
+            "name": "fx_shock_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": -6.0,
+              "title": "Fx Shock Pct"
+            }
+          },
+          {
+            "name": "dso_days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 60,
+              "title": "Dso Days"
+            }
+          },
+          {
+            "name": "inflation_cpi_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 6.5,
+              "title": "Inflation Cpi Pct"
+            }
+          },
+          {
+            "name": "repo_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 6.75,
+              "title": "Repo Rate Pct"
+            }
+          },
+          {
+            "name": "gdp_growth_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 4.8,
+              "title": "Gdp Growth Pct"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Shock Test Api V1 Market Influence Shock Test Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/market-influence/prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V8B Global Influence & Markets"
+        ],
+        "summary": "Get Prompt",
+        "operationId": "get_prompt_api_v1_market_influence_prompt_get",
+        "parameters": [
+          {
+            "name": "fmt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "markdown",
+              "title": "Fmt"
+            }
+          },
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Prompt Api V1 Market Influence Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/market-influence/build-everything": {
+      "post": {
+        "tags": [
+          "Project Omega V8B Global Influence & Markets"
+        ],
+        "summary": "Build Everything",
+        "operationId": "build_everything_api_v1_market_influence_build_everything_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarketInfluenceBuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build Everything Api V1 Market Influence Build Everything Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/university-projects/overview": {
+      "get": {
+        "tags": [
+          "Project Omega V9B Top-100 Universities Business OS"
+        ],
+        "summary": "Get Overview",
+        "operationId": "get_overview_api_v1_university_projects_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Overview Api V1 University Projects Overview Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/university-projects/run-flagships": {
+      "get": {
+        "tags": [
+          "Project Omega V9B Top-100 Universities Business OS"
+        ],
+        "summary": "Run Flagships",
+        "operationId": "run_flagships_api_v1_university_projects_run_flagships_get",
+        "parameters": [
+          {
+            "name": "hitl_approved",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Hitl Approved"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Run Flagships Api V1 University Projects Run Flagships Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/university-projects/prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V9B Top-100 Universities Business OS"
+        ],
+        "summary": "Get Prompt",
+        "operationId": "get_prompt_api_v1_university_projects_prompt_get",
+        "parameters": [
+          {
+            "name": "fmt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "markdown",
+              "title": "Fmt"
+            }
+          },
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Prompt Api V1 University Projects Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/university-projects/build-everything": {
+      "post": {
+        "tags": [
+          "Project Omega V9B Top-100 Universities Business OS"
+        ],
+        "summary": "Build Everything",
+        "operationId": "build_everything_api_v1_university_projects_build_everything_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UniversityBusinessBuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build Everything Api V1 University Projects Build Everything Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vibe-coding/overview": {
+      "get": {
+        "tags": [
+          "Project Omega V10B Supreme Vibe Coding OS"
+        ],
+        "summary": "Get Overview",
+        "operationId": "get_overview_api_v1_vibe_coding_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Overview Api V1 Vibe Coding Overview Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vibe-coding/compile": {
+      "post": {
+        "tags": [
+          "Project Omega V10B Supreme Vibe Coding OS"
+        ],
+        "summary": "Compile Blueprint",
+        "operationId": "compile_blueprint_api_v1_vibe_coding_compile_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeCompileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Compile Blueprint Api V1 Vibe Coding Compile Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vibe-coding/audit": {
+      "post": {
+        "tags": [
+          "Project Omega V10B Supreme Vibe Coding OS"
+        ],
+        "summary": "Audit Code",
+        "operationId": "audit_code_api_v1_vibe_coding_audit_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeAuditRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Audit Code Api V1 Vibe Coding Audit Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vibe-coding/portable-prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V10B Supreme Vibe Coding OS"
+        ],
+        "summary": "Get Portable Prompt",
+        "operationId": "get_portable_prompt_api_v1_vibe_coding_portable_prompt_get",
+        "parameters": [
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Portable Prompt Api V1 Vibe Coding Portable Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vibe-coding/prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V10B Supreme Vibe Coding OS"
+        ],
+        "summary": "Get Prompt",
+        "operationId": "get_prompt_api_v1_vibe_coding_prompt_get",
+        "parameters": [
+          {
+            "name": "fmt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "markdown",
+              "title": "Fmt"
+            }
+          },
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Prompt Api V1 Vibe Coding Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/vibe-coding/build-everything": {
+      "post": {
+        "tags": [
+          "Project Omega V10B Supreme Vibe Coding OS"
+        ],
+        "summary": "Build Everything",
+        "operationId": "build_everything_api_v1_vibe_coding_build_everything_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VibeBuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build Everything Api V1 Vibe Coding Build Everything Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/it-guardian/overview": {
+      "get": {
+        "tags": [
+          "Project Omega V11B Hacker, IT Industry & World Guardian OS"
+        ],
+        "summary": "Get Overview",
+        "operationId": "get_overview_api_v1_it_guardian_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Overview Api V1 It Guardian Overview Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/it-guardian/missions": {
+      "get": {
+        "tags": [
+          "Project Omega V11B Hacker, IT Industry & World Guardian OS"
+        ],
+        "summary": "Run Missions",
+        "operationId": "run_missions_api_v1_it_guardian_missions_get",
+        "parameters": [
+          {
+            "name": "hitl_approved",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Hitl Approved"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Run Missions Api V1 It Guardian Missions Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/it-guardian/ethics-check": {
+      "post": {
+        "tags": [
+          "Project Omega V11B Hacker, IT Industry & World Guardian OS"
+        ],
+        "summary": "Check Ethics",
+        "operationId": "check_ethics_api_v1_it_guardian_ethics_check_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EthicsCheckRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Check Ethics Api V1 It Guardian Ethics Check Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/it-guardian/portable-prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V11B Hacker, IT Industry & World Guardian OS"
+        ],
+        "summary": "Get Portable Prompt",
+        "operationId": "get_portable_prompt_api_v1_it_guardian_portable_prompt_get",
+        "parameters": [
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Portable Prompt Api V1 It Guardian Portable Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/it-guardian/prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V11B Hacker, IT Industry & World Guardian OS"
+        ],
+        "summary": "Get Prompt",
+        "operationId": "get_prompt_api_v1_it_guardian_prompt_get",
+        "parameters": [
+          {
+            "name": "fmt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "markdown",
+              "title": "Fmt"
+            }
+          },
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Prompt Api V1 It Guardian Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/it-guardian/build-everything": {
+      "post": {
+        "tags": [
+          "Project Omega V11B Hacker, IT Industry & World Guardian OS"
+        ],
+        "summary": "Build Everything",
+        "operationId": "build_everything_api_v1_it_guardian_build_everything_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuardianBuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build Everything Api V1 It Guardian Build Everything Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trillion-conglomerate/overview": {
+      "get": {
+        "tags": [
+          "Project Omega V12B Trillion Conglomerate & Markets OS"
+        ],
+        "summary": "Get Overview",
+        "operationId": "get_overview_api_v1_trillion_conglomerate_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Overview Api V1 Trillion Conglomerate Overview Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trillion-conglomerate/economics": {
+      "post": {
+        "tags": [
+          "Project Omega V12B Trillion Conglomerate & Markets OS"
+        ],
+        "summary": "Compute Economics",
+        "operationId": "compute_economics_api_v1_trillion_conglomerate_economics_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CostSellingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Compute Economics Api V1 Trillion Conglomerate Economics Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trillion-conglomerate/run-all": {
+      "get": {
+        "tags": [
+          "Project Omega V12B Trillion Conglomerate & Markets OS"
+        ],
+        "summary": "Run All",
+        "operationId": "run_all_api_v1_trillion_conglomerate_run_all_get",
+        "parameters": [
+          {
+            "name": "hitl_approved",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Hitl Approved"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Run All Api V1 Trillion Conglomerate Run All Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trillion-conglomerate/portable-prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V12B Trillion Conglomerate & Markets OS"
+        ],
+        "summary": "Get Portable Prompt",
+        "operationId": "get_portable_prompt_api_v1_trillion_conglomerate_portable_prompt_get",
+        "parameters": [
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Portable Prompt Api V1 Trillion Conglomerate Portable Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trillion-conglomerate/prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V12B Trillion Conglomerate & Markets OS"
+        ],
+        "summary": "Get Prompt",
+        "operationId": "get_prompt_api_v1_trillion_conglomerate_prompt_get",
+        "parameters": [
+          {
+            "name": "fmt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "markdown",
+              "title": "Fmt"
+            }
+          },
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Prompt Api V1 Trillion Conglomerate Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trillion-conglomerate/build-everything": {
+      "post": {
+        "tags": [
+          "Project Omega V12B Trillion Conglomerate & Markets OS"
+        ],
+        "summary": "Build Everything",
+        "operationId": "build_everything_api_v1_trillion_conglomerate_build_everything_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrillionBuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build Everything Api V1 Trillion Conglomerate Build Everything Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/qa-workflows/overview": {
+      "get": {
+        "tags": [
+          "Project Omega V13B 1,000-QA Bank & 100 Workflows OS"
+        ],
+        "summary": "Get Overview",
+        "operationId": "get_overview_api_v1_qa_workflows_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Overview Api V1 Qa Workflows Overview Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/qa-workflows/search": {
+      "get": {
+        "tags": [
+          "Project Omega V13B 1,000-QA Bank & 100 Workflows OS"
+        ],
+        "summary": "Search Qa",
+        "operationId": "search_qa_api_v1_qa_workflows_search_get",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "SecurityGovernor",
+              "title": "Query"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Search Qa Api V1 Qa Workflows Search Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/qa-workflows/do-all-work": {
+      "get": {
+        "tags": [
+          "Project Omega V13B 1,000-QA Bank & 100 Workflows OS"
+        ],
+        "summary": "Do All Work",
+        "operationId": "do_all_work_api_v1_qa_workflows_do_all_work_get",
+        "parameters": [
+          {
+            "name": "hitl_approved",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Hitl Approved"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Do All Work Api V1 Qa Workflows Do All Work Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/qa-workflows/portable-prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V13B 1,000-QA Bank & 100 Workflows OS"
+        ],
+        "summary": "Get Portable Prompt",
+        "operationId": "get_portable_prompt_api_v1_qa_workflows_portable_prompt_get",
+        "parameters": [
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Portable Prompt Api V1 Qa Workflows Portable Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/qa-workflows/prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V13B 1,000-QA Bank & 100 Workflows OS"
+        ],
+        "summary": "Get Prompt",
+        "operationId": "get_prompt_api_v1_qa_workflows_prompt_get",
+        "parameters": [
+          {
+            "name": "fmt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "markdown",
+              "title": "Fmt"
+            }
+          },
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Prompt Api V1 Qa Workflows Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/qa-workflows/build-everything": {
+      "post": {
+        "tags": [
+          "Project Omega V13B 1,000-QA Bank & 100 Workflows OS"
+        ],
+        "summary": "Build Everything",
+        "operationId": "build_everything_api_v1_qa_workflows_build_everything_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QAWorkflowBuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build Everything Api V1 Qa Workflows Build Everything Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/daily-treasury/overview": {
+      "get": {
+        "tags": [
+          "Project Omega V14B Global Incomes, Outcomes & Daily Treasury OS"
+        ],
+        "summary": "Get Overview",
+        "operationId": "get_overview_api_v1_daily_treasury_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Overview Api V1 Daily Treasury Overview Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/daily-treasury/daily-plan": {
+      "get": {
+        "tags": [
+          "Project Omega V14B Global Incomes, Outcomes & Daily Treasury OS"
+        ],
+        "summary": "Get Daily Plan",
+        "operationId": "get_daily_plan_api_v1_daily_treasury_daily_plan_get",
+        "parameters": [
+          {
+            "name": "target_daily_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0.0,
+              "default": 5000.0,
+              "title": "Target Daily Inr"
+            }
+          },
+          {
+            "name": "hitl_approved",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Hitl Approved"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Daily Plan Api V1 Daily Treasury Daily Plan Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/daily-treasury/cycle": {
+      "get": {
+        "tags": [
+          "Project Omega V14B Global Incomes, Outcomes & Daily Treasury OS"
+        ],
+        "summary": "Run Cycle",
+        "operationId": "run_cycle_api_v1_daily_treasury_cycle_get",
+        "parameters": [
+          {
+            "name": "target_daily_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0.0,
+              "default": 5000.0,
+              "title": "Target Daily Inr"
+            }
+          },
+          {
+            "name": "hitl_approved",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Hitl Approved"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Run Cycle Api V1 Daily Treasury Cycle Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/daily-treasury/portable-prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V14B Global Incomes, Outcomes & Daily Treasury OS"
+        ],
+        "summary": "Get Portable Prompt",
+        "operationId": "get_portable_prompt_api_v1_daily_treasury_portable_prompt_get",
+        "parameters": [
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Portable Prompt Api V1 Daily Treasury Portable Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/daily-treasury/prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V14B Global Incomes, Outcomes & Daily Treasury OS"
+        ],
+        "summary": "Get Prompt",
+        "operationId": "get_prompt_api_v1_daily_treasury_prompt_get",
+        "parameters": [
+          {
+            "name": "fmt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "markdown",
+              "title": "Fmt"
+            }
+          },
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Prompt Api V1 Daily Treasury Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/daily-treasury/build-everything": {
+      "post": {
+        "tags": [
+          "Project Omega V14B Global Incomes, Outcomes & Daily Treasury OS"
+        ],
+        "summary": "Build Everything",
+        "operationId": "build_everything_api_v1_daily_treasury_build_everything_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DailyTreasuryBuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build Everything Api V1 Daily Treasury Build Everything Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/supreme-meta/overview": {
+      "get": {
+        "tags": [
+          "Project Omega V15B Supreme Meta Prompt & Do-Everything OS"
+        ],
+        "summary": "Get Overview",
+        "operationId": "get_overview_api_v1_supreme_meta_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Overview Api V1 Supreme Meta Overview Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/supreme-meta/do-everything": {
+      "post": {
+        "tags": [
+          "Project Omega V15B Supreme Meta Prompt & Do-Everything OS"
+        ],
+        "summary": "Do Everything",
+        "operationId": "do_everything_api_v1_supreme_meta_do_everything_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupremeMetaDoEverythingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Do Everything Api V1 Supreme Meta Do Everything Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/supreme-meta/portable-prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V15B Supreme Meta Prompt & Do-Everything OS"
+        ],
+        "summary": "Get Portable Prompt",
+        "operationId": "get_portable_prompt_api_v1_supreme_meta_portable_prompt_get",
+        "parameters": [
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Portable Prompt Api V1 Supreme Meta Portable Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/supreme-meta/prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V15B Supreme Meta Prompt & Do-Everything OS"
+        ],
+        "summary": "Get Prompt",
+        "operationId": "get_prompt_api_v1_supreme_meta_prompt_get",
+        "parameters": [
+          {
+            "name": "fmt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "markdown",
+              "title": "Fmt"
+            }
+          },
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Prompt Api V1 Supreme Meta Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/supreme-meta/build-everything": {
+      "post": {
+        "tags": [
+          "Project Omega V15B Supreme Meta Prompt & Do-Everything OS"
+        ],
+        "summary": "Build Everything",
+        "operationId": "build_everything_api_v1_supreme_meta_build_everything_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupremeMetaBuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build Everything Api V1 Supreme Meta Build Everything Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/perpetual-ops/overview": {
+      "get": {
+        "tags": [
+          "Project Omega V16B 24/7/365 Perpetual Multi-Layer Operations OS"
+        ],
+        "summary": "Get Overview",
+        "operationId": "get_overview_api_v1_perpetual_ops_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Overview Api V1 Perpetual Ops Overview Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/perpetual-ops/tick": {
+      "get": {
+        "tags": [
+          "Project Omega V16B 24/7/365 Perpetual Multi-Layer Operations OS"
+        ],
+        "summary": "Run Tick",
+        "operationId": "run_tick_api_v1_perpetual_ops_tick_get",
+        "parameters": [
+          {
+            "name": "hitl_approved",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Hitl Approved"
+            }
+          },
+          {
+            "name": "force_fault_test",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Force Fault Test"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Run Tick Api V1 Perpetual Ops Tick Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/perpetual-ops/simulate-365": {
+      "post": {
+        "tags": [
+          "Project Omega V16B 24/7/365 Perpetual Multi-Layer Operations OS"
+        ],
+        "summary": "Simulate 365",
+        "operationId": "simulate_365_api_v1_perpetual_ops_simulate_365_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PerpetualSimRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Simulate 365 Api V1 Perpetual Ops Simulate 365 Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/perpetual-ops/portable-prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V16B 24/7/365 Perpetual Multi-Layer Operations OS"
+        ],
+        "summary": "Get Portable Prompt",
+        "operationId": "get_portable_prompt_api_v1_perpetual_ops_portable_prompt_get",
+        "parameters": [
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Portable Prompt Api V1 Perpetual Ops Portable Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/perpetual-ops/prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V16B 24/7/365 Perpetual Multi-Layer Operations OS"
+        ],
+        "summary": "Get Prompt",
+        "operationId": "get_prompt_api_v1_perpetual_ops_prompt_get",
+        "parameters": [
+          {
+            "name": "fmt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "markdown",
+              "title": "Fmt"
+            }
+          },
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Prompt Api V1 Perpetual Ops Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/perpetual-ops/build-everything": {
+      "post": {
+        "tags": [
+          "Project Omega V16B 24/7/365 Perpetual Multi-Layer Operations OS"
+        ],
+        "summary": "Build Everything",
+        "operationId": "build_everything_api_v1_perpetual_ops_build_everything_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PerpetualBuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build Everything Api V1 Perpetual Ops Build Everything Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hacker-dev/overview": {
+      "get": {
+        "tags": [
+          "Project Omega V17B Supreme Hacker, Developer & Everything OS"
+        ],
+        "summary": "Get Overview",
+        "operationId": "get_overview_api_v1_hacker_dev_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Overview Api V1 Hacker Dev Overview Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hacker-dev/corpus": {
+      "get": {
+        "tags": [
+          "Project Omega V17B Supreme Hacker, Developer & Everything OS"
+        ],
+        "summary": "Get Corpus",
+        "operationId": "get_corpus_api_v1_hacker_dev_corpus_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Corpus Api V1 Hacker Dev Corpus Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hacker-dev/ethical-guard": {
+      "post": {
+        "tags": [
+          "Project Omega V17B Supreme Hacker, Developer & Everything OS"
+        ],
+        "summary": "Check Ethical Guard",
+        "operationId": "check_ethical_guard_api_v1_hacker_dev_ethical_guard_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HackerDevEthicalRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Check Ethical Guard Api V1 Hacker Dev Ethical Guard Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hacker-dev/portable-prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V17B Supreme Hacker, Developer & Everything OS"
+        ],
+        "summary": "Get Portable Prompt",
+        "operationId": "get_portable_prompt_api_v1_hacker_dev_portable_prompt_get",
+        "parameters": [
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Portable Prompt Api V1 Hacker Dev Portable Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hacker-dev/prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V17B Supreme Hacker, Developer & Everything OS"
+        ],
+        "summary": "Get Prompt",
+        "operationId": "get_prompt_api_v1_hacker_dev_prompt_get",
+        "parameters": [
+          {
+            "name": "fmt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "markdown",
+              "title": "Fmt"
+            }
+          },
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Prompt Api V1 Hacker Dev Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hacker-dev/do-everything": {
+      "post": {
+        "tags": [
+          "Project Omega V17B Supreme Hacker, Developer & Everything OS"
+        ],
+        "summary": "Run Do Everything",
+        "operationId": "run_do_everything_api_v1_hacker_dev_do_everything_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HackerDevDoEverythingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Run Do Everything Api V1 Hacker Dev Do Everything Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hacker-dev/build-everything": {
+      "post": {
+        "tags": [
+          "Project Omega V17B Supreme Hacker, Developer & Everything OS"
+        ],
+        "summary": "Run Build Everything",
+        "operationId": "run_build_everything_api_v1_hacker_dev_build_everything_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HackerDevBuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Run Build Everything Api V1 Hacker Dev Build Everything Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/portal": {
       "get": {
         "tags": [
@@ -9489,56 +14284,16 @@
         ],
         "title": "AetherRiskRequest"
       },
-      "AgentExecuteRequest": {
+      "AgiAsiBuildRequest": {
         "properties": {
-          "role_name": {
+          "output_dir": {
             "type": "string",
-            "title": "Role Name"
-          },
-          "prompt": {
-            "type": "string",
-            "maxLength": 4000,
-            "minLength": 1,
-            "title": "Prompt"
-          },
-          "requested_tool": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Requested Tool"
-          },
-          "tool_payload": {
-            "additionalProperties": true,
-            "type": "object",
-            "title": "Tool Payload"
-          },
-          "tenant_id": {
-            "type": "string",
-            "title": "Tenant Id",
-            "default": "default"
-          },
-          "actor_id": {
-            "type": "string",
-            "title": "Actor Id",
-            "default": "api_actor"
-          },
-          "role": {
-            "type": "string",
-            "title": "Role",
-            "default": "ANALYST"
+            "title": "Output Dir",
+            "default": "agi_asi_suite"
           }
         },
         "type": "object",
-        "required": [
-          "role_name",
-          "prompt"
-        ],
-        "title": "AgentExecuteRequest"
+        "title": "AgiAsiBuildRequest"
       },
       "ApexMakeEverythingRequest": {
         "properties": {
@@ -10348,6 +15103,27 @@
         "type": "object",
         "title": "BrandOpsAuditRequest"
       },
+      "BuildEverythingRequest": {
+        "properties": {
+          "docs_dir": {
+            "type": "string",
+            "title": "Docs Dir",
+            "default": "docs/global_money_engine"
+          },
+          "dist_dir": {
+            "type": "string",
+            "title": "Dist Dir",
+            "default": "dist/global_money_engine"
+          },
+          "export_prompts": {
+            "type": "boolean",
+            "title": "Export Prompts",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "BuildEverythingRequest"
+      },
       "CITDispatchRequest": {
         "properties": {
           "origin_chest_id": {
@@ -10772,6 +15548,37 @@
         "title": "CosmosExecuteRequest",
         "description": "Execution parameters for an individual Cosmos-300 system."
       },
+      "CostSellingRequest": {
+        "properties": {
+          "unit_cost_price_usd": {
+            "type": "number",
+            "title": "Unit Cost Price Usd",
+            "default": 350.0
+          },
+          "unit_selling_price_usd": {
+            "type": "number",
+            "title": "Unit Selling Price Usd",
+            "default": 1800.0
+          },
+          "monthly_units": {
+            "type": "integer",
+            "title": "Monthly Units",
+            "default": 250
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency",
+            "default": "USD"
+          },
+          "gst_lut_export": {
+            "type": "boolean",
+            "title": "Gst Lut Export",
+            "default": true
+          }
+        },
+        "type": "object",
+        "title": "CostSellingRequest"
+      },
       "CreateClientRequest": {
         "properties": {
           "name": {
@@ -11119,6 +15926,17 @@
         "type": "object",
         "title": "DaemonCycleRequest"
       },
+      "DailyTreasuryBuildRequest": {
+        "properties": {
+          "output_dir": {
+            "type": "string",
+            "title": "Output Dir",
+            "default": "daily_treasury_suite"
+          }
+        },
+        "type": "object",
+        "title": "DailyTreasuryBuildRequest"
+      },
       "EquityAnalysisRequest": {
         "properties": {
           "ticker": {
@@ -11181,6 +15999,19 @@
           "precedent_multiple_ev_ebitda"
         ],
         "title": "EquityAnalysisRequest"
+      },
+      "EthicsCheckRequest": {
+        "properties": {
+          "action_intent": {
+            "type": "string",
+            "title": "Action Intent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action_intent"
+        ],
+        "title": "EthicsCheckRequest"
       },
       "EvaluateListingRequest": {
         "properties": {
@@ -11788,6 +16619,17 @@
         ],
         "title": "GrowthKitRequest"
       },
+      "GuardianBuildRequest": {
+        "properties": {
+          "output_dir": {
+            "type": "string",
+            "title": "Output Dir",
+            "default": "it_world_guardian_suite"
+          }
+        },
+        "type": "object",
+        "title": "GuardianBuildRequest"
+      },
       "GymVerseRetentionRequest": {
         "properties": {
           "checkins_last_30d": {
@@ -11818,6 +16660,64 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "HackerCodexBuildRequest": {
+        "properties": {
+          "output_dir": {
+            "type": "string",
+            "title": "Output Dir",
+            "default": "hacker_codex_suite"
+          }
+        },
+        "type": "object",
+        "title": "HackerCodexBuildRequest"
+      },
+      "HackerDevBuildRequest": {
+        "properties": {
+          "output_dir": {
+            "type": "string",
+            "title": "Output Dir",
+            "default": "hacker_dev_v17b_suite"
+          },
+          "include_prompts": {
+            "type": "boolean",
+            "title": "Include Prompts",
+            "default": true
+          }
+        },
+        "type": "object",
+        "title": "HackerDevBuildRequest"
+      },
+      "HackerDevDoEverythingRequest": {
+        "properties": {
+          "target_daily_inr": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Target Daily Inr",
+            "default": 100000.0
+          },
+          "hitl_approved": {
+            "type": "boolean",
+            "title": "Hitl Approved",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "HackerDevDoEverythingRequest"
+      },
+      "HackerDevEthicalRequest": {
+        "properties": {
+          "intent": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Intent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "intent"
+        ],
+        "title": "HackerDevEthicalRequest"
       },
       "HazardType": {
         "type": "string",
@@ -12314,6 +17214,104 @@
         ],
         "title": "Lead"
       },
+      "LedgerRecordRequest": {
+        "properties": {
+          "cadence_date": {
+            "type": "string",
+            "title": "Cadence Date"
+          },
+          "stream_name": {
+            "type": "string",
+            "title": "Stream Name"
+          },
+          "entry_type": {
+            "type": "string",
+            "title": "Entry Type",
+            "default": "REVENUE_COLLECTED"
+          },
+          "amount_inr": {
+            "type": "number",
+            "title": "Amount Inr"
+          },
+          "direct_cost_inr": {
+            "type": "number",
+            "title": "Direct Cost Inr",
+            "default": 0.0
+          },
+          "opex_inr": {
+            "type": "number",
+            "title": "Opex Inr",
+            "default": 0.0
+          },
+          "tax_reserve_inr": {
+            "type": "number",
+            "title": "Tax Reserve Inr",
+            "default": 0.0
+          },
+          "owner_draw_inr": {
+            "type": "number",
+            "title": "Owner Draw Inr",
+            "default": 0.0
+          },
+          "salary_inr": {
+            "type": "number",
+            "title": "Salary Inr",
+            "default": 0.0
+          },
+          "investment_income_inr": {
+            "type": "number",
+            "title": "Investment Income Inr",
+            "default": 0.0
+          },
+          "personal_expense_inr": {
+            "type": "number",
+            "title": "Personal Expense Inr",
+            "default": 0.0
+          },
+          "investment_contrib_inr": {
+            "type": "number",
+            "title": "Investment Contrib Inr",
+            "default": 0.0
+          },
+          "debt_payment_inr": {
+            "type": "number",
+            "title": "Debt Payment Inr",
+            "default": 0.0
+          },
+          "customer_count": {
+            "type": "integer",
+            "title": "Customer Count",
+            "default": 0
+          },
+          "orders_count": {
+            "type": "integer",
+            "title": "Orders Count",
+            "default": 0
+          },
+          "leads_count": {
+            "type": "integer",
+            "title": "Leads Count",
+            "default": 0
+          },
+          "is_settled_cash": {
+            "type": "boolean",
+            "title": "Is Settled Cash",
+            "default": true
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "cadence_date",
+          "stream_name",
+          "amount_inr"
+        ],
+        "title": "LedgerRecordRequest"
+      },
       "LifeWayExecuteRequest": {
         "properties": {
           "tenant_id": {
@@ -12403,6 +17401,24 @@
           "compliance_status"
         ],
         "title": "LiquidityCoverageRatioReturn"
+      },
+      "MCPCallRequest": {
+        "properties": {
+          "tool_name": {
+            "type": "string",
+            "title": "Tool Name"
+          },
+          "arguments": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Arguments"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tool_name"
+        ],
+        "title": "MCPCallRequest"
       },
       "MM1QueueRequest": {
         "properties": {
@@ -12520,6 +17536,17 @@
         "type": "object",
         "title": "MacroPortfolioRequest"
       },
+      "MarketInfluenceBuildRequest": {
+        "properties": {
+          "output_dir": {
+            "type": "string",
+            "title": "Output Dir",
+            "default": "market_influence_suite"
+          }
+        },
+        "type": "object",
+        "title": "MarketInfluenceBuildRequest"
+      },
       "MarketQuote": {
         "properties": {
           "symbol": {
@@ -12561,6 +17588,48 @@
           "volatility_30d"
         ],
         "title": "MarketQuote"
+      },
+      "MasterBuildRequest": {
+        "properties": {
+          "output_dir": {
+            "type": "string",
+            "title": "Output Dir",
+            "default": "dist/build_everything_master"
+          },
+          "report_path": {
+            "type": "string",
+            "title": "Report Path",
+            "default": "docs/artifacts/BUILD_EVERYTHING_REPORT.md"
+          },
+          "suite_root": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suite Root"
+          },
+          "include_prompts": {
+            "type": "boolean",
+            "title": "Include Prompts",
+            "default": true
+          },
+          "include_heavy": {
+            "type": "boolean",
+            "title": "Include Heavy",
+            "default": false
+          },
+          "include_toolchains": {
+            "type": "boolean",
+            "title": "Include Toolchains",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "MasterBuildRequest"
       },
       "MoneyFlowSimulateRequest": {
         "properties": {
@@ -12772,6 +17841,17 @@
         ],
         "title": "NLSQLRequest"
       },
+      "NexusBuildRequest": {
+        "properties": {
+          "output_dir": {
+            "type": "string",
+            "title": "Output Dir",
+            "default": "dist/omniverse_unified_hub"
+          }
+        },
+        "type": "object",
+        "title": "NexusBuildRequest"
+      },
       "OmegaExecuteRequest": {
         "properties": {
           "alpha": {
@@ -12787,6 +17867,17 @@
         },
         "type": "object",
         "title": "OmegaExecuteRequest"
+      },
+      "OmegaInfinityBuildRequest": {
+        "properties": {
+          "output_dir": {
+            "type": "string",
+            "title": "Output Dir",
+            "default": "omega_infinity_suite"
+          }
+        },
+        "type": "object",
+        "title": "OmegaInfinityBuildRequest"
       },
       "OpportunityStatus": {
         "type": "string",
@@ -12991,6 +18082,35 @@
         ],
         "title": "PaymentRequest"
       },
+      "PerpetualBuildRequest": {
+        "properties": {
+          "output_dir": {
+            "type": "string",
+            "title": "Output Dir",
+            "default": "perpetual_365_suite"
+          }
+        },
+        "type": "object",
+        "title": "PerpetualBuildRequest"
+      },
+      "PerpetualSimRequest": {
+        "properties": {
+          "days": {
+            "type": "integer",
+            "maximum": 3650.0,
+            "minimum": 1.0,
+            "title": "Days",
+            "default": 365
+          },
+          "hitl_approved": {
+            "type": "boolean",
+            "title": "Hitl Approved",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "PerpetualSimRequest"
+      },
       "PitchRequest": {
         "properties": {
           "lead": {
@@ -13006,6 +18126,27 @@
           "audit"
         ],
         "title": "PitchRequest"
+      },
+      "PolyglotBuildRequest": {
+        "properties": {
+          "output_dir": {
+            "type": "string",
+            "title": "Output Dir",
+            "default": "polyglot_suite"
+          },
+          "bin_dir": {
+            "type": "string",
+            "title": "Bin Dir",
+            "default": "dist/polyglot/bin"
+          },
+          "include_heavy_monorepo_checks": {
+            "type": "boolean",
+            "title": "Include Heavy Monorepo Checks",
+            "default": true
+          }
+        },
+        "type": "object",
+        "title": "PolyglotBuildRequest"
       },
       "ProjectArchetype": {
         "properties": {
@@ -13197,6 +18338,17 @@
           "vertical"
         ],
         "title": "ProvisionTenantRequest"
+      },
+      "QAWorkflowBuildRequest": {
+        "properties": {
+          "output_dir": {
+            "type": "string",
+            "title": "Output Dir",
+            "default": "qa_workflow_suite"
+          }
+        },
+        "type": "object",
+        "title": "QAWorkflowBuildRequest"
       },
       "QuantBacktestRequest": {
         "properties": {
@@ -14536,6 +19688,33 @@
         "title": "SharkTankPitchRequest",
         "description": "Shark Tank / Venture / Institutional deal evaluation request."
       },
+      "SingularityV5BBuildRequest": {
+        "properties": {
+          "output_dir": {
+            "type": "string",
+            "title": "Output Dir",
+            "default": "singularity_v5b_suite"
+          }
+        },
+        "type": "object",
+        "title": "SingularityV5BBuildRequest"
+      },
+      "StackVerifyRequest": {
+        "properties": {
+          "build_root": {
+            "type": "string",
+            "title": "Build Root",
+            "default": "artifacts/world_builds_omni_stack"
+          },
+          "report_dir": {
+            "type": "string",
+            "title": "Report Dir",
+            "default": "docs/artifacts"
+          }
+        },
+        "type": "object",
+        "title": "StackVerifyRequest"
+      },
       "StatusUpdateRequest": {
         "properties": {
           "status": {
@@ -14547,6 +19726,44 @@
           "status"
         ],
         "title": "StatusUpdateRequest"
+      },
+      "SupremeMetaBuildRequest": {
+        "properties": {
+          "output_dir": {
+            "type": "string",
+            "title": "Output Dir",
+            "default": "supreme_meta_v15b_suite"
+          }
+        },
+        "type": "object",
+        "title": "SupremeMetaBuildRequest"
+      },
+      "SupremeMetaDoEverythingRequest": {
+        "properties": {
+          "target_daily_inr": {
+            "type": "number",
+            "title": "Target Daily Inr",
+            "default": 5000.0
+          },
+          "hitl_approved": {
+            "type": "boolean",
+            "title": "Hitl Approved",
+            "default": false
+          },
+          "output_dir": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Output Dir"
+          }
+        },
+        "type": "object",
+        "title": "SupremeMetaDoEverythingRequest"
       },
       "SynthesizeMegacorpRequest": {
         "properties": {
@@ -14790,6 +20007,28 @@
         ],
         "title": "TriangularArbitrageOpportunity"
       },
+      "TrillionBuildRequest": {
+        "properties": {
+          "output_dir": {
+            "type": "string",
+            "title": "Output Dir",
+            "default": "trillion_conglomerate_suite"
+          }
+        },
+        "type": "object",
+        "title": "TrillionBuildRequest"
+      },
+      "TycoonWorldBuildRequest": {
+        "properties": {
+          "output_dir": {
+            "type": "string",
+            "title": "Output Dir",
+            "default": "tycoon_world_suite"
+          }
+        },
+        "type": "object",
+        "title": "TycoonWorldBuildRequest"
+      },
       "UPIConfirmRequest": {
         "properties": {
           "order_id": {
@@ -14830,6 +20069,75 @@
           "amount_usd"
         ],
         "title": "UPIGenerateRequest"
+      },
+      "UnitEconomicsRequest": {
+        "properties": {
+          "model_name": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Model Name",
+            "default": "AI Workflow Retainer"
+          },
+          "initial_investment_inr": {
+            "type": "number",
+            "title": "Initial Investment Inr",
+            "default": 10000.0
+          },
+          "startup_costs_inr": {
+            "type": "number",
+            "title": "Startup Costs Inr",
+            "default": 5000.0
+          },
+          "monthly_fixed_expenses_inr": {
+            "type": "number",
+            "title": "Monthly Fixed Expenses Inr",
+            "default": 10000.0
+          },
+          "variable_cost_per_unit_inr": {
+            "type": "number",
+            "title": "Variable Cost Per Unit Inr",
+            "default": 2500.0
+          },
+          "selling_price_inr": {
+            "type": "number",
+            "title": "Selling Price Inr",
+            "default": 15000.0
+          },
+          "monthly_units_sold": {
+            "type": "integer",
+            "title": "Monthly Units Sold",
+            "default": 10
+          },
+          "cac_inr": {
+            "type": "number",
+            "title": "Cac Inr",
+            "default": 1500.0
+          },
+          "is_recurring": {
+            "type": "boolean",
+            "title": "Is Recurring",
+            "default": true
+          },
+          "tax_mode": {
+            "type": "string",
+            "title": "Tax Mode",
+            "default": "NEW_REGIME"
+          }
+        },
+        "type": "object",
+        "title": "UnitEconomicsRequest"
+      },
+      "UniversityBusinessBuildRequest": {
+        "properties": {
+          "output_dir": {
+            "type": "string",
+            "title": "Output Dir",
+            "default": "university_business_suite"
+          }
+        },
+        "type": "object",
+        "title": "UniversityBusinessBuildRequest"
       },
       "ValidationError": {
         "properties": {
@@ -14958,6 +20266,53 @@
         ],
         "title": "VerifiedAchievement"
       },
+      "VibeAuditRequest": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "title": "VibeAuditRequest"
+      },
+      "VibeBuildRequest": {
+        "properties": {
+          "output_dir": {
+            "type": "string",
+            "title": "Output Dir",
+            "default": "vibe_coding_suite"
+          }
+        },
+        "type": "object",
+        "title": "VibeBuildRequest"
+      },
+      "VibeCompileRequest": {
+        "properties": {
+          "intent": {
+            "type": "string",
+            "title": "Intent"
+          },
+          "stack": {
+            "type": "string",
+            "title": "Stack",
+            "default": "fullstack_fastapi_ts"
+          },
+          "hitl_approved": {
+            "type": "boolean",
+            "title": "Hitl Approved",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "intent"
+        ],
+        "title": "VibeCompileRequest"
+      },
       "WealthSimRequest": {
         "properties": {
           "archetype_code": {
@@ -15004,6 +20359,57 @@
         "type": "object",
         "title": "WealthSimRequest",
         "description": "Money-making flywheel & capital efficiency simulation request."
+      },
+      "omniverse__api__routes__atlas__AgentExecuteRequest": {
+        "properties": {
+          "role_name": {
+            "type": "string",
+            "title": "Role Name"
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Prompt"
+          },
+          "requested_tool": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested Tool"
+          },
+          "tool_payload": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Tool Payload"
+          },
+          "tenant_id": {
+            "type": "string",
+            "title": "Tenant Id",
+            "default": "default"
+          },
+          "actor_id": {
+            "type": "string",
+            "title": "Actor Id",
+            "default": "api_actor"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role",
+            "default": "ANALYST"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role_name",
+          "prompt"
+        ],
+        "title": "AgentExecuteRequest"
       },
       "omniverse__api__routes__atlas__ApprovalDecisionRequest": {
         "properties": {
@@ -15078,6 +20484,46 @@
           "approved"
         ],
         "title": "ApprovalDecisionRequest"
+      },
+      "omniverse__api__routes__omni_stack__AgentExecuteRequest": {
+        "properties": {
+          "role_name": {
+            "type": "string",
+            "title": "Role Name",
+            "default": "Chief Intelligence Agent"
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Prompt"
+          },
+          "requested_tool": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested Tool"
+          },
+          "tool_payload": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Tool Payload"
+          },
+          "tenant_id": {
+            "type": "string",
+            "title": "Tenant Id",
+            "default": "default"
+          }
+        },
+        "type": "object",
+        "required": [
+          "prompt"
+        ],
+        "title": "AgentExecuteRequest"
       },
       "omniverse__api__routes__planetary__ResearchSynthesizeRequest": {
         "properties": {

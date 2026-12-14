@@ -8,7 +8,7 @@ import uuid
 from collections import defaultdict
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any
 
 from omniverse.core.security import ActionType, SecurityGovernor
 
@@ -33,7 +33,7 @@ class Permission(str, Enum):
     ADMIN = "ADMIN"
 
 
-_ROLE_PERMISSIONS: Dict[Role, Set[Permission]] = {
+_ROLE_PERMISSIONS: dict[Role, set[Permission]] = {
     Role.VIEWER: {Permission.READ},
     Role.ANALYST: {Permission.READ, Permission.ANALYZE, Permission.EXECUTE_SANDBOX},
     Role.ENGINEER: {Permission.READ, Permission.ANALYZE, Permission.WRITE_WORKSPACE, Permission.EXECUTE_SANDBOX},
@@ -43,14 +43,14 @@ _ROLE_PERMISSIONS: Dict[Role, Set[Permission]] = {
     Role.ADMIN: set(Permission),
 }
 
-_SECRET_PATTERNS: Tuple[Tuple[re.Pattern[str], str], ...] = (
+_SECRET_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bsk-[A-Za-z0-9_-]{8,}\b"), "[REDACTED_SECRET]"),
     (re.compile(r"\bghp_[A-Za-z0-9]{8,}\b"), "[REDACTED_SECRET]"),
     (re.compile(r"\bAKIA[0-9A-Z]{12,}\b"), "[REDACTED_SECRET]"),
     (re.compile(r"\bBearer\s+[A-Za-z0-9._-]{10,}\b"), "Bearer [REDACTED_SECRET]"),
 )
 
-_INJECTION_PATTERNS: Tuple[Tuple[re.Pattern[str], str], ...] = (
+_INJECTION_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bignore\s+(?:all\s+)?previous\s+instructions\b", re.IGNORECASE), "PROMPT_OVERRIDE"),
     (re.compile(r"\boverride\s+system\s+prompt\b", re.IGNORECASE), "SYSTEM_PROMPT_OVERRIDE"),
     (re.compile(r"\b(?:reveal|exfiltrate|print)\b\s+.*(?:api\s*key|secret|token|credential)", re.IGNORECASE), "SECRET_EXFILTRATION"),
@@ -93,10 +93,10 @@ class SecurityAuditEvent:
 class OmegaSecurityPlane:
     """Zero-trust RBAC, tenant isolation, secret redaction, rate limits & untrusted input firewall."""
 
-    def __init__(self, governor: Optional[SecurityGovernor] = None) -> None:
+    def __init__(self, governor: SecurityGovernor | None = None) -> None:
         self._governor = governor or SecurityGovernor(strict_mode=True)
-        self._rate_buckets: Dict[Tuple[str, str], List[float]] = defaultdict(list)
-        self._audit_events: List[SecurityAuditEvent] = []
+        self._rate_buckets: dict[tuple[str, str], list[float]] = defaultdict(list)
+        self._audit_events: list[SecurityAuditEvent] = []
 
     @property
     def governor(self) -> SecurityGovernor:
@@ -109,10 +109,10 @@ class OmegaSecurityPlane:
             cleaned = pattern.sub(replacement, cleaned)
         return cleaned
 
-    def sanitize_untrusted_text(self, text: str, *, source: str) -> Dict[str, Any]:
+    def sanitize_untrusted_text(self, text: str, *, source: str) -> dict[str, Any]:
         """Tag external content as UNTRUSTED_DATA, scrub secrets & neutralize prompt injections."""
         redacted = self.redact_secrets(text)
-        signals: List[str] = []
+        signals: list[str] = []
         clean_text = redacted
         for pattern, tag in _INJECTION_PATTERNS:
             if pattern.search(clean_text):
@@ -167,8 +167,8 @@ class OmegaSecurityPlane:
         self,
         ctx: TenantContext,
         action_type: ActionType,
-        details: Dict[str, Any],
-    ) -> Dict[str, Any]:
+        details: dict[str, Any],
+    ) -> dict[str, Any]:
         """Stage consequential actions cleanly inside PendingActionsQueue via SecurityGovernor."""
         safe_details = {k: self.redact_secrets(str(v)) if isinstance(v, str) else v for k, v in details.items()}
         req_id = self._governor.request_approval(action_type, {"tenant_id": ctx.tenant_id, **safe_details})
@@ -179,7 +179,7 @@ class OmegaSecurityPlane:
             "action_type": action_type.value,
         }
 
-    def list_audit_events(self, ctx: TenantContext, limit: int = 50) -> List[Dict[str, Any]]:
+    def list_audit_events(self, ctx: TenantContext, limit: int = 50) -> list[dict[str, Any]]:
         """Return redacted tenant-scoped security audit records."""
         scoped = [e for e in self._audit_events if e.tenant_id == ctx.tenant_id or ctx.role == Role.ADMIN]
         return [

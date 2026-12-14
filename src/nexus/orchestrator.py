@@ -5,8 +5,8 @@ Executes cross-department directives, coordinates deep-tech engines, and enforce
 
 import time
 import uuid
-from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional
+from dataclasses import dataclass
+from typing import Any
 
 from src.nexus.command import ProjectDirective
 from src.nexus.departments import (
@@ -14,14 +14,14 @@ from src.nexus.departments import (
     CapabilityRegistry,
     DepartmentEnum,
 )
-from src.nexus.engines.intelligence import ClaimVerifier, ResearchIntelligence
-from src.nexus.engines.software_factory import SoftwareFactory
-from src.nexus.engines.simulation import DigitalTwin, ScenarioSimulator
-from src.nexus.engines.enterprise import TenantManager, ComputeGovernor
-from src.nexus.engines.ai_gateway import ModelGateway, SwarmRuntime, EpisodicMemoryStore
-from src.nexus.engines.world import WorldInfrastructureEngine
+from src.nexus.engines.ai_gateway import EpisodicMemoryStore, ModelGateway, SwarmRuntime
 from src.nexus.engines.autonomy import AutonomousWorkflowEngine
+from src.nexus.engines.enterprise import ComputeGovernor, TenantManager
 from src.nexus.engines.evolution import EvolutionaryBenchmarker
+from src.nexus.engines.intelligence import ClaimVerifier, ResearchIntelligence
+from src.nexus.engines.simulation import ScenarioSimulator
+from src.nexus.engines.software_factory import SoftwareFactory
+from src.nexus.engines.world import WorldInfrastructureEngine
 
 # Optional import of deep-tech execution engines from Prometheus Universal Genesis
 try:
@@ -35,10 +35,10 @@ except ImportError:
 class ExecutionManifest:
     directive_id: str
     status: str
-    executed_departments: List[DepartmentEnum]
-    executed_capabilities: List[int]
-    results: Dict[str, Any]
-    audit_trail: List[Dict[str, Any]]
+    executed_departments: list[DepartmentEnum]
+    executed_capabilities: list[int]
+    results: dict[str, Any]
+    audit_trail: list[dict[str, Any]]
     hlc_timestamp: int
 
 
@@ -52,7 +52,7 @@ class OrchestratorTelemetry:
 
 
 class UniversalOrchestrator:
-    def __init__(self, registry: Optional[CapabilityRegistry] = None) -> None:
+    def __init__(self, registry: CapabilityRegistry | None = None) -> None:
         self.registry = registry or CapabilityRegistry()
         self.total_executions = 0
         self._hlc_counter = 0
@@ -74,10 +74,10 @@ class UniversalOrchestrator:
         return int(time.time() * 1000) * 1000 + (self._hlc_counter % 1000)
 
     def dispatch(self, directive: ProjectDirective) -> ExecutionManifest:
-        executed_depts: List[DepartmentEnum] = []
-        executed_caps: List[int] = []
-        results: Dict[str, Any] = {}
-        audit_trail: List[Dict[str, Any]] = []
+        executed_depts: list[DepartmentEnum] = []
+        executed_caps: list[int] = []
+        results: dict[str, Any] = {}
+        audit_trail: list[dict[str, Any]] = []
 
         # Execute departmental workstreams
         for dept in directive.target_departments:
@@ -108,7 +108,7 @@ class UniversalOrchestrator:
             directive_id=directive.directive_id,
             status="SUCCESS",
             executed_departments=executed_depts,
-            executed_capabilities=sorted(list(set(executed_caps))),
+            executed_capabilities=sorted(set(executed_caps)),
             results=results,
             audit_trail=audit_trail,
             hlc_timestamp=self._get_hlc(),
@@ -117,9 +117,9 @@ class UniversalOrchestrator:
     def _execute_department(
         self,
         dept: DepartmentEnum,
-        caps: List[CapabilityDescriptor],
+        caps: list[CapabilityDescriptor],
         directive: ProjectDirective,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Departmental execution logic bridging to deep-tech and creation runtimes."""
         cap_names = [c.name for c in caps]
 

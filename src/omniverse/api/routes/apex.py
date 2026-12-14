@@ -4,14 +4,14 @@
 """Apex Singularity & Hyperscale Multi-Vertical Telemetry Router and UI."""
 
 import time
-from typing import Dict, Any
+from typing import Any
+
 from fastapi import APIRouter
-from fastapi.responses import HTMLResponse
 
 try:
     from hyperscale_core.engine import collect_live_conglomerate_telemetry
 except ImportError:
-    def collect_live_conglomerate_telemetry() -> Dict[str, Any]:
+    def collect_live_conglomerate_telemetry() -> dict[str, Any]:
         return {"status": "HYPERSCALE_NOT_INITIALIZED"}
 
 try:
@@ -24,7 +24,7 @@ def get_apex_router() -> APIRouter:
     router = APIRouter(tags=["Apex & Genesis Kernels"])
 
     @router.get("/apex/telemetry")
-    def get_apex_telemetry() -> Dict[str, Any]:
+    def get_apex_telemetry() -> dict[str, Any]:
         """Aggregate telemetry from all 8 Crown Jewels and 6 Hyperscale Verticals."""
         t0 = time.perf_counter()
         hyperscale_data = collect_live_conglomerate_telemetry()
@@ -54,7 +54,7 @@ def get_apex_router() -> APIRouter:
                     "07_pagerank_rrf": {"nodes": len(pagerank), "top_authority": max(pagerank, key=pagerank.get), "status": "CONVERGED"},
                     "08_circuit_breaker": {"state": "CLOSED", "status": "HEALTHY"}
                 }
-            except Exception as e:
+            except (ValueError, RuntimeError, TypeError, ZeroDivisionError, KeyError, AttributeError) as e:
                 crown_jewels_status = {"error": str(e), "status": "DEGRADED"}
 
         elapsed_ms = (time.perf_counter() - t0) * 1000.0

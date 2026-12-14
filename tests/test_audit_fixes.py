@@ -12,6 +12,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
+from sqlmodel import select
 
 from byox.benchmarks.bench_redis import run_redis_benchmark_sync
 from omniverse.api.app import create_app
@@ -20,7 +21,6 @@ from omniverse.core.config import OmniverseSettings, get_settings
 from omniverse.core.database import DatabaseEngine
 from omniverse.core.security import ActionType, SecurityAuditRecord, SecurityGovernor
 from omniverse.operations.health import HealthDiagnostics
-from sqlmodel import select
 
 
 def test_cli_settle_tx_executes_without_unbound_local_error(tmp_path, monkeypatch, capsys):

@@ -3,7 +3,9 @@
 import os
 import shutil
 import tempfile
+
 import pytest
+
 from pygit.commands import (
     cmd_add,
     cmd_branch,
@@ -12,7 +14,6 @@ from pygit.commands import (
     cmd_commit,
     cmd_diff_all,
     cmd_hash_object,
-    cmd_init,
     cmd_log,
     cmd_status,
     cmd_write_tree,

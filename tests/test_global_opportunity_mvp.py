@@ -3,25 +3,22 @@
 
 """Test suite for Global Opportunity Intelligence MVP and Customer Taxonomy (PROJECT ONE)."""
 
-import pytest
-from omniverse.modules.opportunities.taxonomy import (
-    CustomerTaxonomy,
-    CustomerCategory,
-    RevenueModelCatalogue,
-    RevenueModel,
-)
-from omniverse.modules.opportunities.scoring import (
-    OpportunityScorer,
-    ScoredOpportunity,
+from omniverse.modules.opportunities.beachhead import (
+    AuditDeliverable,
+    BeachheadAuditGenerator,
 )
 from omniverse.modules.opportunities.company_intelligence import (
     CompanyIntelligenceRegistry,
     CompanyRecord,
     RegistrySource,
 )
-from omniverse.modules.opportunities.beachhead import (
-    BeachheadAuditGenerator,
-    AuditDeliverable,
+from omniverse.modules.opportunities.scoring import (
+    OpportunityScorer,
+    ScoredOpportunity,
+)
+from omniverse.modules.opportunities.taxonomy import (
+    CustomerTaxonomy,
+    RevenueModelCatalogue,
 )
 
 
@@ -164,6 +161,7 @@ def test_beachhead_audit_deliverable_generation():
 def test_opportunities_api_endpoints():
     """Verify FastAPI integration for Project One opportunities."""
     from fastapi.testclient import TestClient
+
     from omniverse.api.app import create_app
 
     app = create_app()

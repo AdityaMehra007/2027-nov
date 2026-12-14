@@ -4,12 +4,11 @@ import json
 import time
 import zipfile
 from pathlib import Path
-from typing import Dict, Optional, List
+
 from omniverse.modules.agency.models import (
     ClientAccount,
     JobOrder,
     OrderStatus,
-    Deliverable,
 )
 
 
@@ -19,9 +18,9 @@ class AgencyPortalEngine:
     def __init__(self, bundles_root: str = "artifacts/bundles"):
         self.bundles_root = Path(bundles_root)
         self.bundles_root.mkdir(parents=True, exist_ok=True)
-        self._clients_by_token: Dict[str, ClientAccount] = {}
-        self._clients_by_id: Dict[str, ClientAccount] = {}
-        self._orders_by_id: Dict[str, JobOrder] = {}
+        self._clients_by_token: dict[str, ClientAccount] = {}
+        self._clients_by_id: dict[str, ClientAccount] = {}
+        self._orders_by_id: dict[str, JobOrder] = {}
 
     def create_client(self, name: str, email: str, company: str) -> ClientAccount:
         """Register a new client account with a secure portal access token."""
@@ -34,11 +33,11 @@ class AgencyPortalEngine:
         self._clients_by_id[client.client_id] = client
         return client
 
-    def authenticate_client(self, token: str) -> Optional[ClientAccount]:
+    def authenticate_client(self, token: str) -> ClientAccount | None:
         """Authenticate client via unguessable access token."""
         return self._clients_by_token.get(token)
 
-    def get_client(self, client_id: str) -> Optional[ClientAccount]:
+    def get_client(self, client_id: str) -> ClientAccount | None:
         """Retrieve client by ID."""
         return self._clients_by_id.get(client_id)
 
@@ -46,7 +45,7 @@ class AgencyPortalEngine:
         """Track order in the portal engine."""
         self._orders_by_id[order.order_id] = order
 
-    def get_order(self, order_id: str) -> Optional[JobOrder]:
+    def get_order(self, order_id: str) -> JobOrder | None:
         """Fetch order by ID."""
         return self._orders_by_id.get(order_id)
 
@@ -90,7 +89,7 @@ class AgencyPortalEngine:
         order: JobOrder,
         client: ClientAccount,
         payment_method: str = "STRIPE",
-    ) -> Dict[str, object]:
+    ) -> dict[str, object]:
         """Reconcile client payment and transition order to PAID."""
         order.transition_to(OrderStatus.PAID)
         client.record_payment(order.budget_usd)

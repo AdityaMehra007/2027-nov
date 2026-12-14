@@ -1,9 +1,9 @@
 """Bangalore Engineering Archetypes & Flagship Production Systems Catalog."""
 
-from typing import List, Optional
+
 from omniverse.modules.bangalore.models import ProjectArchetype
 
-_PROJECT_ARCHETYPES: List[ProjectArchetype] = [
+_PROJECT_ARCHETYPES: list[ProjectArchetype] = [
     ProjectArchetype(
         project_id="BLR-PROJ-01",
         name="Ultra-Low Latency Dark Store Dispatch & Routing Engine",
@@ -96,11 +96,11 @@ _PROJECT_ARCHETYPES: List[ProjectArchetype] = [
     )
 ]
 
-def get_project_archetypes() -> List[ProjectArchetype]:
+def get_project_archetypes() -> list[ProjectArchetype]:
     """Returns the full catalog of Bangalore flagship engineering project archetypes."""
     return _PROJECT_ARCHETYPES
 
-def get_project_by_id(project_id: str) -> Optional[ProjectArchetype]:
+def get_project_by_id(project_id: str) -> ProjectArchetype | None:
     """Retrieves a specific Bangalore engineering archetype by its identifier."""
     for proj in _PROJECT_ARCHETYPES:
         if proj.project_id == project_id:

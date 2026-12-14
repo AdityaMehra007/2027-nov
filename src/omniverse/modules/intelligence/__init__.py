@@ -1,28 +1,28 @@
 """Omniverse Intelligence & Quantitative Analytics Subsystem."""
 
+from omniverse.modules.intelligence.indicators import (
+    calculate_atr,
+    calculate_bollinger_bands,
+    calculate_macd,
+    calculate_rsi,
+)
 from omniverse.modules.intelligence.models import (
     CompanyProfile,
     PaperTrade,
-    TradeDirection
+    TradeDirection,
 )
-from omniverse.modules.intelligence.research import CompanyIntelligenceEngine
 from omniverse.modules.intelligence.quant_engine import Backtester, PaperTradingEngine
-from omniverse.modules.intelligence.indicators import (
-    calculate_rsi,
-    calculate_macd,
-    calculate_bollinger_bands,
-    calculate_atr
-)
+from omniverse.modules.intelligence.research import CompanyIntelligenceEngine
 
 __all__ = [
+    "Backtester",
+    "CompanyIntelligenceEngine",
     "CompanyProfile",
     "PaperTrade",
-    "TradeDirection",
-    "CompanyIntelligenceEngine",
-    "Backtester",
     "PaperTradingEngine",
-    "calculate_rsi",
-    "calculate_macd",
+    "TradeDirection",
+    "calculate_atr",
     "calculate_bollinger_bands",
-    "calculate_atr"
+    "calculate_macd",
+    "calculate_rsi"
 ]

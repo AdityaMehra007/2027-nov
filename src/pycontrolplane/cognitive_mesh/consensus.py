@@ -1,7 +1,7 @@
 import time
 import uuid
 from dataclasses import dataclass, field
-from typing import Dict, List, Any
+from typing import Any
 
 
 @dataclass
@@ -16,9 +16,9 @@ class AgentVote:
 class GatedOperation:
     op_id: str
     op_type: str
-    payload: Dict[str, Any]
+    payload: dict[str, Any]
     created_at: float
-    votes: Dict[str, AgentVote] = field(default_factory=dict)
+    votes: dict[str, AgentVote] = field(default_factory=dict)
     executed: bool = False
 
 
@@ -28,9 +28,9 @@ class AgentConsensusGovernor:
     def __init__(self, required_quorum: int = 3, approval_ratio: float = 0.66):
         self.required_quorum = required_quorum
         self.approval_ratio = approval_ratio
-        self.pending_actions_queue: Dict[str, GatedOperation] = {}
+        self.pending_actions_queue: dict[str, GatedOperation] = {}
 
-    def propose_operation(self, op_type: str, payload: Dict[str, Any]) -> str:
+    def propose_operation(self, op_type: str, payload: dict[str, Any]) -> str:
         op_id = f"op_{uuid.uuid4().hex[:12]}"
         self.pending_actions_queue[op_id] = GatedOperation(
             op_id=op_id,

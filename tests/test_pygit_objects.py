@@ -1,15 +1,16 @@
 import os
 import tempfile
 import unittest
+
 from pygit.objects import (
     Blob,
     Commit,
-    GitObject,
     Tree,
     TreeEntry,
     hash_object,
     read_object,
 )
+
 
 class TestPyGitObjects(unittest.TestCase):
     def setUp(self):

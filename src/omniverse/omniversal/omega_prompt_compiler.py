@@ -5,11 +5,14 @@ from __future__ import annotations
 import hashlib
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any
 from xml.sax.saxutils import escape as xml_escape
 
 from omniverse.cosmos300 import COSMOS_300_CATALOG, DOMAIN_SUMMARIES, MasteryLevel
-from omniverse.megacorp.governments_markets import GLOBAL_JURISDICTIONS, GLOBAL_MARKET_TAXONOMY
+from omniverse.megacorp.governments_markets import (
+    GLOBAL_JURISDICTIONS,
+    GLOBAL_MARKET_TAXONOMY,
+)
 from omniverse.megacorp.top1000 import TOP_1000_COMPANIES
 from omniverse.megacorp.wealth_and_investors import (
     GLOBAL_WEALTH_ARCHETYPES,
@@ -33,7 +36,7 @@ def _build_omega_markdown(founder_company: str) -> str:
     rev_models = wealth.catalog_50_models()
     total_ref_trillions = round(sum(GLOBAL_MACRO_REFERENCE_POOLS_TRILLIONS_USD.values()), 2)
 
-    lines: List[str] = [
+    lines: list[str] = [
         f"# OMNIVERSE {VERSION_TAG}: THE UNIFIED ANTIGRAVITY & PLANETARY SINGULARITY CODEX",
         "",
         f"**Lineage:** `V10` -> `V100` -> `V10,000` -> `V100,000` -> `V1,000,000` -> `V10,000,000` -> **`{VERSION_TAG}`**  ",
@@ -177,7 +180,7 @@ def _build_omega_markdown(founder_company: str) -> str:
             "",
             "---",
             "",
-            f"## PART VI: OMEGA-100 FRONTIER PROJECTS (`OMG-001`–`OMG-100`) & COSMOS-300 (`#001`–`#300`)",
+            "## PART VI: OMEGA-100 FRONTIER PROJECTS (`OMG-001`–`OMG-100`) & COSMOS-300 (`#001`–`#300`)",
             "",
             "### A. Complete Omega-100 Executable Frontier Catalog",
             "| ID | Slug | Name | Track | Core | Gov | Algorithm | Metric | Invariant | Links |",
@@ -250,7 +253,7 @@ def _build_omega_markdown(founder_company: str) -> str:
 
 
 def _build_omega_xml(founder_company: str) -> str:
-    parts: List[str] = [
+    parts: list[str] = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         f'<omniverse_v100m_omega_codex version="{XML_VERSION}">',
         "  <sovereign_directive>",
@@ -355,7 +358,7 @@ def _build_omega_xml(founder_company: str) -> str:
 def compile_omega_codex_prompt(
     fmt: str = "markdown",
     founder_company: str = "Aditya Sovereign Megacorp",
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Compile the V100,000,000.0 Omega Codex Prompt uniting Academy-100, Problems-100, Markets & 400 Projects."""
     norm = fmt.strip().lower()
     if norm in ("md", "markdown"):
@@ -388,7 +391,7 @@ def export_omega_codex_pack(
     prompts_dir: Path | str = Path("prompts"),
     root_dir: Path | str = Path("."),
     founder_company: str = "Aditya Sovereign Megacorp",
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Export validated V100M Markdown and ElementTree-verified XML codex packs."""
     p_dir = Path(prompts_dir)
     r_dir = Path(root_dir)

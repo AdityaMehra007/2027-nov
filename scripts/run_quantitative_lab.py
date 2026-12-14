@@ -10,23 +10,23 @@ Calculates Sharpe ratio, maximum drawdown, and Black-Scholes Greeks.
 ==============================================================================
 """
 
-import sys
+import contextlib
 import json
+import sys
 from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):
-    try:
+    with contextlib.suppress(OSError, AttributeError, ValueError):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
 
-from omniverse.modules.intelligence.quant_engine import Backtester
-from omniverse.modules.intelligence.indicators import (
-    calculate_rsi,
-    calculate_macd,
-    calculate_bollinger_bands,
-)
 from omniverse.modules.intelligence.derivatives import DerivativesEngine
+from omniverse.modules.intelligence.indicators import (
+    calculate_bollinger_bands,
+    calculate_macd,
+    calculate_rsi,
+)
+from omniverse.modules.intelligence.quant_engine import Backtester
+
 
 def run_quant_lab():
     print("=" * 70)
@@ -84,7 +84,7 @@ def run_quant_lab():
         volatility=0.25
     )
     print("\n[DERIVATIVES DESK] >>> Black-Scholes Call Valuation")
-    print(f"  • Spot: $100.00 | Strike: $105.00 | Maturity: 3 months")
+    print("  • Spot: $100.00 | Strike: $105.00 | Maturity: 3 months")
     print(f"  • Call Price: ${greeks.call_price:.2f} | Put Price: ${greeks.put_price:.2f}")
     print(f"  • Delta: {greeks.delta_call:.4f} | Gamma: {greeks.gamma:.4f} | Vega: {greeks.vega:.4f}")
 
@@ -95,7 +95,7 @@ def run_quant_lab():
     json_path.write_text(json.dumps(portfolio_results, indent=2), encoding="utf-8")
 
     md_path = report_dir / "portfolio_risk_report.md"
-    md_content = f"""# Autonomous Quantitative Risk & Portfolio Report
+    md_content = """# Autonomous Quantitative Risk & Portfolio Report
 **Date**: November 2026 / 2027 Edition  
 **Framework**: Cashflow Infinity Risk Engine  
 **Simulation Mode**: 1,000-Simulation Monte Carlo  
@@ -124,7 +124,7 @@ def run_quant_lab():
     md_path.write_text(md_content, encoding="utf-8")
 
     print("\n" + "=" * 70)
-    print(f"✅ Quantitative reports generated:")
+    print("✅ Quantitative reports generated:")
     print(f"   • {json_path}")
     print(f"   • {md_path}")
     print("=" * 70)

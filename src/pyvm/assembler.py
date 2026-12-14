@@ -1,6 +1,8 @@
 import re
-from typing import List, Dict, Any
-from .opcodes import Opcode, Instruction
+from typing import Any
+
+from .opcodes import Instruction, Opcode
+
 
 def parse_literal(val_str: str) -> Any:
     """Parses a string token into int, float, or string."""
@@ -16,13 +18,13 @@ def parse_literal(val_str: str) -> Any:
         return val_str[1:-1]
     return val_str
 
-def assemble(source: str) -> List[Instruction]:
+def assemble(source: str) -> list[Instruction]:
     """Compiles assembly source text with symbolic labels into a list of Instructions."""
     lines = source.strip().splitlines()
 
     # Pass 1: Collect labels and strip comments/empty lines
     cleaned_lines = []
-    labels: Dict[str, int] = {}
+    labels: dict[str, int] = {}
 
     for raw in lines:
         line = re.sub(r'#.*$', '', raw).strip()
@@ -47,7 +49,7 @@ def assemble(source: str) -> List[Instruction]:
         cleaned_lines.append(line)
 
     # Pass 2: Emit instructions and resolve label targets
-    instructions: List[Instruction] = []
+    instructions: list[Instruction] = []
     op_map = {op.value: op for op in Opcode}
 
     for line in cleaned_lines:

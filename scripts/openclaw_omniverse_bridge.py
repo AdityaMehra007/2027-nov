@@ -8,11 +8,9 @@ Enables OpenClaw personal AI assistant and autonomous agent gateway to:
 - Generate native OpenClaw skill definitions for the local gateway
 """
 
-import os
-import sys
+import argparse
 import json
 import sqlite3
-import argparse
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -28,7 +26,7 @@ def get_db():
     conn.row_factory = sqlite3.Row
     return conn
 
-def search_knowledge(query: str, item_type: str = None, limit: int = 10):
+def search_knowledge(query: str, item_type: str | None = None, limit: int = 10):
     """Bridge function for OpenClaw agents to query developer knowledge."""
     from scripts.search_dev_universe import search
     return search(query=query, item_type=item_type, limit=limit)

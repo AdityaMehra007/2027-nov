@@ -3,10 +3,10 @@ CASHFLOW INFINITY: OMNIVERSE & PROJECT OMNIA NEXUS
 Unified Master API Route for Civilisation-Scale Venture Studios, Backlog & Audit Ledger.
 """
 from __future__ import annotations
+
 import csv
 import time
 from pathlib import Path
-from typing import Optional
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
@@ -78,7 +78,7 @@ def get_omnia_router() -> APIRouter:
             return list(reader)
 
     @router.get("/ecosystem")
-    def omnia_ecosystem(domain: Optional[str] = None):
+    def omnia_ecosystem(domain: str | None = None):
         eco_csv = REGISTRY_DIR / "ECOSYSTEM_RESEARCH_SEED.csv"
         if not eco_csv.exists():
             raise HTTPException(status_code=404, detail="ECOSYSTEM_RESEARCH_SEED.csv not found")
@@ -99,7 +99,7 @@ def get_omnia_router() -> APIRouter:
             return list(reader)
 
     @router.get("/tasks")
-    def omnia_tasks(status: Optional[str] = None, priority: Optional[str] = None):
+    def omnia_tasks(status: str | None = None, priority: str | None = None):
         store = get_foundry_store()
         tasks = store.rows("tasks")
         if status:

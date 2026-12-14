@@ -13,12 +13,10 @@ Outputs:
   - docs/996_ICU_LABOR_RIGHTS_REPORT.md
 """
 
-import os
-import re
-import sys
 import json
-from pathlib import Path
+import re
 from collections import Counter
+from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 REPO_DIR = BASE_DIR / "996.ICU"
@@ -62,7 +60,7 @@ def parse_blacklist(file_path: Path):
     content = file_path.read_text(encoding="utf-8", errors="replace")
     
     # Split by section
-    sections = content.split("##")
+    _sections = content.split("##")
     
     canceled_list = []
     active_list = []
@@ -82,7 +80,7 @@ def parse_blacklist(file_path: Path):
             in_active_table = True
             continue
 
-        if not line_clean.startswith("|") or line_clean.startswith("|:---") or line_clean.startswith("| :-"):
+        if not line_clean.startswith("|") or line_clean.startswith(("|:---", "| :-")):
             continue
 
         cols = [c.strip() for c in line.split("|")]
@@ -191,7 +189,7 @@ def parse_remotelist(remotelist_dir: Path):
             comp_name, _ = parse_link(cols[0])
             if not comp_name:
                 continue
-            site_name, site_url = parse_link(cols[1])
+            _site_name, site_url = parse_link(cols[1])
             positions = cols[2] if len(cols) > 2 else "All / Various"
 
             items.append({
@@ -240,7 +238,7 @@ def parse_awesomelist(file_path: Path):
         license_cell = cols[5] if len(cols) > 5 else "Anti-996"
 
         proj_name, proj_url = parse_link(proj_cell)
-        official_name, official_url = parse_link(official_cell)
+        _official_name, official_url = parse_link(official_cell)
         target_url = proj_url or official_url
 
         if not proj_name:
@@ -351,7 +349,7 @@ def analyze_dataset():
 
 def generate_report(data):
     stats = data["stats"]
-    active_bl = data["active_blacklist"]
+    _active_bl = data["active_blacklist"]
     wl = data["whitelist"]
     remote = data["remotelist"]
     awesome = data["awesomelist"]
@@ -370,8 +368,8 @@ def generate_report(data):
     md.append("")
     md.append("### Key Intelligence Metrics")
     md.append("")
-    md.append(f"| Metric | Count | Context |")
-    md.append(f"| :--- | :--- | :--- |")
+    md.append("| Metric | Count | Context |")
+    md.append("| :--- | :--- | :--- |")
     md.append(f"| **Active Blacklisted Companies** | **{stats['active_blacklisted_companies']}** | Documented companies enforcing unlawful overtime |")
     md.append(f"| **Canceled / Remediated Companies** | **{stats['canceled_blacklisted_companies']}** | Companies that formally revoked 996 policies with proof |")
     md.append(f"| **Whitelisted (955/965) Companies** | **{stats['whitelisted_wlb_companies']}** | Verified standard work-life balance employers |")

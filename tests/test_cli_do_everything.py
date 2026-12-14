@@ -12,6 +12,7 @@ def test_cli_do_everything():
         [sys.executable, "-m", "omniverse.cli", "do-everything"],
         capture_output=True,
         text=True,
+        check=False,
     )
     assert result.returncode == 0
     assert "CASHFLOW INFINITY: SUPREME 'DO EVERYTHING' MASTER RUN" in result.stdout

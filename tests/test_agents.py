@@ -1,10 +1,10 @@
-import pytest
 from omniverse.agents.base import AgentDispatcher, AgentTask
-from omniverse.agents.executive import ChiefRevenueArchitect
 from omniverse.agents.commercial import SalesDirector
-from omniverse.agents.quant import QuantAnalyst
 from omniverse.agents.deep_tech import DeepTechArchitect
+from omniverse.agents.executive import ChiefRevenueArchitect
 from omniverse.agents.governance import GovernanceOfficer
+from omniverse.agents.quant import QuantAnalyst
+
 
 def test_chief_revenue_architect_evaluation():
     agent = ChiefRevenueArchitect()

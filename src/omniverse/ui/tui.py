@@ -4,29 +4,26 @@ Provides a live ASCII/ANSI console featuring planetary edge node telemetry,
 real-time financial ticker, system diagnostics, and interactive command controls.
 """
 
-import os
+import contextlib
 import sys
-import time
-import shutil
-from datetime import datetime, timezone
-from typing import Optional, Dict, Any, List, Callable
+from collections.abc import Callable
+from datetime import UTC, datetime
+
 from sqlmodel import Session
 
-from omniverse.core.database import get_engine, init_db
 from omniverse.core.config import get_settings
+from omniverse.core.database import get_engine
 from omniverse.core.telemetry import global_event_bus
-from omniverse.operations.health import HealthDiagnostics
-from omniverse.modules.revenue.pipeline import LeadPipeline
-from omniverse.modules.revenue.payments import PaymentWorkflow
-from omniverse.modules.planetary_mesh import GlobalPlanetaryMesh
-from omniverse.modules.aether.risk_engine import AetherRiskEngine
 from omniverse.modules.aether.models import HazardType
+from omniverse.modules.aether.risk_engine import AetherRiskEngine
+from omniverse.modules.planetary_mesh import GlobalPlanetaryMesh
+from omniverse.modules.revenue.payments import PaymentWorkflow
+from omniverse.modules.revenue.pipeline import LeadPipeline
+from omniverse.operations.health import HealthDiagnostics
 
 if hasattr(sys.stdout, "reconfigure"):
-    try:
+    with contextlib.suppress(OSError, AttributeError, ValueError):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
 
 
 class CyberpunkTUI:
@@ -56,7 +53,7 @@ class CyberpunkTUI:
     INFINITY // OMNIVERSE // AETHER RESILIENCE FABRIC // 2027 PRO
 """
 
-    def __init__(self, session: Optional[Session] = None, use_ansi: bool = True):
+    def __init__(self, session: Session | None = None, use_ansi: bool = True):
         self.session = session
         self.use_ansi = use_ansi
         self.settings = get_settings()
@@ -81,7 +78,7 @@ class CyberpunkTUI:
 
     def render_header(self) -> str:
         """Renders the top neon banner and tactical timestamp."""
-        now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+        now_utc = datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S UTC")
         border = "=" * 76
         title = self._c(self.BANNER.strip("\n"), self.CYAN)
         subhead_text = f" [MESH: GLOBAL-FEDERATED]    [SECURITY: ARMED]    [{now_utc}] "
@@ -137,7 +134,7 @@ class CyberpunkTUI:
             f"│  COLLECTED REVENUE : {self._c(c_str, self.NEON_GREEN)} │ LEDGER STATUS : {'VERIFIED':<15} │",
             f"│  OUTSTANDING RECV  : {self._c(r_str, self.YELLOW)} │ FX ARBITRAGE  : {'PASSIVE':<15} │",
             f"│  NAMMA BLR 24/7    : {b_daily} Today ({b_mrr} MRR) │ BLR STATUS    : {'RUNNING 24/7':<15} │",
-            f"│  FX LIQUIDITY HEDGE: USD/INR 84.15 ▲  EUR/USD 1.0850 ▼  AED/INR 22.91 ▲  │",
+            "│  FX LIQUIDITY HEDGE: USD/INR 84.15 ▲  EUR/USD 1.0850 ▼  AED/INR 22.91 ▲  │",
             self._c("└" + "─" * 74 + "┘", self.NEON_GREEN)
         ]
         return "\n".join(lines)
@@ -240,8 +237,8 @@ class CyberpunkTUI:
 
     def run_loop(
         self,
-        max_cycles: Optional[int] = None,
-        input_fn: Optional[Callable[[], str]] = None
+        max_cycles: int | None = None,
+        input_fn: Callable[[], str] | None = None
     ) -> None:
         """Executes terminal display loop. Supports max_cycles for automated testing."""
         cycles = 0

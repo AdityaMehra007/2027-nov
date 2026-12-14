@@ -1,0 +1,99 @@
+{
+  "name": "WF-084: V11B DevUniverse 44,976-Node Security Search",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node_trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        100,
+        200
+      ],
+      "parameters": {
+        "cronExpression": "0 1 * * *"
+      }
+    },
+    {
+      "id": "node_1",
+      "name": "Step_1_query_fts5",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        320,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "query_fts5"
+      }
+    },
+    {
+      "id": "node_2",
+      "name": "Step_2_rank_nodes",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "rank_nodes"
+      }
+    },
+    {
+      "id": "node_3",
+      "name": "Step_3_cache_summary",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "cache_summary"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Step_1_query_fts5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_1_query_fts5": {
+      "main": [
+        [
+          {
+            "node": "Step_2_rank_nodes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_2_rank_nodes": {
+      "main": [
+        [
+          {
+            "node": "Step_3_cache_summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "safety_gate": "SANDBOX_SIMULATION",
+    "requires_governor_gate": false
+  }
+}

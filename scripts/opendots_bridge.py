@@ -4,13 +4,11 @@ OpenDots <-> Omniverse Master Bridge
 Controls and monitors the OpenDots AI Coworker platform inside CASHFLOW INFINITY: OMNIVERSE.
 """
 
-import os
-import sys
-import json
-import urllib.request
-import urllib.error
-import subprocess
 import argparse
+import json
+import subprocess
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -30,7 +28,7 @@ def get_status():
                 "dots": data.get("dots", []),
                 "setup": data.get("setup", {}),
             }
-    except Exception as e:
+    except (OSError, urllib.error.URLError, json.JSONDecodeError, ValueError) as e:
         return {
             "running": False,
             "url": SERVER_URL,
@@ -62,7 +60,7 @@ def print_summary():
     print("  OPENDOTS AI COWORKERS - OMNIVERSE RUNTIME STATUS")
     print("=" * 60)
     if status["running"]:
-        print(f" Status:       ONLINE [Active]")
+        print(" Status:       ONLINE [Active]")
         print(f" URL:          {status['url']}")
         print(f" Spaces Count: {len(status['spaces'])}")
         for sp in status["spaces"]:
@@ -75,7 +73,7 @@ def print_summary():
         print(f" Browser:      {'Enabled' if setup.get('browser') else 'Disabled'}")
         print(f" Intelligence: {'Connected' if setup.get('intelligence') else 'Local/Self-hosted Pending'}")
     else:
-        print(f" Status:       OFFLINE")
+        print(" Status:       OFFLINE")
         print(f" Detail:       {status.get('error', 'Cannot reach server')}")
     print("=" * 60)
 

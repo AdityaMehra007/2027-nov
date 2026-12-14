@@ -4,8 +4,10 @@ import ast
 import json
 import re
 from pathlib import Path
-from typing import List
+from typing import ClassVar
+
 from pydantic import BaseModel, Field
+
 from omniverse.modules.agency.models import Deliverable
 
 
@@ -13,25 +15,25 @@ class QAVerificationResult(BaseModel):
     """Result of comprehensive QA verification across deliverables."""
     passed: bool
     quality_score: float = Field(ge=0.0, le=100.0)
-    passed_checks: List[str] = Field(default_factory=list)
-    failures: List[str] = Field(default_factory=list)
+    passed_checks: list[str] = Field(default_factory=list)
+    failures: list[str] = Field(default_factory=list)
 
 
 class QAGovernor:
     """Institutional pre-delivery verification governor."""
 
     # Patterns matching leaked API keys or credentials
-    SECRET_PATTERNS = [
+    SECRET_PATTERNS: ClassVar[list[re.Pattern[str]]] = [
         re.compile(r"sk_live_[0-9a-zA-Z]{24,}"),
         re.compile(r"AKIA[0-9A-Z]{16}"),
         re.compile(r"-----BEGIN (?:RSA |EC )?PRIVATE KEY-----"),
         re.compile(r"ghp_[0-9a-zA-Z]{36}"),
     ]
 
-    def verify_deliverables(self, deliverables: List[Deliverable]) -> QAVerificationResult:
+    def verify_deliverables(self, deliverables: list[Deliverable]) -> QAVerificationResult:
         """Execute syntax validation, security scans, and integrity checks."""
-        failures: List[str] = []
-        passed_checks: List[str] = []
+        failures: list[str] = []
+        passed_checks: list[str] = []
 
         if not deliverables:
             return QAVerificationResult(
@@ -49,8 +51,8 @@ class QAGovernor:
 
             try:
                 content = file_path.read_text(encoding="utf-8", errors="replace")
-            except Exception as e:
-                failures.append(f"Cannot read {d.artifact_name}: {str(e)}")
+            except OSError as e:
+                failures.append(f"Cannot read {d.artifact_name}: {e!s}")
                 continue
 
             # 1. Security Scan: Hardcoded Secrets
@@ -77,7 +79,7 @@ class QAGovernor:
                     json.loads(content)
                     passed_checks.append(f"Syntax: Valid JSON structure in {d.artifact_name}")
                 except json.JSONDecodeError as e:
-                    failures.append(f"JSON syntax error in {d.artifact_name}: {str(e)}")
+                    failures.append(f"JSON syntax error in {d.artifact_name}: {e!s}")
 
             elif suffix == ".html":
                 if "<!DOCTYPE html>" in content and "</html>" in content:

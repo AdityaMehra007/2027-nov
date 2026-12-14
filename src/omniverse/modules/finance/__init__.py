@@ -3,6 +3,9 @@
 
 """Quantitative Treasury & Autonomous Financial Execution Modules."""
 
-from omniverse.modules.finance.arbitrage_bot import AutonomousArbitrageBot, ArbitrageTradeRecord
+from omniverse.modules.finance.arbitrage_bot import (
+    ArbitrageTradeRecord,
+    AutonomousArbitrageBot,
+)
 
-__all__ = ["AutonomousArbitrageBot", "ArbitrageTradeRecord"]
+__all__ = ["ArbitrageTradeRecord", "AutonomousArbitrageBot"]

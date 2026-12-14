@@ -1,5 +1,5 @@
 import urllib.parse
-from typing import Dict, Any
+
 
 class BangaloreUPIQRGenerator:
     """Generates instant QR code assets, HTML widgets, and terminal ASCII layouts

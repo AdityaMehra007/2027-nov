@@ -7,7 +7,7 @@ import hashlib
 import json
 import sqlite3
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from omniverse.core.security import ActionType
 from omniverse.cosmos300 import Cosmos300Engine
@@ -22,11 +22,10 @@ from omniverse.omega_atlas.security import OmegaSecurityPlane, Permission, Tenan
 from omniverse.omniversal import GlobalMacroMarketsEngine, Omega100Engine
 from pycontrolplane.ai_gateway.omniroute_engine import CompressionMode
 
-
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
-def _open_ro_sqlite(db_path: Path) -> Optional[sqlite3.Connection]:
+def _open_ro_sqlite(db_path: Path) -> sqlite3.Connection | None:
     """Open an existing SQLite database strictly in read-only URI mode."""
     if not db_path.exists():
         return None
@@ -42,8 +41,8 @@ class DevUniverseAdapter:
     def __init__(
         self,
         *,
-        db_path: Optional[Path] = None,
-        security: Optional[OmegaSecurityPlane] = None,
+        db_path: Path | None = None,
+        security: OmegaSecurityPlane | None = None,
     ) -> None:
         self._db_path = db_path or (_REPO_ROOT / "data" / "dev_universe.db")
         self._security = security or OmegaSecurityPlane()
@@ -58,7 +57,7 @@ class DevUniverseAdapter:
         finally:
             conn.close()
 
-    def search(self, *, query: Optional[str] = None, limit: int = 10) -> Dict[str, Any]:
+    def search(self, *, query: str | None = None, limit: int = 10) -> dict[str, Any]:
         """Search indexed books, repos, roadmaps & system designs safely as UNTRUSTED_DATA."""
         conn = _open_ro_sqlite(self._db_path)
         if conn is None:
@@ -66,7 +65,7 @@ class DevUniverseAdapter:
         try:
             total = int(conn.execute("SELECT COUNT(*) FROM resources").fetchone()[0])
             cap = max(1, min(100, int(limit)))
-            rows: List[sqlite3.Row] = []
+            rows: list[sqlite3.Row] = []
             if query:
                 terms = "".join(c if c.isalnum() or c.isspace() else " " for c in query).split()
                 if terms:
@@ -87,7 +86,7 @@ class DevUniverseAdapter:
                     (cap,),
                 ).fetchall()
 
-            sanitized_items: List[Dict[str, Any]] = []
+            sanitized_items: list[dict[str, Any]] = []
             for r in rows:
                 desc_clean = self._security.sanitize_untrusted_text(
                     str(r["description"] or ""), source=f"dev_universe:{r['source_repo']}"
@@ -123,15 +122,15 @@ class OmniverseLedgerAdapter:
     def __init__(
         self,
         *,
-        omniverse_db: Optional[Path] = None,
-        opportunities_db: Optional[Path] = None,
+        omniverse_db: Path | None = None,
+        opportunities_db: Path | None = None,
     ) -> None:
         self._omniverse_db = omniverse_db or (_REPO_ROOT / "data" / "omniverse.db")
         self._opportunities_db = opportunities_db or (_REPO_ROOT / "data" / "opportunities.db")
 
-    def read_summary(self) -> Dict[str, Any]:
+    def read_summary(self) -> dict[str, Any]:
         """Return Reconciled Collected Revenue strictly separated from Pipeline Value."""
-        summary: Dict[str, Any] = {
+        summary: dict[str, Any] = {
             "available": False,
             "leads_count": 0,
             "pipeline_value_inr": 0.0,
@@ -197,7 +196,7 @@ class OmniverseLedgerAdapter:
 class UniverseHyperFabric:
     """Master OMEGA ATLAS orchestrator connecting DevUniverse, Ledger, Core Alpha/Beta, Cosmos-300, Megacorp & Omega-100."""
 
-    def __init__(self, command_center: Optional[Any] = None) -> None:
+    def __init__(self, command_center: Any | None = None) -> None:
         if command_center is None:
             from omniverse.omega_atlas.command_center import OmegaCommandCenter
 
@@ -206,14 +205,14 @@ class UniverseHyperFabric:
         self.dev_universe = DevUniverseAdapter(security=self.cmd.security)
         self.ledger = OmniverseLedgerAdapter()
 
-    def search_dev_universe(self, *, query: Optional[str] = None, limit: int = 10) -> Dict[str, Any]:
+    def search_dev_universe(self, *, query: str | None = None, limit: int = 10) -> dict[str, Any]:
         return self.dev_universe.search(query=query, limit=limit)
 
-    def read_ledger_telemetry(self) -> Dict[str, Any]:
+    def read_ledger_telemetry(self) -> dict[str, Any]:
         return self.ledger.read_summary()
 
     def _seed_knowledge_graph(self, *, ctx: TenantContext) -> int:
-        now = dt.datetime.now(dt.timezone.utc)
+        now = dt.datetime.now(dt.UTC)
         seeded = (
             ("node_atlas_os", EntityType.PROJECT, "OMEGA ATLAS Operating System", "OMEGA_ATLAS_CORE"),
             ("node_cosmos_300", EntityType.PROJECT, "Cosmos-300 Sovereign Matrix", "COSMOS_300_CATALOG"),
@@ -251,10 +250,10 @@ class UniverseHyperFabric:
         self,
         *,
         ctx: TenantContext,
-        materialize_dir: Optional[Path] = None,
+        materialize_dir: Path | None = None,
         propose_allocation_usd: float = 0.0,
         include_ast_heal: bool = True,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Run unified verification, synthesis & optional artifact build across all repo engines."""
         self.cmd.security.consume_rate_limit(ctx)
         self.cmd.security.authorize(ctx, Permission.EXECUTE_SANDBOX)
@@ -302,10 +301,10 @@ class UniverseHyperFabric:
         else:
             gate = {"status": "SANDBOX_PAPER_ONLY", "action_id": None}
 
-        payload: Dict[str, Any] = {
+        payload: dict[str, Any] = {
             "status": "BUILD_EVERYTHING_COMPLETE",
             "tenant_id": ctx.tenant_id,
-            "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+            "generated_at_utc": dt.datetime.now(dt.UTC).isoformat(),
             "subsystems_executed": 12,
             "agents_count": len(self.cmd.agent_os.list_agents()),
             "tools_count": len(self.cmd.tools.list_tools()),

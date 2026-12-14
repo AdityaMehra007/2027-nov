@@ -4,10 +4,10 @@ OmniDev Universe: Lightning CLI Search Engine
 Fast full-text search across 10,000+ developer books, self-hosted software, roadmaps, courses, APIs, and code guides.
 """
 
-import sys
 import argparse
-import sqlite3
 import json
+import sqlite3
+import sys
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -203,9 +203,9 @@ def interactive_mode():
             for p in parts:
                 if p.startswith("type:"):
                     item_type = p.split(":", 1)[1]
-                elif p.startswith("cat:") or p.startswith("category:"):
+                elif p.startswith(("cat:", "category:")):
                     category = p.split(":", 1)[1]
-                elif p.startswith("saas:") or p.startswith("alt:"):
+                elif p.startswith(("saas:", "alt:")):
                     saas = p.split(":", 1)[1]
                 else:
                     remaining.append(p)

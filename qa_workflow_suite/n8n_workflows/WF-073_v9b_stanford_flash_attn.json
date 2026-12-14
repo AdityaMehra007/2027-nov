@@ -1,0 +1,99 @@
+{
+  "name": "WF-073: V9B Stanford Tiled FlashAttention Precision Audit",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node_trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        100,
+        200
+      ],
+      "parameters": {
+        "cronExpression": "0 5 * * *"
+      }
+    },
+    {
+      "id": "node_1",
+      "name": "Step_1_run_dense",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        320,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "run_dense"
+      }
+    },
+    {
+      "id": "node_2",
+      "name": "Step_2_run_tiled",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "run_tiled"
+      }
+    },
+    {
+      "id": "node_3",
+      "name": "Step_3_assert_1e_9",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "assert_1e_9"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Step_1_run_dense",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_1_run_dense": {
+      "main": [
+        [
+          {
+            "node": "Step_2_run_tiled",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_2_run_tiled": {
+      "main": [
+        [
+          {
+            "node": "Step_3_assert_1e_9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "safety_gate": "SANDBOX_SIMULATION",
+    "requires_governor_gate": false
+  }
+}

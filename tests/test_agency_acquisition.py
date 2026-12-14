@@ -1,10 +1,9 @@
-import pytest
-from omniverse.modules.agency.models import ProspectArchetype, LeadStage, Lead
 from omniverse.modules.agency.acquisition import (
     LeadHunter,
-    TechAuditor,
     PitchGenerator,
+    TechAuditor,
 )
+from omniverse.modules.agency.models import Lead, LeadStage, ProspectArchetype
 
 
 def test_lead_hunter_discover_by_archetype():

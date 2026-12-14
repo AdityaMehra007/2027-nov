@@ -1,8 +1,9 @@
-import os
 import json
-import urllib.request
+import os
 import urllib.error
-from typing import Dict, Any, List, Optional
+import urllib.request
+from typing import Any
+
 from .translator import FormatTranslator
 
 
@@ -13,7 +14,7 @@ class ProviderDispatcher:
     """
 
     @classmethod
-    def get_api_key(cls, provider: str) -> Optional[str]:
+    def get_api_key(cls, provider: str) -> str | None:
         """Resolves API key from environment variables for a given provider."""
         provider_lower = provider.lower()
         if provider_lower == "openai":
@@ -40,9 +41,9 @@ class ProviderDispatcher:
         provider: str,
         base_url: str,
         model_name: str,
-        messages: List[Dict[str, Any]],
+        messages: list[dict[str, Any]],
         timeout: float = 10.0,
-    ) -> Optional[Dict[str, Any]]:
+    ) -> dict[str, Any] | None:
         """
         Dispatches request to upstream provider if credentials are present.
         Returns parsed OpenAI-compatible response dict, or None if credentials are missing

@@ -4,13 +4,17 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Dict, Iterable, Optional
+from typing import Any
 
 from omniverse.cosmos300 import Cosmos300Engine
 from omniverse.megacorp.governments_markets import RegulatoryMarketEngine
 from omniverse.megacorp.top1000 import TOP_1000_COMPANIES, search_top1000
-from omniverse.megacorp.wealth_and_investors import SharkTankInvestorPanel, WealthMonetizationEngine
+from omniverse.megacorp.wealth_and_investors import (
+    SharkTankInvestorPanel,
+    WealthMonetizationEngine,
+)
 
 
 class SovereignMegacorpOS:
@@ -32,8 +36,8 @@ class SovereignMegacorpOS:
         jurisdictions: Iterable[str] = ("US", "INDIA", "EU", "SINGAPORE"),
         target_ask_usd: float = 2_000_000.0,
         offered_equity_pct: float = 8.0,
-        export_dir: Optional[Path | str] = None,
-    ) -> Dict[str, Any]:
+        export_dir: Path | str | None = None,
+    ) -> dict[str, Any]:
         """Compile end-to-end Megacorp Vision, Mission, Benchmarks, Compliance, Cashflow & Deal Posture."""
         sector_peers = search_top1000(sector=primary_sector, limit=10)
         compliance = self.regulatory_markets.evaluate_compliance(
@@ -106,7 +110,7 @@ class SovereignMegacorpOS:
         return report
 
     @staticmethod
-    def _export_charter(target: Path, report: Dict[str, Any]) -> None:
+    def _export_charter(target: Path, report: dict[str, Any]) -> None:
         target.mkdir(parents=True, exist_ok=True)
         (target / "VISION_MISSION_CHARTER.md").write_text(
             f"# {report['company_name']} — Vision, Mission & Constitutional Charter\n\n"

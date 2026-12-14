@@ -1,11 +1,13 @@
-import uuid
-import hmac
 import hashlib
+import hmac
 import json
 import time
+import uuid
 from enum import Enum
-from typing import Dict, Any, Optional, Tuple, List
-from sqlmodel import SQLModel, Field, Session, select
+from typing import Any
+
+from sqlmodel import Field, Session, SQLModel, select
+
 
 class ActionType(str, Enum):
     OUTBOUND_COMMUNICATION = "outbound_communication"
@@ -22,14 +24,14 @@ class ApprovalStatus(str, Enum):
 
 class SecurityAuditRecord(SQLModel, table=True):
     __tablename__ = "security_audit_records"
-    id: Optional[int] = Field(default=None, primary_key=True)
+    id: int | None = Field(default=None, primary_key=True)
     request_id: str = Field(index=True, unique=True)
     action_type: str
     details_json: str = Field(default="{}")
     status: str = Field(default="pending")
-    approver: Optional[str] = None
+    approver: str | None = None
     created_at: float = Field(default_factory=time.time)
-    resolved_at: Optional[float] = None
+    resolved_at: float | None = None
 
 class SecurityGovernor:
     """Hard-gated security governor enforcing human-in-the-loop approvals,
@@ -38,12 +40,12 @@ class SecurityGovernor:
 
     CAPITAL_THRESHOLD_USD: float = 10000.0
 
-    def __init__(self, strict_mode: bool = True, session: Optional[Session] = None):
+    def __init__(self, strict_mode: bool = True, session: Session | None = None):
         self.strict_mode = strict_mode
         self.session = session
-        self._approvals: Dict[str, Dict[str, Any]] = {}
+        self._approvals: dict[str, dict[str, Any]] = {}
 
-    def check_action(self, action_type: ActionType, details: Optional[Dict[str, Any]] = None) -> ApprovalStatus:
+    def check_action(self, action_type: ActionType, details: dict[str, Any] | None = None) -> ApprovalStatus:
         """Determines whether an action is permitted immediately or requires human consent."""
         if not self.strict_mode:
             return ApprovalStatus.APPROVED
@@ -54,7 +56,7 @@ class SecurityGovernor:
             
         return ApprovalStatus.APPROVED
 
-    def request_approval(self, action_type: ActionType | str, details: Optional[Dict[str, Any]] = None) -> str:
+    def request_approval(self, action_type: ActionType | str, details: dict[str, Any] | None = None) -> str:
         """Registers a pending approval request and returns a tracking request ID."""
         req_id = str(uuid.uuid4())
         created_at = time.time()
@@ -103,24 +105,24 @@ class SecurityGovernor:
 
         return req_id
 
-    def get_pending_requests(self) -> Dict[str, Dict[str, Any]]:
+    def get_pending_requests(self) -> dict[str, dict[str, Any]]:
         """Returns all pending approval requests."""
         if self.session is not None:
             statement = select(SecurityAuditRecord).where(
                 SecurityAuditRecord.status == ApprovalStatus.PENDING.value
             )
             records = self.session.exec(statement).all()
-            pending: Dict[str, Dict[str, Any]] = {}
+            pending: dict[str, dict[str, Any]] = {}
             active_pending_ids = set()
             for rec in records:
                 active_pending_ids.add(rec.request_id)
                 try:
                     details_map = json.loads(rec.details_json)
-                except Exception:
+                except (json.JSONDecodeError, TypeError):
                     details_map = {}
                 try:
                     act_type = ActionType(rec.action_type)
-                except Exception:
+                except ValueError:
                     act_type = rec.action_type
                 pending_entry = {
                     "id": rec.id,
@@ -145,7 +147,7 @@ class SecurityGovernor:
                     if rec:
                         try:
                             v["status"] = ApprovalStatus(rec.status)
-                        except Exception:
+                        except ValueError:
                             v["status"] = rec.status
                         v["approver"] = rec.approver
                         v["resolved_at"] = rec.resolved_at
@@ -166,7 +168,7 @@ class SecurityGovernor:
             if record:
                 try:
                     act_enum = ActionType(record.action_type)
-                except Exception:
+                except ValueError:
                     act_enum = record.action_type
                 req_info = {
                     "action_type": act_enum,
@@ -181,7 +183,7 @@ class SecurityGovernor:
             except ValueError:
                 pass
         created_at = req_info.get("created_at", 0.0)
-        canonical = f"{req_id}:{action_type}:{created_at}".encode("utf-8")
+        canonical = f"{req_id}:{action_type}:{created_at}".encode()
         return hmac.new(secret_key.encode("utf-8"), canonical, hashlib.sha256).hexdigest()
 
     def verify_and_grant_signature(self, req_id: str, signature: str, secret_key: str) -> bool:
@@ -283,7 +285,7 @@ class SecurityGovernor:
 
         return found
 
-    def get_audit_records(self, limit: int = 50) -> List[Dict[str, Any]]:
+    def get_audit_records(self, limit: int = 50) -> list[dict[str, Any]]:
         """Retrieves audit trail records from database or in-memory cache."""
         if limit <= 0:
             return []
@@ -300,7 +302,7 @@ class SecurityGovernor:
                 for r in records
             ]
 
-        results: List[Dict[str, Any]] = []
+        results: list[dict[str, Any]] = []
         sorted_approvals = sorted(
             self._approvals.items(),
             key=lambda item: item[1].get("created_at", 0.0),
@@ -315,7 +317,7 @@ class SecurityGovernor:
                 act_type = act_type.value
             try:
                 details_json = data.get("details_json", json.dumps(data.get("details", {}), default=str))
-            except Exception:
+            except (TypeError, ValueError):
                 details_json = "{}"
             results.append({
                 "id": data.get("id"),
@@ -332,9 +334,9 @@ class SecurityGovernor:
     def intercept_action(
         self,
         action_type: ActionType,
-        details: Optional[Dict[str, Any]] = None,
+        details: dict[str, Any] | None = None,
         amount_usd: float = 0.0
-    ) -> Tuple[bool, Optional[str]]:
+    ) -> tuple[bool, str | None]:
         """Evaluates whether an action can execute immediately or must be intercepted into air-gap."""
         if not self.strict_mode:
             return True, None
@@ -349,7 +351,7 @@ class SecurityGovernor:
 
         return True, None
 
-    def is_permitted(self, action_type: ActionType, req_id: Optional[str] = None) -> bool:
+    def is_permitted(self, action_type: ActionType, req_id: str | None = None) -> bool:
         """Verifies if an action is allowed to execute."""
         status = self.check_action(action_type)
         if status == ApprovalStatus.APPROVED:
@@ -370,8 +372,7 @@ class SecurityGovernor:
         if self.session is not None:
             statement = select(SecurityAuditRecord).where(SecurityAuditRecord.request_id == req_id)
             record = self.session.exec(statement).first()
-            if record is not None and record.status == ApprovalStatus.APPROVED.value:
-                if record.action_type == curr_act_val:
+            if record is not None and record.status == ApprovalStatus.APPROVED.value and record.action_type == curr_act_val:
                     self._approvals[req_id] = {
                         "id": record.id,
                         "request_id": record.request_id,

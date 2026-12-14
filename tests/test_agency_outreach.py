@@ -1,6 +1,8 @@
-import pytest
-from omniverse.modules.agency.models import Lead, ProspectArchetype, AuditReport
-from omniverse.modules.agency.outreach import OmnichannelOutreachDispatcher, VideoPitchScript
+from omniverse.modules.agency.models import AuditReport, Lead, ProspectArchetype
+from omniverse.modules.agency.outreach import (
+    OmnichannelOutreachDispatcher,
+    VideoPitchScript,
+)
 
 
 def test_outreach_dispatcher_video_script():

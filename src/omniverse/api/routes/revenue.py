@@ -1,11 +1,13 @@
+
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
-from typing import Optional, List
 from sqlmodel import Session
-from omniverse.modules.revenue.models import Lead, LeadStage, GrowthKit
+
 from omniverse.modules.revenue.agency import GrowthKitGenerator
-from omniverse.modules.revenue.pipeline import LeadPipeline
+from omniverse.modules.revenue.models import GrowthKit, LeadStage
 from omniverse.modules.revenue.payments import PaymentWorkflow
+from omniverse.modules.revenue.pipeline import LeadPipeline
+
 
 class GrowthKitRequest(BaseModel):
     business_name: str
@@ -17,9 +19,9 @@ class CreateLeadRequest(BaseModel):
     category: str
     city: str = "Bengaluru"
     estimated_value_inr: float = 0.0
-    contact_person: Optional[str] = None
+    contact_person: str | None = None
     contact_channel: str = "WhatsApp"
-    contact_info: Optional[str] = None
+    contact_info: str | None = None
 
 class CreateInvoiceRequest(BaseModel):
     lead_id: int
@@ -37,13 +39,15 @@ def get_revenue_router(get_session_dep):
             city=req.city
         )
 
+    session_dep = Depends(get_session_dep)
+
     @router.get("/leads")
-    def list_leads(status: Optional[LeadStage] = None, session: Session = Depends(get_session_dep)):
+    def list_leads(status: LeadStage | None = None, session: Session = session_dep):
         pipeline = LeadPipeline(session)
         return pipeline.list_leads(status=status)
 
     @router.post("/leads")
-    def create_lead(req: CreateLeadRequest, session: Session = Depends(get_session_dep)):
+    def create_lead(req: CreateLeadRequest, session: Session = session_dep):
         pipeline = LeadPipeline(session)
         return pipeline.create_lead(
             business_name=req.business_name,
@@ -56,12 +60,12 @@ def get_revenue_router(get_session_dep):
         )
 
     @router.post("/invoices")
-    def create_invoice(req: CreateInvoiceRequest, session: Session = Depends(get_session_dep)):
+    def create_invoice(req: CreateInvoiceRequest, session: Session = session_dep):
         payments = PaymentWorkflow(session)
         return payments.create_invoice(lead_id=req.lead_id, amount_inr=req.amount_inr)
 
     @router.get("/leads/{lead_identifier}")
-    def get_lead_by_identifier(lead_identifier: str, session: Session = Depends(get_session_dep)):
+    def get_lead_by_identifier(lead_identifier: str, session: Session = session_dep):
         pipeline = LeadPipeline(session)
         lead = pipeline.get_lead(lead_identifier)
         if not lead:
@@ -69,7 +73,7 @@ def get_revenue_router(get_session_dep):
         return lead
 
     @router.get("/invoices/{invoice_identifier}")
-    def get_invoice_by_identifier(invoice_identifier: str, session: Session = Depends(get_session_dep)):
+    def get_invoice_by_identifier(invoice_identifier: str, session: Session = session_dep):
         payments = PaymentWorkflow(session)
         invoice = payments.get_invoice(invoice_identifier)
         if not invoice:
@@ -77,7 +81,7 @@ def get_revenue_router(get_session_dep):
         return invoice
 
     @router.get("/ledger")
-    def get_financial_ledger(session: Session = Depends(get_session_dep)):
+    def get_financial_ledger(session: Session = session_dep):
         payments = PaymentWorkflow(session)
         return payments.get_financial_ledger()
 

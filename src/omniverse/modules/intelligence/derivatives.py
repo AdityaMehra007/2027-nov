@@ -1,6 +1,7 @@
 import math
-from typing import Dict, Any, List
+
 from pydantic import BaseModel
+
 
 class OptionGreeks(BaseModel):
     call_price: float
@@ -15,7 +16,7 @@ class OptionGreeks(BaseModel):
     rho_put: float
 
 class TriangularArbitrageOpportunity(BaseModel):
-    pair_path: List[str]
+    pair_path: list[str]
     start_amount: float
     end_amount: float
     profit_pct: float
@@ -101,7 +102,7 @@ class DerivativesEngine:
 
     def detect_triangular_arbitrage(
         self,
-        rates: Dict[str, float],
+        rates: dict[str, float],
         initial_capital: float = 100000.0
     ) -> TriangularArbitrageOpportunity:
         """Detects triangular cross-currency mispricings across 3 pairs (e.g. INR -> USD -> EUR -> INR)."""

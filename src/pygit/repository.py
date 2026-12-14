@@ -1,13 +1,13 @@
 """Git repository filesystem layout and reference management."""
 
 from __future__ import annotations
+
 import configparser
 import os
-from typing import List, Optional
 
 
 class GitRepository:
-    def __init__(self, worktree: str, git_dir: Optional[str] = None) -> None:
+    def __init__(self, worktree: str, git_dir: str | None = None) -> None:
         self.worktree = os.path.abspath(worktree)
         self.git_dir = os.path.abspath(git_dir or os.path.join(self.worktree, ".git"))
 
@@ -27,7 +27,7 @@ class GitRepository:
         with open(head_file, "w", encoding="utf-8") as f:
             f.write(ref_or_sha + "\n")
 
-    def get_ref(self, ref_name: str) -> Optional[str]:
+    def get_ref(self, ref_name: str) -> str | None:
         ref_path = os.path.join(self.git_dir, ref_name)
         if not os.path.exists(ref_path):
             return None
@@ -40,7 +40,7 @@ class GitRepository:
         with open(ref_path, "w", encoding="utf-8") as f:
             f.write(sha.strip() + "\n")
 
-    def get_head_commit(self) -> Optional[str]:
+    def get_head_commit(self) -> str | None:
         head_ref = self.get_head_ref()
         if not head_ref:
             return None
@@ -50,7 +50,7 @@ class GitRepository:
         # Detached HEAD pointing directly to commit SHA
         return head_ref
 
-    def current_branch(self) -> Optional[str]:
+    def current_branch(self) -> str | None:
         head_ref = self.get_head_ref()
         if head_ref.startswith("ref: refs/heads/"):
             return head_ref[16:].strip()
@@ -59,11 +59,11 @@ class GitRepository:
     def create_branch(self, name: str, sha: str) -> None:
         self.update_ref(f"refs/heads/{name}", sha)
 
-    def list_branches(self) -> List[str]:
+    def list_branches(self) -> list[str]:
         heads_dir = os.path.join(self.git_dir, "refs", "heads")
         if not os.path.exists(heads_dir):
             return []
-        branches: List[str] = []
+        branches: list[str] = []
         for root, _, files in os.walk(heads_dir):
             for file in files:
                 full_path = os.path.join(root, file)
@@ -101,7 +101,7 @@ def init_repo(path: str = ".", default_branch: str = "main") -> GitRepository:
     return GitRepository(worktree=worktree, git_dir=git_dir)
 
 
-def find_repo(start_path: str = ".") -> Optional[GitRepository]:
+def find_repo(start_path: str = ".") -> GitRepository | None:
     curr = os.path.abspath(start_path)
     while True:
         git_dir = os.path.join(curr, ".git")

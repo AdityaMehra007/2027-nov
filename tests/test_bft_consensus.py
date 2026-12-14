@@ -1,9 +1,9 @@
-import pytest
 from omniverse.modules.planetary_mesh.bft_consensus import (
     ByzantineFaultTolerantEngine,
     ConsensusPhase,
-    PBFTStateLog
+    PBFTStateLog,
 )
+
 
 def test_pbft_consensus_honest_network():
     # 7 nodes: f = (7 - 1) // 3 = 2. Quorum = 2f + 1 = 5.

@@ -1,5 +1,10 @@
-from typing import List
-from omniverse.modules.opportunities.models import StartupDeal, CareerMatch, TenderViability
+
+from omniverse.modules.opportunities.models import (
+    CareerMatch,
+    StartupDeal,
+    TenderViability,
+)
+
 
 class GlobalOpportunityEngine:
     """Evaluates venture deals, tech career talent matching, and government tenders."""
@@ -36,7 +41,7 @@ class GlobalOpportunityEngine:
 
     def match_career_profile(
         self,
-        candidate_skills: List[str],
+        candidate_skills: list[str],
         target_role: str
     ) -> CareerMatch:
         required_skills = ["Python", "FastAPI", "SQLModel", "Distributed Systems", "AI Agents", "Docker"]
@@ -63,7 +68,7 @@ class GlobalOpportunityEngine:
         issuing_agency: str,
         contract_value_inr: float,
         submission_deadline_days: int,
-        required_capabilities: List[str]
+        required_capabilities: list[str]
     ) -> TenderViability:
         # High value and reasonable deadline give high viability
         capability_score = min(50.0, len(required_capabilities) * 16.0)

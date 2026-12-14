@@ -1,14 +1,16 @@
-from typing import Dict, List, Optional, Any
+from typing import Any
+
 from .tokenizer import tokenize
+
 
 class InvertedIndex:
     def __init__(self):
         # term -> {doc_id: term_frequency}
-        self.postings: Dict[str, Dict[int, int]] = {}
+        self.postings: dict[str, dict[int, int]] = {}
         # doc_id -> total token count
-        self.doc_lengths: Dict[int, int] = {}
+        self.doc_lengths: dict[int, int] = {}
         # doc_id -> metadata
-        self.documents: Dict[int, Dict[str, Any]] = {}
+        self.documents: dict[int, dict[str, Any]] = {}
 
     @property
     def total_documents(self) -> int:
@@ -20,7 +22,7 @@ class InvertedIndex:
             return 0.0
         return sum(self.doc_lengths.values()) / len(self.doc_lengths)
 
-    def add_document(self, doc_id: int, text: str, metadata: Optional[Dict[str, Any]] = None):
+    def add_document(self, doc_id: int, text: str, metadata: dict[str, Any] | None = None):
         """Indexes a document and updates posting lists."""
         if doc_id in self.documents:
             self.remove_document(doc_id)
@@ -54,6 +56,6 @@ class InvertedIndex:
         for term in empty_terms:
             del self.postings[term]
 
-    def get_postings(self, term: str) -> Dict[int, int]:
+    def get_postings(self, term: str) -> dict[int, int]:
         """Returns the {doc_id: frequency} map for a given term."""
         return self.postings.get(term, {})

@@ -7,7 +7,7 @@ import hmac
 import math
 import zlib
 from collections import Counter
-from typing import Any, Dict, List, Tuple
+from typing import Any
 
 from omniverse.cosmos300.models import Project300Spec
 
@@ -15,7 +15,7 @@ _GF65537 = 65537
 _KYBER_Q = 3329
 
 
-def _int_param(params: Dict[str, Any], key: str, default: int, minimum: int = 1) -> int:
+def _int_param(params: dict[str, Any], key: str, default: int, minimum: int = 1) -> int:
     val = int(params.get(key, default))
     return max(minimum, val)
 
@@ -24,11 +24,11 @@ def _mod_inv(a: int, prime: int) -> int:
     return pow(a % prime, prime - 2, prime)
 
 
-def _shamir_roundtrip(secret: int, threshold: int, total_shares: int) -> Tuple[int, List[Tuple[int, int]]]:
+def _shamir_roundtrip(secret: int, threshold: int, total_shares: int) -> tuple[int, list[tuple[int, int]]]:
     s_mod = secret % _GF65537
     # Deterministic non-zero polynomial coefficients seeded from secret
     coeffs = [s_mod] + [((secret * 131 + i * 977 + 17) % (_GF65537 - 1)) + 1 for i in range(1, threshold)]
-    shares: List[Tuple[int, int]] = []
+    shares: list[tuple[int, int]] = []
     for x in range(1, total_shares + 1):
         y = 0
         x_pow = 1
@@ -50,7 +50,7 @@ def _shamir_roundtrip(secret: int, threshold: int, total_shares: int) -> Tuple[i
     return recovered, shares
 
 
-def execute_d01(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d01(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """Distributed consensus, clocks, quorums, and CRDT convergence."""
     p = _int_param(params, "primary", 12)
     s = _int_param(params, "secondary", 4)
@@ -79,7 +79,7 @@ def execute_d01(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     return float(next_log), held, {"physical_ms": next_phys, "logical": next_log, "prior_local": hlc_local}
 
 
-def execute_d02(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d02(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """Storage engines, B-Trees, Bloom filters, CRC32 WAL, and Reed-Solomon."""
     p = _int_param(params, "primary", 12)
     s = _int_param(params, "secondary", 4)
@@ -96,7 +96,7 @@ def execute_d02(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
         overhead = round((k_data + m_parity) / k_data, 4)
         return float(m_parity), m_parity >= 1, {"data_shards": k_data, "parity_shards": m_parity, "storage_overhead_x": overhead}
     if spec.slug == "wal-crc32-journal":
-        payload = f"wal_tx:{p}:{s}".encode("utf-8")
+        payload = f"wal_tx:{p}:{s}".encode()
         crc = zlib.crc32(payload)
         return float(crc), zlib.crc32(payload) == crc, {"crc32_hex": hex(crc), "frame_bytes": len(payload)}
     if spec.slug == "btree-page-allocator":
@@ -111,7 +111,7 @@ def execute_d02(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     return write_amp, write_amp > 0, {"levels": levels, "fanout_ratio": fanout_ratio, "write_amp_factor": write_amp}
 
 
-def execute_d03(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d03(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """Zero-trust networking, rate limiters, circuit breakers, Dijkstra & HDR histograms."""
     p = _int_param(params, "primary", 12)
     s = _int_param(params, "secondary", 4)
@@ -129,8 +129,7 @@ def execute_d03(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
             u = min(unvisited, key=lambda node: dist[node])
             unvisited.remove(u)
             for v, w in adj[u]:
-                if dist[u] + w < dist[v]:
-                    dist[v] = dist[u] + w
+                dist[v] = min(dist[v], dist[u] + w)
         return round(dist["D"], 3), math.isfinite(dist["D"]), {"shortest_path_ms": dist["D"], "node_distances": dist}
     if spec.slug == "hdr-latency-recorder":
         samples = sorted(1.0 + ((i * 7 + p) % 50) * 0.25 for i in range(max(20, p * s)))
@@ -146,14 +145,14 @@ def execute_d03(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     return round(ewma, 5), 0.0 <= ewma <= 1.0, {"ewma_error_rate": round(ewma, 5), "state": "OPEN" if ewma > 0.35 else "CLOSED"}
 
 
-def execute_d04(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d04(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """SSA constant folding, register allocation, bounds proof, DPLL SAT & stack VM."""
     p = _int_param(params, "primary", 12)
     s = _int_param(params, "secondary", 4)
     if spec.slug == "linear-scan-regalloc":
         intervals = [(0, 4), (1, 6), (2, 8), (5, 9), (7, 10)]
         regs = max(2, min(4, s))
-        active: List[int] = []
+        active: list[int] = []
         spills = 0
         for start, end in intervals:
             active = [e for e in active if e >= start]
@@ -170,7 +169,7 @@ def execute_d04(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     if spec.slug == "dpll-sat-solver":
         # Solve 3-variable CNF (x1 or x2) and (-x1 or x3) and (-x2 or -x3)
         clauses = [[1, 2], [-1, 3], [-2, -3]]
-        def _solve(assign: Dict[int, bool]) -> Dict[int, bool] | None:
+        def _solve(assign: dict[int, bool]) -> dict[int, bool] | None:
             for cl in clauses:
                 vals = [((assign[abs(lit)] if lit > 0 else not assign[abs(lit)]) if abs(lit) in assign else None) for lit in cl]
                 if True in vals:
@@ -204,7 +203,7 @@ def execute_d04(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     return float(folded), folded == 2 * p + 2 * s, {"folded_nodes": folded, "passes": 2}
 
 
-def execute_d05(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d05(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """Post-quantum ML-KEM NTT, Shamir GF(65537), Merkle proofs, HMAC & Shannon entropy."""
     p = _int_param(params, "primary", 12)
     s = _int_param(params, "secondary", 4)
@@ -246,7 +245,7 @@ def execute_d05(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
         }
     if spec.slug == "hmac-airgap-governor":
         key = b"airgap-verifier-key"
-        msg = f"action:{p}:{s}".encode("utf-8")
+        msg = f"action:{p}:{s}".encode()
         digest = hmac.new(key, msg, hashlib.sha256).hexdigest()
         valid = hmac.compare_digest(digest, hmac.new(key, msg, hashlib.sha256).hexdigest())
         return (1.0 if valid else 0.0), valid, {"hmac_sha256": digest, "verified": valid}

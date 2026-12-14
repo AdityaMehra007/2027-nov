@@ -1,25 +1,26 @@
 """PyShell Command Dispatch & Redirection Benchmark."""
 
 from __future__ import annotations
+
 import os
 import tempfile
 import time
-from typing import List
-from pyshell.executor import ShellExecutor
+
 from byox.benchmarks.metrics import BenchmarkResult
+from pyshell.executor import ShellExecutor
 
 
-def benchmark_pyshell(num_commands: int = 500) -> List[BenchmarkResult]:
+def benchmark_pyshell(num_commands: int = 500) -> list[BenchmarkResult]:
     with tempfile.TemporaryDirectory() as tmp:
         old_cwd = os.getcwd()
         os.chdir(tmp)
-        results: List[BenchmarkResult] = []
+        results: list[BenchmarkResult] = []
 
         try:
             executor = ShellExecutor()
 
             # 1. Built-in command evaluation benchmark
-            builtin_latencies: List[float] = []
+            builtin_latencies: list[float] = []
             t0_builtin = time.perf_counter()
 
             for i in range(num_commands):
@@ -40,7 +41,7 @@ def benchmark_pyshell(num_commands: int = 500) -> List[BenchmarkResult]:
             )
 
             # 2. File Redirection Benchmark
-            redirect_latencies: List[float] = []
+            redirect_latencies: list[float] = []
             t0_redir = time.perf_counter()
 
             for i in range(num_commands):

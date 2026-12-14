@@ -9,23 +9,23 @@ across core planetary engines:
 5. Hybrid Multi-Model LLM Arbitrator
 """
 
-import time
 import math
-from typing import List, Dict, Any, Optional
+import time
+
 from pydantic import BaseModel, Field
 
-from omniverse.modules.planetary_mesh.bft_consensus import ByzantineFaultTolerantEngine
-from omniverse.modules.intelligence.derivatives import DerivativesEngine
-from omniverse.modules.aether.sar_processor import SARProcessor
-from omniverse.modules.settlement import GlobalClearingHouse, CurrencyCode
+from omniverse.core.config import get_settings
 from omniverse.core.llm_arbitrator import (
-    HybridLLMArbitrator,
     ArbitrationRequest,
+    HybridLLMArbitrator,
     TaskCategory,
-    ModelProvider
 )
 from omniverse.core.telemetry import global_event_bus
-from omniverse.core.config import get_settings
+from omniverse.modules.aether.sar_processor import SARProcessor
+from omniverse.modules.intelligence.derivatives import DerivativesEngine
+from omniverse.modules.planetary_mesh.bft_consensus import ByzantineFaultTolerantEngine
+from omniverse.modules.settlement import CurrencyCode, GlobalClearingHouse
+
 
 class BenchmarkMetric(BaseModel):
     name: str
@@ -42,7 +42,7 @@ class BenchmarkSuiteReport(BaseModel):
     timestamp: float = Field(default_factory=time.time)
     environment: str = "production"
     total_benchmarks: int
-    metrics: List[BenchmarkMetric]
+    metrics: list[BenchmarkMetric]
     overall_grade: str = "INSTITUTIONAL_GRADE_A+"
 
 class OmniverseBenchmarkingSuite:
@@ -51,13 +51,13 @@ class OmniverseBenchmarkingSuite:
     def __init__(self):
         self.settings = get_settings()
 
-    def _calculate_percentile(self, latencies_ms: List[float], percentile: float) -> float:
+    def _calculate_percentile(self, latencies_ms: list[float], percentile: float) -> float:
         """Computes nearest-rank percentile value."""
         if not latencies_ms:
             return 0.0
         sorted_vals = sorted(latencies_ms)
         p = max(0.0, min(100.0, float(percentile)))
-        idx = int(math.ceil(len(sorted_vals) * (p / 100.0))) - 1
+        idx = math.ceil(len(sorted_vals) * (p / 100.0)) - 1
         idx = max(0, min(idx, len(sorted_vals) - 1))
         return round(sorted_vals[idx], 4)
 
@@ -65,7 +65,7 @@ class OmniverseBenchmarkingSuite:
         """Evaluates Practical Byzantine Fault Tolerance (PBFT) consensus latency and throughput."""
         iterations = max(1, int(iterations))
         bft = ByzantineFaultTolerantEngine(total_nodes=7)
-        latencies: List[float] = []
+        latencies: list[float] = []
 
         start_total = time.perf_counter()
         for i in range(iterations):
@@ -97,7 +97,7 @@ class OmniverseBenchmarkingSuite:
         """Evaluates Black-Scholes Greeks calculation throughput."""
         iterations = max(1, int(iterations))
         deriv = DerivativesEngine()
-        latencies: List[float] = []
+        latencies: list[float] = []
 
         start_total = time.perf_counter()
         for i in range(iterations):
@@ -134,7 +134,7 @@ class OmniverseBenchmarkingSuite:
         iterations = max(1, int(iterations))
         processor = SARProcessor()
         grid = [-21.5, -20.0, -19.5, -22.0, -20.5] * 20 + [-11.0, -9.5, -10.0, -8.5, -10.5] * 80
-        latencies: List[float] = []
+        latencies: list[float] = []
 
         start_total = time.perf_counter()
         for i in range(iterations):
@@ -167,7 +167,7 @@ class OmniverseBenchmarkingSuite:
         """Evaluates RTGS atomic multi-currency clearing throughput."""
         iterations = max(1, int(iterations))
         clearing = GlobalClearingHouse()
-        latencies: List[float] = []
+        latencies: list[float] = []
 
         start_total = time.perf_counter()
         for i in range(iterations):
@@ -207,7 +207,7 @@ class OmniverseBenchmarkingSuite:
             task_category=TaskCategory.EDGE_CLASSIFICATION,
             max_latency_ms=50.0
         )
-        latencies: List[float] = []
+        latencies: list[float] = []
 
         start_total = time.perf_counter()
         for _ in range(iterations):
@@ -235,9 +235,10 @@ class OmniverseBenchmarkingSuite:
     def run_omniswarm_benchmark(self, iterations: int = 50) -> BenchmarkMetric:
         """Evaluates OmniSwarm Ed25519 signing and actor mailbox dispatch throughput."""
         import asyncio
+
         from omniverse.swarm.crypto import SwarmCrypto
         from omniverse.swarm.mailbox import ActorMailbox
-        from omniverse.swarm.models import SwarmMessage, MessagePriority
+        from omniverse.swarm.models import MessagePriority, SwarmMessage
 
         iterations = max(1, int(iterations))
         priv, pub = SwarmCrypto.generate_keypair()
@@ -245,7 +246,7 @@ class OmniverseBenchmarkingSuite:
 
         async def _bench():
             mailbox = ActorMailbox(capacity=iterations + 10)
-            latencies: List[float] = []
+            latencies: list[float] = []
             start_total = time.perf_counter()
 
             for i in range(iterations):
@@ -291,7 +292,7 @@ class OmniverseBenchmarkingSuite:
     def run_all(self, iterations: int = 25) -> BenchmarkSuiteReport:
         """Executes full empirical benchmark evaluation across all core engines."""
         iterations = max(1, int(iterations))
-        metrics: List[BenchmarkMetric] = [
+        metrics: list[BenchmarkMetric] = [
             self.run_pbft_benchmark(iterations=iterations),
             self.run_derivatives_benchmark(iterations=max(iterations * 2, 50)),
             self.run_sar_benchmark(iterations=iterations),

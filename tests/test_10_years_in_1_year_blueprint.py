@@ -8,8 +8,13 @@ mathematical compounding laws, and cryptographic hash verification.
 
 import json
 from pathlib import Path
+
 import pytest
-from scripts.accelerate_10_years_in_1_year import DecadalAccelerationOrchestrator, PhaseResult
+
+from scripts.accelerate_10_years_in_1_year import (
+    DecadalAccelerationOrchestrator,
+    PhaseResult,
+)
 
 
 @pytest.fixture

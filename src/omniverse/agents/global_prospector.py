@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-from typing import Dict, Any, List, Optional
-from omniverse.agents.base import BaseAgent, AgentTask
+from typing import Any
+
+from omniverse.agents.base import AgentTask, BaseAgent
 from omniverse.core.telemetry import global_event_bus
 from omniverse.modules.agency.world_clients import (
     GlobalHub,
     IndustrySector,
-    WorldClient,
     WorldClientDirectory,
 )
 
@@ -16,7 +16,7 @@ from omniverse.modules.agency.world_clients import (
 class GlobalProspectorAgent(BaseAgent):
     """Autonomous agent that monitors global hubs and builds rich prospective client profiles."""
 
-    def __init__(self, directory: Optional[WorldClientDirectory] = None):
+    def __init__(self, directory: WorldClientDirectory | None = None):
         self.directory = directory or WorldClientDirectory()
 
     @property
@@ -27,7 +27,7 @@ class GlobalProspectorAgent(BaseAgent):
     def division(self) -> str:
         return "Intelligence"
 
-    def execute_task(self, task: AgentTask) -> Dict[str, Any]:
+    def execute_task(self, task: AgentTask) -> dict[str, Any]:
         task_type = task.task_type
         payload = task.payload
 

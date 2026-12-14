@@ -1,7 +1,9 @@
-from pathlib import Path
-from pydantic import BaseModel, Field
-from typing import List, Dict, Any
 import time
+from pathlib import Path
+from typing import Any
+
+from pydantic import BaseModel, Field
+
 
 class ResearchHypothesis(BaseModel):
     hypothesis_id: str
@@ -9,11 +11,11 @@ class ResearchHypothesis(BaseModel):
     baseline_metric: str
     proposed_mechanism: str
     confidence_score: float
-    experimental_protocol: Dict[str, Any]
+    experimental_protocol: dict[str, Any]
 
 class AcademicPaperDraft(BaseModel):
     title: str
-    authors: List[str]
+    authors: list[str]
     domain: str
     output_file: Path
     abstract: str
@@ -53,7 +55,7 @@ class AutonomousResearchLab:
         self,
         hypothesis: ResearchHypothesis,
         title: str | None = None,
-        authors: List[str] | None = None
+        authors: list[str] | None = None
     ) -> AcademicPaperDraft:
         paper_title = title or f"Autonomous Synthesis: {hypothesis.proposed_mechanism}"
         paper_authors = authors or ["OMNIVERSE Research Core", "AETHER Resilience Council"]
@@ -66,7 +68,7 @@ class AutonomousResearchLab:
     def compile_research_paper(
         self,
         title: str,
-        authors: List[str],
+        authors: list[str],
         domain: str
     ) -> AcademicPaperDraft:
         file_slug = title.lower().replace(" ", "_")[:32]

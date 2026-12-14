@@ -1,5 +1,6 @@
 from omniverse.modules.intelligence.models import CompanyProfile
 
+
 class CompanyIntelligenceEngine:
     """Evaluates business fundamentals, balance sheet health, and competitive moats."""
 

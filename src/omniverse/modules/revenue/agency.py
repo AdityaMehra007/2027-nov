@@ -1,5 +1,6 @@
-from typing import List
+
 from omniverse.modules.revenue.models import GrowthKit
+
 
 class GrowthKitGenerator:
     """Generates production-grade local business growth kits, social captions,
@@ -8,7 +9,7 @@ class GrowthKitGenerator:
     """
 
     def generate(self, business_name: str, niche: str, city: str = "Bengaluru") -> GrowthKit:
-        captions: List[str] = [
+        captions: list[str] = [
             f"Craving perfection? Discover why {business_name} is {city}'s top choice for {niche}. Visit us today!",
             f"Behind the scenes at {business_name}: Passion, quality, and dedication in every detail. #Experience{city}",
             f"Weekend plans? Treat yourself to something special at {business_name}. Book your spot now!",
@@ -21,7 +22,7 @@ class GrowthKitGenerator:
             f"Your satisfaction is our obsession. Connect with {business_name} on WhatsApp for direct perks!"
         ]
 
-        hooks: List[str] = [
+        hooks: list[str] = [
             f"Why {city} locals are switching to {business_name} for premium {niche}.",
             f"3 reasons why your current {niche} routine is missing out on {business_name}.",
             f"How {business_name} delivers 5-star quality without the premium price tag in {city}.",

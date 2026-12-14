@@ -1,17 +1,18 @@
-import time
-import json
-import re
 import hashlib
 import math
-from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Any, Tuple, Iterator
+import re
+import time
+from collections.abc import Iterator
+from dataclasses import dataclass
+from typing import Any, ClassVar
+
+from ..core.audit import MerkleAuditLedger
+from ..core.circuit_breaker import CircuitBreaker, CircuitBreakerOpenException
+from .compressor import CompressionMode, CompressionStats, PromptCompressor
+from .guardrails import GuardrailFirewall
 from .router import ModelTier
-from .compressor import PromptCompressor, CompressionMode, CompressionStats
-from .guardrails import GuardrailFirewall, SecurityViolationException
 from .semantic_cache import SemanticCache
 from .transports import ProviderDispatcher
-from ..core.circuit_breaker import CircuitBreaker, CircuitBreakerOpenException
-from ..core.audit import MerkleAuditLedger
 
 
 @dataclass
@@ -26,7 +27,7 @@ class OmniRouteProviderConfig:
     rate_limit_rpm: int = 60
     cooldown_until: float = 0.0
     failure_count: int = 0
-    breaker: Optional[CircuitBreaker] = None
+    breaker: CircuitBreaker | None = None
 
     def __post_init__(self):
         if self.breaker is None:
@@ -70,7 +71,7 @@ class OmniRouteEngine:
     smart tier classification, zero-downtime cascading fallback, and cryptographic Merkle audit logs.
     """
 
-    REASONING_KEYWORDS = [
+    REASONING_KEYWORDS: ClassVar[list[re.Pattern[str]]] = [
         re.compile(r"\b(?:prove|mathematical|formalize|derive|step-by-step)\b", re.IGNORECASE),
         re.compile(r"\b(?:architect|refactor|distributed|byzantine|consensus)\b", re.IGNORECASE),
         re.compile(r"\b(?:security\s+audit|vulnerability|exploit\s+analysis)\b", re.IGNORECASE),
@@ -78,12 +79,12 @@ class OmniRouteEngine:
 
     def __init__(
         self,
-        guardrail: Optional[GuardrailFirewall] = None,
-        cache: Optional[SemanticCache] = None,
-        compressor: Optional[PromptCompressor] = None,
-        audit_ledger: Optional[MerkleAuditLedger] = None,
+        guardrail: GuardrailFirewall | None = None,
+        cache: SemanticCache | None = None,
+        compressor: PromptCompressor | None = None,
+        audit_ledger: MerkleAuditLedger | None = None,
     ):
-        self.endpoints: Dict[str, OmniRouteProviderConfig] = {}
+        self.endpoints: dict[str, OmniRouteProviderConfig] = {}
         self.guardrail = guardrail or GuardrailFirewall()
         self.cache = cache or SemanticCache()
         self.compressor = compressor or PromptCompressor()
@@ -175,10 +176,10 @@ class OmniRouteEngine:
     def get_candidate_endpoints(
         self,
         tier: ModelTier,
-        specific_model: Optional[str] = None,
-    ) -> List[OmniRouteProviderConfig]:
+        specific_model: str | None = None,
+    ) -> list[OmniRouteProviderConfig]:
         """Returns candidate endpoints filtered by health and ordered by cost."""
-        candidates: List[OmniRouteProviderConfig] = []
+        candidates: list[OmniRouteProviderConfig] = []
         if specific_model and specific_model in self.endpoints:
             ep = self.endpoints[specific_model]
             if ep.is_available:
@@ -204,12 +205,12 @@ class OmniRouteEngine:
 
     def route_and_generate(
         self,
-        messages: List[Dict[str, Any]],
-        model: Optional[str] = None,
+        messages: list[dict[str, Any]],
+        model: str | None = None,
         compression_mode: CompressionMode = CompressionMode.CAVEMAN,
         bypass_cache: bool = False,
-        mock_response_generator: Optional[Any] = None,
-    ) -> Dict[str, Any]:
+        mock_response_generator: Any | None = None,
+    ) -> dict[str, Any]:
         """
         Full OmniRoute inference pipeline:
         1. Guardrail inspection
@@ -236,7 +237,7 @@ class OmniRouteEngine:
 
         # Step 3: Exact / Semantic Cache Lookup
         if not bypass_cache:
-            hit, cached_response, is_semantic = self.cache.get(compressed_prompt_text)
+            hit, cached_response, _is_semantic = self.cache.get(compressed_prompt_text)
             if hit and cached_response:
                 # Record in Merkle ledger
                 self.audit_ledger.append_record(
@@ -306,7 +307,7 @@ class OmniRouteEngine:
                 ep.record_success()
                 selected_endpoint = ep
                 break
-            except Exception as e:
+            except (RuntimeError, ValueError, TypeError, OSError, LookupError, TimeoutError, ConnectionError) as e:
                 last_error = e
                 # Record rate limit or failure
                 if "429" in str(e) or "rate" in str(e).lower():
@@ -361,13 +362,13 @@ class OmniRouteEngine:
 
     def route_and_generate_stream(
         self,
-        messages: List[Dict[str, Any]],
-        model: Optional[str] = None,
+        messages: list[dict[str, Any]],
+        model: str | None = None,
         compression_mode: CompressionMode = CompressionMode.CAVEMAN,
         bypass_cache: bool = False,
-        mock_response_generator: Optional[Any] = None,
+        mock_response_generator: Any | None = None,
         chunk_words: int = 4,
-    ) -> Iterator[Dict[str, Any]]:
+    ) -> Iterator[dict[str, Any]]:
         """
         Yields OpenAI-compatible SSE chunks for streaming responses:
         - delta events containing text tokens
@@ -387,7 +388,7 @@ class OmniRouteEngine:
         content = result["choices"][0]["message"]["content"]
 
         words = content.split(" ")
-        chunks: List[str] = []
+        chunks: list[str] = []
         for i in range(0, len(words), chunk_words):
             chunk = " ".join(words[i:i + chunk_words])
             if i + chunk_words < len(words):
@@ -399,7 +400,7 @@ class OmniRouteEngine:
 
         # Stream delta events
         for idx, chunk in enumerate(chunks):
-            delta: Dict[str, Any] = {"content": chunk}
+            delta: dict[str, Any] = {"content": chunk}
             if idx == 0:
                 delta["role"] = "assistant"
 
@@ -435,10 +436,10 @@ class OmniRouteEngine:
 
     def create_embeddings(
         self,
-        input_texts: List[str] | str,
+        input_texts: list[str] | str,
         model: str = "text-embedding-3-small",
         dimensions: int = 64,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         Generates deterministic normalized float embeddings compatible with OpenAI /v1/embeddings.
         """
@@ -484,7 +485,7 @@ class OmniRouteEngine:
 
     def compress_messages(
         self,
-        messages: List[Dict[str, Any]],
+        messages: list[dict[str, Any]],
         mode: CompressionMode = CompressionMode.CAVEMAN,
-    ) -> Tuple[List[Dict[str, Any]], CompressionStats]:
+    ) -> tuple[list[dict[str, Any]], CompressionStats]:
         return self.compressor.compress_messages(messages, mode=mode)

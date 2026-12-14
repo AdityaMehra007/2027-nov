@@ -7,13 +7,14 @@ arbitration, and resilient failover chains across frontier commercial models
 """
 
 import time
-import math
 from enum import Enum
-from typing import List, Dict, Any, Optional, Set
+from typing import ClassVar
+
 from pydantic import BaseModel, Field
 
-from omniverse.core.telemetry import global_event_bus
 from omniverse.core.config import get_settings
+from omniverse.core.telemetry import global_event_bus
+
 
 class ModelProvider(str, Enum):
     GEMINI = "google_gemini"
@@ -47,16 +48,16 @@ class ModelSpec(BaseModel):
     avg_latency_ms: float = Field(..., description="Estimated baseline latency in ms")
     context_window_tokens: int = 128000
     offline_capable: bool = False
-    specializations: List[TaskCategory] = Field(default_factory=list)
+    specializations: list[TaskCategory] = Field(default_factory=list)
 
 class ArbitrationRequest(BaseModel):
     prompt: str
     task_category: TaskCategory = TaskCategory.GENERAL
-    max_latency_ms: Optional[float] = None
-    max_cost_usd: Optional[float] = None
+    max_latency_ms: float | None = None
+    max_cost_usd: float | None = None
     requires_offline: bool = False
-    preferred_provider: Optional[ModelProvider] = None
-    system_directive: Optional[str] = None
+    preferred_provider: ModelProvider | None = None
+    system_directive: str | None = None
     estimated_tokens: int = 500
 
 class ArbitrationResult(BaseModel):
@@ -65,7 +66,7 @@ class ArbitrationResult(BaseModel):
     routing_reason: str
     estimated_cost_usd: float
     estimated_latency_ms: float
-    fallback_chain: List[str]
+    fallback_chain: list[str]
 
 class ArbitrationResponse(BaseModel):
     request: ArbitrationRequest
@@ -83,13 +84,13 @@ class ArbitrationResponse(BaseModel):
     actual_latency_ms: float
     cost_usd: float
     failover_occurred: bool = False
-    attempted_models: List[str] = Field(default_factory=list)
+    attempted_models: list[str] = Field(default_factory=list)
     success: bool = True
 
 class HybridLLMArbitrator:
     """Intelligent dynamic router across frontier APIs and local open-weights."""
 
-    DEFAULT_REGISTRY: Dict[str, ModelSpec] = {
+    DEFAULT_REGISTRY: ClassVar[dict[str, ModelSpec]] = {
         "gemini-1.5-pro": ModelSpec(
             model_id="gemini-1.5-pro",
             display_name="Google Gemini 1.5 Pro (2M Context)",
@@ -176,11 +177,11 @@ class HybridLLMArbitrator:
         )
     }
 
-    def __init__(self, registry: Optional[Dict[str, ModelSpec]] = None):
+    def __init__(self, registry: dict[str, ModelSpec] | None = None):
         self.registry = registry if registry is not None else dict(self.DEFAULT_REGISTRY)
         self.settings = get_settings()
 
-    def get_model(self, model_id: str) -> Optional[ModelSpec]:
+    def get_model(self, model_id: str) -> ModelSpec | None:
         return self.registry.get(model_id)
 
     def estimate_cost(self, prompt_tokens: int, completion_tokens: int, model_id: str) -> float:
@@ -233,7 +234,7 @@ class HybridLLMArbitrator:
 
 
         # 3. Scoring algorithm
-        scored_models: List[tuple[float, ModelSpec, str]] = []
+        scored_models: list[tuple[float, ModelSpec, str]] = []
         for model in candidates:
             score = 100.0
             reasons = []
@@ -271,8 +272,8 @@ class HybridLLMArbitrator:
         primary_score, best_model, primary_reason = scored_models[0]
 
         # Construct fallback chain (distinct providers if possible)
-        fallback_chain: List[str] = [best_model.model_id]
-        seen_providers: Set[ModelProvider] = {best_model.provider}
+        fallback_chain: list[str] = [best_model.model_id]
+        seen_providers: set[ModelProvider] = {best_model.provider}
 
         for _, candidate, _ in scored_models[1:]:
             if candidate.provider not in seen_providers:
@@ -311,16 +312,16 @@ class HybridLLMArbitrator:
     def execute(
         self,
         request: ArbitrationRequest,
-        mock_provider_failures: Optional[List[ModelProvider]] = None
+        mock_provider_failures: list[ModelProvider] | None = None
     ) -> ArbitrationResponse:
         """Executes the request through the primary model with automatic failover."""
         arbitration = self.route(request)
         failures = set(mock_provider_failures or [])
 
         start_time = time.time()
-        attempted: List[str] = []
+        attempted: list[str] = []
         failover_occurred = False
-        selected_model: Optional[ModelSpec] = None
+        selected_model: ModelSpec | None = None
 
         for model_id in arbitration.fallback_chain:
             model = self.registry.get(model_id)

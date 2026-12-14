@@ -1,8 +1,7 @@
 import hashlib
-import json
 import time
-from dataclasses import dataclass, asdict
-from typing import Optional
+from dataclasses import asdict, dataclass
+
 
 @dataclass
 class Transaction:
@@ -11,8 +10,8 @@ class Transaction:
     amount: float
     fee: float = 0.0
     timestamp: float = 0.0
-    signature: Optional[str] = None
-    tx_id: Optional[str] = None
+    signature: str | None = None
+    tx_id: str | None = None
 
     def __post_init__(self):
         if self.timestamp == 0.0:

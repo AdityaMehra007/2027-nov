@@ -1,0 +1,99 @@
+{
+  "name": "WF-090: V13B Principal Interview Question Drill Router",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node_trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        100,
+        200
+      ],
+      "parameters": {
+        "cronExpression": "0 7 * * 1-5"
+      }
+    },
+    {
+      "id": "node_1",
+      "name": "Step_1_filter_by_role",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        320,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "filter_by_role"
+      }
+    },
+    {
+      "id": "node_2",
+      "name": "Step_2_sample_20_qas",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "sample_20_qas"
+      }
+    },
+    {
+      "id": "node_3",
+      "name": "Step_3_export_sheet",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "export_sheet"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Step_1_filter_by_role",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_1_filter_by_role": {
+      "main": [
+        [
+          {
+            "node": "Step_2_sample_20_qas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_2_sample_20_qas": {
+      "main": [
+        [
+          {
+            "node": "Step_3_export_sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "safety_gate": "SANDBOX_SIMULATION",
+    "requires_governor_gate": false
+  }
+}

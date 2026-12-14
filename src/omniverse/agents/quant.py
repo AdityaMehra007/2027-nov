@@ -1,6 +1,8 @@
-from typing import Dict, Any
-from omniverse.agents.base import BaseAgent, AgentTask
+from typing import Any
+
+from omniverse.agents.base import AgentTask, BaseAgent
 from omniverse.core.telemetry import global_event_bus
+
 
 class QuantAnalyst(BaseAgent):
     """Evaluates quantitative models, risk envelopes, and statistical significance."""
@@ -13,7 +15,7 @@ class QuantAnalyst(BaseAgent):
     def division(self) -> str:
         return "Financial Intelligence"
 
-    def execute_task(self, task: AgentTask) -> Dict[str, Any]:
+    def execute_task(self, task: AgentTask) -> dict[str, Any]:
         payload = task.payload
         max_dd = payload.get("max_drawdown_pct", 0.0)
         sharpe = payload.get("sharpe_ratio", 0.0)

@@ -1,9 +1,8 @@
 # Copyright 2026 CASHFLOW INFINITY: OMNIVERSE
 # Apache License, Version 2.0
 
-import sys
 import subprocess
-import pytest
+import sys
 
 
 def test_cli_agency_outreach():
@@ -12,6 +11,7 @@ def test_cli_agency_outreach():
         capture_output=True,
         text=True,
         encoding="utf-8",
+        check=False,
     )
     assert res.returncode == 0
     assert "OMNIVERSE MULTI-CHANNEL AGENCY OUTREACH" in res.stdout
@@ -25,6 +25,7 @@ def test_cli_saas_fleet_summary():
         capture_output=True,
         text=True,
         encoding="utf-8",
+        check=False,
     )
     assert res.returncode == 0
     assert "OMNIVERSE VERTICAL SAAS HOLDINGS FLEET" in res.stdout
@@ -52,6 +53,7 @@ def test_cli_saas_fleet_provision():
         capture_output=True,
         text=True,
         encoding="utf-8",
+        check=False,
     )
     assert res.returncode == 0
     assert "TENANT PROVISIONED: AeroFit Pro Center" in res.stdout
@@ -76,6 +78,7 @@ def test_cli_clearing_settle():
         capture_output=True,
         text=True,
         encoding="utf-8",
+        check=False,
     )
     assert res.returncode == 0
     assert "OMNISWARM ATOMIC TREASURY CLEARING SETTLEMENT" in res.stdout

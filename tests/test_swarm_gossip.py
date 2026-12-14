@@ -1,7 +1,7 @@
 """Tests for SWIM epidemic gossip membership protocol in OmniSwarm."""
 
 import time
-import pytest
+
 from omniverse.swarm.gossip import SWIMGossip
 from omniverse.swarm.models import PeerNode
 

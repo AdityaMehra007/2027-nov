@@ -1,0 +1,17 @@
+(module
+  (func (export "settle_cash") (param $settled i32) (param $new_settled i32) (result i32)
+    (i32.add (local.get $settled) (local.get $new_settled))
+  )
+  (func (export "hitl_required") (param $payout_usd i32) (param $threshold_usd i32) (result i32)
+    (i32.gt_s (local.get $payout_usd) (local.get $threshold_usd))
+  )
+  (func (export "transfer_allowed") (param $payout_usd i32) (param $threshold_usd i32) (param $approved i32) (result i32)
+    (i32.or
+      (i32.ne (local.get $approved) (i32.const 0))
+      (i32.le_s (local.get $payout_usd) (local.get $threshold_usd))
+    )
+  )
+  (func (export "isolated_pipeline") (param $settled i32) (param $pipeline i32) (result i32)
+    (local.get $pipeline)
+  )
+)

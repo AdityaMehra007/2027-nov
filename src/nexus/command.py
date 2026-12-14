@@ -6,14 +6,11 @@ Natural language intent parsing, capability routing, and directive synthesis.
 import time
 import uuid
 from dataclasses import dataclass, field
-from typing import List, Optional, Set
 
 from src.nexus.departments import (
     CapabilityDescriptor,
     CapabilityRegistry,
     DepartmentEnum,
-    get_all_capabilities,
-    get_capability_by_id,
 )
 
 
@@ -23,14 +20,14 @@ class ProjectDirective:
     raw_input: str
     user_id: str
     intent: str
-    target_departments: List[DepartmentEnum]
-    requested_capabilities: List[int]
+    target_departments: list[DepartmentEnum]
+    requested_capabilities: list[int]
     priority: str = "NORMAL"
     timestamp_hlc: int = field(default_factory=lambda: int(time.time() * 1000))
 
 
 class NexusCommandCenter:
-    def __init__(self, registry: Optional[CapabilityRegistry] = None) -> None:
+    def __init__(self, registry: CapabilityRegistry | None = None) -> None:
         self.registry = registry or CapabilityRegistry()
         self._hlc_counter = 0
 
@@ -50,8 +47,8 @@ class NexusCommandCenter:
         cleaned = raw_input.strip().lower()
         directive_id = f"DIR-{uuid.uuid4().hex[:8].upper()}"
 
-        departments: Set[DepartmentEnum] = set()
-        capabilities: Set[int] = set()
+        departments: set[DepartmentEnum] = set()
+        capabilities: set[int] = set()
         intent = "GENERAL_INTELLIGENCE"
 
         # Check for civilization-scale omnibus keywords
@@ -68,7 +65,7 @@ class NexusCommandCenter:
                 user_id=user_id,
                 intent=intent,
                 target_departments=list(departments),
-                requested_capabilities=sorted(list(capabilities)),
+                requested_capabilities=sorted(capabilities),
                 priority=priority,
                 timestamp_hlc=self._next_hlc(),
             )
@@ -153,13 +150,13 @@ class NexusCommandCenter:
             user_id=user_id,
             intent=intent,
             target_departments=list(departments),
-            requested_capabilities=sorted(list(capabilities)),
+            requested_capabilities=sorted(capabilities),
             priority=priority,
             timestamp_hlc=self._next_hlc(),
         )
 
-    def list_capabilities(self) -> List[CapabilityDescriptor]:
+    def list_capabilities(self) -> list[CapabilityDescriptor]:
         return self.registry.get_all()
 
-    def get_capability(self, cap_id: int) -> Optional[CapabilityDescriptor]:
+    def get_capability(self, cap_id: int) -> CapabilityDescriptor | None:
         return self.registry.get_by_id(cap_id)

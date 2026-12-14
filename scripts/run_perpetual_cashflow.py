@@ -11,24 +11,23 @@ Master perpetual daemon runner that continuously coordinates:
 ==============================================================================
 """
 
+import contextlib
+import logging
+import signal
 import sys
 import time
-import signal
-import logging
 from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):
-    try:
+    with contextlib.suppress(OSError, AttributeError, ValueError):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
 
 from omniverse.core.database import DatabaseEngine
-from omniverse.modules.bangalore.models import BangaloreCluster, RadarSubscriptionTier
 from omniverse.modules.bangalore.daemon import Bangalore247CashDaemon
+from omniverse.modules.bangalore.models import BangaloreCluster
+from omniverse.modules.bangalore.payment_engine import BangaloreUPIEngine
 from omniverse.modules.bangalore.radar import BangaloreFlatRadar
 from omniverse.modules.bangalore.smb_engine import NammaBizEngine
-from omniverse.modules.bangalore.payment_engine import BangaloreUPIEngine
 from omniverse.operations.health import HealthDiagnostics
 from omniverse.operations.reporter import ExecutiveReportGenerator
 
@@ -70,9 +69,9 @@ def run_perpetual_daemon(interval_seconds: int = 60, max_cycles: int = 5):
 
     with db.get_session() as session:
         daemon = Bangalore247CashDaemon(session)
-        smb_engine = NammaBizEngine(session)
-        radar = BangaloreFlatRadar(session)
-        upi = BangaloreUPIEngine(session)
+        _smb_engine = NammaBizEngine(session)
+        _radar = BangaloreFlatRadar(session)
+        _upi = BangaloreUPIEngine(session)
         health = HealthDiagnostics(session)
         reporter = ExecutiveReportGenerator(session)
 

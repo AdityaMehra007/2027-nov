@@ -1,0 +1,99 @@
+{
+  "name": "WF-085: V12B 18 Global Paperwork & ADR Lineage Checker",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node_trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        100,
+        200
+      ],
+      "parameters": {
+        "cronExpression": "0 9 * * 1-5"
+      }
+    },
+    {
+      "id": "node_1",
+      "name": "Step_1_scan_18_docs",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        320,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "scan_18_docs"
+      }
+    },
+    {
+      "id": "node_2",
+      "name": "Step_2_verify_adrs",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "verify_adrs"
+      }
+    },
+    {
+      "id": "node_3",
+      "name": "Step_3_flag_expirations",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "flag_expirations"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Step_1_scan_18_docs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_1_scan_18_docs": {
+      "main": [
+        [
+          {
+            "node": "Step_2_verify_adrs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_2_verify_adrs": {
+      "main": [
+        [
+          {
+            "node": "Step_3_flag_expirations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "safety_gate": "SANDBOX_SIMULATION",
+    "requires_governor_gate": false
+  }
+}

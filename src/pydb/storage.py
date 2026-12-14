@@ -1,11 +1,12 @@
 """Low-level Paged disk storage and row serialization for PyDB."""
 
 from __future__ import annotations
-from dataclasses import dataclass
-from enum import Enum
+
 import os
 import struct
-from typing import Any, Dict, List, Optional, Set, Tuple
+from dataclasses import dataclass
+from enum import Enum
+from typing import Any
 
 
 class ColumnType(Enum):
@@ -27,13 +28,13 @@ class ColumnType(Enum):
 
 @dataclass
 class Row:
-    values: List[Any]
+    values: list[Any]
 
 
 @dataclass
 class TableSchema:
     name: str
-    columns: List[Tuple[str, ColumnType]]
+    columns: list[tuple[str, ColumnType]]
 
     def serialize_row(self, row: Row) -> bytes:
         out = bytearray()
@@ -49,7 +50,7 @@ class TableSchema:
         return bytes(out)
 
     def deserialize_row(self, data: bytes) -> Row:
-        values: List[Any] = []
+        values: list[Any] = []
         offset = 0
         for _, col_type in self.columns:
             if col_type == ColumnType.INTEGER:
@@ -73,14 +74,14 @@ class Pager:
     def __init__(self, filepath: str, page_size: int = 4096) -> None:
         self.filepath = filepath
         self.page_size = page_size
-        self.pages: Dict[int, bytearray] = {}
-        self.dirty_pages: Set[int] = set()
+        self.pages: dict[int, bytearray] = {}
+        self.dirty_pages: set[int] = set()
 
         if not os.path.exists(filepath):
             os.makedirs(os.path.dirname(os.path.abspath(filepath)), exist_ok=True)
-            self.file = open(filepath, "w+b")
+            self.file = open(filepath, "w+b")  # noqa: SIM115  # closed deterministically in Pager.close()
         else:
-            self.file = open(filepath, "r+b")
+            self.file = open(filepath, "r+b")  # noqa: SIM115  # closed deterministically in Pager.close()
 
     def num_pages(self) -> int:
         self.file.seek(0, os.SEEK_END)

@@ -612,3 +612,24 @@ impl PlanetaryKernelNode {
         ledger.get(peer_id).cloned()
     }
 }
+
+#[allow(dead_code)]
+fn main() {
+    let node_id = [7u8; 32];
+    let node = PlanetaryKernelNode::new(node_id, NodeType::TerrestrialValidator);
+    let packet = node
+        .broadcast_telemetry(1450.0, 22.5)
+        .expect("telemetry broadcast failed");
+    let _ = node
+        .receive_and_process_telemetry()
+        .expect("telemetry ingest failed");
+    let net_mw = node.calculate_global_energy_grid_balance();
+    let (_ct, shared_secret) = node.establish_secure_channel(&node.keypair.public_key);
+    println!(
+        "AETHER-OMEGA PlanetaryKernelNode ({}) online | packet_ok={} | net_surplus_mw={:.2} | pq_secret_bytes={}",
+        node.node_type.as_str(),
+        packet.verify_hash(),
+        net_mw,
+        shared_secret.len()
+    );
+}

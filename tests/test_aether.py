@@ -1,10 +1,11 @@
-import pytest
 from fastapi.testclient import TestClient
-from omniverse.modules.aether.models import HazardType, RiskLevel, ResilienceAssessment
-from omniverse.modules.aether.risk_engine import AetherRiskEngine
-from omniverse.modules.aether.geocoder import AetherGeocoder
-from omniverse.ui.aether_map import render_aether_map_html, get_default_sar_flood_zones
+
 from omniverse.api.app import create_app
+from omniverse.modules.aether.geocoder import AetherGeocoder
+from omniverse.modules.aether.models import HazardType, ResilienceAssessment, RiskLevel
+from omniverse.modules.aether.risk_engine import AetherRiskEngine
+from omniverse.ui.aether_map import get_default_sar_flood_zones, render_aether_map_html
+
 
 def test_aether_risk_evaluation():
     engine = AetherRiskEngine()

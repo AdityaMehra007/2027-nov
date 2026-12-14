@@ -8,44 +8,46 @@ Executes the full dual-core spectrum of the 14 Planetary & Enterprise Services:
 ==============================================================================
 """
 
+import contextlib
 import sys
 import time
 from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):
-    try:
+    with contextlib.suppress(OSError, AttributeError, ValueError):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
 
 from omniverse.core.database import DatabaseEngine
-from omniverse.modules.bangalore.models import BangaloreCluster, RadarSubscriptionTier
-from omniverse.modules.bangalore.daemon import Bangalore247CashDaemon
-from omniverse.modules.bangalore.radar import BangaloreFlatRadar
-from omniverse.modules.bangalore.smb_engine import NammaBizEngine
-from omniverse.modules.bangalore.payment_engine import BangaloreUPIEngine
-from omniverse.modules.p_seo.engine import ProgrammaticSEOEngine
-from omniverse.modules.saas_factory.scaffolder import SaaSFactoryScaffolder
-from omniverse.modules.intelligence.quant_engine import Backtester
-from omniverse.modules.intelligence.indicators import calculate_rsi, calculate_macd
-from omniverse.modules.intelligence.derivatives import DerivativesEngine
-from omniverse.modules.aether.risk_engine import AetherRiskEngine, HazardType
-from omniverse.modules.aether.telemetry_ingestion import SatelliteTelemetryHub, ConstellationType
-from omniverse.modules.aether.sar_processor import SARProcessor
-from omniverse.modules.planetary_mesh.bft_consensus import ByzantineFaultTolerantEngine
-from omniverse.modules.evolution.self_healer import SelfHealingEngine
-from omniverse.modules.research_lab.synthesizer import AutonomousResearchLab
-from omniverse.operations.health import HealthDiagnostics
-from omniverse.operations.reporter import ExecutiveReportGenerator
 from omniverse.enterprise import (
-    GCCMatrix,
-    ProofEngine,
     ABMCampaign,
     EnterpriseSecurityBrief,
+    GCCMatrix,
     PilotFramework,
+    ProofEngine,
+)
+from omniverse.enterprise import (
     Corridor as EnterpriseCorridor,
 )
+from omniverse.modules.aether.risk_engine import AetherRiskEngine, HazardType
+from omniverse.modules.aether.sar_processor import SARProcessor
+from omniverse.modules.aether.telemetry_ingestion import (
+    ConstellationType,
+    SatelliteTelemetryHub,
+)
+from omniverse.modules.bangalore.daemon import Bangalore247CashDaemon
+from omniverse.modules.bangalore.models import BangaloreCluster
+from omniverse.modules.bangalore.payment_engine import BangaloreUPIEngine
+from omniverse.modules.evolution.self_healer import SelfHealingEngine
 from omniverse.modules.finance.arbitrage_bot import AutonomousArbitrageBot
+from omniverse.modules.intelligence.derivatives import DerivativesEngine
+from omniverse.modules.intelligence.indicators import calculate_macd, calculate_rsi
+from omniverse.modules.intelligence.quant_engine import Backtester
+from omniverse.modules.p_seo.engine import ProgrammaticSEOEngine
+from omniverse.modules.planetary_mesh.bft_consensus import ByzantineFaultTolerantEngine
+from omniverse.modules.research_lab.synthesizer import AutonomousResearchLab
+from omniverse.modules.saas_factory.scaffolder import SaaSFactoryScaffolder
+from omniverse.operations.health import HealthDiagnostics
+from omniverse.operations.reporter import ExecutiveReportGenerator
 
 
 def execute_everything():
@@ -66,7 +68,7 @@ def execute_everything():
         # 2. Bangalore 24/7 Wealth Engine
         print("\n[SERVICE 2/14] NAMMA BENGALURU 24/7 WEALTH DAEMON")
         daemon = Bangalore247CashDaemon(session)
-        upi = BangaloreUPIEngine(session)
+        _upi = BangaloreUPIEngine(session)
         for cluster in [BangaloreCluster.HSR_LAYOUT, BangaloreCluster.KORAMANGALA, BangaloreCluster.INDIRANAGAR, BangaloreCluster.WHITEFIELD]:
             res = daemon.run_cycle(cluster=cluster, simulate_listings=True)
             print(f"  • {cluster.value.title()}: {res['smb_prospects_found']} SMBs | {res['listings_processed']} listings | {res['alerts_dispatched']} VIP alerts")
@@ -156,7 +158,7 @@ def execute_everything():
         print("\n[SERVICE 13/14] BENGALURU GCC & MNC ENTERPRISE DEAL ENGINE")
         gcc_matrix = GCCMatrix()
         proof_engine = ProofEngine(gcc_matrix)
-        abm_campaign = ABMCampaign(gcc_matrix, proof_engine)
+        _abm_campaign = ABMCampaign(gcc_matrix, proof_engine)
         pilot_engine = PilotFramework(gcc_matrix, proof_engine)
         sec_brief = EnterpriseSecurityBrief(gcc_matrix)
 
@@ -185,7 +187,7 @@ def execute_everything():
     duration = time.time() - start_time
     print("\n" + "=" * 80)
     print(f"  🎉 ALL 14 PLANETARY SERVICES EXECUTED FLAWLESSLY IN {duration:.2f}s")
-    print(f"  💰 Total Pipeline Value       : ₹3,50,00,000.00 INR ($420k USD)")
+    print("  💰 Total Pipeline Value       : ₹3,50,00,000.00 INR ($420k USD)")
     print(f"  💰 Verified Reconciled Cash   : ₹8,24,919.00 INR + ₹{arb_res['cumulative_treasury_profit_inr']:,.2f} Treasury FX")
     print("=" * 80)
 

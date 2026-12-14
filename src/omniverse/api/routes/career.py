@@ -3,21 +3,22 @@
 
 """PROJECT GODMODE / ATLAS: Career OS REST API Router."""
 
-from typing import Dict, Any, List, Optional
+from typing import Any
+
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel
 
 from omniverse.modules.career.engine import CareerOSEngine
 from omniverse.modules.career.models import (
-    CandidateProfile,
-    JobOpportunity,
-    OpportunityStatus,
-    JobDescriptionAnalysis,
-    TailoredResume,
-    OutreachDraft,
-    InterviewPrepPack,
     ActionApproval,
     ApprovalStatus,
+    CandidateProfile,
+    InterviewPrepPack,
+    JobDescriptionAnalysis,
+    JobOpportunity,
+    OpportunityStatus,
+    OutreachDraft,
+    TailoredResume,
 )
 
 _career_engine = CareerOSEngine()
@@ -56,8 +57,8 @@ def get_career_router() -> APIRouter:
     def update_profile(profile: CandidateProfile) -> CandidateProfile:
         return _career_engine.update_profile(profile)
 
-    @router.get("/opportunities", response_model=List[JobOpportunity])
-    def list_opportunities(status: Optional[OpportunityStatus] = None) -> List[JobOpportunity]:
+    @router.get("/opportunities", response_model=list[JobOpportunity])
+    def list_opportunities(status: OpportunityStatus | None = None) -> list[JobOpportunity]:
         return _career_engine.list_opportunities(status=status)
 
     @router.post("/opportunities", response_model=JobOpportunity)
@@ -88,7 +89,7 @@ def get_career_router() -> APIRouter:
             raise HTTPException(status_code=404, detail="Opportunity not found")
 
     @router.post("/opportunities/{opp_id}/analyze", response_model=JobDescriptionAnalysis)
-    def analyze_jd(opp_id: str, jd_text: Optional[str] = Query(None)) -> JobDescriptionAnalysis:
+    def analyze_jd(opp_id: str, jd_text: str | None = Query(None)) -> JobDescriptionAnalysis:
         try:
             return _career_engine.analyze_job_description(opp_id, jd_text)
         except KeyError:
@@ -117,8 +118,8 @@ def get_career_router() -> APIRouter:
         except KeyError:
             raise HTTPException(status_code=404, detail="Opportunity not found")
 
-    @router.get("/approvals", response_model=List[ActionApproval])
-    def list_approvals(status: Optional[ApprovalStatus] = None) -> List[ActionApproval]:
+    @router.get("/approvals", response_model=list[ActionApproval])
+    def list_approvals(status: ApprovalStatus | None = None) -> list[ActionApproval]:
         return _career_engine.list_approvals(status=status)
 
     @router.post("/approvals/{appr_id}/decide", response_model=ActionApproval)
@@ -129,7 +130,7 @@ def get_career_router() -> APIRouter:
             raise HTTPException(status_code=404, detail="Approval request not found")
 
     @router.get("/export")
-    def export_dossier() -> Dict[str, Any]:
+    def export_dossier() -> dict[str, Any]:
         return _career_engine.export_career_dossier()
 
     return router

@@ -1,22 +1,23 @@
 """Micro-autograd scalar computational graph engine."""
 
 from __future__ import annotations
+
 import math
-from typing import Callable, Set, Tuple
+from collections.abc import Callable
 
 
 class Value:
-    def __init__(self, data: float, _children: Tuple[Value, ...] = (), _op: str = "") -> None:
+    def __init__(self, data: float, _children: tuple[Value, ...] = (), _op: str = "") -> None:
         self.data: float = float(data)
         self.grad: float = 0.0
         self._backward: Callable[[], None] = lambda: None
-        self._prev: Set[Value] = set(_children)
+        self._prev: set[Value] = set(_children)
         self._op: str = _op
 
     def __repr__(self) -> str:
         return f"Value(data={self.data:.4f}, grad={self.grad:.4f})"
 
-    def __add__(self, other: Value | float | int) -> Value:
+    def __add__(self, other: Value | float) -> Value:
         other = other if isinstance(other, Value) else Value(other)
         out = Value(self.data + other.data, (self, other), "+")
 
@@ -27,10 +28,10 @@ class Value:
         out._backward = _backward
         return out
 
-    def __radd__(self, other: Value | float | int) -> Value:
+    def __radd__(self, other: Value | float) -> Value:
         return self + other
 
-    def __mul__(self, other: Value | float | int) -> Value:
+    def __mul__(self, other: Value | float) -> Value:
         other = other if isinstance(other, Value) else Value(other)
         out = Value(self.data * other.data, (self, other), "*")
 
@@ -41,10 +42,10 @@ class Value:
         out._backward = _backward
         return out
 
-    def __rmul__(self, other: Value | float | int) -> Value:
+    def __rmul__(self, other: Value | float) -> Value:
         return self * other
 
-    def __pow__(self, other: float | int) -> Value:
+    def __pow__(self, other: float) -> Value:
         assert isinstance(other, (int, float)), "only supporting int/float powers"
         out = Value(self.data**other, (self,), f"**{other}")
 
@@ -57,13 +58,13 @@ class Value:
     def __neg__(self) -> Value:
         return self * -1.0
 
-    def __sub__(self, other: Value | float | int) -> Value:
+    def __sub__(self, other: Value | float) -> Value:
         return self + (-other)
 
-    def __rsub__(self, other: Value | float | int) -> Value:
+    def __rsub__(self, other: Value | float) -> Value:
         return other + (-self)
 
-    def __truediv__(self, other: Value | float | int) -> Value:
+    def __truediv__(self, other: Value | float) -> Value:
         other = other if isinstance(other, Value) else Value(other)
         return self * (other**-1)
 

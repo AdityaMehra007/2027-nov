@@ -4,28 +4,29 @@ Provides unified abstraction across Stripe, Razorpay, and RTGS clearing,
 with cryptographic webhook verification and automated invoice reconciliation.
 """
 
-from typing import Dict, Any, Optional
-from pydantic import BaseModel, Field
-import hmac
 import hashlib
+import hmac
 import json
 import time
 import uuid
+from typing import Any
 
-from omniverse.modules.revenue.models import Invoice, InvoiceStatus
+from pydantic import BaseModel
+
+from omniverse.modules.revenue.models import Invoice
 from omniverse.modules.revenue.payments import PaymentWorkflow
-from omniverse.modules.settlement.clearing import GlobalClearingHouse, CurrencyCode
+from omniverse.modules.settlement.clearing import CurrencyCode, GlobalClearingHouse
 
 
 class PaymentWebhookResult(BaseModel):
     is_valid: bool
-    invoice_id: Optional[int] = None
-    transaction_ref: Optional[str] = None
-    amount: Optional[float] = None
-    currency: Optional[str] = None
-    target_amount: Optional[float] = None
-    target_currency: Optional[str] = None
-    error: Optional[str] = None
+    invoice_id: int | None = None
+    transaction_ref: str | None = None
+    amount: float | None = None
+    currency: str | None = None
+    target_amount: float | None = None
+    target_currency: str | None = None
+    error: str | None = None
 
 
 class StripeGatewayAdapter:
@@ -41,7 +42,7 @@ class StripeGatewayAdapter:
         currency: str,
         customer_email: str,
         invoice_id: int
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         session_id = f"cs_test_{uuid.uuid4().hex[:16]}"
         return {
             "session_id": session_id,
@@ -58,7 +59,7 @@ class StripeGatewayAdapter:
         self,
         payload: bytes,
         signature_header: str,
-        env: Optional[str] = None
+        env: str | None = None
     ) -> PaymentWebhookResult:
         if (env or "").strip().lower() == "production" and self.webhook_secret == "whsec_mock":
             raise RuntimeError("Insecure default mock webhook secret in production")
@@ -69,7 +70,7 @@ class StripeGatewayAdapter:
             if not timestamp or not v1_signature:
                 return PaymentWebhookResult(is_valid=False, error="Missing timestamp or signature in header")
 
-            signed_payload = f"{timestamp}.".encode("utf-8") + payload
+            signed_payload = f"{timestamp}.".encode() + payload
             expected_sig = hmac.new(
                 self.webhook_secret.encode("utf-8"),
                 signed_payload,
@@ -93,7 +94,7 @@ class StripeGatewayAdapter:
                 amount=amount,
                 currency=currency
             )
-        except Exception as e:
+        except (ValueError, TypeError, KeyError, RuntimeError, OSError) as e:
             return PaymentWebhookResult(is_valid=False, error=str(e))
 
 
@@ -110,7 +111,7 @@ class RazorpayGatewayAdapter:
         customer_phone: str,
         customer_name: str,
         invoice_id: int
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         link_id = f"plink_{uuid.uuid4().hex[:14]}"
         return {
             "link_id": link_id,
@@ -128,13 +129,13 @@ class RazorpayGatewayAdapter:
         payment_id: str,
         order_id: str,
         signature: str,
-        invoice_id: Optional[int] = None,
-        env: Optional[str] = None
+        invoice_id: int | None = None,
+        env: str | None = None
     ) -> PaymentWebhookResult:
         if (env or "").strip().lower() == "production" and self.key_secret == "rzp_sec_mock":
             raise RuntimeError("Insecure default mock webhook secret in production")
 
-        msg = f"{payment_id}|{order_id}".encode("utf-8")
+        msg = f"{payment_id}|{order_id}".encode()
         expected_sig = hmac.new(
             self.key_secret.encode("utf-8"),
             msg,
@@ -156,8 +157,8 @@ class RazorpayGatewayAdapter:
         payment_id: str,
         order_id: str,
         signature: str,
-        invoice_id: Optional[int] = None,
-        env: Optional[str] = None
+        invoice_id: int | None = None,
+        env: str | None = None
     ) -> PaymentWebhookResult:
         return self.verify_payment_signature(
             payment_id=payment_id,
@@ -171,7 +172,7 @@ class RazorpayGatewayAdapter:
 class RTGSGatewayAdapter:
     """Real-Time Gross Settlement (RTGS) Adapter connected to GlobalClearingHouse."""
 
-    def __init__(self, clearing_house: Optional[GlobalClearingHouse] = None):
+    def __init__(self, clearing_house: GlobalClearingHouse | None = None):
         self.clearing_house = clearing_house or GlobalClearingHouse()
 
     def settle_invoice(
@@ -199,7 +200,7 @@ class RTGSGatewayAdapter:
                 target_amount=tx.target_amount,
                 target_currency=tx.target_currency.value
             )
-        except Exception as e:
+        except (ValueError, TypeError, KeyError, RuntimeError, LookupError) as e:
             return PaymentWebhookResult(is_valid=False, error=str(e))
 
 
@@ -208,10 +209,10 @@ class UnifiedPaymentRouter:
 
     def __init__(
         self,
-        stripe_gateway: Optional[StripeGatewayAdapter] = None,
-        razorpay_gateway: Optional[RazorpayGatewayAdapter] = None,
-        rtgs_gateway: Optional[RTGSGatewayAdapter] = None,
-        payment_workflow: Optional[PaymentWorkflow] = None
+        stripe_gateway: StripeGatewayAdapter | None = None,
+        razorpay_gateway: RazorpayGatewayAdapter | None = None,
+        rtgs_gateway: RTGSGatewayAdapter | None = None,
+        payment_workflow: PaymentWorkflow | None = None
     ):
         self.stripe = stripe_gateway or StripeGatewayAdapter()
         self.razorpay = razorpay_gateway or RazorpayGatewayAdapter()
@@ -231,8 +232,8 @@ class UnifiedPaymentRouter:
         self,
         payload: bytes,
         signature_header: str,
-        env: Optional[str] = None
-    ) -> Optional[Invoice]:
+        env: str | None = None
+    ) -> Invoice | None:
         res = self.stripe.verify_webhook(payload, signature_header, env=env)
         if not res.is_valid or not res.invoice_id or not res.transaction_ref:
             return None
@@ -247,8 +248,8 @@ class UnifiedPaymentRouter:
         order_id: str,
         signature: str,
         invoice_id: int,
-        env: Optional[str] = None
-    ) -> Optional[Invoice]:
+        env: str | None = None
+    ) -> Invoice | None:
         res = self.razorpay.verify_payment_signature(payment_id, order_id, signature, invoice_id=invoice_id, env=env)
         if not res.is_valid or not res.invoice_id or not res.transaction_ref:
             return None

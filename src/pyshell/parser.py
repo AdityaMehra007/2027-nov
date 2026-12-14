@@ -1,24 +1,24 @@
 """Shell AST parser splitting pipelines and redirection."""
 
 from __future__ import annotations
+
 from dataclasses import dataclass, field
-from typing import List, Optional
 
 
 @dataclass
 class SimpleCommand:
-    args: List[str] = field(default_factory=list)
-    stdin_file: Optional[str] = None
-    stdout_file: Optional[str] = None
+    args: list[str] = field(default_factory=list)
+    stdin_file: str | None = None
+    stdout_file: str | None = None
     stdout_append: bool = False
-    stderr_file: Optional[str] = None
+    stderr_file: str | None = None
     stderr_append: bool = False
     stderr_to_stdout: bool = False
 
 
 @dataclass
 class CommandLine:
-    commands: List[SimpleCommand] = field(default_factory=list)
+    commands: list[SimpleCommand] = field(default_factory=list)
     background: bool = False
 
 

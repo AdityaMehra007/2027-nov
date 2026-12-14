@@ -1,7 +1,7 @@
 import re
-from enum import Enum
 from dataclasses import dataclass
-from typing import List, Dict, Tuple, Any
+from enum import Enum
+from typing import Any, ClassVar
 
 
 class CompressionMode(str, Enum):
@@ -29,7 +29,7 @@ class PromptCompressor:
     """
 
     # Filler phrases that add zero informational entropy to LLM reasoning
-    FILLER_PATTERNS = [
+    FILLER_PATTERNS: ClassVar[list[re.Pattern[str]]] = [
         re.compile(r"\b(?:could|would|can)\s+you\s+(?:please\s+)?(?:kindly\s+)?", re.IGNORECASE),
         re.compile(r"\bplease\s+(?:make\s+sure\s+to\s+|be\s+sure\s+to\s+)?", re.IGNORECASE),
         re.compile(r"\bkindly\s+", re.IGNORECASE),
@@ -58,7 +58,7 @@ class PromptCompressor:
         chars = len(text)
         return max(1, (words + chars // 4) // 2)
 
-    def compress_text(self, text: str, mode: CompressionMode = CompressionMode.CAVEMAN) -> Tuple[str, CompressionStats]:
+    def compress_text(self, text: str, mode: CompressionMode = CompressionMode.CAVEMAN) -> tuple[str, CompressionStats]:
         """Compresses a text prompt according to the selected compression mode."""
         if mode == CompressionMode.PASSTHROUGH or not text:
             tokens = self._estimate_tokens(text)
@@ -76,7 +76,7 @@ class PromptCompressor:
         orig_tokens = self._estimate_tokens(text)
 
         # Protect code blocks from modification
-        code_blocks: List[str] = []
+        code_blocks: list[str] = []
         def _extract_code(match):
             idx = len(code_blocks)
             code_blocks.append(match.group(0))
@@ -126,11 +126,11 @@ class PromptCompressor:
 
     def compress_messages(
         self,
-        messages: List[Dict[str, Any]],
+        messages: list[dict[str, Any]],
         mode: CompressionMode = CompressionMode.CAVEMAN,
-    ) -> Tuple[List[Dict[str, Any]], CompressionStats]:
+    ) -> tuple[list[dict[str, Any]], CompressionStats]:
         """Compresses a list of OpenAI/Anthropic format chat messages."""
-        compressed_messages: List[Dict[str, Any]] = []
+        compressed_messages: list[dict[str, Any]] = []
         total_orig_chars = 0
         total_comp_chars = 0
         total_orig_toks = 0

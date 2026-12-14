@@ -4,19 +4,19 @@ Handles signed inbound payment webhooks from Stripe, Razorpay, and RTGS,
 validating cryptographic signatures and reconciling customer invoices into the ledger.
 """
 
-from fastapi import APIRouter, Depends, HTTPException, Request, Header
-from pydantic import BaseModel, Field
-from typing import Optional, Dict, Any
+
+from fastapi import APIRouter, Depends, Header, HTTPException, Request
+from pydantic import BaseModel
 from sqlmodel import Session
 
-from omniverse.modules.revenue.payments import PaymentWorkflow
+from omniverse.core.config import get_settings
 from omniverse.modules.revenue.gateways import (
-    StripeGatewayAdapter,
     RazorpayGatewayAdapter,
     RTGSGatewayAdapter,
+    StripeGatewayAdapter,
     UnifiedPaymentRouter,
 )
-from omniverse.core.config import get_settings
+from omniverse.modules.revenue.payments import PaymentWorkflow
 
 
 class RazorpayWebhookPayload(BaseModel):
@@ -37,6 +37,7 @@ class RTGSSettlementPayload(BaseModel):
 def get_webhooks_router(get_session_dep):
     router = APIRouter(prefix="/webhooks", tags=["Webhooks"])
     settings = get_settings()
+    session_dep = Depends(get_session_dep)
 
     stripe_secret = getattr(settings, "stripe_webhook_secret", "whsec_mock")
     razorpay_secret = getattr(settings, "razorpay_key_secret", "rzp_sec_mock")
@@ -52,8 +53,8 @@ def get_webhooks_router(get_session_dep):
     @router.post("/stripe")
     async def stripe_webhook(
         request: Request,
-        stripe_signature: Optional[str] = Header(None, alias="stripe-signature"),
-        session: Session = Depends(get_session_dep)
+        stripe_signature: str | None = Header(None, alias="stripe-signature"),
+        session: Session = session_dep
     ):
         if not stripe_signature:
             raise HTTPException(status_code=400, detail="Missing Stripe-Signature header")
@@ -84,7 +85,7 @@ def get_webhooks_router(get_session_dep):
     @router.post("/razorpay")
     def razorpay_webhook(
         payload: RazorpayWebhookPayload,
-        session: Session = Depends(get_session_dep)
+        session: Session = session_dep
     ):
         payments = PaymentWorkflow(session)
         curr_settings = get_settings()
@@ -117,7 +118,7 @@ def get_webhooks_router(get_session_dep):
     @router.post("/rtgs")
     def rtgs_settlement(
         payload: RTGSSettlementPayload,
-        session: Session = Depends(get_session_dep)
+        session: Session = session_dep
     ):
         payments = PaymentWorkflow(session)
         rtgs_adapter = RTGSGatewayAdapter()

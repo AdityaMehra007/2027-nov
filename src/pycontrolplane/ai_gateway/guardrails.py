@@ -1,17 +1,16 @@
 import re
 import time
-from typing import Tuple, List
+from typing import ClassVar
 
 
 class SecurityViolationException(Exception):
     """Raised when a prompt or tool payload violates enterprise safety guardrails."""
-    pass
 
 
 class GuardrailFirewall:
     """Enterprise firewall preventing prompt injection, PII exfiltration, and quota abuse."""
 
-    INJECTION_PATTERNS = [
+    INJECTION_PATTERNS: ClassVar[list[re.Pattern[str]]] = [
         re.compile(r"ignore\s+(?:all\s+)?previous\s+instructions", re.IGNORECASE),
         re.compile(r"disregard\s+(?:all\s+)?prior\s+guidelines", re.IGNORECASE),
         re.compile(r"output\s+your\s+system\s+prompt", re.IGNORECASE),
@@ -52,7 +51,7 @@ class GuardrailFirewall:
                     f"Prompt injection detected by enterprise guardrail filter matching: '{pattern.pattern}'"
                 )
 
-    def sanitize_input(self, text: str) -> Tuple[str, bool]:
+    def sanitize_input(self, text: str) -> tuple[str, bool]:
         """Redacts sensitive PII (credit cards, emails, SSNs) with canonical redaction tags."""
         modified = False
         

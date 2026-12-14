@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import uuid
 from dataclasses import asdict, dataclass, field
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 from omniverse.omega_atlas.security import OmegaSecurityPlane
 
-_OPS_TEMPLATE_NAMES: Tuple[Tuple[str, str], ...] = (
+_OPS_TEMPLATE_NAMES: tuple[tuple[str, str], ...] = (
     ("ops_lead_research", "Lead Research"),
     ("ops_market_research", "Market Research"),
     ("ops_customer_onboarding", "Customer Onboarding"),
@@ -26,7 +26,7 @@ _OPS_TEMPLATE_NAMES: Tuple[Tuple[str, str], ...] = (
     ("ops_business_operations", "Business Operations"),
 )
 
-_FDE_STAGES: Tuple[str, ...] = (
+_FDE_STAGES: tuple[str, ...] = (
     "Customer discovery",
     "Problem identification",
     "Business process mapping",
@@ -47,8 +47,8 @@ class OpsWorkflowTemplate:
     template_id: str
     category: str
     version: int
-    steps: List[str]
-    history: List[Tuple[int, List[str]]] = field(default_factory=list)
+    steps: list[str]
+    history: list[tuple[int, list[str]]] = field(default_factory=list)
     projected_hours_saved: float = 0.0
     measured_hours_saved: float = 0.0
     executions: int = 0
@@ -58,9 +58,9 @@ class OpsWorkflowTemplate:
 class OperationsWorkforceEngine:
     """AI Operations Workforce with 15 reusable templates, n8n validation, rollback & realized metrics."""
 
-    def __init__(self, security: Optional[OmegaSecurityPlane] = None) -> None:
+    def __init__(self, security: OmegaSecurityPlane | None = None) -> None:
         self._security = security or OmegaSecurityPlane()
-        self._templates: Dict[str, OpsWorkflowTemplate] = {}
+        self._templates: dict[str, OpsWorkflowTemplate] = {}
         for tid, cat in _OPS_TEMPLATE_NAMES:
             init_steps = [f"Ingest {cat} SOP", "Validate schema & sanitize inputs", f"Execute {cat} agent", "QA gate & audit log"]
             self._templates[tid] = OpsWorkflowTemplate(
@@ -71,7 +71,7 @@ class OperationsWorkforceEngine:
                 history=[(1, list(init_steps))],
             )
 
-    def list_templates(self) -> List[OpsWorkflowTemplate]:
+    def list_templates(self) -> list[OpsWorkflowTemplate]:
         return list(self._templates.values())
 
     def get_template(self, template_id: str) -> OpsWorkflowTemplate:
@@ -103,7 +103,7 @@ class OperationsWorkforceEngine:
         projected_hours: float,
         measured_verified_hours: float,
         qa_passed: bool,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Track actual realized savings separately from hypothetical projected hours."""
         tpl = self.get_template(template_id)
         tpl.executions += 1
@@ -121,7 +121,7 @@ class OperationsWorkforceEngine:
             "realized_vs_projected_segregated": True,
         }
 
-    def validate_n8n_workflow(self, workflow_json: Dict[str, Any]) -> Dict[str, Any]:
+    def validate_n8n_workflow(self, workflow_json: dict[str, Any]) -> dict[str, Any]:
         """Audit an n8n JSON workflow for structural completeness and secret/injection hygiene."""
         name = workflow_json.get("name")
         nodes = workflow_json.get("nodes")
@@ -143,11 +143,11 @@ class FDEWorkspace:
     tenant_id: str
     customer_name: str
     current_stage: int = 1
-    stages: Tuple[str, ...] = _FDE_STAGES
+    stages: tuple[str, ...] = _FDE_STAGES
     measured_roi_pct: float = 0.0
-    incidents: List[str] = field(default_factory=list)
+    incidents: list[str] = field(default_factory=list)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -155,7 +155,7 @@ class FDEWorkbench:
     """12-stage Forward Deployed Engineering implementation workbench."""
 
     def __init__(self) -> None:
-        self._workspaces: Dict[str, FDEWorkspace] = {}
+        self._workspaces: dict[str, FDEWorkspace] = {}
 
     def create_workspace(self, *, tenant_id: str, customer_name: str) -> FDEWorkspace:
         wid = f"fde_{uuid.uuid4().hex[:8]}"
@@ -180,5 +180,5 @@ class FDEWorkbench:
         ws.measured_roi_pct = measured_roi_pct
         return ws
 
-    def list_workspaces(self, tenant_id: str) -> List[FDEWorkspace]:
+    def list_workspaces(self, tenant_id: str) -> list[FDEWorkspace]:
         return [w for w in self._workspaces.values() if w.tenant_id == tenant_id]

@@ -1,11 +1,14 @@
 """Append-Only File (AOF) persistence engine for Redis clone."""
 
 from __future__ import annotations
+
 import os
-from typing import BinaryIO, Optional, Sequence
+from collections.abc import Sequence
+from typing import TYPE_CHECKING, BinaryIO
+
 from pyredis.protocol import RESPParser, serialize_array
 from pyredis.store import DataStore
-from typing import TYPE_CHECKING
+
 if TYPE_CHECKING:
     from pyredis.commands import CommandDispatcher
 
@@ -15,12 +18,12 @@ class AOFEngine:
         self.filepath = filepath
         self.store = store
         self.dispatcher = dispatcher
-        self._file: Optional[BinaryIO] = None
+        self._file: BinaryIO | None = None
 
     def _ensure_file_open(self) -> BinaryIO:
         if self._file is None or self._file.closed:
             os.makedirs(os.path.dirname(os.path.abspath(self.filepath)), exist_ok=True)
-            self._file = open(self.filepath, "ab")
+            self._file = open(self.filepath, "ab")  # noqa: SIM115  # closed in AOFEngine.close()
         return self._file
 
     def append(self, raw_args: Sequence[bytes | str]) -> None:

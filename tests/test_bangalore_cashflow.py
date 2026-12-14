@@ -1,24 +1,20 @@
+
 import pytest
-import time
-from sqlmodel import Session, SQLModel, create_engine
 from fastapi.testclient import TestClient
-from omniverse.modules.bangalore.models import (
-    BangaloreCluster,
-    SMBTier,
-    RadarSubscriptionTier,
-    SMBGrowthClient,
-    RentalListing,
-    FlatRadarSubscriber,
-    BangaloreCashTransaction,
-    BangaloreCashflowSummary,
-)
-from omniverse.modules.bangalore.radar import BangaloreFlatRadar
-from omniverse.modules.bangalore.smb_engine import NammaBizEngine
-from omniverse.modules.bangalore.payment_engine import BangaloreUPIEngine
-from omniverse.modules.bangalore.daemon import Bangalore247CashDaemon
+from sqlmodel import Session, SQLModel, create_engine
+
 from omniverse.api.app import create_app
 from omniverse.core.database import DatabaseEngine
-from omniverse.core.telemetry import global_event_bus
+from omniverse.modules.bangalore.daemon import Bangalore247CashDaemon
+from omniverse.modules.bangalore.models import (
+    BangaloreCluster,
+    RadarSubscriptionTier,
+    SMBTier,
+)
+from omniverse.modules.bangalore.payment_engine import BangaloreUPIEngine
+from omniverse.modules.bangalore.radar import BangaloreFlatRadar
+from omniverse.modules.bangalore.smb_engine import NammaBizEngine
+
 
 @pytest.fixture
 def mem_session(tmp_path):
@@ -62,7 +58,7 @@ def test_flat_radar_broker_detection(mem_session):
 
     # 3. Flatmate replacement
     flatmate_text = "Looking for a flatmate in Bellandur near EcoSpace. No broker involved, shared cook."
-    is_zero_fm, conf_fm = radar.evaluate_listing_content(flatmate_text)
+    is_zero_fm, _conf_fm = radar.evaluate_listing_content(flatmate_text)
     assert is_zero_fm is True
 
 def test_flat_radar_subscriber_matching(mem_session):
@@ -70,7 +66,7 @@ def test_flat_radar_subscriber_matching(mem_session):
     upi_engine = BangaloreUPIEngine(mem_session)
 
     # Subscribe a user for HSR Layout
-    txn, sub = upi_engine.settle_radar_payment(
+    _txn, sub = upi_engine.settle_radar_payment(
         transaction_id="TXN-TEST-001",
         name="Vikram Singh",
         phone_whatsapp="+91-9880099887",

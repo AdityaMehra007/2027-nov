@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "omniverse-mcp": {
+      "command": "python",
+      "args": [
+        "-u",
+        "-m",
+        "omniverse.mcp.stdio_server"
+      ],
+      "env": {
+        "PYTHONPATH": "src",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}

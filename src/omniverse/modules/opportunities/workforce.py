@@ -3,12 +3,13 @@
 
 """Agent Workforce Orchestration & Governance Engine (PROJECT ONE Phase 6 & 7)."""
 
-from enum import Enum
-from typing import Dict, List, Optional, Any
-from pydantic import BaseModel, Field
-import uuid
 import hashlib
-from datetime import datetime, timezone
+import uuid
+from datetime import UTC, datetime
+from enum import Enum
+from typing import Any
+
+from pydantic import BaseModel, Field
 
 
 class AgentRole(str, Enum):
@@ -31,22 +32,22 @@ class RoleProfile(BaseModel):
     role: AgentRole
     token_budget_per_task: int = 4000
     max_execution_timeout_sec: int = 60
-    authority_boundaries: List[str]
+    authority_boundaries: list[str]
 
 
 class WorkforceTask(BaseModel):
     task_id: str = Field(default_factory=lambda: f"tsk_{uuid.uuid4().hex[:10]}")
     role: AgentRole
     action: str
-    parameters: Dict[str, Any]
+    parameters: dict[str, Any]
     priority: TaskPriority = TaskPriority.MEDIUM
     status: str = "PENDING"
     is_gated: bool = False
     tokens_used: int = 0
     output_result: str = ""
-    merkle_block_hash: Optional[str] = None
-    created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
-    finished_at: Optional[str] = None
+    merkle_block_hash: str | None = None
+    created_at: str = Field(default_factory=lambda: datetime.now(UTC).isoformat())
+    finished_at: str | None = None
 
 
 class MerkleAuditBlock(BaseModel):
@@ -64,14 +65,14 @@ class WorkforceOrchestrator:
 
     def __init__(self):
         self._roles = self._init_role_profiles()
-        self._tasks: Dict[str, WorkforceTask] = {}
-        self._merkle_ledger: List[MerkleAuditBlock] = []
+        self._tasks: dict[str, WorkforceTask] = {}
+        self._merkle_ledger: list[MerkleAuditBlock] = []
         self._genesis_merkle_block()
 
     def _genesis_merkle_block(self):
-        ts = datetime.now(timezone.utc).isoformat()
+        ts = datetime.now(UTC).isoformat()
         payload_hash = hashlib.sha256(b"GENESIS_OMNIVERSE_WORKFORCE").hexdigest()
-        block_hash = hashlib.sha256(f"0:0000000000000000000000000000000000000000000000000000000000000000:{ts}:{payload_hash}".encode("utf-8")).hexdigest()
+        block_hash = hashlib.sha256(f"0:0000000000000000000000000000000000000000000000000000000000000000:{ts}:{payload_hash}".encode()).hexdigest()
         
         genesis = MerkleAuditBlock(
             block_index=0,
@@ -84,7 +85,7 @@ class WorkforceOrchestrator:
         )
         self._merkle_ledger.append(genesis)
 
-    def _init_role_profiles(self) -> Dict[AgentRole, RoleProfile]:
+    def _init_role_profiles(self) -> dict[AgentRole, RoleProfile]:
         return {
             AgentRole.MARKET_RESEARCHER: RoleProfile(
                 role=AgentRole.MARKET_RESEARCHER,
@@ -124,24 +125,22 @@ class WorkforceOrchestrator:
             ),
         }
 
-    def list_roles(self) -> List[RoleProfile]:
+    def list_roles(self) -> list[RoleProfile]:
         return list(self._roles.values())
 
-    def _is_action_gated(self, role: AgentRole, action: str, parameters: Dict[str, Any]) -> bool:
+    def _is_action_gated(self, role: AgentRole, action: str, parameters: dict[str, Any]) -> bool:
         # High impact actions require human sign-off
         if action in ("TRANSFER_TREASURY_FUNDS", "MUTATE_PRODUCTION_KEYS"):
             return True
         if action == "DISPATCH_LIVE_CAMPAIGN":
             return True
-        if parameters.get("amount_usd", 0.0) > 10000.0:
-            return True
-        return False
+        return parameters.get("amount_usd", 0.0) > 10000.0
 
     def dispatch_task(
         self,
         role: AgentRole,
         action: str,
-        parameters: Dict[str, Any],
+        parameters: dict[str, Any],
         priority: TaskPriority = TaskPriority.MEDIUM,
     ) -> WorkforceTask:
         profile = self._roles.get(role)
@@ -166,13 +165,13 @@ class WorkforceOrchestrator:
         task.tokens_used = tokens_consumed
         task.output_result = f"Action {action} executed successfully by {role.value} with zero invariant violations."
         task.status = "COMPLETED"
-        task.finished_at = datetime.now(timezone.utc).isoformat()
+        task.finished_at = datetime.now(UTC).isoformat()
 
         # Append to Merkle tree ledger
         prev_block = self._merkle_ledger[-1]
-        payload_hash = hashlib.sha256(f"{task.task_id}:{action}:{tokens_consumed}".encode("utf-8")).hexdigest()
+        payload_hash = hashlib.sha256(f"{task.task_id}:{action}:{tokens_consumed}".encode()).hexdigest()
         block_idx = len(self._merkle_ledger)
-        block_hash = hashlib.sha256(f"{block_idx}:{prev_block.block_hash}:{task.finished_at}:{payload_hash}".encode("utf-8")).hexdigest()
+        block_hash = hashlib.sha256(f"{block_idx}:{prev_block.block_hash}:{task.finished_at}:{payload_hash}".encode()).hexdigest()
 
         audit_block = MerkleAuditBlock(
             block_index=block_idx,
@@ -192,21 +191,21 @@ class WorkforceOrchestrator:
     def has_pending_approvals(self) -> bool:
         return any(t.status == "GATED_PENDING_APPROVAL" for t in self._tasks.values())
 
-    def get_merkle_ledger(self) -> List[MerkleAuditBlock]:
+    def get_merkle_ledger(self) -> list[MerkleAuditBlock]:
         return self._merkle_ledger
 
-    def generate_daily_standup(self) -> Dict[str, Any]:
+    def generate_daily_standup(self) -> dict[str, Any]:
         tasks = list(self._tasks.values())
         completed = [t for t in tasks if t.status == "COMPLETED"]
         pending = [t for t in tasks if t.status == "GATED_PENDING_APPROVAL"]
         total_tokens = sum(t.tokens_used for t in tasks)
 
-        role_counts: Dict[str, int] = {}
+        role_counts: dict[str, int] = {}
         for t in tasks:
             role_counts[t.role.value] = role_counts.get(t.role.value, 0) + 1
 
         return {
-            "date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+            "date": datetime.now(UTC).strftime("%Y-%m-%d"),
             "total_tasks_dispatched": len(tasks),
             "completed_count": len(completed),
             "pending_approvals_count": len(pending),

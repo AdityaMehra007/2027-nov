@@ -1,6 +1,7 @@
-from typing import List, Dict, Any
-from pydantic import BaseModel, Field
 import time
+
+from pydantic import BaseModel, Field
+
 
 class FloodExtentMask(BaseModel):
     mask_id: str
@@ -20,7 +21,7 @@ class SARProcessor:
     """
 
     @staticmethod
-    def compute_otsu_threshold(backscatter_db_samples: List[float]) -> float:
+    def compute_otsu_threshold(backscatter_db_samples: list[float]) -> float:
         """Computes Otsu threshold for bimodal backscatter distribution (water vs non-water)."""
         if not backscatter_db_samples:
             return -16.0
@@ -77,7 +78,7 @@ class SARProcessor:
     def process_sar_swath(
         self,
         area_name: str,
-        backscatter_db_grid: List[float],
+        backscatter_db_grid: list[float],
         pixel_resolution_m: float = 10.0
     ) -> FloodExtentMask:
         """Processes Sentinel-1 VV polarization backscatter grid to generate inundation mask."""

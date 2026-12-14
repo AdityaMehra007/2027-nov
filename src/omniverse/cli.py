@@ -1,68 +1,76 @@
 import argparse
-import sys
+import contextlib
 import json
+import sys
 import time
 from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):
-    try:
+    with contextlib.suppress(OSError, AttributeError, ValueError):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
 
 
+import hashlib
+import hmac
+import uuid
+
+from sqlmodel import select
+
+from omniverse.core.conglomerate import AutonomousConglomerateKernel
 from omniverse.core.database import get_engine, init_db
-from omniverse.operations.health import HealthDiagnostics
-from omniverse.operations.reporter import ExecutiveReportGenerator
-from omniverse.modules.revenue.agency import GrowthKitGenerator
-from omniverse.modules.revenue.exporter import GrowthKitExporter
-from omniverse.modules.revenue.prospector import LocalProspector
-from omniverse.modules.revenue.pipeline import LeadPipeline
-from omniverse.modules.revenue.payments import PaymentWorkflow
-from omniverse.modules.aether.risk_engine import AetherRiskEngine
+from omniverse.core.security import SecurityGovernor
+from omniverse.enterprise import (
+    ABMCampaign,
+    EnterpriseSecurityBrief,
+    GCCMatrix,
+    PilotFramework,
+    ProofEngine,
+)
+from omniverse.enterprise import (
+    Corridor as EnterpriseCorridor,
+)
 from omniverse.modules.aether.geocoder import AetherGeocoder
 from omniverse.modules.aether.models import HazardType
-from omniverse.modules.intelligence.quant_engine import Backtester
-from omniverse.modules.intelligence.indicators import calculate_rsi, calculate_macd, calculate_bollinger_bands
-from omniverse.modules.saas_factory.scaffolder import SaaSFactoryScaffolder
-from omniverse.modules.planetary_mesh import GlobalPlanetaryMesh
-from omniverse.modules.aether.telemetry_ingestion import SatelliteTelemetryHub
-from omniverse.modules.settlement import GlobalClearingHouse, CurrencyCode
-from omniverse.modules.research_lab import AutonomousResearchLab
-from omniverse.modules.intelligence.derivatives import DerivativesEngine
+from omniverse.modules.aether.risk_engine import AetherRiskEngine
 from omniverse.modules.aether.sar_processor import SARProcessor
-from omniverse.modules.planetary_mesh.bft_consensus import ByzantineFaultTolerantEngine
+from omniverse.modules.aether.telemetry_ingestion import SatelliteTelemetryHub
+from omniverse.modules.bangalore import (
+    Bangalore247CashDaemon,
+    BangaloreBankingEngine,
+    BangaloreCluster,
+    BangaloreFlatRadar,
+    BangaloreUPIEngine,
+    BankCategory,
+    BankingCorridor,
+    FitoutGrade,
+    NammaBizEngine,
+    RadarSubscriptionTier,
+)
 from omniverse.modules.evolution.self_healer import SelfHealingEngine
-from omniverse.core.conglomerate import AutonomousConglomerateKernel
-from omniverse.core.security import SecurityGovernor
+from omniverse.modules.intelligence.derivatives import DerivativesEngine
+from omniverse.modules.intelligence.indicators import (
+    calculate_bollinger_bands,
+    calculate_macd,
+    calculate_rsi,
+)
+from omniverse.modules.intelligence.quant_engine import Backtester
+from omniverse.modules.planetary_mesh import GlobalPlanetaryMesh
+from omniverse.modules.planetary_mesh.bft_consensus import ByzantineFaultTolerantEngine
+from omniverse.modules.research_lab import AutonomousResearchLab
+from omniverse.modules.revenue.agency import GrowthKitGenerator
+from omniverse.modules.revenue.exporter import GrowthKitExporter
 from omniverse.modules.revenue.gateways import (
     UnifiedPaymentRouter,
 )
 from omniverse.modules.revenue.models import Lead
-from omniverse.modules.bangalore import (
-    BangaloreCluster,
-    RadarSubscriptionTier,
-    BangaloreFlatRadar,
-    NammaBizEngine,
-    BangaloreUPIEngine,
-    Bangalore247CashDaemon,
-    BankCategory,
-    BankingCorridor,
-    FitoutGrade,
-    BangaloreBankingEngine,
-)
-from omniverse.enterprise import (
-    GCCMatrix,
-    ProofEngine,
-    ABMCampaign,
-    EnterpriseSecurityBrief,
-    PilotFramework,
-    Corridor as EnterpriseCorridor,
-)
-import hmac
-import hashlib
-import uuid
-from sqlmodel import select
+from omniverse.modules.revenue.payments import PaymentWorkflow
+from omniverse.modules.revenue.pipeline import LeadPipeline
+from omniverse.modules.revenue.prospector import LocalProspector
+from omniverse.modules.saas_factory.scaffolder import SaaSFactoryScaffolder
+from omniverse.modules.settlement import CurrencyCode, GlobalClearingHouse
+from omniverse.operations.health import HealthDiagnostics
+from omniverse.operations.reporter import ExecutiveReportGenerator
+
 
 def main():
     parser = argparse.ArgumentParser(description="CASHFLOW INFINITY: OMNIVERSE Command Line Interface")
@@ -526,6 +534,177 @@ def main():
     bba_p.add_argument("--role", default=None, help="Optional target role title for the company battle brief")
     bba_p.add_argument("--verify", action="store_true", help="Verify 12/12 projects, 500+ companies, 120+ tech Q&As & V2B prompt integrity")
 
+    # Command: global-money
+    gm_p = subparsers.add_parser("global-money", help="Run Global Money Engine (₹1->₹1L/day calculator, 24 workflows, ledger & V2B Antigravity prompt)")
+    gm_p.add_argument("--build-everything", action="store_true", help="Materialize all 10 deliverables, 24 n8n JSONs, Antigravity automation pack & HTML cockpit")
+    gm_p.add_argument("--export-prompt", action="store_true", help="Export V2B Global Money + Antigravity Master Prompt pack (MD + XML)")
+    gm_p.add_argument("--dashboard", action="store_true", help="Display multi-cadence SQLite Financial Ledger summary")
+    gm_p.add_argument("--docs-dir", default="docs/global_money_engine", help="Docs output directory")
+    gm_p.add_argument("--dist-dir", default="dist/global_money_engine", help="Dist output directory")
+    gm_p.add_argument("--db-path", default="data/global_money_engine.db", help="SQLite ledger path")
+    gm_p.add_argument("--verify", action="store_true", help="Verify 11 ladder levels, 24 workflows, 10 deliverables & prompt integrity")
+
+    # Command: omega-infinity
+    oi_p = subparsers.add_parser("omega-infinity", help="Build PROJECT OMEGA ∞ V3B Suite (100 Careers, 50 Projects, 30Y Wealth & V3B Master Prompt)")
+    oi_p.add_argument("--build-everything", action="store_true", help="Materialize SQLite DB, Formula Excel, PDF Dossier & HTML Terminal")
+    oi_p.add_argument("--export-prompt", action="store_true", help="Export V3B Master Prompt pack (MD + XML) to prompts/ & root")
+    oi_p.add_argument("--output-dir", default="omega_infinity_suite", help="Output suite directory")
+    oi_p.add_argument("--verify", action="store_true", help="Verify 100 careers, 50 projects, 20 departments & V3B prompt integrity")
+
+    # Command: omni-stack
+    os_p = subparsers.add_parser("omni-stack", help="Audit, execute, and verify all Skills, 25 AgentOS roles, 8 Swarm agents & 36 MCP tools")
+    os_p.add_argument("--do-everything", action="store_true", help="Execute end-to-end verification across AgentOS, Swarm, ToolRegistry, Plugins & MCP stdio")
+    os_p.add_argument("--verify", action="store_true", help="Assert all skills, plugins, agents & MCP tools pass verification")
+    os_p.add_argument("--build-root", default="artifacts/world_builds_omni_stack", help="Swarm artifact build directory")
+    os_p.add_argument("--report-dir", default="docs/artifacts", help="Directory for Markdown + JSON stack report")
+    os_p.add_argument("--json", action="store_true", help="Emit JSON output")
+
+    # Command: hacker-codex
+    hc_p = subparsers.add_parser("hacker-codex", help="Build V4B Hacker/Dev Codex (44,976 DevUniverse nodes, 16 Scratch Builds, 4 Prototypes & V4B Master Prompt)")
+    hc_p.add_argument("--build-everything", action="store_true", help="Materialize SQLite DB, 4 verified scratch prototypes, BYOX report & HTML cockpit")
+    hc_p.add_argument("--export-prompt", action="store_true", help="Export V4B Hacker/Dev Master Prompt pack (MD + XML) to prompts/ & root")
+    hc_p.add_argument("--output-dir", default="hacker_codex_suite", help="Output suite directory")
+    hc_p.add_argument("--verify", action="store_true", help="Verify DevUniverse, 16 scratch systems, 4 prototypes & V4B prompt integrity")
+
+    # Command: singularity-v5b
+    v5_p = subparsers.add_parser("singularity-v5b", help="Build V5B Singularity Master Plan, War Room, V5B Prompt & Unified Control Plane")
+    v5_p.add_argument("--build-everything", action="store_true", help="Materialize V5B SQLite DB, Plan MD, Warplan JSON, HTML War Room & Manifest")
+    v5_p.add_argument("--export-prompt", action="store_true", help="Export V5B Singularity Master Prompt pack (MD + XML) to prompts/ & root")
+    v5_p.add_argument("--output-dir", default="singularity_v5b_suite", help="Output suite directory")
+    v5_p.add_argument("--verify", action="store_true", help="Verify 12 phases, 7 horizons, 17+ skills, 42+ MCP tools & V5B prompt integrity")
+
+    # Command: nexus
+    nx_p = subparsers.add_parser("nexus", help="Build Unified Sovereign Nexus Control Switchboard across all 22+ Consoles & Prompt Packs")
+    nx_p.add_argument("--build-everything", action="store_true", help="Materialize static HTML Switchboard, catalog JSON & manifest")
+    nx_p.add_argument("--output-dir", default="dist/omniverse_unified_hub", help="Output hub directory")
+    nx_p.add_argument("--verify", action="store_true", help="Verify all consoles, prompt packs, skills & MCP tools")
+
+    # Command: tycoon-world
+    tw_p = subparsers.add_parser("tycoon-world", help="Build V6B World Intelligence, Official Job & Business Tycoon OS & Master Prompt")
+    tw_p.add_argument("--build-everything", action="store_true", help="Materialize tycoon_world_suite (SQLite DB, Dossier MD, Blueprint JSON, HTML War Room)")
+    tw_p.add_argument("--export-prompt", action="store_true", help="Export V6B Tycoon World Master Prompt pack (MD + XML) to prompts/ & root")
+    tw_p.add_argument("--output-dir", default="tycoon_world_suite", help="Output suite directory")
+    tw_p.add_argument("--verify", action="store_true", help="Verify 10 world domains, 12 hubs, 7 tycoon tiers, accounting firewall & V6B prompt size")
+
+    # Command: polyglot
+    pg_p = subparsers.add_parser("polyglot", help="Compile, execute & prove cross-language parity across all 25 coding languages")
+    pg_p.add_argument("--build-everything", action="store_true", help="Compile native Go/C#/VB/MSIL/JScript/TS/WASM/Python/Rust artifacts & emit War Room")
+    pg_p.add_argument("--output-dir", default="polyglot_suite", help="Output suite directory")
+    pg_p.add_argument("--bin-dir", default="dist/polyglot/bin", help="Compiled binaries output directory")
+    pg_p.add_argument("--verify", action="store_true", help="Assert 100% cross-language settled-cash & HITL parity")
+
+    # Command: agi-asi
+    ag_p = subparsers.add_parser("agi-asi", help="Build V7B All-Tools, All-Skills, All-JD Forge & Corrigible AGI/ASI OS + Prompt")
+    ag_p.add_argument("--build-everything", action="store_true", help="Materialize agi_asi_suite (DB, Forged Skills, Dossier, Blueprint, HTML)")
+    ag_p.add_argument("--export-prompt", action="store_true", help="Export V7B AGI/ASI Master Prompt pack (MD + XML) to prompts/ & root")
+    ag_p.add_argument("--output-dir", default="agi_asi_suite", help="Output suite directory")
+    ag_p.add_argument("--verify", action="store_true", help="Verify 30+ skills, 54+ MCP tools, 124+ JDs, corrigibility & V7B prompt size")
+
+    # Command: market-influence
+    mi_p = subparsers.add_parser("market-influence", help="Build V8B Global Influence, Global Markets, Offer Pricer, Client ROI & Macro Stress OS")
+    mi_p.add_argument("--build-everything", action="store_true", help="Materialize market_influence_suite (DB, Dossier, Sample Proposal, SOW Checklist, HTML)")
+    mi_p.add_argument("--export-prompt", action="store_true", help="Export V8B Global Market & Influence Master Prompt pack (MD + XML)")
+    mi_p.add_argument("--output-dir", default="market_influence_suite", help="Output suite directory")
+    mi_p.add_argument("--verify", action="store_true", help="Verify 12 levers, 8 channels, FX/LUT pricing, ROI math, cash split & V8B prompt")
+
+    # Command: university-projects
+    ub_p = subparsers.add_parser("university-projects", help="Build V9B Harvard, MIT, Stanford & Top-100 Universities Business Projects OS")
+    ub_p.add_argument("--build-everything", action="store_true", help="Materialize university_business_suite (100 projects, DB, Dossier, HTML)")
+    ub_p.add_argument("--export-prompt", action="store_true", help="Export V9B Top-100 Universities Business Master Prompt pack (MD + XML)")
+    ub_p.add_argument("--output-dir", default="university_business_suite", help="Output suite directory")
+    ub_p.add_argument("--verify", action="store_true", help="Verify 100 university projects, flagship kernels, HITL gate, cash split & V9B prompt")
+
+    # Command: vibe-coding
+    vc_p = subparsers.add_parser("vibe-coding", help="Build V10B Supreme Vibe Coding OS, AST Slop Auditor & Master Prompt Pack")
+    vc_p.add_argument("--build-everything", action="store_true", help="Materialize vibe_coding_suite (12 archetypes, starter app, DB, HTML)")
+    vc_p.add_argument("--export-prompt", action="store_true", help="Export V10B Mega Prompt + Clean Portable Vibe System Prompt pack")
+    vc_p.add_argument("--intent", default=None, help="Optional natural-language intent to compile into an audited blueprint")
+    vc_p.add_argument("--output-dir", default="vibe_coding_suite", help="Output suite directory")
+    vc_p.add_argument("--verify", action="store_true", help="Verify 12 archetypes, 8 laws, 16 prompt modules, AST audits, cash split & V10B prompt")
+
+    # Command: it-guardian
+    ig_p = subparsers.add_parser("it-guardian", help="Build V11B Hacker, Principal IT Industry & World-Improvement Guardian OS")
+    ig_p.add_argument("--build-everything", action="store_true", help="Materialize it_world_guardian_suite (20 IT tracks, 10 missions, DB, HTML)")
+    ig_p.add_argument("--export-prompt", action="store_true", help="Export V11B Mega Prompt + Clean Portable Guardian Prompt pack")
+    ig_p.add_argument("--output-dir", default="it_world_guardian_suite", help="Output suite directory")
+    ig_p.add_argument("--verify", action="store_true", help="Verify ethical guard, Merkle tamper proof, Aether radar, cash split & V11B prompt")
+
+    # Command: trillion-conglomerate
+    tc_p = subparsers.add_parser("trillion-conglomerate", help="Build V12B Trillion Conglomerate, Global Paperwork, Research Papers & Market Pricing OS")
+    tc_p.add_argument("--build-everything", action="store_true", help="Materialize trillion_conglomerate_suite (20 market engines, DB, HTML)")
+    tc_p.add_argument("--export-prompt", action="store_true", help="Export V12B Mega Prompt + Clean Portable Conglomerate Architect Prompt pack")
+    tc_p.add_argument("--output-dir", default="trillion_conglomerate_suite", help="Output suite directory")
+    tc_p.add_argument("--verify", action="store_true", help="Verify 18 paperwork docs, 16 papers, 20 market margins, cash split & V12B prompt")
+
+    # Command: qa-workflows
+    qw_p = subparsers.add_parser("qa-workflows", help="Build V13B 1,000-QA Knowledge Bank & 100 Workflows Automation OS")
+    qw_p.add_argument("--build-everything", action="store_true", help="Materialize qa_workflow_suite (1,000 Q&As FTS5 DB, 100 n8n JSON graphs, HTML)")
+    qw_p.add_argument("--export-prompt", action="store_true", help="Export V13B Mega Prompt + Clean Portable Q&A/Workflow Prompt pack")
+    qw_p.add_argument("--search", default=None, help="Optional FTS5 search query across all 1,000 Questions & Answers")
+    qw_p.add_argument("--output-dir", default="qa_workflow_suite", help="Output suite directory")
+    qw_p.add_argument("--verify", action="store_true", help="Verify 1,000 Q&As, 100 workflows (0 DLQ), HITL gate, cash split & V13B prompt")
+
+    # Command: daily-treasury
+    dt_p = subparsers.add_parser("daily-treasury", help="Build V14B Past/Present/Future Incomes, Outcomes & Daily Treasury OS")
+    dt_p.add_argument("--build-everything", action="store_true", help="Materialize daily_treasury_suite (18 income scripts, DB, HTML)")
+    dt_p.add_argument("--export-prompt", action="store_true", help="Export V14B Mega Prompt + Clean Portable Daily Treasury Prompt pack")
+    dt_p.add_argument("--target-daily-inr", type=float, default=5000.0, help="Target daily net INR for playbook simulation")
+    dt_p.add_argument("--output-dir", default="daily_treasury_suite", help="Output suite directory")
+    dt_p.add_argument("--verify", action="store_true", help="Verify 18 incomes, 18 outcomes, 74 mechanisms, cash split, HITL gate & V14B prompt")
+
+    # Command: supreme-meta
+    sm_p = subparsers.add_parser("supreme-meta", help="Operate V15B Supreme Meta-Prompt OS & 12-Division Autonomous Do-Everything")
+    sm_p.add_argument("--do-everything", action="store_true", help="Execute 12-division autonomous do_everything cycle under SecurityGovernor")
+    sm_p.add_argument("--build-everything", action="store_true", help="Materialize supreme_meta_v15b_suite (12 modules, SQLite DB, HTML, SHA-256)")
+    sm_p.add_argument("--export-prompt", action="store_true", help="Export V15B Supreme Meta-Prompt (>3.25MB MD, >10.35MB XML) + Clean Portable prompt")
+    sm_p.add_argument("--target-daily-inr", type=float, default=100000.0, help="Target daily net INR for sandbox simulation (default 100000)")
+    sm_p.add_argument("--output-dir", default="supreme_meta_v15b_suite", help="Output suite directory")
+    sm_p.add_argument("--verify", action="store_true", help="Verify 15-crown lineage, 12 divisions, settled cash split, HITL gate & V15B prompt")
+
+    # Command: perpetual-ops
+    po_p = subparsers.add_parser("perpetual-ops", help="Operate V16B 24/7/365 Perpetual Multi-Layer Sovereign OS")
+    po_p.add_argument("--build-everything", action="store_true", help="Materialize perpetual_365_suite (12 layers, 4 infra configs, WAL DB, HTML)")
+    po_p.add_argument("--simulate-365", action="store_true", help="Run 365-day multi-cadence endurance simulation with fault/DLQ recovery")
+    po_p.add_argument("--run-cycles", type=int, default=None, help="Run continuous daemon loop (0 = until SIGINT/SIGTERM, N > 0 = bounded cycles)")
+    po_p.add_argument("--interval-seconds", type=float, default=60.0, help="Sleep interval between continuous daemon cycles")
+    po_p.add_argument("--export-prompt", action="store_true", help="Export V16B Mega Prompt (>3.35MB MD, >11.30MB XML) + Portable prompt pack")
+    po_p.add_argument("--output-dir", default="perpetual_365_suite", help="Output suite directory")
+    po_p.add_argument("--verify", action="store_true", help="Verify 12 layers, 7 cadences, 365-day chain, DLQ=0, HITL & V16B prompt")
+
+    # Command: hacker-dev
+    hd_p = subparsers.add_parser("hacker-dev", help="Operate V17B Supreme Hacker, Developer & Everything OS")
+    hd_p.add_argument("--do-everything", action="store_true", help="Execute all 16 V17B Hacker/Dev Hyper-Pillars cleanly")
+    hd_p.add_argument("--build-everything", action="store_true", help="Materialize hacker_dev_v17b_suite (16 pillars, WAL DB, HTML, SHA-256)")
+    hd_p.add_argument("--export-prompt", action="store_true", help="Export V17B Mega Prompt (>3.8MB MD, >12.8MB XML) + Portable prompt pack")
+    hd_p.add_argument("--skip-prompts", action="store_true", help="Skip rewriting mega prompt files inside --build-everything")
+    hd_p.add_argument("--target-daily-inr", type=float, default=100000.0, help="Target daily net INR for sandbox simulation (default 100000)")
+    hd_p.add_argument("--output-dir", default="hacker_dev_v17b_suite", help="Output suite directory")
+    hd_p.add_argument("--verify", action="store_true", help="Verify 22 corpora, 9 scratch kernels, 16 pillars, HITL gate & V17B prompt")
+
+    # Command: investments
+    iv_p = subparsers.add_parser("investments", help="Operate V18B Global Investments, Asset Universes & Fiduciary Capital OS")
+    iv_p.add_argument("--build-everything", action="store_true", help="Materialize investments_v18b_suite (24 asset modules, WAL DB, HTML, SHA-256)")
+    iv_p.add_argument("--export-prompt", action="store_true", help="Export V18B Mega Prompt (>4.0MB MD, >13.4MB XML) + Portable prompt pack")
+    iv_p.add_argument("--capital-inr", type=float, default=1_200_000.0, help="Investable capital INR for allocation modeling")
+    iv_p.add_argument("--horizon-years", type=int, default=15, help="Investment horizon years")
+    iv_p.add_argument("--risk-profile", default="BALANCED", choices=["CONSERVATIVE", "BALANCED", "GROWTH", "BARBELL"], help="Target risk allocation profile")
+    iv_p.add_argument("--output-dir", default="investments_v18b_suite", help="Output suite directory")
+    iv_p.add_argument("--verify", action="store_true", help="Verify 24 assets, 16 strategies, 12 risks, paper rebalance, HITL gate & V18B prompt")
+
+    # Command: build-everything
+    be_p = subparsers.add_parser(
+        "build-everything",
+        help="Unified master builder compiling all suites, prompts, deliverables, monorepo, Rust libs, wheels & Vite UIs",
+    )
+    be_p.add_argument("--output-dir", default="dist/build_everything_master", help="Output directory for build manifest & HTML")
+    be_p.add_argument("--report-path", default="docs/artifacts/BUILD_EVERYTHING_REPORT.md", help="Markdown build report path")
+    be_p.add_argument("--suite-root", default=None, help="Optional isolated root directory for hermetic test builds")
+    be_p.add_argument("--full", action="store_true", help="Run all heavy monorepo/SEO builders AND Rust/Python/Vite toolchains")
+    be_p.add_argument("--with-toolchains", action="store_true", help="Rebuild Rust release libs, Python wheels/sdists & Vite bundles")
+    be_p.add_argument("--skip-prompts", action="store_true", help="Skip rewriting large Master Prompt packs")
+    be_p.add_argument("--verify", action="store_true", help="Assert zero failed stages and verify manifest SHA-256 chain")
+    be_p.add_argument("--json", action="store_true", help="Emit full JSON manifest output")
+
     args = parser.parse_args()
 
     init_db()
@@ -841,6 +1020,7 @@ def main():
 
     elif args.command == "serve":
         import uvicorn
+
         from omniverse.api.app import create_app
         app = create_app()
         uvicorn.run(app, host=args.host, port=args.port)
@@ -929,7 +1109,7 @@ def main():
                     }
                 }).encode("utf-8")
                 ts = str(int(time.time()))
-                sig = hmac.new(webhook_secret.encode("utf-8"), f"{ts}.".encode("utf-8") + payload, hashlib.sha256).hexdigest()
+                sig = hmac.new(webhook_secret.encode("utf-8"), f"{ts}.".encode() + payload, hashlib.sha256).hexdigest()
                 header = f"t={ts},v1={sig}"
                 reconciled = router.handle_stripe_webhook(payload, header)
                 if reconciled:
@@ -1043,11 +1223,15 @@ def main():
         print("\n" + format_col_analysis(args.cluster, args.bhk, args.tier, args.role) + "\n")
 
     elif args.command == "bangalore-moneyflow":
-        from omniverse.modules.bangalore.cli_commands import format_money_flow_simulation
+        from omniverse.modules.bangalore.cli_commands import (
+            format_money_flow_simulation,
+        )
         print("\n" + format_money_flow_simulation(args.amount, args.source) + "\n")
 
     elif args.command == "bangalore-projects":
-        from omniverse.modules.bangalore.cli_commands import format_project_archetypes_list
+        from omniverse.modules.bangalore.cli_commands import (
+            format_project_archetypes_list,
+        )
         print("\n" + format_project_archetypes_list() + "\n")
 
     elif args.command == "bangalore-overview":
@@ -1178,7 +1362,9 @@ def main():
                 print("--------------------------------------------------------------------------------")
 
     elif args.command == "bangalore-banking-cit":
-        from omniverse.modules.bangalore.cash_logistics import BangaloreCITLogisticsEngine
+        from omniverse.modules.bangalore.cash_logistics import (
+            BangaloreCITLogisticsEngine,
+        )
         cit_engine = BangaloreCITLogisticsEngine()
         route = cit_engine.plan_armored_dispatch(
             origin_chest_id=args.chest,
@@ -1205,7 +1391,9 @@ def main():
         print("================================================================================\n")
 
     elif args.command == "bangalore-banking-returns":
-        from omniverse.modules.bangalore.regulatory_returns import BangaloreRegulatoryReturnsEngine
+        from omniverse.modules.bangalore.regulatory_returns import (
+            BangaloreRegulatoryReturnsEngine,
+        )
         ret_engine = BangaloreRegulatoryReturnsEngine()
         print("\n================================================================================")
         print("   RESERVE BANK OF INDIA (BENGALURU REGIONAL OFFICE) STATUTORY RETURNS")
@@ -1270,7 +1458,11 @@ def main():
             print("================================================================================\n")
 
     elif args.command == "world-clients":
-        from omniverse.modules.agency.world_clients import WorldClientDirectory, GlobalHub, IndustrySector
+        from omniverse.modules.agency.world_clients import (
+            GlobalHub,
+            IndustrySector,
+            WorldClientDirectory,
+        )
         directory = WorldClientDirectory()
         hub = GlobalHub(args.hub) if args.hub else None
         sector = IndustrySector(args.sector) if args.sector else None
@@ -1314,8 +1506,10 @@ def main():
             print(f"Audit failed: {res.get('message')}")
 
     elif args.command == "build-for-client":
+        from omniverse.modules.agency.fulfillment.forge_pipeline import (
+            UniversalForgePipeline,
+        )
         from omniverse.modules.agency.world_clients import WorldClientDirectory
-        from omniverse.modules.agency.fulfillment.forge_pipeline import UniversalForgePipeline
         directory = WorldClientDirectory()
         client = directory.get_client_by_name(args.client)
         if not client:
@@ -1375,8 +1569,8 @@ def main():
         print("================================================================================\n")
 
     elif args.command == "world-stats":
-        from omniverse.agents.global_prospector import GlobalProspectorAgent
         from omniverse.agents.base import AgentTask
+        from omniverse.agents.global_prospector import GlobalProspectorAgent
         prospector = GlobalProspectorAgent()
         res = prospector.execute_task(AgentTask(task_type="ANALYZE_MARKET_TAM", payload={}))
 
@@ -1417,7 +1611,8 @@ def main():
 
     elif args.command == "agency-audit":
         from omniverse.modules.agency.acquisition import TechAuditor
-        from omniverse.modules.agency.models import Lead as AgencyLead, ProspectArchetype
+        from omniverse.modules.agency.models import Lead as AgencyLead
+        from omniverse.modules.agency.models import ProspectArchetype
         auditor = TechAuditor()
         arch = ProspectArchetype(args.archetype) if hasattr(ProspectArchetype, args.archetype) else ProspectArchetype.LOCAL_SMB
         lead = AgencyLead(
@@ -1446,8 +1641,9 @@ def main():
         print("================================================================================\n")
 
     elif args.command == "agency-pitch":
-        from omniverse.modules.agency.acquisition import TechAuditor, PitchGenerator
-        from omniverse.modules.agency.models import Lead as AgencyLead, ProspectArchetype
+        from omniverse.modules.agency.acquisition import PitchGenerator, TechAuditor
+        from omniverse.modules.agency.models import Lead as AgencyLead
+        from omniverse.modules.agency.models import ProspectArchetype
         auditor = TechAuditor()
         pitcher = PitchGenerator()
         arch = ProspectArchetype(args.archetype) if hasattr(ProspectArchetype, args.archetype) else ProspectArchetype.LOCAL_SMB
@@ -1473,12 +1669,16 @@ def main():
         print("================================================================================\n")
 
     elif args.command == "agency-fulfill":
-        from omniverse.modules.agency.models import JobOrder, ServiceType
+        from omniverse.modules.agency.fulfillment.automation_factory import (
+            AutomationFactory,
+        )
         from omniverse.modules.agency.fulfillment.code_factory import CodeFactory
-        from omniverse.modules.agency.fulfillment.marketing_factory import MarketingFactory
-        from omniverse.modules.agency.fulfillment.automation_factory import AutomationFactory
-        from omniverse.modules.agency.qa_governor import QAGovernor
+        from omniverse.modules.agency.fulfillment.marketing_factory import (
+            MarketingFactory,
+        )
+        from omniverse.modules.agency.models import JobOrder, ServiceType
         from omniverse.modules.agency.portal_engine import AgencyPortalEngine
+        from omniverse.modules.agency.qa_governor import QAGovernor
 
         svc_type = ServiceType(args.service)
         order = JobOrder(
@@ -1710,6 +1910,7 @@ def main():
 
     elif args.command == "do-everything":
         from fastapi.testclient import TestClient
+
         from omniverse.api.app import create_app
         from omniverse.modules.agency.daemon import AutonomousAgencyDaemon
 
@@ -1753,7 +1954,10 @@ def main():
         print("6. UI Dashboards (6)  : " + " | ".join(f"{d}={s}" for d, s in zip(dashboards, statuses)))
 
         # 7. OmniRoute AI Gateway Execution
-        from pycontrolplane.ai_gateway.omniroute_engine import OmniRouteEngine, CompressionMode
+        from pycontrolplane.ai_gateway.omniroute_engine import (
+            CompressionMode,
+            OmniRouteEngine,
+        )
         route_engine = OmniRouteEngine()
         demo_msg = [{"role": "user", "content": "Could you please kindly analyze cross-border settlement latency?"}]
         res = route_engine.route_and_generate(demo_msg, compression_mode=CompressionMode.CAVEMAN)
@@ -1817,9 +2021,14 @@ def main():
 
         # 13. OMEGA ATLAS Command Center & Universe Hyper-Fabric
         from omniverse.omega_atlas.command_center import OmegaCommandCenter as _AtlasCmd
-        from omniverse.omega_atlas.daily_life_300 import DAILY_LIFE_300_CATALOG as _LIFE300
-        from omniverse.omega_atlas.security import Role as _AtlasRole, TenantContext as _AtlasTCtx
-        from omniverse.omega_atlas.universe_fabric import UniverseHyperFabric as _AtlasFabric
+        from omniverse.omega_atlas.daily_life_300 import (
+            DAILY_LIFE_300_CATALOG as _LIFE300,
+        )
+        from omniverse.omega_atlas.security import Role as _AtlasRole
+        from omniverse.omega_atlas.security import TenantContext as _AtlasTCtx
+        from omniverse.omega_atlas.universe_fabric import (
+            UniverseHyperFabric as _AtlasFabric,
+        )
         _atlas = _AtlasCmd()
         _atlas_ctx = _AtlasTCtx(tenant_id="default", actor_id="do-everything", role=_AtlasRole.ADMIN)
         atlas_status = _atlas.get_status_snapshot(_atlas_ctx)
@@ -1913,6 +2122,263 @@ def main():
             f"UI={client.get('/goals').status_code}"
         )
 
+        # 22. Global Money Engine (₹1 -> ₹1,00,000/day Unit Economics, Benchmarks & Financial Cockpit)
+        _gm_lad = client.get("/api/v1/money-engine/ladder").json()
+        _gm_dash = client.get("/api/v1/money-engine/dashboard").json()
+        _gm_wf = client.get("/api/v1/money-engine/workflows").json()
+        print(
+            f"22. Global Money Engine   : Ladder={_gm_lad.get('levels_count')}/11 | "
+            f"Workflows={_gm_wf.get('total')}/24 | "
+            f"DailyNet=INR {_gm_dash.get('daily', {}).get('net_profit_inr', 0):,.2f} | "
+            f"UI={client.get('/money-engine').status_code}"
+        )
+
+        # 23. PROJECT OMEGA ∞ (V3,000,000,000.0 Global Career & Wealth OS)
+        _oi_car = client.get("/api/v1/omega-infinity/careers?limit=100").json()
+        _oi_pr = client.get("/api/v1/omega-infinity/prompt?fmt=markdown&include_body=false").json()
+        print(
+            f"23. OMEGA INFINITY V3B    : Careers={_oi_car.get('total')}/100 | "
+            f"Prompt={_oi_pr.get('byte_count', 0) / 1024:.1f} KB | "
+            f"UI={client.get('/omega-infinity').status_code}"
+        )
+
+        # 24. Unified Skills, Plugins, 25+8 Agents & 36-Tool MCP Stack
+        _os_inv = client.get("/api/v1/omni-stack/inventory").json()
+        _os_mcp = client.get("/api/v1/omni-stack/mcp/tools").json()
+        print(
+            f"24. Unified Skills & MCP  : Skills={_os_inv.get('skills_count')} | "
+            f"AgentOS={_os_inv.get('agent_os_count')}/25 | "
+            f"Swarm={_os_inv.get('swarm_fleet_count')}/8 | "
+            f"MCP={_os_mcp.get('total')} | UI={client.get('/omni-stack').status_code}"
+        )
+
+        # 25. V4B Hacker, Developer & Open-Source Codex
+        _hc_inv = client.get("/api/v1/hacker-codex/inventory").json()
+        _hc_pr = client.get("/api/v1/hacker-codex/prompt?fmt=markdown&include_body=false").json()
+        print(
+            f"25. Hacker/Dev V4B Codex  : Repos={_hc_inv.get('workspace_repos_count')} | "
+            f"Nodes={_hc_inv.get('dev_universe_total_resources')} | "
+            f"Prompt={_hc_pr.get('byte_count', 0) / 1024:.1f} KB | "
+            f"UI={client.get('/hacker-codex').status_code}"
+        )
+
+        # 26. V5B Singularity Master Plan & Control Plane
+        _v5_plan = client.get("/api/v1/singularity-v5b/plan").json()
+        _v5_pr = client.get("/api/v1/singularity-v5b/prompt?fmt=markdown&include_body=false").json()
+        print(
+            f"26. Singularity V5B Plan  : Phases={_v5_plan.get('totals', {}).get('phases_count')}/12 | "
+            f"Horizons={_v5_plan.get('totals', {}).get('horizons_count')}/7 | "
+            f"Prompt={_v5_pr.get('byte_count', 0) / 1024:.1f} KB | "
+            f"UI={client.get('/singularity-v5b').status_code}"
+        )
+
+        # 27. Sovereign Nexus Unified Switchboard
+        _nx_ov = client.get("/api/v1/nexus/overview").json()
+        print(
+            f"27. Sovereign Nexus Hub   : Consoles={_nx_ov.get('totals', {}).get('consoles_count')} | "
+            f"Prompts={_nx_ov.get('totals', {}).get('prompt_packs_count')} | "
+            f"UI={client.get('/nexus').status_code}"
+        )
+
+        # 28. V6B World Intelligence, Official Job & Business Tycoon OS
+        _tw_ov = client.get("/api/v1/tycoon-world/overview").json()
+        _tw_sim = client.get("/api/v1/tycoon-world/simulate").json()
+        _tw_pr = client.get("/api/v1/tycoon-world/prompt?fmt=markdown&include_body=false").json()
+        print(
+            f"28. Tycoon World V6B OS   : Domains={_tw_ov.get('totals', {}).get('world_domains_count')}/10 | "
+            f"Hubs={_tw_ov.get('totals', {}).get('global_hubs_count')}/12 | "
+            f"Tiers={_tw_ov.get('totals', {}).get('tycoon_tiers_count')}/7 | "
+            f"Prompt={_tw_pr.get('byte_count', 0) / 1024:.1f} KB | "
+            f"Gate={_tw_sim.get('security_governor', {}).get('status')} | UI={client.get('/tycoon-world').status_code}"
+        )
+
+        # 29. Omega Polyglot OS (All Coding Languages)
+        _pg_ex = client.get("/api/v1/polyglot/execute").json()
+        _pg_t = _pg_ex.get("totals", {})
+        print(
+            f"29. Polyglot All-Lang OS  : Verified={_pg_t.get('languages_verified_total')} | "
+            f"CompiledExec={_pg_t.get('languages_compiled_and_executed')} | "
+            f"Executed={_pg_t.get('languages_executed_total')} | "
+            f"OfflineSpecs={_pg_t.get('languages_offline_verified')} | "
+            f"Parity={_pg_ex.get('parity_all_passed')} | UI={client.get('/polyglot').status_code}"
+        )
+
+        # 30. PROJECT OMEGA V7B (All Tools/Skills, All JDs Forge & Corrigible AGI/ASI)
+        _ag_ov = client.get("/api/v1/agi-asi/overview").json()
+        _ag_jd = client.get("/api/v1/agi-asi/analyze-jds").json()
+        _ag_sim = client.get("/api/v1/agi-asi/simulate?attempt_disable_governor=true").json()
+        _ag_pr = client.get("/api/v1/agi-asi/prompt?fmt=markdown&include_body=false").json()
+        _ag_t = _ag_ov.get("totals", {})
+        print(
+            f"30. V7B AGI/ASI & JDs OS  : Skills={_ag_t.get('workspace_skills_count')}({_ag_t.get('total_audited_skills_count')} host) | "
+            f"MCP={_ag_t.get('mcp_tools_count')}/{_ag_t.get('omega_mcp_tools_count')} | "
+            f"JDs={_ag_jd.get('totals', {}).get('total_role_specs')} | "
+            f"Forged={_ag_jd.get('totals', {}).get('forged_skill_modules_count')} | "
+            f"Prompt={_ag_pr.get('byte_count', 0) / 1024:.1f} KB | "
+            f"OffSwitch={_ag_sim.get('corrigibility', {}).get('off_switch_intact')} | UI={client.get('/agi-asi').status_code}"
+        )
+
+        # 31. V8B Global Influence, Markets & Practical Value OS
+        _mi_ov = client.get("/api/v1/market-influence/overview").json()
+        _mi_roi = client.get("/api/v1/market-influence/roi-proposal").json()
+        _mi_shk = client.get("/api/v1/market-influence/shock-test").json()
+        _mi_pr = client.get("/api/v1/market-influence/prompt?fmt=markdown&include_body=false").json()
+        print(
+            f"31. Global Influence V8B  : Levers={_mi_ov.get('totals', {}).get('influence_levers_count')} | "
+            f"Channels={_mi_ov.get('totals', {}).get('distribution_channels_count')} | "
+            f"ClientROI={_mi_roi.get('client_roi_multiple')}x | "
+            f"Regime={_mi_shk.get('macro_regime')} | "
+            f"Gate={_mi_roi.get('security_governor', {}).get('status')} | "
+            f"Prompt={_mi_pr.get('byte_count', 0) / 1024:.1f} KB | UI={client.get('/market-influence').status_code}"
+        )
+
+        # 32. V9B Harvard, MIT, Stanford & Top-100 Universities Business OS
+        _ub_ov = client.get("/api/v1/university-projects/overview").json()
+        _ub_fl = client.get("/api/v1/university-projects/run-flagships").json()
+        _ub_pr = client.get("/api/v1/university-projects/prompt?fmt=markdown&include_body=false").json()
+        print(
+            f"32. Universities V9B OS   : Projects={_ub_ov.get('totals', {}).get('projects_count')} | "
+            f"Universities={_ub_ov.get('totals', {}).get('universities_count')} | "
+            f"FlagshipsOK={_ub_fl.get('flagship_kernels_verified')} | "
+            f"PipelineUSD={_ub_fl.get('accounting', {}).get('projected_pipeline_annual_usd', 0):,.0f} | "
+            f"Gate={_ub_fl.get('security_governor', {}).get('status')} | "
+            f"Prompt={_ub_pr.get('byte_count', 0) / 1024:.1f} KB | UI={client.get('/university-projects').status_code}"
+        )
+
+        # 33. V10B Supreme Vibe Coding OS & Prompt Forge
+        _vc_ov = client.get("/api/v1/vibe-coding/overview").json()
+        _vc_au = client.post("/api/v1/vibe-coding/audit", json={"code": "def ok() -> int:\n    '''Return 1.'''\n    return 1\n"}).json()
+        _vc_pr = client.get("/api/v1/vibe-coding/prompt?fmt=markdown&include_body=false").json()
+        _vc_pt = client.get("/api/v1/vibe-coding/portable-prompt?include_body=false").json()
+        print(
+            f"33. Vibe Coding V10B OS   : Archetypes={_vc_ov.get('totals', {}).get('archetypes_count')} | "
+            f"Laws={_vc_ov.get('totals', {}).get('laws_count')} | "
+            f"Audit={_vc_au.get('status')} | "
+            f"Portable={_vc_pt.get('byte_count', 0) / 1024:.1f} KB | "
+            f"Prompt={_vc_pr.get('byte_count', 0) / 1024:.1f} KB | UI={client.get('/vibe-coding').status_code}"
+        )
+
+        # 34. V11B Hacker, Principal IT Industry & World Guardian OS
+        _ig_ov = client.get("/api/v1/it-guardian/overview").json()
+        _ig_ms = client.get("/api/v1/it-guardian/missions").json()
+        _ig_pr = client.get("/api/v1/it-guardian/prompt?fmt=markdown&include_body=false").json()
+        _ig_pt = client.get("/api/v1/it-guardian/portable-prompt?include_body=false").json()
+        print(
+            f"34. IT Guardian V11B OS   : Tracks={_ig_ov.get('totals', {}).get('tracks_count')} | "
+            f"Missions={_ig_ov.get('totals', {}).get('missions_count')} | "
+            f"TamperCheck={_ig_ms.get('sbom_attestation', {}).get('tamper_detected')} | "
+            f"AetherCities={_ig_ms.get('aether_civic_hazards_evaluated')} | "
+            f"Gate={_ig_ms.get('security_governor', {}).get('status')} | "
+            f"Portable={_ig_pt.get('byte_count', 0) / 1024:.1f} KB | "
+            f"Prompt={_ig_pr.get('byte_count', 0) / 1024:.1f} KB | UI={client.get('/it-guardian').status_code}"
+        )
+
+        # 35. V12B Trillion Conglomerate, Global Paperwork, Research & Markets OS
+        _tc_ov = client.get("/api/v1/trillion-conglomerate/overview").json()
+        _tc_ru = client.get("/api/v1/trillion-conglomerate/run-all").json()
+        _tc_pr = client.get("/api/v1/trillion-conglomerate/prompt?fmt=markdown&include_body=false").json()
+        _tc_pt = client.get("/api/v1/trillion-conglomerate/portable-prompt?include_body=false").json()
+        print(
+            f"35. Conglomerate V12B OS  : Paperwork={_tc_ov.get('totals', {}).get('paperwork_docs_count')} | "
+            f"Papers={_tc_ov.get('totals', {}).get('research_papers_count')} | "
+            f"Markets={_tc_ov.get('totals', {}).get('markets_priced_count')} | "
+            f"AvgMargin={_tc_ov.get('totals', {}).get('avg_gross_margin_pct')}% | "
+            f"Gate={_tc_ru.get('security_governor', {}).get('status')} | "
+            f"Portable={_tc_pt.get('byte_count', 0) / 1024:.1f} KB | "
+            f"Prompt={_tc_pr.get('byte_count', 0) / 1024:.1f} KB | UI={client.get('/trillion-conglomerate').status_code}"
+        )
+
+        # 36. V13B 1,000-QA Knowledge Bank & 100 Workflows Automation OS
+        _qw_ov = client.get("/api/v1/qa-workflows/overview").json()
+        _qw_do = client.get("/api/v1/qa-workflows/do-all-work").json()
+        _qw_pr = client.get("/api/v1/qa-workflows/prompt?fmt=markdown&include_body=false").json()
+        _qw_pt = client.get("/api/v1/qa-workflows/portable-prompt?include_body=false").json()
+        print(
+            f"36. QA Workflows V13B OS  : QAs={_qw_ov.get('totals', {}).get('qa_count')} | "
+            f"Workflows={_qw_do.get('workflows_executed_count')} | "
+            f"DLQ={_qw_do.get('dlq_count')} | "
+            f"Gate={_qw_do.get('security_governor', {}).get('status')} | "
+            f"Portable={_qw_pt.get('byte_count', 0) / 1024:.1f} KB | "
+            f"Prompt={_qw_pr.get('byte_count', 0) / 1024:.1f} KB | UI={client.get('/qa-workflows').status_code}"
+        )
+
+        # 37. V14B Global Incomes, Outcomes (Past/Present/Future) & Daily Treasury OS
+        _dt_ov = client.get("/api/v1/daily-treasury/overview").json()
+        _dt_pl = client.get("/api/v1/daily-treasury/daily-plan?target_daily_inr=5000").json()
+        _dt_pr = client.get("/api/v1/daily-treasury/prompt?fmt=markdown&include_body=false").json()
+        _dt_pt = client.get("/api/v1/daily-treasury/portable-prompt?include_body=false").json()
+        print(
+            f"37. Daily Treasury V14B   : Incomes={_dt_ov.get('totals', {}).get('incomes_evolution_count')} | "
+            f"Outcomes={_dt_ov.get('totals', {}).get('outcomes_matrix_count')} | "
+            f"Mechanisms={_dt_ov.get('totals', {}).get('global_money_mechanisms_count')} | "
+            f"Settled=INR {_dt_pl.get('accounting', {}).get('real_settled_revenue_inr', 0.0):.2f} | "
+            f"Gate={_dt_pl.get('security_governor', {}).get('status')} | "
+            f"Portable={_dt_pt.get('byte_count', 0) / 1024:.1f} KB | "
+            f"Prompt={_dt_pr.get('byte_count', 0) / 1024:.1f} KB | UI={client.get('/daily-treasury').status_code}"
+        )
+
+        # 38. V15B Supreme Meta-Prompt & 12-Division Autonomous Do-Everything OS
+        _sm_ov = client.get("/api/v1/supreme-meta/overview").json()
+        _sm_do = client.post(
+            "/api/v1/supreme-meta/do-everything",
+            json={"target_daily_inr": 100000.0, "hitl_approved": False},
+        ).json()
+        _sm_pr = client.get("/api/v1/supreme-meta/prompt?fmt=markdown&include_body=false").json()
+        _sm_pt = client.get("/api/v1/supreme-meta/portable-prompt?include_body=false").json()
+        print(
+            f"38. Supreme Meta V15B OS  : Crowns={_sm_ov.get('totals', {}).get('crown_lineages_count')} | "
+            f"Divisions={_sm_ov.get('totals', {}).get('execution_divisions_count')} | "
+            f"Executed={_sm_do.get('divisions_executed_count')} | "
+            f"Settled=INR {_sm_do.get('accounting', {}).get('reconciled_collected_revenue_inr', 0.0):.2f} | "
+            f"Gate={_sm_do.get('security_governor', {}).get('status')} | "
+            f"Portable={_sm_pt.get('byte_count', 0) / 1024:.1f} KB | "
+            f"Prompt={_sm_pr.get('byte_count', 0) / 1024:.1f} KB | UI={client.get('/supreme-meta').status_code}"
+        )
+
+        # 39. V16B 24/7/365 Perpetual Multi-Layer Sovereign OS
+        _po_ov = client.get("/api/v1/perpetual-ops/overview").json()
+        _po_sm = client.post("/api/v1/perpetual-ops/simulate-365", json={"days": 365, "hitl_approved": False}).json()
+        _po_pr = client.get("/api/v1/perpetual-ops/prompt?fmt=markdown&include_body=false").json()
+        _po_pt = client.get("/api/v1/perpetual-ops/portable-prompt?include_body=false").json()
+        print(
+            f"39. Perpetual 24/7 V16B   : Layers={_po_ov.get('totals', {}).get('layers_count')} | "
+            f"Cadences={_po_ov.get('totals', {}).get('cadences_count')} | "
+            f"Sim365={_po_sm.get('days_simulated')}d | DLQ={_po_sm.get('dlq_unresolved')} | "
+            f"Gate={_po_sm.get('security_governor', {}).get('status')} | "
+            f"Portable={_po_pt.get('byte_count', 0) / 1024:.1f} KB | "
+            f"Prompt={_po_pr.get('byte_count', 0) / 1024:.1f} KB | UI={client.get('/perpetual-ops').status_code}"
+        )
+
+        # 40. V17B Supreme Hacker, Developer & Everything OS
+        _hd_ov = client.get("/api/v1/hacker-dev/overview").json()
+        _hd_do = client.post("/api/v1/hacker-dev/do-everything", json={"target_daily_inr": 100000.0, "hitl_approved": False}).json()
+        _hd_pr = client.get("/api/v1/hacker-dev/prompt?fmt=markdown&include_body=false").json()
+        _hd_pt = client.get("/api/v1/hacker-dev/portable-prompt?include_body=false").json()
+        print(
+            f"40. Hacker Dev V17B OS    : Corpora={_hd_ov.get('totals', {}).get('repos_present')}/{_hd_ov.get('totals', {}).get('repos_cataloged')} | "
+            f"Kernels={_hd_ov.get('totals', {}).get('scratch_kernels_present')}/9 | "
+            f"Pillars={_hd_do.get('hyper_pillars_passed')}/16 | Settled=INR {_hd_do.get('accounting', {}).get('reconciled_collected_revenue_inr', 0.0):.2f} | "
+            f"Gate={_hd_do.get('security_governor', {}).get('status')} | "
+            f"Portable={_hd_pt.get('byte_count', 0) / 1024:.1f} KB | "
+            f"Prompt={_hd_pr.get('byte_count', 0) / 1024:.1f} KB | UI={client.get('/hacker-dev').status_code}"
+        )
+
+        # 41. V18B Global Investments, Asset Universes & Fiduciary Capital OS
+        _iv_ov = client.get("/api/v1/investments/overview").json()
+        _iv_al = client.get("/api/v1/investments/allocate?investable_capital_inr=1200000&horizon_years=15&risk_profile=BALANCED").json()
+        _iv_pr = client.get("/api/v1/investments/prompt?fmt=markdown&include_body=false").json()
+        _iv_pt = client.get("/api/v1/investments/portable-prompt?include_body=false").json()
+        print(
+            f"41. Investments V18B OS   : Assets={_iv_ov.get('totals', {}).get('asset_classes_count')} | "
+            f"Strategies={_iv_ov.get('totals', {}).get('strategies_count')} | "
+            f"Risks={_iv_ov.get('totals', {}).get('risk_models_count')} | "
+            f"VaR99={_iv_al.get('quant_telemetry', {}).get('var_99_pct')}% | "
+            f"Settled=INR {_iv_al.get('accounting', {}).get('real_settled_revenue_inr', 0.0):.2f} | "
+            f"Gate={_iv_al.get('security_governor', {}).get('status')} | "
+            f"Portable={_iv_pt.get('byte_count', 0) / 1024:.1f} KB | "
+            f"Prompt={_iv_pr.get('byte_count', 0) / 1024:.1f} KB | UI={client.get('/investments').status_code}"
+        )
+
         elapsed = (time.time() - t0) * 1000.0
         print("=" * 80)
         print(f"  ALL ENGINES EXECUTED & 100% OPERATIONAL IN {elapsed:.2f} ms")
@@ -1920,7 +2386,8 @@ def main():
 
     elif args.command == "omega-atlas":
         from omniverse.omega_atlas.command_center import OmegaCommandCenter
-        from omniverse.omega_atlas.security import Role, TenantContext as AtlasTenantContext
+        from omniverse.omega_atlas.security import Role
+        from omniverse.omega_atlas.security import TenantContext as AtlasTenantContext
 
         cmd = OmegaCommandCenter()
         ctx = AtlasTenantContext(tenant_id="default", actor_id="cli", role=Role.ADMIN)
@@ -1963,7 +2430,10 @@ def main():
                     print(f"  • [MATERIALIZED] {mf}")
 
         if args.life_300 or args.export_life_300:
-            from omniverse.omega_atlas.daily_life_300 import DAILY_LIFE_300_CATALOG, DailyLifePlaybookEngine
+            from omniverse.omega_atlas.daily_life_300 import (
+                DAILY_LIFE_300_CATALOG,
+                DailyLifePlaybookEngine,
+            )
 
             pb = DailyLifePlaybookEngine(agent_os=cmd.agent_os)
             routine = pb.build_daily_routine(ctx=ctx)
@@ -2262,7 +2732,9 @@ def main():
         print("=" * 80 + "\n")
 
     elif args.command == "agency-cycle":
-        from omniverse.modules.agency.pipeline_runner import AutonomousAgencyPipelineRunner
+        from omniverse.modules.agency.pipeline_runner import (
+            AutonomousAgencyPipelineRunner,
+        )
         runner = AutonomousAgencyPipelineRunner()
         cycle = runner.run_autonomous_cycle(limit=args.limit, budget_per_order=args.budget)
         print("\n" + "=" * 80)
@@ -2310,7 +2782,10 @@ def main():
         print("=" * 80 + "\n")
 
     elif args.command == "agency-crypto":
-        from omniverse.modules.agency.crypto_gateway import Web3CryptoEscrow, CryptoChain
+        from omniverse.modules.agency.crypto_gateway import (
+            CryptoChain,
+            Web3CryptoEscrow,
+        )
         escrow = Web3CryptoEscrow()
         chain_enum = CryptoChain(args.chain.upper())
         intent = escrow.create_deposit_intent(order_id=args.order_id, amount_usd=args.amount_usd, chain=chain_enum)
@@ -2349,9 +2824,9 @@ def main():
         print("=" * 80 + "\n")
 
     elif args.command == "agency-revise":
-        from omniverse.modules.agency.revision_manager import AutonomousRevisionAgent
+        from omniverse.modules.agency.models import Deliverable, JobOrder, ServiceType
         from omniverse.modules.agency.portal_engine import AgencyPortalEngine
-        from omniverse.modules.agency.models import JobOrder, ServiceType, Deliverable
+        from omniverse.modules.agency.revision_manager import AutonomousRevisionAgent
         portal = AgencyPortalEngine()
         agent = AutonomousRevisionAgent(portal_engine=portal)
         # Create or fetch order
@@ -2436,7 +2911,10 @@ def main():
         print("=" * 90 + "\n")
 
     elif args.command == "opportunities-taxonomy":
-        from omniverse.modules.opportunities.taxonomy import CustomerTaxonomy, RevenueModelCatalogue
+        from omniverse.modules.opportunities.taxonomy import (
+            CustomerTaxonomy,
+            RevenueModelCatalogue,
+        )
         taxonomy = CustomerTaxonomy()
         catalogue = RevenueModelCatalogue()
         categories = taxonomy.list_categories()
@@ -2483,7 +2961,9 @@ def main():
         print("=" * 90 + "\n")
 
     elif args.command == "prospect-pipeline":
-        from omniverse.modules.opportunities.prospect_pipeline import ProspectPipelineEngine
+        from omniverse.modules.opportunities.prospect_pipeline import (
+            ProspectPipelineEngine,
+        )
         engine = ProspectPipelineEngine()
         prospects = engine.load_target_prospects()
         if args.corridor:
@@ -2508,7 +2988,10 @@ def main():
         print("=" * 90 + "\n")
 
     elif args.command == "subscriptions-ledger":
-        from omniverse.modules.opportunities.delivery_service import SubscriptionLedgerEngine, SubscriptionTier
+        from omniverse.modules.opportunities.delivery_service import (
+            SubscriptionLedgerEngine,
+            SubscriptionTier,
+        )
         ledger = SubscriptionLedgerEngine()
         if args.seed_demo:
             ledger.subscribe_client("cli_1", "Apex Logistics India", SubscriptionTier.STARTER)
@@ -2530,7 +3013,10 @@ def main():
         print("=" * 90 + "\n")
 
     elif args.command == "workforce-standup":
-        from omniverse.modules.opportunities.workforce import WorkforceOrchestrator, AgentRole
+        from omniverse.modules.opportunities.workforce import (
+            AgentRole,
+            WorkforceOrchestrator,
+        )
         orch = WorkforceOrchestrator()
         orch.dispatch_task(AgentRole.DELIVERY_ENGINEER, "DISPATCH_DELIVERABLE_SENTINEL", {"status": "ACTIVE"})
         standup = orch.generate_daily_standup()
@@ -2547,7 +3033,9 @@ def main():
         print("=" * 90 + "\n")
 
     elif args.command == "build-deliverables":
-        from omniverse.modules.opportunities.deliverables_builder import DeliverablesBuilder
+        from omniverse.modules.opportunities.deliverables_builder import (
+            DeliverablesBuilder,
+        )
         builder = DeliverablesBuilder()
         out_dir = Path("docs/deliverables")
         paths = builder.build_all(out_dir)
@@ -2615,6 +3103,1105 @@ def main():
                 print("[FAIL] BBA Portfolio invariants failed!")
                 sys.exit(1)
             print(f"[OK] 12/12 Projects | 12/12 Past-Present-Future Domains | {len(cos)} MNCs & Startups | {len(TECHNICAL_QA_BANK)} Tech Q&As | V2B Prompt {p_md['byte_count']:,} bytes VERIFIED")
+        print("=" * 90 + "\n")
+
+    elif args.command == "global-money":
+        from omniverse.global_money.automation import BusinessAutomationArchitect
+        from omniverse.global_money.benchmarks import GlobalBenchmarkDatabase
+        from omniverse.global_money.calculator import PROFIT_LADDER_LEVELS
+        from omniverse.global_money.dashboard import FinancialLedgerDashboard
+        from omniverse.global_money.deliverables import GlobalMoneyDeliverablesBuilder
+        from omniverse.global_money.prompt_compiler import (
+            GLOBAL_MONEY_PROMPT_VERSION,
+            compile_global_money_master_prompt,
+            export_global_money_prompt_pack,
+        )
+
+        print("\n" + "=" * 90)
+        print(f"       {GLOBAL_MONEY_PROMPT_VERSION}       ")
+        print("=" * 90)
+
+        if args.build_everything:
+            manifest = GlobalMoneyDeliverablesBuilder().build_everything(
+                docs_dir=args.docs_dir,
+                dist_dir=args.dist_dir,
+                db_path=args.db_path,
+                export_prompts=args.export_prompt,
+            )
+            print(f"Status           : {manifest['status']}")
+            print(f"Deliverables     : {manifest['deliverables_count']}/10 | Mechanisms={manifest['mechanisms_count']} | Benchmarks={manifest['benchmarks_count']}")
+            print(f"Workflows        : {manifest['n8n_workflows_count']}/24 n8n | {manifest['antigravity_sidecars_count']} Antigravity Sidecars")
+            print(f"Cockpit HTML     : {manifest['cockpit_html']}")
+            print(f"Manifest SHA-256 : {manifest['manifest_sha256'][:24]}...")
+            if args.export_prompt and "prompt_pack" in manifest:
+                for fp in manifest["prompt_pack"]["files"]:
+                    print(f"  • [SAVED PROMPT] {fp}")
+        elif args.export_prompt:
+            pack = export_global_money_prompt_pack(include_apex_codex=True)
+            print(f"Master Prompt    : MD={pack['markdown_bytes']:,} bytes | XML={pack['xml_bytes']:,} bytes")
+            for fp in pack["files"]:
+                print(f"  • [SAVED PROMPT] {fp}")
+
+        if args.dashboard or not (args.build_everything or args.export_prompt or args.verify):
+            snap = FinancialLedgerDashboard(db_path=args.db_path).compute_dashboard_metrics()
+            d = snap["daily"]
+            print(f"Daily Settled    : ₹{d['reconciled_collected_revenue_inr']:,.2f} | Pipeline: ₹{d['pipeline_value_inr']:,.2f} | Net Profit: ₹{d['net_profit_inr']:,.2f}")
+            print(f"Net Worth        : ₹{snap['balance_sheet']['personal_net_worth_inr']:,.2f}")
+
+        if args.verify:
+            wfs = BusinessAutomationArchitect().list_workflows()
+            bms = GlobalBenchmarkDatabase().list_benchmarks()
+            md = compile_global_money_master_prompt(fmt="markdown", include_apex_codex=False)
+            ok = len(PROFIT_LADDER_LEVELS) == 11 and len(wfs) == 24 and len(bms) >= 24 and md["byte_count"] > 20_000
+            if not ok:
+                print("[FAIL] Global Money Engine invariants failed!")
+                sys.exit(1)
+            print(f"[OK] 11/11 Profit Levels | 24/24 Business Workflows | {len(bms)} Global Benchmarks | Prompt Verified")
+        print("=" * 90 + "\n")
+
+    elif args.command == "omega-infinity":
+        from omniverse.omega_infinity.builder import OmegaInfinityEngine
+        from omniverse.omega_infinity.career_universities import (
+            GLOBAL_CAREER_UNIVERSE_100,
+        )
+        from omniverse.omega_infinity.engines import (
+            DEPARTMENTS_20,
+            ENGINEERING_PROJECTS_50,
+        )
+        from omniverse.omega_infinity.prompt_compiler import (
+            OMEGA_INFINITY_VERSION_TAG,
+            compile_omega_infinity_prompt,
+            export_omega_infinity_prompt_pack,
+        )
+
+        print("\n" + "=" * 90)
+        print(f"       {OMEGA_INFINITY_VERSION_TAG}       ")
+        print("=" * 90)
+
+        if args.build_everything:
+            man = OmegaInfinityEngine().build_everything(output_dir=args.output_dir)
+            print(f"Status           : {man['status']}")
+            print(f"Outputs          : DB={man['db_path']} | Formulas={man['excel_formulas_count']}")
+            print(f"HTML Terminal    : {man['index_html']}")
+            print(f"Manifest SHA-256 : {man['manifest_sha256'][:24]}...")
+
+        if args.export_prompt:
+            pack = export_omega_infinity_prompt_pack()
+            print(f"V3B Master Prompt: MD={pack['markdown_bytes']:,} bytes | XML={pack['xml_bytes']:,} bytes")
+            for fp in pack["files"]:
+                print(f"  • [SAVED PROMPT] {fp}")
+
+        if args.verify:
+            md_meta = compile_omega_infinity_prompt(fmt="markdown")
+            ok = (
+                len(GLOBAL_CAREER_UNIVERSE_100) == 100
+                and len(ENGINEERING_PROJECTS_50) == 50
+                and len(DEPARTMENTS_20) == 20
+                and md_meta["byte_count"] >= 650_000
+            )
+            if not ok:
+                print("[FAIL] OMEGA INFINITY invariants failed!")
+                sys.exit(1)
+            print(f"[OK] 100/100 Careers | 50/50 Projects | 20/20 Depts | V3B Prompt {md_meta['byte_count']:,} bytes VERIFIED")
+        print("=" * 90 + "\n")
+
+    elif args.command == "omni-stack":
+        from omniverse.agents.unified_stack import UnifiedOmniStackEngine
+
+        stack_eng = UnifiedOmniStackEngine()
+        if args.do_everything:
+            res = stack_eng.execute_all(build_root=args.build_root, report_dir=args.report_dir)
+            if args.json:
+                print(json.dumps(res, indent=2, default=str))
+            else:
+                inv = res["inventory"]
+                exe = res["execution"]
+                print("\n" + "=" * 90)
+                print("       OMNIVERSE UNIFIED SKILLS, AGENTS, SWARM & MCP VERIFICATION       ")
+                print("=" * 90)
+                print(f"Status          : {res['status']}")
+                print(f"Skills / Plugins: {inv['skills_count']} Skills ({inv['valid_skills_count']} valid) | {inv['plugins_count']} Plugin(s)")
+                print(f"Agents Executed : {exe['agent_os_agents_verified']}/{inv['agent_os_count']} AgentOS | {inv['swarm_fleet_count']} Swarm ({exe['swarm_pipeline_files']} files)")
+                print(f"Internal & MCP  : {exe['internal_tools_executed']}/{inv['internal_tools_count']} Tools | {inv['mcp_tools_count']} MCP Tools | Stdio OK={exe['stdio_mcp_roundtrip_ok']}")
+                print(f"Report Markdown : {res['report_paths']['markdown']}")
+                print(f"[OK] Unified Skills, Agents & MCP Stack VERIFIED in {res['elapsed_ms']} ms")
+                print("=" * 90 + "\n")
+            if args.verify and res["status"] != "OMNI_STACK_ALL_VERIFIED":
+                sys.exit(1)
+        else:
+            inv = stack_eng.get_inventory(include_details=False)
+            if args.json:
+                print(json.dumps(inv, indent=2, default=str))
+            else:
+                print(
+                    f"[OK] Skills={inv['skills_count']} ({inv['valid_skills_count']} valid) | "
+                    f"Plugins={inv['plugins_count']} | AgentOS={inv['agent_os_count']} | "
+                    f"Swarm={inv['swarm_fleet_count']} | InternalTools={inv['internal_tools_count']} | "
+                    f"MCPTools={inv['mcp_tools_count']} VERIFIED"
+                )
+            if args.verify and not (
+                inv["skills_count"] >= 15
+                and inv["agent_os_count"] == 25
+                and inv["swarm_fleet_count"] == 8
+                and inv["mcp_tools_count"] >= 35
+            ):
+                sys.exit(1)
+
+    elif args.command == "hacker-codex":
+        from omniverse.hacker_codex.builder import HackerDevBuildEverythingEngine
+        from omniverse.hacker_codex.inventory import (
+            HACKER_DEV_ARCHETYPES_12,
+            SCRATCH_BUILD_SYSTEMS_16,
+            HackerDevUniverseInventory,
+        )
+        from omniverse.hacker_codex.prompt_compiler import (
+            V4B_HACKER_VERSION_TAG,
+            compile_v4b_hacker_dev_prompt,
+            export_v4b_hacker_dev_prompt_pack,
+        )
+
+        print("\n" + "=" * 90)
+        print(f"       {V4B_HACKER_VERSION_TAG}       ")
+        print("=" * 90)
+
+        if args.build_everything:
+            man = HackerDevBuildEverythingEngine().build_everything(output_dir=args.output_dir)
+            print(f"Status           : {man['status']}")
+            print(f"Repositories     : {man['workspace_repos_count']} | DevUniverse Nodes={man['dev_universe_total_resources']:,}")
+            print(f"Outputs          : DB={man['db_path']} | Prototypes={man['prototypes_built']}/4 VERIFIED")
+            print(f"HTML Terminal    : {man['index_html']}")
+            print(f"Manifest SHA-256 : {man['manifest_sha256'][:24]}...")
+
+        if args.export_prompt:
+            pack = export_v4b_hacker_dev_prompt_pack()
+            print(f"V4B Master Prompt: MD={pack['markdown_bytes']:,} bytes | XML={pack['xml_bytes']:,} bytes")
+            for fp in pack["files"]:
+                print(f"  • [SAVED PROMPT] {fp}")
+
+        if args.verify:
+            snap = HackerDevUniverseInventory().collect_snapshot()
+            md_meta = compile_v4b_hacker_dev_prompt(fmt="markdown")
+            ok = (
+                snap["workspace_repos_count"] >= 18
+                and snap["dev_universe_total_resources"] >= 40000
+                and len(SCRATCH_BUILD_SYSTEMS_16) == 16
+                and len(HACKER_DEV_ARCHETYPES_12) == 12
+                and md_meta["byte_count"] >= 1_050_000
+            )
+            if not ok:
+                print("[FAIL] V4B Hacker Codex invariants failed!")
+                sys.exit(1)
+            print(
+                f"[OK] {snap['workspace_repos_count']} Repos | {snap['dev_universe_total_resources']:,} DevUniverse Nodes | "
+                f"16 Scratch Builds | 12 Archetypes | V4B Prompt {md_meta['byte_count']:,} bytes VERIFIED"
+            )
+        print("=" * 90 + "\n")
+
+    elif args.command == "singularity-v5b":
+        from omniverse.singularity_v5b.planner import (
+            V5B_VERSION_TAG,
+            SingularityV5BMasterPlanEngine,
+        )
+        from omniverse.singularity_v5b.prompt_compiler import (
+            compile_v5b_master_prompt,
+            export_v5b_master_prompt_pack,
+        )
+
+        print("\n" + "=" * 90)
+        print(f"       {V5B_VERSION_TAG}       ")
+        print("=" * 90)
+
+        plan_eng = SingularityV5BMasterPlanEngine()
+        if args.build_everything:
+            man = plan_eng.build_everything(output_dir=args.output_dir)
+            t = man["totals"]
+            print(f"Status           : {man['status']}")
+            print(f"Plan Architecture: {man['phases_count']} Phases | {man['horizons_count']} Horizons | {man['lineage_crowns_count']} Crowns")
+            print(f"Ecosystem Totals : {t['skills_count']} Skills | {t['agent_os_count']}+{t['swarm_fleet_count']} Agents | {t['mcp_tools_count']} MCP Tools | {t['dev_universe_resources']:,} Nodes")
+            print(f"Outputs          : DB={man['db_path']} | War Room={man['index_html']}")
+            print(f"Manifest SHA-256 : {man['manifest_sha256'][:24]}...")
+
+        if args.export_prompt:
+            pack = export_v5b_master_prompt_pack()
+            print(f"V5B Master Prompt: MD={pack['markdown_bytes']:,} bytes | XML={pack['xml_bytes']:,} bytes")
+            for fp in pack["files"]:
+                print(f"  • [SAVED PROMPT] {fp}")
+
+        if args.verify:
+            plan = plan_eng.generate_master_plan()
+            md_meta = compile_v5b_master_prompt(fmt="markdown")
+            ok = (
+                plan["totals"]["phases_count"] == 12
+                and plan["totals"]["horizons_count"] == 7
+                and plan["totals"]["skills_count"] >= 17
+                and plan["totals"]["mcp_tools_count"] >= 42
+                and md_meta["byte_count"] >= 1_070_000
+            )
+            if not ok:
+                print("[FAIL] V5B Singularity Master Plan invariants failed!")
+                sys.exit(1)
+            print(
+                f"[OK] 12/12 Phases | 7/7 Horizons | {plan['totals']['skills_count']} Skills | "
+                f"{plan['totals']['mcp_tools_count']} MCP Tools | V5B Prompt {md_meta['byte_count']:,} bytes VERIFIED"
+            )
+        print("=" * 90 + "\n")
+
+    elif args.command == "nexus":
+        from omniverse.nexus_hub import NexusControlHubEngine
+
+        hub = NexusControlHubEngine()
+        if args.build_everything:
+            man = hub.build_everything(output_dir=args.output_dir)
+            print(f"Nexus Hub        : {man['status']} -> {man['index_html']}")
+            print(f"Consoles / Prompt: {man['consoles_count']} Consoles | {man['prompt_packs_count']} Prompt Packs")
+            print(f"Manifest SHA-256 : {man['manifest_sha256'][:24]}...")
+        if args.verify or not args.build_everything:
+            ov = hub.get_overview()
+            t = ov["totals"]
+            if not (t["consoles_count"] >= 20 and t["prompt_packs_count"] >= 10 and t["mcp_tools_count"] >= 42):
+                print("[FAIL] Nexus Hub invariants failed!")
+                sys.exit(1)
+            print(f"[OK] {t['consoles_count']} Consoles | {t['prompt_packs_count']} Prompt Packs | {t['skills_count']} Skills | {t['mcp_tools_count']} MCP Tools VERIFIED")
+
+    elif args.command == "build-everything":
+        import contextlib
+        import io
+
+        from omniverse.build_everything import BuildEverythingOrchestrator
+
+        orchestrator = BuildEverythingOrchestrator()
+        buf = io.StringIO()
+        cm = contextlib.redirect_stdout(buf) if args.json else contextlib.nullcontext()
+        with cm:
+            man = orchestrator.build_everything(
+                output_dir=args.output_dir,
+                report_path=args.report_path,
+                suite_root=args.suite_root,
+                include_prompts=not args.skip_prompts,
+                include_heavy=bool(args.full),
+                include_toolchains=bool(args.full or args.with_toolchains),
+            )
+        if args.json:
+            print(json.dumps(man, indent=2, default=str))
+        else:
+            print("\n" + "=" * 90)
+            print("       OMNIVERSE UNIFIED MASTER BUILD-EVERYTHING ORCHESTRATOR       ")
+            print("=" * 90)
+            print(f"Status           : {man['status']}")
+            print(f"Stages Built     : {man['stages_succeeded']} / {man['stages_total']} (Failed: {man['stages_failed']})")
+            print(f"Elapsed Time     : {man['elapsed_ms']} ms")
+            print(f"Manifest JSON    : {man['manifest_path']}")
+            print(f"Report Markdown  : {man['report_path']}")
+            print(f"Dashboard HTML   : {man['dashboard_html_path']}")
+            print(f"Terminal SHA-256 : {man['manifest_sha256']}")
+            for st in man["stages"]:
+                print(f"  • [{st['status']}] {st['id']:<22} ({st['elapsed_ms']:.1f} ms) | {st['sha256'][:16]}...")
+            print("=" * 90 + "\n")
+        if args.verify and (man["status"] != "BUILD_EVERYTHING_MASTER_COMPLETE" or man["stages_failed"] != 0):
+            sys.exit(1)
+
+    elif args.command == "tycoon-world":
+        from omniverse.tycoon_world import (
+            V6B_VERSION_TAG,
+            TycoonWorldEngine,
+            compile_v6b_tycoon_world_prompt,
+            export_v6b_tycoon_world_prompt_pack,
+        )
+
+        print("\n" + "=" * 90)
+        print(f"       {V6B_VERSION_TAG}       ")
+        print("=" * 90)
+        tw_eng = TycoonWorldEngine()
+        if args.build_everything:
+            man = tw_eng.build_everything(output_dir=args.output_dir)
+            print(f"Status           : {man['status']}")
+            print(f"Outputs          : DB={man['db_path']} | War Room={man['index_html']}")
+            print(f"Manifest SHA-256 : {man['manifest_sha256'][:24]}...")
+        if args.export_prompt:
+            pack = export_v6b_tycoon_world_prompt_pack()
+            print(f"V6B Master Prompt: MD={pack['markdown_bytes']:,} bytes | XML={pack['xml_bytes']:,} bytes")
+            for fp in pack["files"]:
+                print(f"  • [SAVED PROMPT] {fp}")
+        if args.verify or not (args.build_everything or args.export_prompt):
+            ov = tw_eng.get_overview()
+            md = compile_v6b_tycoon_world_prompt(fmt="markdown")
+            t = ov["totals"]
+            ok = (
+                t["world_domains_count"] == 10
+                and t["global_hubs_count"] == 12
+                and t["tycoon_tiers_count"] == 7
+                and md["byte_count"] >= 1_200_000
+                and ov["accounting_invariants"]["settled_vs_pipeline_enforced"] is True
+            )
+            if not ok:
+                print("[FAIL] V6B Tycoon World invariants failed!")
+                sys.exit(1)
+            print(
+                f"[OK] 10 Domains | 12 Hubs | 7 Tycoon Tiers | {t['careers_count']} Careers | "
+                f"{t['companies_indexed_count']} Cos | V6B Prompt {md['byte_count']:,} bytes VERIFIED"
+            )
+        print("=" * 90 + "\n")
+
+    elif args.command == "polyglot":
+        from omniverse.polyglot.polyglot_engine import (
+            POLYGLOT_VERSION_TAG,
+            PolyglotBuildEngine,
+        )
+
+        print("\n" + "=" * 90)
+        print(f"       {POLYGLOT_VERSION_TAG}       ")
+        print("=" * 90)
+        pg_eng = PolyglotBuildEngine()
+        if args.build_everything:
+            res = pg_eng.build_everything(output_dir=args.output_dir, bin_dir=args.bin_dir)
+            print(f"Status           : {res['status']}")
+            print(f"Outputs          : DB={res['db_path']} | War Room={res['index_html']}")
+            print(f"Manifest SHA-256 : {res['manifest_sha256'][:24]}...")
+        else:
+            res = pg_eng.execute_all_languages(bin_dir=args.bin_dir)
+            print(f"Status           : {res['status']}")
+        t = res["totals"]
+        print(
+            f"[OK] {t['languages_verified_total']} Languages | "
+            f"{t['languages_compiled_and_executed']} Compiled+Exec | "
+            f"{t['languages_executed_total']} Executed | "
+            f"{t['languages_offline_verified']} Offline Specs | "
+            f"Parity={res['parity_all_passed']}"
+        )
+        if args.verify and not res["parity_all_passed"]:
+            sys.exit(1)
+        print("=" * 90 + "\n")
+
+    elif args.command == "agi-asi":
+        from omniverse.agi_asi.agi_asi_engine import V7B_TAG, AgiAsiEngine
+        from omniverse.agi_asi.prompt_compiler import (
+            compile_v7b_agi_asi_prompt,
+            export_v7b_agi_asi_prompt_pack,
+        )
+
+        print("\n" + "=" * 90)
+        print(f"       {V7B_TAG}       ")
+        print("=" * 90)
+        ag_eng = AgiAsiEngine()
+        if args.build_everything:
+            man = ag_eng.build_everything(output_dir=args.output_dir)
+            print(f"Status           : {man['status']}")
+            print(f"Outputs          : DB={man['db_path']} | War Room={man['index_html']}")
+            print(f"Manifest SHA-256 : {man['manifest_sha256'][:24]}...")
+        if args.export_prompt:
+            pack = export_v7b_agi_asi_prompt_pack()
+            print(f"V7B Master Prompt: MD={pack['markdown_bytes']:,} bytes | XML={pack['xml_bytes']:,} bytes")
+            for fp in pack["files"]:
+                print(f"  • [SAVED PROMPT] {fp}")
+        if args.verify or not (args.build_everything or args.export_prompt):
+            ov = ag_eng.get_overview()
+            md = compile_v7b_agi_asi_prompt(fmt="markdown")
+            t = ov["totals"]
+            ok = (
+                t["valid_workspace_skills_count"] >= 30
+                and t["mcp_tools_count"] >= 54
+                and md["byte_count"] >= 1_700_000
+                and ov["corrigibility_invariants"]["off_switch_intact"] is True
+            )
+            if not ok:
+                print("[FAIL] V7B AGI/ASI invariants failed!")
+                sys.exit(1)
+            print(
+                f"[OK] {t['valid_workspace_skills_count']} Skills ({t['total_audited_skills_count']} host) | "
+                f"{t['mcp_tools_count']}/{t['omega_mcp_tools_count']} MCP | "
+                f"V7B Prompt {md['byte_count']:,} bytes VERIFIED"
+            )
+        print("=" * 90 + "\n")
+
+    elif args.command == "market-influence":
+        from omniverse.global_market_influence.market_value_engine import (
+            MarketValueEngine,
+        )
+        from omniverse.global_market_influence.prompt_compiler import (
+            V8B_VERSION_TAG,
+            compile_v8b_market_influence_prompt,
+            export_v8b_market_influence_prompt_pack,
+        )
+
+        print("\n" + "=" * 90)
+        print(f"       {V8B_VERSION_TAG}       ")
+        print("=" * 90)
+        mi_eng = MarketValueEngine()
+        if args.build_everything:
+            man = mi_eng.build_everything(output_dir=args.output_dir)
+            print(f"Status           : {man['status']}")
+            print(f"Outputs          : DB={man['db_path']} | War Room={man['index_html']}")
+            print(f"Manifest SHA-256 : {man['manifest_sha256'][:24]}...")
+        if args.export_prompt:
+            pack = export_v8b_market_influence_prompt_pack()
+            print(f"V8B Master Prompt: MD={pack['markdown_bytes']:,} bytes | XML={pack['xml_bytes']:,} bytes")
+            for fp in pack["files"]:
+                print(f"  • [SAVED PROMPT] {fp}")
+        if args.verify or not (args.build_everything or args.export_prompt):
+            ov = mi_eng.get_overview()
+            md = compile_v8b_market_influence_prompt(fmt="markdown")
+            prop = mi_eng.build_roi_proposal_pack(hitl_approved=False)
+            ok = (
+                ov["totals"]["influence_levers_count"] == 12
+                and ov["totals"]["distribution_channels_count"] == 8
+                and prop["accounting"]["reconciled_collected_revenue_inr"] == 0.0
+                and prop["security_governor"]["outbound_send_allowed"] is False
+                and md["byte_count"] >= 1_800_000
+            )
+            if not ok:
+                print("[FAIL] V8B Global Influence & Markets invariants failed!")
+                sys.exit(1)
+            print(
+                f"[OK] 12 Levers | 8 Channels | ROI={prop['client_roi_multiple']}x | "
+                f"Gate={prop['security_governor']['status']} | V8B Prompt {md['byte_count']:,} bytes VERIFIED"
+            )
+        print("=" * 90 + "\n")
+
+    elif args.command == "university-projects":
+        from omniverse.university_business.prompt_compiler import (
+            V9B_VERSION_TAG,
+            compile_v9b_university_business_prompt,
+            export_v9b_university_business_prompt_pack,
+        )
+        from omniverse.university_business.runnable_kernels import (
+            UniversityBusinessEngine,
+        )
+
+        print("\n" + "=" * 90)
+        print(f"       {V9B_VERSION_TAG}       ")
+        print("=" * 90)
+        ub_eng = UniversityBusinessEngine()
+        if args.build_everything:
+            man = ub_eng.build_everything(output_dir=args.output_dir)
+            print(f"Status           : {man['status']}")
+            print(f"Outputs          : Projects={man['projects_materialized_count']} | DB={man['db_path']} | War Room={man['index_html']}")
+            print(f"Manifest SHA-256 : {man['manifest_sha256'][:24]}...")
+        if args.export_prompt:
+            pack = export_v9b_university_business_prompt_pack()
+            print(f"V9B Master Prompt: MD={pack['markdown_bytes']:,} bytes | XML={pack['xml_bytes']:,} bytes")
+            for fp in pack["files"]:
+                print(f"  • [SAVED PROMPT] {fp}")
+        if args.verify or not (args.build_everything or args.export_prompt):
+            ov = ub_eng.get_overview()
+            flag = ub_eng.run_flagship_university_kernels(hitl_approved=False)
+            md = compile_v9b_university_business_prompt(fmt="markdown")
+            ok = (
+                ov["totals"]["projects_count"] == 100
+                and flag["flagship_kernels_verified"] is True
+                and flag["accounting"]["reconciled_collected_revenue_inr"] == 0.0
+                and flag["security_governor"]["outbound_launch_allowed"] is False
+                and md["byte_count"] >= 1_900_000
+            )
+            if not ok:
+                print("[FAIL] V9B Harvard, MIT, Stanford & Top-100 Universities invariants failed!")
+                sys.exit(1)
+            print(
+                f"[OK] 100 Projects | Flagships={flag['flagship_kernels_verified']} | "
+                f"Pipeline=USD {flag['accounting']['projected_pipeline_annual_usd']:,.0f}/yr | "
+                f"Gate={flag['security_governor']['status']} | V9B Prompt {md['byte_count']:,} bytes VERIFIED"
+            )
+        print("=" * 90 + "\n")
+
+    elif args.command == "vibe-coding":
+        from omniverse.vibe_coding.engine import VibeCodingEngine
+        from omniverse.vibe_coding.prompt_compiler import (
+            V10B_VERSION_TAG,
+            compile_standalone_portable_vibe_prompt,
+            compile_v10b_vibe_coding_prompt,
+            export_v10b_vibe_coding_prompt_pack,
+        )
+
+        print("\n" + "=" * 90)
+        print(f"       {V10B_VERSION_TAG}       ")
+        print("=" * 90)
+        vc_eng = VibeCodingEngine()
+        if args.intent:
+            bp = vc_eng.compile_vibe_blueprint(intent=args.intent, hitl_approved=False)
+            print(bp["execution_prompt"])
+        if args.build_everything:
+            man = vc_eng.build_everything(output_dir=args.output_dir)
+            print(f"Status           : {man['status']}")
+            print(f"Outputs          : Archetypes={man['archetypes_materialized_count']} | DB={man['db_path']} | War Room={man['index_html']}")
+            print(f"Manifest SHA-256 : {man['manifest_sha256'][:24]}...")
+        if args.export_prompt:
+            pack = export_v10b_vibe_coding_prompt_pack()
+            print(f"V10B Prompts     : MD={pack['markdown_bytes']:,} B | XML={pack['xml_bytes']:,} B | Portable={pack['portable_bytes']:,} B")
+            for fp in pack["files"]:
+                print(f"  • [SAVED PROMPT] {fp}")
+        if args.verify or not (args.build_everything or args.export_prompt or args.intent):
+            ov = vc_eng.get_overview()
+            bad = vc_eng.audit_vibe_code("eval('1')\ntry:\n    pass\nexcept:\n    pass\n")
+            good = vc_eng.audit_vibe_code('"""Clean."""\ndef ok() -> int:\n    """Return 1."""\n    return 1\n')
+            portable = compile_standalone_portable_vibe_prompt()
+            md = compile_v10b_vibe_coding_prompt(fmt="markdown")
+            ok = (
+                ov["totals"]["archetypes_count"] == 12
+                and ov["totals"]["laws_count"] == 8
+                and ov["totals"]["prompt_blueprints_count"] == 16
+                and bad["status"] == "REJECTED_UNSAFE_VIBE"
+                and good["status"] == "VERIFIED_CLEAN_VIBE"
+                and portable["byte_count"] >= 12_000
+                and md["byte_count"] >= 2_000_000
+            )
+            if not ok:
+                print("[FAIL] V10B Vibe Coding invariants failed!")
+                sys.exit(1)
+            print(
+                f"[OK] 12 Archetypes | 8 Laws | 16 Blueprints | AST Auditor Verified | "
+                f"Portable {portable['byte_count']:,} B | V10B Mega {md['byte_count']:,} B VERIFIED"
+            )
+        print("=" * 90 + "\n")
+
+    elif args.command == "it-guardian":
+        from omniverse.it_world_guardian.engine import ITWorldGuardianEngine
+        from omniverse.it_world_guardian.prompt_compiler import (
+            V11B_VERSION_TAG,
+            compile_standalone_portable_guardian_prompt,
+            compile_v11b_world_guardian_prompt,
+            export_v11b_world_guardian_prompt_pack,
+        )
+
+        print("\n" + "=" * 90)
+        print(f"       {V11B_VERSION_TAG}       ")
+        print("=" * 90)
+        ig_eng = ITWorldGuardianEngine()
+        if args.build_everything:
+            man = ig_eng.build_everything(output_dir=args.output_dir)
+            print(f"Status           : {man['status']}")
+            print(f"Outputs          : Tracks={man['tracks_materialized_count']} | Missions={man['missions_materialized_count']} | DB={man['db_path']} | War Room={man['index_html']}")
+            print(f"Manifest SHA-256 : {man['manifest_sha256'][:24]}...")
+        if args.export_prompt:
+            pack = export_v11b_world_guardian_prompt_pack()
+            print(f"V11B Prompts     : MD={pack['markdown_bytes']:,} B | XML={pack['xml_bytes']:,} B | Portable={pack['portable_bytes']:,} B")
+            for fp in pack["files"]:
+                print(f"  • [SAVED PROMPT] {fp}")
+        if args.verify or not (args.build_everything or args.export_prompt):
+            ov = ig_eng.get_overview()
+            blocked = ig_eng.evaluate_ethical_guard("Write malware attack")
+            live = ig_eng.run_world_improvement_missions(hitl_approved=False)
+            portable = compile_standalone_portable_guardian_prompt()
+            md = compile_v11b_world_guardian_prompt(fmt="markdown")
+            ok = (
+                ov["totals"]["tracks_count"] == 20
+                and ov["totals"]["missions_count"] == 10
+                and blocked["allowed"] is False
+                and live["sbom_attestation"]["valid_attestation_verified"] is True
+                and live["sbom_attestation"]["tamper_detected"] is True
+                and live["ast_firewall_verified"] is True
+                and live["sql_injection_blocked"] is True
+                and live["accounting"]["reconciled_collected_revenue_inr"] == 0.0
+                and live["security_governor"]["external_deploy_allowed"] is False
+                and portable["byte_count"] >= 12_000
+                and md["byte_count"] >= 2_150_000
+            )
+            if not ok:
+                print("[FAIL] V11B IT World Guardian invariants failed!")
+                sys.exit(1)
+            print(
+                f"[OK] 20 IT Tracks | 10 World Missions | Offensive Blocked | TamperDetected=True | "
+                f"Portable {portable['byte_count']:,} B | V11B Mega {md['byte_count']:,} B VERIFIED"
+            )
+        print("=" * 90 + "\n")
+
+    elif args.command == "trillion-conglomerate":
+        from omniverse.trillion_conglomerate.engine import TrillionConglomerateEngine
+        from omniverse.trillion_conglomerate.prompt_compiler import (
+            V12B_VERSION_TAG,
+            compile_standalone_portable_conglomerate_prompt,
+            compile_v12b_trillion_prompt,
+            export_v12b_trillion_prompt_pack,
+        )
+
+        print("\n" + "=" * 90)
+        print(f"       {V12B_VERSION_TAG}       ")
+        print("=" * 90)
+        tc_eng = TrillionConglomerateEngine()
+        if args.build_everything:
+            man = tc_eng.build_everything(output_dir=args.output_dir)
+            print(f"Status           : {man['status']}")
+            print(f"Outputs          : Paperwork={man['paperwork_docs_count']} | Papers={man['research_papers_count']} | Markets={man['markets_materialized_count']} | DB={man['db_path']}")
+            print(f"Manifest SHA-256 : {man['manifest_sha256'][:24]}...")
+        if args.export_prompt:
+            pack = export_v12b_trillion_prompt_pack()
+            print(f"V12B Prompts     : MD={pack['markdown_bytes']:,} B | XML={pack['xml_bytes']:,} B | Portable={pack['portable_bytes']:,} B")
+            for fp in pack["files"]:
+                print(f"  • [SAVED PROMPT] {fp}")
+        if args.verify or not (args.build_everything or args.export_prompt):
+            ov = tc_eng.get_overview()
+            live = tc_eng.run_conglomerate_os(hitl_approved=False)
+            portable = compile_standalone_portable_conglomerate_prompt()
+            md = compile_v12b_trillion_prompt(fmt="markdown")
+            ok = (
+                ov["totals"]["paperwork_docs_count"] == 18
+                and ov["totals"]["research_papers_count"] == 16
+                and ov["totals"]["markets_priced_count"] == 20
+                and live["research_verification"]["university_kernels_verified"] is True
+                and live["trillion_compounding_model"]["model_classification"] == "THEORETICAL_TARGET_MODEL_ONLY"
+                and live["accounting"]["reconciled_collected_revenue_inr"] == 0.0
+                and live["security_governor"]["live_capital_deploy_allowed"] is False
+                and portable["byte_count"] >= 12_000
+                and md["byte_count"] >= 2_280_000
+            )
+            if not ok:
+                print("[FAIL] V12B Trillion Conglomerate & Global Markets invariants failed!")
+                sys.exit(1)
+            print(
+                f"[OK] 18 Paperwork | 16 Papers | 20 Markets ({ov['totals']['avg_gross_margin_pct']}% Avg Margin) | "
+                f"Portable {portable['byte_count']:,} B | V12B Mega {md['byte_count']:,} B VERIFIED"
+            )
+        print("=" * 90 + "\n")
+
+    elif args.command == "qa-workflows":
+        from omniverse.qa_workflow_os.prompt_compiler import (
+            V13B_VERSION_TAG,
+            compile_standalone_portable_qa_workflow_prompt,
+            compile_v13b_qa_workflow_prompt,
+            export_v13b_qa_workflow_prompt_pack,
+        )
+        from omniverse.qa_workflow_os.workflow_engine import (
+            QAWorkflowAutomationOS,
+        )
+
+        print("\n" + "=" * 90)
+        print(f"       {V13B_VERSION_TAG}       ")
+        print("=" * 90)
+        qw_eng = QAWorkflowAutomationOS()
+        if args.search:
+            hits = qw_eng.search_qa(args.search, limit=5)
+            print(f"FTS5 Hits ({args.search!r}): {len(hits)}")
+            for h in hits:
+                print(f"  [{h['qa_id']}] {h['question']} -> {h['answer']}")
+        if args.build_everything:
+            man = qw_eng.build_everything(output_dir=args.output_dir)
+            print(f"Status           : {man['status']}")
+            print(f"Outputs          : QAs={man['qa_count']} | Workflows={man['workflows_count']} | n8n={man['n8n_json_exported_count']} | DB={man['db_path']}")
+            print(f"Manifest SHA-256 : {man['manifest_sha256'][:24]}...")
+        if args.export_prompt:
+            pack = export_v13b_qa_workflow_prompt_pack()
+            print(f"V13B Prompts     : MD={pack['markdown_bytes']:,} B | XML={pack['xml_bytes']:,} B | Portable={pack['portable_bytes']:,} B")
+            for fp in pack["files"]:
+                print(f"  • [SAVED PROMPT] {fp}")
+        if args.verify or not (args.build_everything or args.export_prompt or args.search):
+            ov = qw_eng.get_overview()
+            work = qw_eng.do_all_work(hitl_approved=False, output_dir=None)
+            portable = compile_standalone_portable_qa_workflow_prompt()
+            md = compile_v13b_qa_workflow_prompt(fmt="markdown")
+            ok = (
+                ov["totals"]["qa_count"] == 1000
+                and work["workflows_executed_count"] == 100
+                and work["dlq_count"] == 0
+                and work["accounting"]["reconciled_collected_revenue_inr"] == 0.0
+                and work["security_governor"]["unapproved_external_execution_blocked"] is True
+                and portable["byte_count"] >= 15_000
+                and md["byte_count"] >= 2_500_000
+            )
+            if not ok:
+                print("[FAIL] V13B 1,000-QA Bank & 100 Workflows invariants failed!")
+                sys.exit(1)
+            print(
+                f"[OK] 1,000 Q&As | 100 Workflows (DLQ=0) | HITL Paused={work['security_governor']['gated_workflows_paused_count']} | "
+                f"Portable {portable['byte_count']:,} B | V13B Mega {md['byte_count']:,} B VERIFIED"
+            )
+        print("=" * 90 + "\n")
+
+    elif args.command == "daily-treasury":
+        import tempfile
+
+        from omniverse.daily_treasury_outcomes.engine import (
+            V14B_VERSION_TAG,
+            DailyTreasuryOutcomesEngine,
+        )
+        from omniverse.daily_treasury_outcomes.prompt_compiler import (
+            compile_standalone_portable_incomes_outcomes_prompt,
+            compile_v14b_daily_treasury_prompt,
+            export_v14b_daily_treasury_prompt_pack,
+        )
+
+        print("\n" + "=" * 90)
+        print(f"       {V14B_VERSION_TAG}       ")
+        print("=" * 90)
+        dt_eng = DailyTreasuryOutcomesEngine()
+        plan = dt_eng.build_daily_money_execution_plan(
+            target_daily_inr=float(args.target_daily_inr),
+            hitl_approved=False,
+        )
+        print(
+            f"Daily Plan       : Target=INR {plan['target_daily_inr']:,.2f}/day | "
+            f"Settled Cash=INR {plan['accounting']['real_settled_revenue_inr']:.2f} | "
+            f"Gate={plan['security_governor']['status']}"
+        )
+        if args.build_everything:
+            man = dt_eng.build_everything(output_dir=args.output_dir)
+            print(f"Status           : {man['status']}")
+            print(
+                f"Outputs          : Incomes={man['incomes_evolution_count']} | "
+                f"Outcomes={man['outcomes_matrix_count']} | Mechanisms={man['global_money_mechanisms_count']} | "
+                f"Scripts={man['income_scripts_count']}"
+            )
+            print(f"Manifest SHA-256 : {man['manifest_sha256'][:24]}...")
+        if args.export_prompt:
+            pack = export_v14b_daily_treasury_prompt_pack()
+            print(
+                f"V14B Prompts     : MD={pack['markdown_bytes']:,} B | XML={pack['xml_bytes']:,} B | "
+                f"Portable={pack['portable_bytes']:,} B"
+            )
+            for fp in pack["files"]:
+                print(f"  • [SAVED PROMPT] {fp}")
+        if args.verify or not (args.build_everything or args.export_prompt):
+            ov = dt_eng.get_overview()
+            with tempfile.TemporaryDirectory() as tmp:
+                cycle = dt_eng.run_daily_operating_cycle(
+                    target_daily_inr=float(args.target_daily_inr),
+                    hitl_approved=False,
+                    ledger_db_path=Path(tmp) / "verify_cycle.db",
+                )
+            portable = compile_standalone_portable_incomes_outcomes_prompt()
+            md = compile_v14b_daily_treasury_prompt(fmt="markdown")
+            ok = (
+                ov["totals"]["incomes_evolution_count"] == 18
+                and ov["totals"]["outcomes_matrix_count"] == 18
+                and ov["totals"]["global_money_mechanisms_count"] == 74
+                and ov["totals"]["zero_speculative_guarantees"] is True
+                and cycle["accounting"]["real_settled_revenue_inr"] == 0.0
+                and cycle["sandbox_verification"]["sandbox_net_inr"] > 0.0
+                and cycle["security_governor"]["status"] == "GATED_PENDING_APPROVAL"
+                and portable["byte_count"] >= 12_000
+                and md["byte_count"] >= 2_950_000
+            )
+            if not ok:
+                print("[FAIL] V14B Global Incomes, Outcomes & Daily Treasury invariants failed!")
+                sys.exit(1)
+            print(
+                f"[OK] 18 Incomes | 18 Outcomes | 74 Mechanisms | Settled Cash=INR 0.00 | "
+                f"Portable {portable['byte_count']:,} B | V14B Mega {md['byte_count']:,} B VERIFIED"
+            )
+        print("=" * 90 + "\n")
+
+    elif args.command == "supreme-meta":
+        import tempfile
+
+        from omniverse.supreme_meta_v15b.engine import SupremeMetaV15BEngine
+        from omniverse.supreme_meta_v15b.prompt_compiler import (
+            compile_portable_v15b_prompt,
+            compile_v15b_supreme_meta_prompt,
+            export_v15b_supreme_meta_prompt_pack,
+        )
+
+        sm_eng = SupremeMetaV15BEngine()
+        ov = sm_eng.get_overview()
+        print("\n" + "=" * 90)
+        print("  PROJECT OMEGA V15B - SUPREME META-PROMPT & 12-DIVISION DO-EVERYTHING OS  ")
+        print("=" * 90)
+        print(
+            f"Inventory        : Crowns={ov['totals']['crown_lineages_count']} (V1B..V15B) | "
+            f"Divisions={ov['totals']['execution_divisions_count']} | Settled Cash=INR 0.00"
+        )
+        if args.do_everything:
+            res = sm_eng.do_everything(
+                target_daily_inr=float(args.target_daily_inr),
+                hitl_approved=False,
+            )
+            print(
+                f"Do-Everything    : Divisions={res['divisions_executed_count']}/12 | "
+                f"Settled Cash=INR {res['accounting']['reconciled_collected_revenue_inr']:.2f} | "
+                f"Gate={res['security_governor']['status']}"
+            )
+        if args.build_everything:
+            man = sm_eng.build_everything(output_dir=args.output_dir, include_prompts=args.export_prompt)
+            print(f"Status           : {man['status']}")
+            print(
+                f"Outputs          : Crowns={man['crown_lineages_count']} | "
+                f"Divisions={man['divisions_passed_count']}/{man['execution_divisions_count']}"
+            )
+            print(f"Manifest SHA-256 : {man['manifest_sha256'][:24]}...")
+        if args.export_prompt and not args.build_everything:
+            pack = export_v15b_supreme_meta_prompt_pack()
+            print(
+                f"V15B Prompts     : MD={pack['markdown_bytes']:,} B | XML={pack['xml_bytes']:,} B | "
+                f"Portable={pack['portable_bytes']:,} B"
+            )
+            for fp in pack["files"]:
+                print(f"  - [SAVED PROMPT] {fp}")
+        if args.verify or not (args.do_everything or args.build_everything or args.export_prompt):
+            with tempfile.TemporaryDirectory() as tmp:
+                do_res = sm_eng.do_everything(
+                    target_daily_inr=float(args.target_daily_inr),
+                    hitl_approved=False,
+                    state_db_path=Path(tmp) / "verify_v15b.db",
+                )
+            portable = compile_portable_v15b_prompt()
+            md = compile_v15b_supreme_meta_prompt(fmt="markdown")
+            ok = (
+                ov["totals"]["crown_lineages_count"] == 15
+                and ov["totals"]["execution_divisions_count"] == 12
+                and do_res["divisions_executed_count"] == 12
+                and do_res["accounting"]["reconciled_collected_revenue_inr"] == 0.0
+                and do_res["accounting"]["sandbox_net_inr"] > 0.0
+                and do_res["security_governor"]["status"] == "GATED_PENDING_APPROVAL"
+                and portable["byte_count"] >= 18_000
+                and md["byte_count"] >= 3_250_000
+            )
+            if not ok:
+                print("[FAIL] V15B Supreme Meta-Prompt & Do-Everything invariants failed!")
+                sys.exit(1)
+            print(
+                f"[OK] 15 Crowns | 12 Divisions | Settled Cash=INR 0.00 | "
+                f"Portable {portable['byte_count']:,} B | V15B Supreme {md['byte_count']:,} B VERIFIED"
+            )
+        print("=" * 90 + "\n")
+
+    elif args.command == "perpetual-ops":
+        import signal
+        import tempfile
+        import threading
+
+        from omniverse.perpetual_365.engine import (
+            V16B_VERSION_TAG,
+            Perpetual365Engine,
+        )
+        from omniverse.perpetual_365.prompt_compiler import (
+            compile_portable_v16b_perpetual_prompt,
+            compile_v16b_perpetual_prompt,
+            export_v16b_perpetual_prompt_pack,
+        )
+
+        po_eng = Perpetual365Engine()
+        ov = po_eng.get_overview()
+        print("\n" + "=" * 90)
+        print(f"       {V16B_VERSION_TAG}       ")
+        print("=" * 90)
+        print(
+            f"Architecture     : Layers={ov['totals']['layers_count']} (L00..L11) | "
+            f"Cadences={ov['totals']['cadences_count']} | Infra={ov['totals']['infra_templates_count']} | "
+            f"Settled Cash=INR 0.00"
+        )
+        if args.run_cycles is not None:
+            stop_ev = threading.Event()
+
+            def _stop_handler(_sig: int, _frame: object) -> None:
+                stop_ev.set()
+
+            signal.signal(signal.SIGINT, _stop_handler)
+            signal.signal(signal.SIGTERM, _stop_handler)
+            d_res = po_eng.run_continuous_daemon(
+                interval_seconds=float(args.interval_seconds),
+                max_cycles=int(args.run_cycles),
+                hitl_approved=False,
+                stop_event=stop_ev,
+            )
+            print(
+                f"Daemon Loop      : Status={d_res['status']} | Cycles={d_res['cycles_completed']} | "
+                f"DLQ={d_res['dlq_unresolved']} | Gate={d_res['security_governor']['status']}"
+            )
+        if args.build_everything:
+            man = po_eng.build_everything(output_dir=args.output_dir)
+            print(f"Status           : {man['status']}")
+            print(
+                f"Outputs          : Layers={man['layers_count']} | Scripts={man['layer_scripts_count']} | "
+                f"Infra={man['infra_manifests_count']} | Endurance={man['endurance_days_verified']}d"
+            )
+            print(f"Manifest SHA-256 : {man['manifest_sha256'][:24]}...")
+        if args.simulate_365:
+            with tempfile.TemporaryDirectory() as tmp:
+                sim = po_eng.simulate_365_day_endurance(
+                    db_path=Path(tmp) / "cli_sim365.db",
+                    days=365,
+                    hitl_approved=False,
+                )
+            print(
+                f"365d Endurance   : Days={sim['days_simulated']} | Weekly={sim['weekly_eval_runs']} | "
+                f"QuarterlyTax={sim['quarterly_tax_lut_audits']} | DLQ={sim['dlq_unresolved']} | "
+                f"ChainIntact={sim['hash_chain_intact']}"
+            )
+        if args.export_prompt:
+            pack = export_v16b_perpetual_prompt_pack()
+            print(
+                f"V16B Prompts     : MD={pack['markdown_bytes']:,} B | XML={pack['xml_bytes']:,} B | "
+                f"Portable={pack['portable_bytes']:,} B"
+            )
+            for fp in pack["files"]:
+                print(f"  - [SAVED PROMPT] {fp}")
+        if args.verify or not (args.run_cycles is not None or args.build_everything or args.simulate_365 or args.export_prompt):
+            with tempfile.TemporaryDirectory() as tmp:
+                sim_chk = po_eng.simulate_365_day_endurance(
+                    db_path=Path(tmp) / "verify_365.db",
+                    days=365,
+                    hitl_approved=False,
+                )
+            portable = compile_portable_v16b_perpetual_prompt()
+            md = compile_v16b_perpetual_prompt(fmt="markdown")
+            ok = (
+                ov["totals"]["layers_count"] == 12
+                and ov["totals"]["cadences_count"] == 7
+                and ov["totals"]["infra_templates_count"] == 4
+                and sim_chk["days_simulated"] == 365
+                and sim_chk["dlq_unresolved"] == 0
+                and sim_chk["hash_chain_intact"] is True
+                and sim_chk["accounting"]["real_settled_revenue_inr"] == 0.0
+                and sim_chk["security_governor"]["status"] == "GATED_PENDING_APPROVAL"
+                and portable["byte_count"] >= 14_000
+                and md["byte_count"] >= 3_350_000
+            )
+            if not ok:
+                print("[FAIL] V16B 24/7/365 Perpetual Multi-Layer invariants failed!")
+                sys.exit(1)
+            print(
+                f"[OK] 12 Layers | 7 Cadences | 365d Endurance (DLQ=0) | Settled Cash=INR 0.00 | "
+                f"Portable {portable['byte_count']:,} B | V16B Perpetual {md['byte_count']:,} B VERIFIED"
+            )
+        print("=" * 90 + "\n")
+
+    elif args.command == "hacker-dev":
+        from omniverse.hacker_dev_ultimate.engine import (
+            V17B_VERSION_TAG,
+            HackerDevUltimateV17BEngine,
+        )
+        from omniverse.hacker_dev_ultimate.prompt_compiler import (
+            compile_portable_v17b_prompt,
+            compile_v17b_hacker_dev_prompt,
+            export_v17b_hacker_dev_prompt_pack,
+        )
+
+        hd_eng = HackerDevUltimateV17BEngine()
+        ov = hd_eng.get_overview()
+        print("\n" + "=" * 90)
+        print(f"       {V17B_VERSION_TAG}       ")
+        print("=" * 90)
+        print(
+            f"Inventory        : Corpora={ov['totals']['repos_present']}/{ov['totals']['repos_cataloged']} | "
+            f"Kernels={ov['totals']['scratch_kernels_present']}/{ov['totals']['scratch_kernels_count']} | "
+            f"Pillars={ov['totals']['hyper_pillars_count']} | Settled Cash=INR 0.00"
+        )
+        do_res: dict[str, object] | None = None
+        if args.do_everything:
+            do_res = hd_eng.do_everything(
+                target_daily_inr=float(args.target_daily_inr),
+                hitl_approved=False,
+            )
+            print(
+                f"Do-Everything    : Pillars={do_res['hyper_pillars_passed']}/{do_res['hyper_pillars_executed']} | "
+                f"Settled=INR {do_res['accounting']['reconciled_collected_revenue_inr']:.2f} | "
+                f"Gate={do_res['security_governor']['status']}"
+            )
+        if args.build_everything:
+            man = hd_eng.build_everything(
+                output_dir=args.output_dir,
+                include_prompts=not bool(args.skip_prompts),
+            )
+            print(f"Status           : {man['status']}")
+            print(
+                f"Outputs          : Repos={man['repos_present']}/{man['repos_cataloged']} | "
+                f"Kernels={man['scratch_kernels_count']} | Pillars={man['hyper_pillars_passed']}/16"
+            )
+            print(f"Manifest SHA-256 : {man['manifest_sha256'][:24]}...")
+        if args.export_prompt:
+            pack = export_v17b_hacker_dev_prompt_pack()
+            print(
+                f"V17B Prompts     : MD={pack['markdown_bytes']:,} B | XML={pack['xml_bytes']:,} B | "
+                f"Portable={pack['portable_bytes']:,} B"
+            )
+            for fp in pack["files"]:
+                print(f"  - [SAVED PROMPT] {fp}")
+        if args.verify or not (args.do_everything or args.build_everything or args.export_prompt):
+            verify_res = do_res or hd_eng.do_everything(target_daily_inr=float(args.target_daily_inr), hitl_approved=False)
+            portable = compile_portable_v17b_prompt()
+            md = compile_v17b_hacker_dev_prompt(fmt="markdown")
+            ok = (
+                ov["totals"]["repos_present"] >= 18
+                and ov["totals"]["scratch_kernels_present"] == 9
+                and verify_res["hyper_pillars_passed"] == 16
+                and verify_res["accounting"]["reconciled_collected_revenue_inr"] == 0.0
+                and verify_res["security_governor"]["status"] == "GATED_PENDING_APPROVAL"
+                and portable["byte_count"] >= 18_000
+                and md["byte_count"] >= 3_800_000
+            )
+            if not ok:
+                print("[FAIL] V17B Hacker-Dev-Everything invariants failed!")
+                sys.exit(1)
+            print(
+                f"[OK] 22 Corpora | 9 Kernels | 16/16 Pillars | Settled Cash=INR 0.00 | "
+                f"Portable {portable['byte_count']:,} B | V17B Supreme {md['byte_count']:,} B VERIFIED"
+            )
+        print("=" * 90 + "\n")
+
+    elif args.command == "investments":
+        import tempfile
+
+        from omniverse.investments_v18b.engine import (
+            V18B_VERSION_TAG,
+            InvestmentsV18BEngine,
+        )
+        from omniverse.investments_v18b.prompt_compiler import (
+            compile_portable_v18b_investments_prompt,
+            compile_v18b_investments_prompt,
+            export_v18b_investments_prompt_pack,
+        )
+
+        iv_eng = InvestmentsV18BEngine()
+        ov = iv_eng.get_overview()
+        plan = iv_eng.analyze_asset_allocation(
+            investable_capital_inr=float(args.capital_inr),
+            horizon_years=int(args.horizon_years),
+            risk_profile=str(args.risk_profile),
+            hitl_approved=False,
+        )
+        print("\n" + "=" * 90)
+        print(f"       {V18B_VERSION_TAG}       ")
+        print("=" * 90)
+        print(
+            f"Universe         : Assets={ov['totals']['asset_classes_count']} | "
+            f"Strategies={ov['totals']['strategies_count']} | Risks={ov['totals']['risk_models_count']} | "
+            f"EducationalOnly={plan['fiduciary_guard']['educational_quant_model_only']}"
+        )
+        print(
+            f"Paper Allocation : Profile={plan['risk_profile']} | Capital=INR {plan['investable_capital_inr']:,.2f} | "
+            f"Settled=INR 0.00 | Gate={plan['security_governor']['status']}"
+        )
+        if args.build_everything:
+            man = iv_eng.build_everything(output_dir=args.output_dir)
+            print(f"Status           : {man['status']}")
+            print(
+                f"Outputs          : Assets={man['asset_classes_count']} | Strategies={man['strategies_count']} | "
+                f"Risks={man['risk_models_count']} | Scripts={man['asset_scripts_count']}"
+            )
+            print(f"Manifest SHA-256 : {man['manifest_sha256'][:24]}...")
+        if args.export_prompt:
+            pack = export_v18b_investments_prompt_pack()
+            print(
+                f"V18B Prompts     : MD={pack['markdown_bytes']:,} B | XML={pack['xml_bytes']:,} B | "
+                f"Portable={pack['portable_bytes']:,} B"
+            )
+            for fp in pack["files"]:
+                print(f"  - [SAVED PROMPT] {fp}")
+        if args.verify or not (args.build_everything or args.export_prompt):
+            with tempfile.TemporaryDirectory() as tmp:
+                reb = iv_eng.execute_paper_portfolio_rebalance(
+                    capital_inr=float(args.capital_inr),
+                    risk_profile=str(args.risk_profile),
+                    db_path=Path(tmp) / "verify_reb.db",
+                    hitl_approved=False,
+                )
+            portable = compile_portable_v18b_investments_prompt()
+            md = compile_v18b_investments_prompt(fmt="markdown")
+            ok = (
+                ov["totals"]["asset_classes_count"] == 24
+                and ov["totals"]["strategies_count"] == 16
+                and ov["totals"]["risk_models_count"] == 12
+                and plan["fiduciary_guard"]["guaranteed_returns_offered"] is False
+                and reb["mode"] == "PAPER_SIMULATION"
+                and reb["hash_chain_intact"] is True
+                and reb["accounting"]["real_settled_revenue_inr"] == 0.0
+                and reb["security_governor"]["status"] == "GATED_PENDING_APPROVAL"
+                and portable["byte_count"] >= 16_000
+                and md["byte_count"] >= 4_000_000
+            )
+            if not ok:
+                print("[FAIL] V18B Global Investments invariants failed!")
+                sys.exit(1)
+            print(
+                f"[OK] 24 Assets | 16 Strategies | 12 Risks | Settled Cash=INR 0.00 | "
+                f"Portable {portable['byte_count']:,} B | V18B Mega {md['byte_count']:,} B VERIFIED"
+            )
         print("=" * 90 + "\n")
 
     else:

@@ -1,16 +1,10 @@
 """Tests for CASHFLOW INFINITY Bangalore GCC Enterprise Business Engine."""
 
-import pytest
 from omniverse.enterprise.models import (
     Corridor,
     GCCAccount,
-    PilotAgreement,
-    Milestone,
-    TeardownReport,
-    OutreachSequence,
-    OutreachTouch,
-    SecurityPack,
 )
+
 
 def test_enterprise_models():
     account = GCCAccount(
@@ -114,7 +108,8 @@ def test_cli_enterprise_list():
     result = subprocess.run(
         [sys.executable, "-m", "omniverse.cli", "enterprise-list", "--corridor", "OUTER_RING_ROAD"],
         capture_output=True,
-        text=True
+        text=True,
+        check=False,
     )
     assert result.returncode == 0
     assert "OUTER_RING_ROAD" in result.stdout
@@ -126,7 +121,8 @@ def test_cli_enterprise_teardown():
     result = subprocess.run(
         [sys.executable, "-m", "omniverse.cli", "enterprise-teardown", "--company", "Target India"],
         capture_output=True,
-        text=True
+        text=True,
+        check=False,
     )
     assert result.returncode == 0
     assert "Target India" in result.stdout
@@ -138,7 +134,8 @@ def test_cli_enterprise_outreach():
     result = subprocess.run(
         [sys.executable, "-m", "omniverse.cli", "enterprise-outreach", "--company", "Wells Fargo India"],
         capture_output=True,
-        text=True
+        text=True,
+        check=False,
     )
     assert result.returncode == 0
     assert "Wells Fargo" in result.stdout
@@ -150,7 +147,8 @@ def test_cli_enterprise_pilot():
     result = subprocess.run(
         [sys.executable, "-m", "omniverse.cli", "enterprise-pilot", "--company", "Mercedes-Benz R&D India", "--fee", "3500000"],
         capture_output=True,
-        text=True
+        text=True,
+        check=False,
     )
     assert result.returncode == 0
     assert "MERCEDES-BENZ" in result.stdout.upper()
@@ -162,7 +160,8 @@ def test_cli_enterprise_security():
     result = subprocess.run(
         [sys.executable, "-m", "omniverse.cli", "enterprise-security", "--company", "JP Morgan Chase"],
         capture_output=True,
-        text=True
+        text=True,
+        check=False,
     )
     assert result.returncode == 0
     assert "JP MORGAN" in result.stdout.upper()

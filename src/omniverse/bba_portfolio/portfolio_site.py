@@ -5,7 +5,7 @@ from __future__ import annotations
 import html
 import json
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any
 
 from omniverse.bba_portfolio.catalog import (
     APTITUDE_FORMULAS_25,
@@ -20,10 +20,10 @@ from omniverse.bba_portfolio.catalog import (
 )
 
 
-def write_project_readmes(output_dir: Path, analytics: Dict[str, Any]) -> List[Path]:
+def write_project_readmes(output_dir: Path, analytics: dict[str, Any]) -> list[Path]:
     """Generate comprehensive README.md files inside each of the 12 project folders."""
     out = Path(output_dir)
-    paths: List[Path] = []
+    paths: list[Path] = []
     for prj in BBA_12_PROJECTS:
         pdir = out / prj.folder_name
         pdir.mkdir(parents=True, exist_ok=True)
@@ -65,7 +65,7 @@ def write_project_readmes(output_dir: Path, analytics: Dict[str, Any]) -> List[P
     return paths
 
 
-def write_resume_html_and_notion(output_dir: Path, analytics: Dict[str, Any], candidate_name: str) -> Dict[str, Path]:
+def write_resume_html_and_notion(output_dir: Path, analytics: dict[str, Any], candidate_name: str) -> dict[str, Path]:
     """Generate clean printable ATS Proof-of-Work Resume HTML and Notion import Markdown."""
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -160,7 +160,7 @@ li{{margin-bottom:3px}}
     return {"resume_html": r_html_path, "notion_md": n_path}
 
 
-def render_static_portfolio_html(analytics: Dict[str, Any], candidate_name: str) -> str:
+def render_static_portfolio_html(analytics: dict[str, Any], candidate_name: str) -> str:
     """Render standalone offline interactive HTML showcase linking all 12 real deliverables."""
     payload = {
         "candidate": candidate_name,

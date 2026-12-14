@@ -3,13 +3,17 @@
 from __future__ import annotations
 
 import json
+import logging
 import time
 import uuid
 from pathlib import Path
-from typing import Dict, Any
-from omniverse.agents.base import BaseAgent, AgentTask
+from typing import Any
+
+from omniverse.agents.base import AgentTask, BaseAgent
 from omniverse.core.telemetry import global_event_bus
 from omniverse.modules.agency.world_clients import WorldClientDirectory
+
+logger = logging.getLogger(__name__)
 
 
 class ClientDiagnosticAgent(BaseAgent):
@@ -26,7 +30,7 @@ class ClientDiagnosticAgent(BaseAgent):
     def division(self) -> str:
         return "Audit"
 
-    def execute_task(self, task: AgentTask) -> Dict[str, Any]:
+    def execute_task(self, task: AgentTask) -> dict[str, Any]:
         payload = task.payload
         client_name = payload.get("client_name")
         client = None
@@ -80,8 +84,8 @@ class ClientDiagnosticAgent(BaseAgent):
         # Persist audit record and security audit log to database
         try:
             from omniverse.core.database import get_session, init_db
-            from omniverse.modules.agency.models import ClientAuditRecord
             from omniverse.core.security import SecurityAuditRecord
+            from omniverse.modules.agency.models import ClientAuditRecord
 
             init_db()
 
@@ -118,8 +122,8 @@ class ClientDiagnosticAgent(BaseAgent):
                 )
                 session.add(sec_record)
                 session.commit()
-        except Exception:
-            pass
+        except (OSError, RuntimeError, ValueError) as exc:
+            logger.debug("Skipping client diagnostic persistence: %s", exc)
 
         # Append audit event to artifacts/telemetry/audit_events.jsonl
         try:
@@ -139,8 +143,8 @@ class ClientDiagnosticAgent(BaseAgent):
             audit_path.parent.mkdir(parents=True, exist_ok=True)
             with open(audit_path, "a", encoding="utf-8") as f:
                 f.write(json.dumps(audit_event, default=str) + "\n")
-        except Exception:
-            pass
+        except (OSError, TypeError, ValueError) as exc:
+            logger.debug("Skipping client diagnostic audit jsonl: %s", exc)
 
         global_event_bus.publish("CLIENT_DIAGNOSIS_COMPLETED", {
             "client": client_name,

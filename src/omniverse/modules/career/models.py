@@ -12,7 +12,8 @@ from __future__ import annotations
 import time
 import uuid
 from enum import Enum
-from typing import Dict, Any, List, Optional
+from typing import Any
+
 from pydantic import BaseModel, Field
 
 
@@ -35,8 +36,8 @@ class VerifiedAchievement(BaseModel):
     id: str = Field(default_factory=lambda: f"ach_{uuid.uuid4().hex[:8]}")
     title: str
     impact_metric: str  # e.g., "Scaled revenue from $0 to $1M" or "Reduced p99 latency by 45%"
-    skills_used: List[str] = Field(default_factory=list)
-    evidence_url: Optional[str] = None
+    skills_used: list[str] = Field(default_factory=list)
+    evidence_url: str | None = None
     created_at: float = Field(default_factory=time.time)
 
 
@@ -45,11 +46,11 @@ class CandidateProfile(BaseModel):
     full_name: str
     headline: str
     summary: str
-    skills: List[str] = Field(default_factory=list)
-    achievements: List[VerifiedAchievement] = Field(default_factory=list)
-    target_roles: List[str] = Field(default_factory=list)
+    skills: list[str] = Field(default_factory=list)
+    achievements: list[VerifiedAchievement] = Field(default_factory=list)
+    target_roles: list[str] = Field(default_factory=list)
     target_compensation_min_usd: float = 150000.0
-    preferred_locations: List[str] = Field(default_factory=lambda: ["Bengaluru", "Remote Global"])
+    preferred_locations: list[str] = Field(default_factory=lambda: ["Bengaluru", "Remote Global"])
     updated_at: float = Field(default_factory=time.time)
 
 
@@ -69,11 +70,11 @@ class JobOpportunity(BaseModel):
 
 class JobDescriptionAnalysis(BaseModel):
     opportunity_id: str
-    extracted_requirements: List[str]
+    extracted_requirements: list[str]
     match_score_pct: float
-    matched_skills: List[str]
-    skill_gaps: List[str]
-    suggested_interview_questions: List[str]
+    matched_skills: list[str]
+    skill_gaps: list[str]
+    suggested_interview_questions: list[str]
     analyzed_at: float = Field(default_factory=time.time)
 
 
@@ -91,8 +92,8 @@ class TailoredResume(BaseModel):
     company: str
     tailored_headline: str
     tailored_summary: str
-    aligned_bullets: List[TailoredResumeBullet]
-    skills_highlighted: List[str]
+    aligned_bullets: list[TailoredResumeBullet]
+    skills_highlighted: list[str]
     created_at: float = Field(default_factory=time.time)
 
 
@@ -120,9 +121,9 @@ class InterviewPrepPack(BaseModel):
     opportunity_id: str
     company: str
     role_title: str
-    technical_focus_areas: List[str]
-    behavioral_star_frameworks: List[STARQuestionResponse]
-    company_reverse_interview_questions: List[str]
+    technical_focus_areas: list[str]
+    behavioral_star_frameworks: list[STARQuestionResponse]
+    company_reverse_interview_questions: list[str]
     generated_at: float = Field(default_factory=time.time)
 
 
@@ -131,7 +132,7 @@ class ActionApproval(BaseModel):
     action_type: str  # SEND_OUTREACH, SUBMIT_APPLICATION, PUBLISH_PORTFOLIO
     description: str
     target_entity_id: str
-    payload: Dict[str, Any] = Field(default_factory=dict)
+    payload: dict[str, Any] = Field(default_factory=dict)
     status: ApprovalStatus = ApprovalStatus.PENDING
     requested_at: float = Field(default_factory=time.time)
-    decided_at: Optional[float] = None
+    decided_at: float | None = None

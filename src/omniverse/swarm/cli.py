@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-import argparse
-import sys
 from typing import Any
+
 from omniverse.swarm.kernel import SwarmKernel
 
 
@@ -23,7 +22,7 @@ def render_swarm_status_table(
         "==========================================================================",
         f" Node Fingerprint   : {node_id}",
         f" Listening Endpoint : ws://{host}:{port}/ws/swarm",
-        f" Membership Status  : ACTIVE (SWIM Epidemic Gossip)",
+        " Membership Status  : ACTIVE (SWIM Epidemic Gossip)",
         f" Active Actors      : {active_actors} supervised virtual agents",
         f" Connected Peers    : {active_peers} mesh nodes",
         f" Dead Letter Queue  : {dlq_size} quarantined messages",

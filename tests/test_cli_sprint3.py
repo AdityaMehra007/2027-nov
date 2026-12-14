@@ -1,9 +1,8 @@
 # Copyright 2026 CASHFLOW INFINITY: OMNIVERSE
 # Apache License, Version 2.0
 
-import sys
 import subprocess
-import pytest
+import sys
 
 
 def test_cli_arbitrage_bot():
@@ -21,6 +20,7 @@ def test_cli_arbitrage_bot():
         capture_output=True,
         text=True,
         encoding="utf-8",
+        check=False,
     )
     assert res.returncode == 0
     assert "OMNIVERSE AUTONOMOUS ARBITRAGE BOT EXECUTION" in res.stdout
@@ -43,6 +43,7 @@ def test_cli_agency_cycle():
         capture_output=True,
         text=True,
         encoding="utf-8",
+        check=False,
     )
     assert res.returncode == 0
     assert "OMNIVERSE AUTONOMOUS AGENCY CYCLE EXECUTION" in res.stdout

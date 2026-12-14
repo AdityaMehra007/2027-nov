@@ -3,7 +3,7 @@ ATLAS NEXUS: Mission 06 - Planetary Infrastructure & Cislunar World Engine
 Smart energy grid balancing, cislunar orbital transfers, and global network logistics.
 """
 
-from typing import Any, Dict
+from typing import Any
 
 
 class WorldInfrastructureEngine:
@@ -13,7 +13,7 @@ class WorldInfrastructureEngine:
         load_mw: float,
         storage_capacity_mwh: float,
         current_storage_mwh: float = 0.0,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         if generation_mw >= load_mw:
             surplus = generation_mw - load_mw
             available_headroom = max(0.0, storage_capacity_mwh - current_storage_mwh)
@@ -44,7 +44,7 @@ class WorldInfrastructureEngine:
         self,
         origin: str = "LEO",
         destination: str = "EML2",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         # Nominal delta-V budget for Low Earth Orbit to Earth-Moon Lagrange point 2 (EML2)
         nominal_delta_v = 3.85 if destination == "EML2" else 3.45
         return {

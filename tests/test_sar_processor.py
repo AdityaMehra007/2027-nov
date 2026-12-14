@@ -1,5 +1,5 @@
-import pytest
-from omniverse.modules.aether.sar_processor import SARProcessor, FloodExtentMask
+from omniverse.modules.aether.sar_processor import FloodExtentMask, SARProcessor
+
 
 def test_sar_otsu_threshold_bimodal():
     processor = SARProcessor()

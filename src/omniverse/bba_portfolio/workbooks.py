@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any
 
 import openpyxl
 from openpyxl.chart import BarChart, LineChart, Reference
@@ -71,10 +72,10 @@ class ExcelBookBuilder:
         col: int,
         value: Any,
         *,
-        num_format: Optional[str] = None,
+        num_format: str | None = None,
         kind: str = "formula",
         bold: bool = False,
-        fill: Optional[PatternFill] = None,
+        fill: PatternFill | None = None,
         align: str = "right",
     ) -> Any:
         cell = ws.cell(row=row, column=col, value=value)
@@ -166,7 +167,7 @@ class ExcelBookBuilder:
 # Project 01: Integrated 3-Statement + Working Capital + DCF Model
 # ---------------------------------------------------------------------------
 
-def build_prj01_xlsx(out_path: Path, p1: Dict[str, Any]) -> Path:
+def build_prj01_xlsx(out_path: Path, p1: dict[str, Any]) -> Path:
     b = ExcelBookBuilder()
     years = p1["years"]
     rows = p1["rows"]
@@ -465,7 +466,7 @@ def _populate_simple_table(
     ws: Any,
     start_row: int,
     headers: Sequence[str],
-    rows: Sequence[Sequence[Tuple[Any, str, Optional[str]]]],
+    rows: Sequence[Sequence[tuple[Any, str, str | None]]],
 ) -> int:
     b.write_table_header(ws, start_row, headers)
     cur = start_row + 1
@@ -476,7 +477,7 @@ def _populate_simple_table(
     return cur
 
 
-def build_prj02_xlsx(out_path: Path, p2: Dict[str, Any]) -> Path:
+def build_prj02_xlsx(out_path: Path, p2: dict[str, Any]) -> Path:
     b = ExcelBookBuilder()
     ws_sum = b.add_sheet("Executive_Summary", freeze_cell="A5")
     b.write_banner(ws_sum, "PRJ-02: SAAS BUDGET VS ACTUAL (BvA) VARIANCE & FINOPS CONTROL", "SUMIFS Rollup across Monthly Ledger with Price vs Volume Decomposition", 7)
@@ -519,7 +520,7 @@ def build_prj02_xlsx(out_path: Path, p2: Dict[str, Any]) -> Path:
     return b.finalize(out_path)
 
 
-def build_prj03_xlsx(out_path: Path, p3: Dict[str, Any]) -> Path:
+def build_prj03_xlsx(out_path: Path, p3: dict[str, Any]) -> Path:
     b = ExcelBookBuilder()
     ws = b.add_sheet("Credit_Risk_Summary", freeze_cell="A5")
     b.write_banner(ws, "PRJ-03: RETAIL NBFC CREDIT RISK SCORECARD & NPA POLICY SIMULATION", f"2,000 Loans | Logistic Regression AUC-ROC = {p3['auc_roc']} | LGD = 60%", 6)
@@ -558,7 +559,7 @@ def build_prj03_xlsx(out_path: Path, p3: Dict[str, Any]) -> Path:
     return b.finalize(out_path)
 
 
-def build_prj04_xlsx(out_path: Path, p4: Dict[str, Any]) -> Path:
+def build_prj04_xlsx(out_path: Path, p4: dict[str, Any]) -> Path:
     b = ExcelBookBuilder()
     ws = b.add_sheet("RFM_Segmentation", freeze_cell="A5")
     b.write_banner(ws, "PRJ-04: RFM CUSTOMER SEGMENTATION & CLV:CAC OPTIMIZER", f"5,000 Transactions | {p4['active_customers']} Active Customers | Blended CAC = INR {p4['cac_inr']}", 8)
@@ -584,7 +585,7 @@ def build_prj04_xlsx(out_path: Path, p4: Dict[str, Any]) -> Path:
     return b.finalize(out_path)
 
 
-def build_prj05_xlsx(out_path: Path, p5: Dict[str, Any]) -> Path:
+def build_prj05_xlsx(out_path: Path, p5: dict[str, Any]) -> Path:
     b = ExcelBookBuilder()
     ws = b.add_sheet("Attribution_Simulator", freeze_cell="A5")
     b.write_banner(ws, "PRJ-05: 5-MODEL MULTI-TOUCH ATTRIBUTION & ROAS BUDGET SIMULATOR", "3,000 Customer Journeys | Total Attributed Revenue conserved identically across all 5 models", 8)
@@ -609,7 +610,7 @@ def build_prj05_xlsx(out_path: Path, p5: Dict[str, Any]) -> Path:
     return b.finalize(out_path)
 
 
-def build_prj06_xlsx(out_path: Path, p6: Dict[str, Any]) -> Path:
+def build_prj06_xlsx(out_path: Path, p6: dict[str, Any]) -> Path:
     b = ExcelBookBuilder()
     ws = b.add_sheet("Brand_Sentiment_Scorecard", freeze_cell="A5")
     b.write_banner(ws, "PRJ-06: VOICE OF CUSTOMER (VoC) ASPECT SENTIMENT SCORECARD", f"1,500 Reviews Analyzed | Average Rating = {p6['avg_rating']}/5.0 | Net Sentiment = (%Pos - %Neg)", 7)
@@ -626,7 +627,7 @@ def build_prj06_xlsx(out_path: Path, p6: Dict[str, Any]) -> Path:
     return b.finalize(out_path)
 
 
-def build_prj07_xlsx(out_path: Path, p7: Dict[str, Any]) -> Path:
+def build_prj07_xlsx(out_path: Path, p7: dict[str, Any]) -> Path:
     b = ExcelBookBuilder()
     ws = b.add_sheet("Fulfillment_Bottleneck", freeze_cell="A5")
     b.write_banner(ws, "PRJ-07: FULFILLMENT PARETO BOTTLENECK & M/M/1 QUEUEING MODEL", f"3,000 Orders | Baseline OTIF = {p7['baseline_otif_pct']}% | Live Queueing Wait-Time Calculator", 6)
@@ -656,7 +657,7 @@ def build_prj07_xlsx(out_path: Path, p7: Dict[str, Any]) -> Path:
     return b.finalize(out_path)
 
 
-def build_prj08_xlsx(out_path: Path, p8: Dict[str, Any]) -> Path:
+def build_prj08_xlsx(out_path: Path, p8: dict[str, Any]) -> Path:
     b = ExcelBookBuilder()
     ws = b.add_sheet("ABC_XYZ_EOQ_Model", freeze_cell="C5")
     b.write_banner(ws, "PRJ-08: 200-SKU ABC-XYZ CLASSIFICATION, EOQ, SAFETY STOCK & SES FORECAST", f"Avg MAPE = {p8['avg_mape_pct']}% | Ordering Cost = INR 1,200 | Carrying Rate = 22%", 10)
@@ -675,7 +676,7 @@ def build_prj08_xlsx(out_path: Path, p8: Dict[str, Any]) -> Path:
     return b.finalize(out_path)
 
 
-def build_prj09_xlsx(out_path: Path, p9: Dict[str, Any]) -> Path:
+def build_prj09_xlsx(out_path: Path, p9: dict[str, Any]) -> Path:
     b = ExcelBookBuilder()
     ws = b.add_sheet("SEA_Market_Entry", freeze_cell="A5")
     b.write_banner(ws, "PRJ-09: SOUTHEAST ASIA FINTECH MARKET ENTRY MODEL (USD MILLIONS)", "Bottom-Up SOM <= SAM <= TAM + SUMPRODUCT Entry Mode Matrix + 3Y Cash Flows", 6)
@@ -714,7 +715,7 @@ def build_prj09_xlsx(out_path: Path, p9: Dict[str, Any]) -> Path:
     return b.finalize(out_path)
 
 
-def build_prj10_xlsx(out_path: Path, p10: Dict[str, Any]) -> Path:
+def build_prj10_xlsx(out_path: Path, p10: dict[str, Any]) -> Path:
     b = ExcelBookBuilder()
     ws = b.add_sheet("ERP_ROI_Vendor_Matrix", freeze_cell="A5")
     b.write_banner(ws, "PRJ-10: ERP TRANSFORMATION VENDOR MATRIX & 5-YEAR NPV/IRR BUSINESS CASE", "Mid-Market Manufacturing | Discount Rate WACC = 12.0% | Month-End Close: 14 -> 4 Days", 7)
@@ -739,7 +740,7 @@ def build_prj10_xlsx(out_path: Path, p10: Dict[str, Any]) -> Path:
     return b.finalize(out_path)
 
 
-def build_prj11_xlsx(out_path: Path, p11: Dict[str, Any]) -> Path:
+def build_prj11_xlsx(out_path: Path, p11: dict[str, Any]) -> Path:
     b = ExcelBookBuilder()
     ws = b.add_sheet("HR_Attrition_Summary", freeze_cell="A5")
     b.write_banner(ws, "PRJ-11: ENTERPRISE PEOPLE ANALYTICS & RETENTION ROI DASHBOARD", f"1,500 Employees | Overall Attrition = {p11['attrition_rate_pct']}% | Est Replacement Cost = INR {p11['replacement_cost_cr']} Cr", 6)
@@ -767,7 +768,7 @@ def build_prj11_xlsx(out_path: Path, p11: Dict[str, Any]) -> Path:
     return b.finalize(out_path)
 
 
-def build_prj12_xlsx(out_path: Path, p12: Dict[str, Any]) -> Path:
+def build_prj12_xlsx(out_path: Path, p12: dict[str, Any]) -> Path:
     b = ExcelBookBuilder()
     ws = b.add_sheet("Startup_Unit_Economics", freeze_cell="A5")
     b.write_banner(ws, "PRJ-12: PRE-SEED B2B SAAS UNIT ECONOMICS & 36-MONTH COHORT MODEL", "Pre-Seed Raise: INR 1.50 Cr | SOM <= SAM <= TAM Discipline Enforced", 7)
@@ -804,7 +805,7 @@ def build_prj12_xlsx(out_path: Path, p12: Dict[str, Any]) -> Path:
     return b.finalize(out_path)
 
 
-def build_all_12_workbooks(output_dir: Path, analytics: Dict[str, Any]) -> List[Path]:
+def build_all_12_workbooks(output_dir: Path, analytics: dict[str, Any]) -> list[Path]:
     """Generate all 12 formula-driven Excel workbooks into their respective project directories."""
     out = Path(output_dir)
     builders = [

@@ -1,5 +1,5 @@
-import pytest
 from omniverse.mcp.server import OmniverseMCPServer
+
 
 def test_mcp_server_tools_registration():
     server = OmniverseMCPServer()

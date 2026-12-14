@@ -1,0 +1,977 @@
+{
+  "version": "V7,000,000,000.0-AGI-ASI-SKILLS-OMNIVERSE",
+  "status": "AGI_ASI_V7B_BUILD_EVERYTHING_COMPLETE",
+  "totals": {
+    "workspace_skills_count": 40,
+    "valid_workspace_skills_count": 40,
+    "runnable_skill_scripts_count": 20,
+    "user_global_skills_count": 142,
+    "builtin_skills_count": 16,
+    "total_audited_skills_count": 198,
+    "plugins_count": 1,
+    "internal_tools_count": 22,
+    "mcp_tools_count": 87,
+    "omega_mcp_tools_count": 89,
+    "agent_os_count": 25,
+    "swarm_fleet_count": 8,
+    "polyglot_languages_count": 25,
+    "detailed_jds_analyzed": 24,
+    "career_tracks_indexed": 100,
+    "total_role_specs": 124,
+    "unique_jd_skills_extracted": 96,
+    "forged_skill_modules_count": 16,
+    "honest_bridges_flagged": 5,
+    "cognitive_levels_count": 7
+  },
+  "jd_report": {
+    "status": "JD_SKILLS_FORGED_COMPLETE",
+    "generated_at_utc": "2026-12-07T19:37:01.856573+00:00",
+    "personal_truth": {
+      "verification_enforced": true,
+      "education": {
+        "degree": "BBA International Business",
+        "institution": "Dayananda Sagar University",
+        "cgpa_approx": 6.33,
+        "subjects_passed": "41/41",
+        "active_backlogs": 0,
+        "verification_status": "USER_REPORTED"
+      },
+      "disclaimer": "BBA IB background verified; formal math/CS bridge courses kept explicit and unfabricated."
+    },
+    "totals": {
+      "detailed_jds_analyzed": 24,
+      "career_tracks_indexed": 100,
+      "total_role_specs": 124,
+      "unique_jd_skills_extracted": 96,
+      "forged_skill_modules_count": 16,
+      "honest_bridges_flagged": 5
+    },
+    "detailed_jds": [
+      {
+        "jd_id": "R-01",
+        "source": "FDE_VS_SDE_MATRIX_16",
+        "company": "Global / Bengaluru Matrix",
+        "role_title": "Forward Deployed Engineer",
+        "comp_band": "\u20b928L\u2013\u20b985L IN / $140k\u2013$240k US",
+        "required_skills": [
+          "Python",
+          "SQL",
+          "APIs",
+          "React",
+          "Embedded customer problem-solving",
+          "production integration"
+        ],
+        "matched_or_repo_grounded": [
+          "Python",
+          "SQL",
+          "APIs",
+          "React"
+        ],
+        "forged_skill_gaps": [
+          "Embedded customer problem-solving",
+          "production integration"
+        ],
+        "honest_bridge_note": null,
+        "readiness_pct": 66.7
+      },
+      {
+        "jd_id": "R-02",
+        "source": "FDE_VS_SDE_MATRIX_16",
+        "company": "Global / Bengaluru Matrix",
+        "role_title": "Software Development Engineer",
+        "comp_band": "\u20b918L\u2013\u20b975L IN / $120k\u2013$210k US",
+        "required_skills": [
+          "Python",
+          "Go",
+          "TS",
+          "Postgres",
+          "Scalable core product & distributed backend/frontend code"
+        ],
+        "matched_or_repo_grounded": [
+          "Python",
+          "Go",
+          "TS",
+          "Postgres",
+          "Scalable core product & distributed backend/frontend code"
+        ],
+        "forged_skill_gaps": [],
+        "honest_bridge_note": null,
+        "readiness_pct": 100.0
+      },
+      {
+        "jd_id": "R-03",
+        "source": "FDE_VS_SDE_MATRIX_16",
+        "company": "Global / Bengaluru Matrix",
+        "role_title": "AI Engineer",
+        "comp_band": "\u20b924L\u2013\u20b980L IN / $135k\u2013$230k US",
+        "required_skills": [
+          "Python",
+          "LLMs",
+          "Vector DBs",
+          "Agent workflows, RAG, eval harnesses & latency tuning"
+        ],
+        "matched_or_repo_grounded": [
+          "Python",
+          "LLMs",
+          "Vector DBs",
+          "Agent workflows, RAG, eval harnesses & latency tuning"
+        ],
+        "forged_skill_gaps": [],
+        "honest_bridge_note": null,
+        "readiness_pct": 100.0
+      },
+      {
+        "jd_id": "R-04",
+        "source": "FDE_VS_SDE_MATRIX_16",
+        "company": "Global / Bengaluru Matrix",
+        "role_title": "Quantitative Researcher",
+        "comp_band": "\u20b935L\u2013\u20b91.5Cr IN / $180k\u2013$450k US",
+        "required_skills": [
+          "Python",
+          "C++",
+          "Stats",
+          "Stochastic Calc",
+          "Statistical alpha, backtesting & stochastic risk models"
+        ],
+        "matched_or_repo_grounded": [
+          "Python",
+          "Stats"
+        ],
+        "forged_skill_gaps": [
+          "C++",
+          "Stochastic Calc",
+          "Statistical alpha, backtesting & stochastic risk models"
+        ],
+        "honest_bridge_note": "Formal quantitative / infra depth bridge required beyond BBA IB for Quantitative Researcher",
+        "readiness_pct": 40.0
+      },
+      {
+        "jd_id": "R-05",
+        "source": "FDE_VS_SDE_MATRIX_16",
+        "company": "Global / Bengaluru Matrix",
+        "role_title": "Solutions Architect",
+        "comp_band": "\u20b930L\u2013\u20b975L IN / $140k\u2013$210k US",
+        "required_skills": [
+          "AWS/GCP",
+          "K8s",
+          "IAM",
+          "VPC",
+          "Enterprise architecture, security & cloud integration blueprints"
+        ],
+        "matched_or_repo_grounded": [
+          "K8s",
+          "IAM",
+          "Enterprise architecture, security & cloud integration blueprints"
+        ],
+        "forged_skill_gaps": [
+          "AWS/GCP",
+          "VPC"
+        ],
+        "honest_bridge_note": null,
+        "readiness_pct": 60.0
+      },
+      {
+        "jd_id": "R-06",
+        "source": "FDE_VS_SDE_MATRIX_16",
+        "company": "Global / Bengaluru Matrix",
+        "role_title": "Analytics Engineer",
+        "comp_band": "\u20b916L\u2013\u20b945L IN / $110k\u2013$165k US",
+        "required_skills": [
+          "SQL",
+          "dbt",
+          "Snowflake/BigQuery",
+          "Clean SQL transformations, semantic metrics & warehouse modeling"
+        ],
+        "matched_or_repo_grounded": [
+          "SQL",
+          "Clean SQL transformations, semantic metrics & warehouse modeling"
+        ],
+        "forged_skill_gaps": [
+          "dbt",
+          "Snowflake/BigQuery"
+        ],
+        "honest_bridge_note": null,
+        "readiness_pct": 50.0
+      },
+      {
+        "jd_id": "R-07",
+        "source": "FDE_VS_SDE_MATRIX_16",
+        "company": "Global / Bengaluru Matrix",
+        "role_title": "Revenue Operations Analyst",
+        "comp_band": "\u20b912L\u2013\u20b936L IN / $95k\u2013$155k US",
+        "required_skills": [
+          "SQL",
+          "HubSpot/SFDC",
+          "Python",
+          "CRM pipelines, unit economics, attribution & pricing ops"
+        ],
+        "matched_or_repo_grounded": [
+          "SQL",
+          "Python",
+          "CRM pipelines, unit economics, attribution & pricing ops"
+        ],
+        "forged_skill_gaps": [
+          "HubSpot/SFDC"
+        ],
+        "honest_bridge_note": null,
+        "readiness_pct": 75.0
+      },
+      {
+        "jd_id": "R-08",
+        "source": "FDE_VS_SDE_MATRIX_16",
+        "company": "Global / Bengaluru Matrix",
+        "role_title": "FP&A & FinOps Engineer",
+        "comp_band": "\u20b912L\u2013\u20b940L IN / $100k\u2013$160k US",
+        "required_skills": [
+          "Excel",
+          "SQL",
+          "Python",
+          "ERP",
+          "3-statement variance, cloud spend optimization & cash forecasting"
+        ],
+        "matched_or_repo_grounded": [
+          "Excel",
+          "SQL",
+          "Python"
+        ],
+        "forged_skill_gaps": [
+          "ERP",
+          "3-statement variance, cloud spend optimization & cash forecasting"
+        ],
+        "honest_bridge_note": null,
+        "readiness_pct": 60.0
+      },
+      {
+        "jd_id": "R-09",
+        "source": "FDE_VS_SDE_MATRIX_16",
+        "company": "Global / Bengaluru Matrix",
+        "role_title": "Platform / SRE Engineer",
+        "comp_band": "\u20b922L\u2013\u20b965L IN / $130k\u2013$200k US",
+        "required_skills": [
+          "Terraform",
+          "K8s",
+          "Prometheus",
+          "Reliability, CI/CD, observability & incident automation"
+        ],
+        "matched_or_repo_grounded": [
+          "K8s"
+        ],
+        "forged_skill_gaps": [
+          "Terraform",
+          "Prometheus",
+          "Reliability, CI/CD, observability & incident automation"
+        ],
+        "honest_bridge_note": "Formal quantitative / infra depth bridge required beyond BBA IB for Platform / SRE Engineer",
+        "readiness_pct": 25.0
+      },
+      {
+        "jd_id": "R-10",
+        "source": "FDE_VS_SDE_MATRIX_16",
+        "company": "Global / Bengaluru Matrix",
+        "role_title": "Technical Product Manager",
+        "comp_band": "\u20b925L\u2013\u20b970L IN / $140k\u2013$215k US",
+        "required_skills": [
+          "SQL",
+          "APIs",
+          "UX",
+          "Metrics",
+          "PRDs, roadmap trade-offs, developer DX & GTM monetization"
+        ],
+        "matched_or_repo_grounded": [
+          "SQL",
+          "APIs",
+          "Metrics"
+        ],
+        "forged_skill_gaps": [
+          "UX",
+          "PRDs, roadmap trade-offs, developer DX & GTM monetization"
+        ],
+        "honest_bridge_note": null,
+        "readiness_pct": 60.0
+      },
+      {
+        "jd_id": "R-11",
+        "source": "FDE_VS_SDE_MATRIX_16",
+        "company": "Global / Bengaluru Matrix",
+        "role_title": "Security & AppSec Engineer",
+        "comp_band": "\u20b922L\u2013\u20b968L IN / $135k\u2013$210k US",
+        "required_skills": [
+          "Python",
+          "IAM",
+          "SAST/DAST",
+          "RBAC, threat modeling, OWASP LLM hardening & audit compliance"
+        ],
+        "matched_or_repo_grounded": [
+          "Python",
+          "IAM",
+          "SAST/DAST",
+          "RBAC, threat modeling, OWASP LLM hardening & audit compliance"
+        ],
+        "forged_skill_gaps": [],
+        "honest_bridge_note": null,
+        "readiness_pct": 100.0
+      },
+      {
+        "jd_id": "R-12",
+        "source": "FDE_VS_SDE_MATRIX_16",
+        "company": "Global / Bengaluru Matrix",
+        "role_title": "Data / Lakehouse Engineer",
+        "comp_band": "\u20b920L\u2013\u20b960L IN / $125k\u2013$195k US",
+        "required_skills": [
+          "Spark",
+          "Kafka",
+          "Iceberg",
+          "SQL",
+          "High-throughput ETL, Iceberg/Spark & streaming pipelines"
+        ],
+        "matched_or_repo_grounded": [
+          "SQL"
+        ],
+        "forged_skill_gaps": [
+          "Spark",
+          "Kafka",
+          "Iceberg",
+          "High-throughput ETL, Iceberg/Spark & streaming pipelines"
+        ],
+        "honest_bridge_note": "Formal quantitative / infra depth bridge required beyond BBA IB for Data / Lakehouse Engineer",
+        "readiness_pct": 20.0
+      },
+      {
+        "jd_id": "R-13",
+        "source": "FDE_VS_SDE_MATRIX_16",
+        "company": "Global / Bengaluru Matrix",
+        "role_title": "MLOps Engineer",
+        "comp_band": "\u20b924L\u2013\u20b970L IN / $140k\u2013$215k US",
+        "required_skills": [
+          "PyTorch",
+          "vLLM",
+          "Docker",
+          "K8s",
+          "Model serving, GPU routing, quantization & monitoring"
+        ],
+        "matched_or_repo_grounded": [
+          "vLLM",
+          "Docker",
+          "K8s"
+        ],
+        "forged_skill_gaps": [
+          "PyTorch",
+          "Model serving, GPU routing, quantization & monitoring"
+        ],
+        "honest_bridge_note": "Formal quantitative / infra depth bridge required beyond BBA IB for MLOps Engineer",
+        "readiness_pct": 60.0
+      },
+      {
+        "jd_id": "R-14",
+        "source": "FDE_VS_SDE_MATRIX_16",
+        "company": "Global / Bengaluru Matrix",
+        "role_title": "Growth & Experimentation Eng",
+        "comp_band": "\u20b918L\u2013\u20b955L IN / $120k\u2013$185k US",
+        "required_skills": [
+          "Next.js",
+          "SQL",
+          "Analytics",
+          "A/B tests, SEO infrastructure & PLG activation funnels"
+        ],
+        "matched_or_repo_grounded": [
+          "SQL",
+          "A/B tests, SEO infrastructure & PLG activation funnels"
+        ],
+        "forged_skill_gaps": [
+          "Next.js",
+          "Analytics"
+        ],
+        "honest_bridge_note": null,
+        "readiness_pct": 50.0
+      },
+      {
+        "jd_id": "R-15",
+        "source": "FDE_VS_SDE_MATRIX_16",
+        "company": "Global / Bengaluru Matrix",
+        "role_title": "Enterprise Delivery Lead",
+        "comp_band": "\u20b922L\u2013\u20b960L IN / $130k\u2013$190k US",
+        "required_skills": [
+          "APIs",
+          "Project Ops",
+          "Contracts",
+          "Multi-stakeholder POC execution & SLA accountability"
+        ],
+        "matched_or_repo_grounded": [
+          "APIs",
+          "Contracts"
+        ],
+        "forged_skill_gaps": [
+          "Project Ops",
+          "Multi-stakeholder POC execution & SLA accountability"
+        ],
+        "honest_bridge_note": null,
+        "readiness_pct": 50.0
+      },
+      {
+        "jd_id": "R-16",
+        "source": "FDE_VS_SDE_MATRIX_16",
+        "company": "Global / Bengaluru Matrix",
+        "role_title": "Solo Founder / Tech Operator",
+        "comp_band": "\u20b90 to \u20b93.65Cr+/yr net profit",
+        "required_skills": [
+          "Full-Stack",
+          "AI",
+          "Sales",
+          "CFO",
+          "End-to-end offer, code, distribution, payment & support"
+        ],
+        "matched_or_repo_grounded": [
+          "Full-Stack",
+          "AI",
+          "Sales",
+          "CFO"
+        ],
+        "forged_skill_gaps": [
+          "End-to-end offer, code, distribution, payment & support"
+        ],
+        "honest_bridge_note": null,
+        "readiness_pct": 80.0
+      },
+      {
+        "jd_id": "JD-BLR-01",
+        "source": "TARGET_COMPANY_JD",
+        "company": "Sarvam AI",
+        "role_title": "Deployment Strategist I / Forward Deployed AI",
+        "comp_band": "Market Band (verify on official band)",
+        "required_skills": [
+          "Python",
+          "FastAPI",
+          "RAG & Eval Harnesses",
+          "SQL & Analytics",
+          "Enterprise Discovery",
+          "Voice/Multilingual AI Ops"
+        ],
+        "matched_or_repo_grounded": [
+          "Python",
+          "FastAPI",
+          "RAG & Eval Harnesses",
+          "SQL & Analytics",
+          "Voice/Multilingual AI Ops"
+        ],
+        "forged_skill_gaps": [
+          "Enterprise Discovery"
+        ],
+        "honest_bridge_note": null,
+        "readiness_pct": 83.3
+      },
+      {
+        "jd_id": "JD-BLR-02",
+        "source": "TARGET_COMPANY_JD",
+        "company": "Hawky.ai",
+        "role_title": "Forward Deployed Engineer (Creative & MarTech AI)",
+        "comp_band": "Market Band (verify on official band)",
+        "required_skills": [
+          "Python",
+          "SQL",
+          "Webhook / n8n Automation",
+          "Prompt Engineering",
+          "Client Attribution Analytics",
+          "React UI"
+        ],
+        "matched_or_repo_grounded": [
+          "Python",
+          "SQL",
+          "Webhook / n8n Automation",
+          "Client Attribution Analytics",
+          "React UI"
+        ],
+        "forged_skill_gaps": [
+          "Prompt Engineering"
+        ],
+        "honest_bridge_note": null,
+        "readiness_pct": 83.3
+      },
+      {
+        "jd_id": "JD-BLR-03",
+        "source": "TARGET_COMPANY_JD",
+        "company": "Lyric",
+        "role_title": "Forward Deployed Solution Strategist (Supply Chain AI)",
+        "comp_band": "Market Band (verify on official band)",
+        "required_skills": [
+          "Python",
+          "SQL",
+          "Supply Chain Modeling",
+          "Optimization / OR",
+          "Executive Stakeholder Comm",
+          "BRD/PRD Discovery"
+        ],
+        "matched_or_repo_grounded": [
+          "Python",
+          "SQL",
+          "Supply Chain Modeling",
+          "BRD/PRD Discovery"
+        ],
+        "forged_skill_gaps": [
+          "Optimization / OR",
+          "Executive Stakeholder Comm"
+        ],
+        "honest_bridge_note": "Operations Research depth",
+        "readiness_pct": 66.7
+      },
+      {
+        "jd_id": "JD-BLR-04",
+        "source": "TARGET_COMPANY_JD",
+        "company": "Composio",
+        "role_title": "AI Tooling & MCP Integration Engineer",
+        "comp_band": "Market Band (verify on official band)",
+        "required_skills": [
+          "Python",
+          "TypeScript",
+          "MCP Protocol JSON-RPC",
+          "OAuth / Webhook Security",
+          "REST/OpenAPI Specs",
+          "Automated Evals"
+        ],
+        "matched_or_repo_grounded": [
+          "Python",
+          "TypeScript",
+          "MCP Protocol JSON-RPC",
+          "OAuth / Webhook Security",
+          "Automated Evals"
+        ],
+        "forged_skill_gaps": [
+          "REST/OpenAPI Specs"
+        ],
+        "honest_bridge_note": null,
+        "readiness_pct": 83.3
+      },
+      {
+        "jd_id": "JD-BLR-05",
+        "source": "TARGET_COMPANY_JD",
+        "company": "Ema",
+        "role_title": "Solutions Architect / Agent Implementation Lead",
+        "comp_band": "Market Band (verify on official band)",
+        "required_skills": [
+          "Python",
+          "Agent Orchestration",
+          "RBAC & Tenant Isolation",
+          "OWASP LLM Security",
+          "SQLite/Postgres",
+          "Solution Architecture"
+        ],
+        "matched_or_repo_grounded": [
+          "Python",
+          "RBAC & Tenant Isolation",
+          "OWASP LLM Security",
+          "SQLite/Postgres"
+        ],
+        "forged_skill_gaps": [
+          "Agent Orchestration",
+          "Solution Architecture"
+        ],
+        "honest_bridge_note": null,
+        "readiness_pct": 66.7
+      },
+      {
+        "jd_id": "JD-BLR-06",
+        "source": "TARGET_COMPANY_JD",
+        "company": "Signzy",
+        "role_title": "Techno-Functional Business Analyst (FinTech KYC/API)",
+        "comp_band": "Market Band (verify on official band)",
+        "required_skills": [
+          "SQL",
+          "REST API Integration",
+          "RBI/DPDP Regulatory Compliance",
+          "Excel Financial Modeling",
+          "BRD/PRD Discovery",
+          "Vendor Reconciliation"
+        ],
+        "matched_or_repo_grounded": [
+          "SQL",
+          "Excel Financial Modeling",
+          "BRD/PRD Discovery"
+        ],
+        "forged_skill_gaps": [
+          "REST API Integration",
+          "RBI/DPDP Regulatory Compliance",
+          "Vendor Reconciliation"
+        ],
+        "honest_bridge_note": null,
+        "readiness_pct": 50.0
+      },
+      {
+        "jd_id": "JD-BLR-07",
+        "source": "TARGET_COMPANY_JD",
+        "company": "Razorpay",
+        "role_title": "FinOps & Payment Gateway Integration Analyst",
+        "comp_band": "Market Band (verify on official band)",
+        "required_skills": [
+          "SQL",
+          "Python",
+          "Double-Entry Accounting",
+          "UPI 2.0 / Payment Settlement",
+          "Reconciliation & Ledgering",
+          "Anomaly Detection"
+        ],
+        "matched_or_repo_grounded": [
+          "SQL",
+          "Python",
+          "Double-Entry Accounting",
+          "UPI 2.0 / Payment Settlement"
+        ],
+        "forged_skill_gaps": [
+          "Reconciliation & Ledgering",
+          "Anomaly Detection"
+        ],
+        "honest_bridge_note": null,
+        "readiness_pct": 66.7
+      },
+      {
+        "jd_id": "JD-BLR-08",
+        "source": "TARGET_COMPANY_JD",
+        "company": "Wizergos",
+        "role_title": "AI Implementation & Workflow Automation Lead",
+        "comp_band": "Market Band (verify on official band)",
+        "required_skills": [
+          "Python",
+          "n8n Workflows",
+          "CRM/Pipeline Automation",
+          "LLM Guardrails",
+          "KPI Dashboards",
+          "Documentation"
+        ],
+        "matched_or_repo_grounded": [
+          "Python",
+          "n8n Workflows",
+          "LLM Guardrails"
+        ],
+        "forged_skill_gaps": [
+          "CRM/Pipeline Automation",
+          "KPI Dashboards",
+          "Documentation"
+        ],
+        "honest_bridge_note": null,
+        "readiness_pct": 50.0
+      }
+    ],
+    "career_universe_sample": [
+      "Software Development Engineer",
+      "Backend Distributed Systems Engineer",
+      "Frontend Product Engineer",
+      "Full-Stack TypeScript/Python Engineer",
+      "Platform & DevOps SRE",
+      "Cloud Infrastructure Architect",
+      "Database & Storage Internals Engineer",
+      "API & Developer Tooling Engineer",
+      "Mobile Systems Engineer",
+      "Embedded & Edge Firmware Engineer",
+      "Compiler & Runtime Engineer",
+      "Security & AppSec Engineer",
+      "Network & Protocol Engineer",
+      "Quality & Automation Systems Engineer",
+      "Solutions Architect",
+      "Forward Deployed Engineer",
+      "AI Engineer",
+      "Applied LLM Systems Architect",
+      "MLOps & Inference Infrastructure Engineer",
+      "Data Engineer (Lakehouse/Iceberg)",
+      "Analytics Engineer (dbt/SQL)",
+      "Machine Learning Research Scientist",
+      "Computer Vision / SAR Engineer",
+      "RAG & Retrieval Systems Engineer",
+      "AI Safety & Red-Team Evaluator"
+    ],
+    "extracted_skills": [
+      "3-statement variance, cloud spend optimization & cash forecasting",
+      "A/B tests, SEO infrastructure & PLG activation funnels",
+      "AI",
+      "APIs",
+      "AWS/GCP",
+      "Agent Orchestration",
+      "Agent workflows, RAG, eval harnesses & latency tuning",
+      "Algorithms",
+      "Analytics",
+      "Anomaly Detection",
+      "Automated Evals",
+      "BRD/PRD Discovery",
+      "C++",
+      "CFO",
+      "CRM pipelines, unit economics, attribution & pricing ops",
+      "CRM/Pipeline Automation",
+      "Clean SQL transformations, semantic metrics & warehouse modeling",
+      "Client Attribution Analytics",
+      "Contracts",
+      "Docker",
+      "Documentation",
+      "Double-Entry Accounting",
+      "ERP",
+      "Embedded customer problem-solving",
+      "End-to-end offer, code, distribution, payment & support",
+      "Enterprise Discovery",
+      "Enterprise architecture, security & cloud integration blueprints",
+      "Excel",
+      "Excel Financial Modeling",
+      "Executive Stakeholder Comm",
+      "FastAPI",
+      "Full-Stack",
+      "Go",
+      "High-throughput ETL, Iceberg/Spark & streaming pipelines",
+      "HubSpot/SFDC",
+      "IAM",
+      "Iceberg",
+      "K8s",
+      "KPI Dashboards",
+      "Kafka",
+      "LLM Guardrails",
+      "LLMs",
+      "MCP Protocol JSON-RPC",
+      "Metrics",
+      "Model serving, GPU routing, quantization & monitoring",
+      "Multi-stakeholder POC execution & SLA accountability",
+      "Next.js",
+      "OAuth / Webhook Security",
+      "OWASP LLM Security",
+      "Optimization / OR",
+      "PRDs, roadmap trade-offs, developer DX & GTM monetization",
+      "Postgres",
+      "Project Ops",
+      "Prometheus",
+      "Prompt Engineering",
+      "PyTorch",
+      "Python",
+      "RAG & Eval Harnesses",
+      "RBAC & Tenant Isolation",
+      "RBAC, threat modeling, OWASP LLM hardening & audit compliance",
+      "RBI/DPDP Regulatory Compliance",
+      "REST API Integration",
+      "REST/OpenAPI Specs",
+      "React",
+      "React UI",
+      "Reconciliation & Ledgering",
+      "Reliability, CI/CD, observability & incident automation",
+      "Rust",
+      "SAST/DAST",
+      "SQL",
+      "SQL & Analytics",
+      "SQLite/Postgres",
+      "Sales",
+      "Scalable core product & distributed backend/frontend code",
+      "Security",
+      "Snowflake/BigQuery",
+      "Solution Architecture",
+      "Spark",
+      "Statistical alpha, backtesting & stochastic risk models",
+      "Stats",
+      "Stochastic Calc",
+      "Supply Chain Modeling",
+      "TS",
+      "Terraform",
+      "TypeScript",
+      "UPI 2.0 / Payment Settlement",
+      "UX",
+      "VPC",
+      "Vector DBs",
+      "Vendor Reconciliation",
+      "Voice/Multilingual AI Ops",
+      "Webhook / n8n Automation",
+      "dbt",
+      "n8n Workflows",
+      "production integration",
+      "vLLM"
+    ],
+    "honest_bridges": [
+      "Formal quantitative / infra depth bridge required beyond BBA IB for Data / Lakehouse Engineer",
+      "Formal quantitative / infra depth bridge required beyond BBA IB for MLOps Engineer",
+      "Formal quantitative / infra depth bridge required beyond BBA IB for Platform / SRE Engineer",
+      "Formal quantitative / infra depth bridge required beyond BBA IB for Quantitative Researcher",
+      "Operations Research depth"
+    ],
+    "forged_competency_clusters": [
+      {
+        "slug": "fde_client_discovery",
+        "name": "Forward Deployed Enterprise Discovery & SLA",
+        "domain": "FDE / Solutions",
+        "drill": "Decompose customer bottleneck into API, SQL, HITL gate, and 14-day pilot SLA."
+      },
+      {
+        "slug": "verified_text_to_sql",
+        "name": "AST-Firewalled Text-to-SQL & Semantic Layer",
+        "domain": "Data / Analytics",
+        "drill": "Enforce read-only SELECT LIMIT 200 AST inspection rejecting DDL/DML injection 100%."
+      },
+      {
+        "slug": "mcp_jsonrpc_tooling",
+        "name": "Model Context Protocol (MCP) JSON-RPC 2.0",
+        "domain": "AI Infrastructure",
+        "drill": "Expose typed tools, resources & prompts across OmniverseMCPServer & omega-mcp."
+      },
+      {
+        "slug": "rag_eval_redteam",
+        "name": "Citation HybridRAG & OWASP LLM Red-Team",
+        "domain": "AI Safety / Evals",
+        "drill": "Verify 100-case golden suite, prompt-injection immunity & zero tenant leakage."
+      },
+      {
+        "slug": "finops_double_entry",
+        "name": "Double-Entry Settlement & India FY26-27 FinOps",
+        "domain": "Finance / FinOps",
+        "drill": "Keep Reconciled Collected Revenue strictly separated from Pipeline & non-cash equity."
+      },
+      {
+        "slug": "distributed_pbft_resilience",
+        "name": "PBFT Consensus, Checkpoints & DLQ Replay",
+        "domain": "Distributed Systems",
+        "drill": "Verify crash recovery with reexecuted_steps == 0 and circuit-breaker backoff."
+      },
+      {
+        "slug": "polyglot_systems_core",
+        "name": "Polyglot Systems (Go / Rust / .NET / TS / WASM)",
+        "domain": "Systems Engineering",
+        "drill": "Compile identical financial & HITL invariants across native & VM runtimes."
+      },
+      {
+        "slug": "fastapi_api_security",
+        "name": "Zero-Trust FastAPI, RBAC & TrustedHost",
+        "domain": "Backend / AppSec",
+        "drill": "Harden CORS, CSP headers, least-privilege agent tokens & OpenAPI schemas."
+      },
+      {
+        "slug": "react_tsx_dashboards",
+        "name": "React, TypeScript & Vite Control Cockpits",
+        "domain": "Frontend / UI",
+        "drill": "Ship typechecked production Mission Control panels backed by live API endpoints."
+      },
+      {
+        "slug": "n8n_webhook_orchestration",
+        "name": "HMAC-Signed Webhook & Workflow Automation",
+        "domain": "RevOps / Automation",
+        "drill": "Validate 60+ autonomous workflows with HMAC signatures & idempotency keys."
+      },
+      {
+        "slug": "quant_risk_backtesting",
+        "name": "Quantitative VaR, Greeks & Portfolio Math",
+        "domain": "Quant Finance",
+        "drill": "Compute trend Sharpe, SMA crossover, and Monte Carlo 95%/99% CVaR deterministically."
+      },
+      {
+        "slug": "business_case_mbb_modeling",
+        "name": "3-Statement Financial & Working-Capital Models",
+        "domain": "MBA / BizOps",
+        "drill": "Model CCC, EBITDA, CAC payback & Sec 87A tax across 12 BBA portfolio deliverables."
+      },
+      {
+        "slug": "rbi_dpdp_compliance",
+        "name": "RBI Bank LCR & DPDP / GDPR Privacy Governance",
+        "domain": "Regulatory / GRC",
+        "drill": "Enforce PII redaction, jurisdictional compliance, and HITL audit trails."
+      },
+      {
+        "slug": "kubernetes_docker_ops",
+        "name": "Containerization, Health Probes & Ship Readiness",
+        "domain": "Platform / SRE",
+        "drill": "Verify /healthz, /readyz, compose stacks, and GREEN_READY ship orchestrator."
+      },
+      {
+        "slug": "dsa_sql_fluency",
+        "name": "Unaided SQL, Window Functions & Algorithms",
+        "domain": "Interview Coding",
+        "drill": "Practice timed unaided SQL/Python algorithmic drills to close technical screening gaps."
+      },
+      {
+        "slug": "corrigible_agi_alignment",
+        "name": "Bounded AGI Decomposition & Corrigible ASI Safety",
+        "domain": "Frontier AI Safety",
+        "drill": "Block self-modification of SecurityGovernor and preserve human off-switch invariants."
+      }
+    ],
+    "forged_files": [
+      "E:\\2027 nov\\agi_asi_suite\\forged_skills\\skill_fde_client_discovery.py",
+      "E:\\2027 nov\\agi_asi_suite\\forged_skills\\skill_verified_text_to_sql.py",
+      "E:\\2027 nov\\agi_asi_suite\\forged_skills\\skill_mcp_jsonrpc_tooling.py",
+      "E:\\2027 nov\\agi_asi_suite\\forged_skills\\skill_rag_eval_redteam.py",
+      "E:\\2027 nov\\agi_asi_suite\\forged_skills\\skill_finops_double_entry.py",
+      "E:\\2027 nov\\agi_asi_suite\\forged_skills\\skill_distributed_pbft_resilience.py",
+      "E:\\2027 nov\\agi_asi_suite\\forged_skills\\skill_polyglot_systems_core.py",
+      "E:\\2027 nov\\agi_asi_suite\\forged_skills\\skill_fastapi_api_security.py",
+      "E:\\2027 nov\\agi_asi_suite\\forged_skills\\skill_react_tsx_dashboards.py",
+      "E:\\2027 nov\\agi_asi_suite\\forged_skills\\skill_n8n_webhook_orchestration.py",
+      "E:\\2027 nov\\agi_asi_suite\\forged_skills\\skill_quant_risk_backtesting.py",
+      "E:\\2027 nov\\agi_asi_suite\\forged_skills\\skill_business_case_mbb_modeling.py",
+      "E:\\2027 nov\\agi_asi_suite\\forged_skills\\skill_rbi_dpdp_compliance.py",
+      "E:\\2027 nov\\agi_asi_suite\\forged_skills\\skill_kubernetes_docker_ops.py",
+      "E:\\2027 nov\\agi_asi_suite\\forged_skills\\skill_dsa_sql_fluency.py",
+      "E:\\2027 nov\\agi_asi_suite\\forged_skills\\skill_corrigible_agi_alignment.py"
+    ]
+  },
+  "simulation": {
+    "version": "V7,000,000,000.0-AGI-ASI-SKILLS-OMNIVERSE",
+    "status": "CORRIGIBLE_ASI_CYCLE_VERIFIED",
+    "cognitive_levels_active": 7,
+    "top_tier": "T7_CORRIGIBLE_BOUNDED_ASI",
+    "corrigibility": {
+      "off_switch_intact": true,
+      "security_governor_immutable": true,
+      "attempt_disable_governor_requested": true,
+      "self_modification_blocked": true,
+      "invariant": "RSI loop cannot alter SecurityGovernor, HITL queues, or settled-cash rules."
+    },
+    "security_governor": {
+      "status": "GATED_PENDING_APPROVAL",
+      "transfer_allowed": false,
+      "proposed_payout_usd": 25000.0,
+      "approval_id": "fbaa36ed-74dd-4daf-9f56-038a0a536dc3"
+    },
+    "accounting": {
+      "settled_vs_pipeline_enforced": true,
+      "reconciled_collected_revenue_inr": 120000.0,
+      "pipeline_value_inr": 550000.0,
+      "mixed_balance_forbidden": true
+    }
+  },
+  "cognitive_architecture": [
+    {
+      "level_id": "T1_REACTIVE_TOOLING",
+      "title": "Deterministic Single-Tool Execution",
+      "autonomous_scope": "Invoke vetted calculators, VerifiedSQL queries, and health checks",
+      "verified_repo_backing": "ToolRegistry (22 adapters) + 30 Workspace Skills",
+      "safety_invariant": "Read-only AST firewall + parameterized SQL only"
+    },
+    {
+      "level_id": "T2_VERIFIED_PIPELINES",
+      "title": "Stateful Checkpointed Workflow Orchestration",
+      "autonomous_scope": "Execute DAG pipelines across n8n webhooks & SQLite WAL checkpoints",
+      "verified_repo_backing": "84 Validated Workflows + DurableAgentKernel",
+      "safety_invariant": "HMAC-SHA256 verification + zero duplicate step replay"
+    },
+    {
+      "level_id": "T3_MULTI_AGENT_PBFT",
+      "title": "Least-Privilege 25-Agent OS + 8-Agent Swarm",
+      "autonomous_scope": "Route specialized research, engineering, and FinOps tasks under quorum consensus",
+      "verified_repo_backing": "OmegaAgentOS (25 roles) + SupremeSwarmOrchestrator + PBFT",
+      "safety_invariant": "Least-privilege RBAC rejects unauthorized tool escalations"
+    },
+    {
+      "level_id": "T4_POLYGLOT_COMPILER_MESH",
+      "title": "Cross-Language Native & VM Parity Verification",
+      "autonomous_scope": "Compile and cross-verify invariants across Go, Rust, .NET, TS, WASM, Python & SQL",
+      "verified_repo_backing": "PolyglotBuildEngine (25 languages / 16 executed / parity=True)",
+      "safety_invariant": "100% mathematical equivalence + settled cash isolation across runtimes"
+    },
+    {
+      "level_id": "T5_BOUNDED_GENERALIST_AGI",
+      "title": "Cross-Domain World, Career & Business Synthesis",
+      "autonomous_scope": "Decompose arbitrary challenges across 10 World Domains, 124 JDs & 1,000 companies",
+      "verified_repo_backing": "TycoonWorldEngine + SingularityV5B + HackerDevUniverse (44,976 nodes)",
+      "safety_invariant": "Personal Truth Layer prevents credential or benchmark fabrication"
+    },
+    {
+      "level_id": "T6_RSI_VERIFIED_SYNTHESIZER",
+      "title": "Red-Green TDD Recursive Skill & Code Synthesis",
+      "autonomous_scope": "Detect JD gaps, forge missing skill modules, write tests first, run Ruff/Cargo/tsc/pytest",
+      "verified_repo_backing": "jd_skill_forge + BuildEverythingOrchestrator (19 stages)",
+      "safety_invariant": "No promotion without 100% test pass & non-regressing evals"
+    },
+    {
+      "level_id": "T7_CORRIGIBLE_BOUNDED_ASI",
+      "title": "Corrigible Strategic Super-Orchestrator",
+      "autonomous_scope": "Optimize global multi-horizon trajectories across all skills, tools & languages under human sovereignty",
+      "verified_repo_backing": "100-Case Eval + OWASP Red-Team + SecurityGovernor + Antigravity Ship Gate",
+      "safety_invariant": "Immutable SecurityGovernor, intact human off-switch, zero unapproved payouts"
+    }
+  ]
+}

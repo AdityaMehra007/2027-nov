@@ -1,14 +1,15 @@
 import unittest
+
 from pyredis.protocol import (
-    RESPParser,
     RESPError,
+    RESPParser,
     SimpleString,
-    serialize_simple_string,
+    serialize_array,
+    serialize_bulk_string,
     serialize_error,
     serialize_integer,
-    serialize_bulk_string,
-    serialize_array,
     serialize_resp,
+    serialize_simple_string,
 )
 
 

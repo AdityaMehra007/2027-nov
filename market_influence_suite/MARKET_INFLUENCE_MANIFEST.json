@@ -1,0 +1,17 @@
+{
+  "version": "V8,000,000,000.0-GLOBAL-INFLUENCE-MARKET-VALUE-OMNIVERSE",
+  "status": "MARKET_INFLUENCE_V8B_COMPLETE",
+  "db_path": "E:\\2027 nov\\market_influence_suite\\market_influence.db",
+  "blueprint_path": "E:\\2027 nov\\market_influence_suite\\MARKET_INFLUENCE_BLUEPRINT.json",
+  "dossier_path": "E:\\2027 nov\\market_influence_suite\\MARKET_INFLUENCE_DOSSIER.md",
+  "proposal_path": "E:\\2027 nov\\market_influence_suite\\CLIENT_PROPOSAL_SAMPLE.md",
+  "sow_checklist_path": "E:\\2027 nov\\market_influence_suite\\SOW_AND_EXPORT_INVOICE_CHECKLIST.md",
+  "index_html": "E:\\2027 nov\\market_influence_suite\\index.html",
+  "totals": {
+    "influence_levers_count": 12,
+    "distribution_channels_count": 8,
+    "market_quotes_count": 7,
+    "jurisdictions_count": 8
+  },
+  "manifest_sha256": "a19fd7b87c304a622831cda1b5d7583600d52f5cc9c3e784d8a0e56c7e257904"
+}

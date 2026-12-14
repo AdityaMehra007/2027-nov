@@ -1,7 +1,8 @@
 import time
 import uuid
 from dataclasses import dataclass, field
-from typing import List, Dict, Any, Optional
+from typing import Any
+
 from .anomaly_detector import AnomalyEvent
 
 
@@ -12,8 +13,8 @@ class IncidentReport:
     severity: str
     summary: str
     root_cause: str
-    affected_components: List[str]
-    context: Dict[str, Any] = field(default_factory=dict)
+    affected_components: list[str]
+    context: dict[str, Any] = field(default_factory=dict)
     recommended_playbook: str = "AUTO_REMEDIATE"
 
 
@@ -22,8 +23,8 @@ class RootCauseAnalyzer:
 
     def diagnose(
         self,
-        anomalies: List[AnomalyEvent],
-        context: Optional[Dict[str, Any]] = None,
+        anomalies: list[AnomalyEvent],
+        context: dict[str, Any] | None = None,
     ) -> IncidentReport:
         ctx = context or {}
         incident_id = f"inc_{uuid.uuid4().hex[:8]}"

@@ -5,7 +5,6 @@ Defines the 9 Institutional Departments and 50 Frontier Capabilities.
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Dict, List, Optional
 
 
 class DepartmentEnum(str, Enum):
@@ -26,10 +25,10 @@ class CapabilityDescriptor:
     name: str
     department: DepartmentEnum
     description: str
-    engine_target: Optional[str] = None
+    engine_target: str | None = None
 
 
-CAPABILITY_DEFINITIONS: List[CapabilityDescriptor] = [
+CAPABILITY_DEFINITIONS: list[CapabilityDescriptor] = [
     # Department A: Universal Intelligence (1-5)
     CapabilityDescriptor(1, "Universal Intelligence Engine", DepartmentEnum.DEPT_A, "Multi-domain query reasoning, cross-field synthesis, and unified intent routing.", "CursorASTSemanticEngine"),
     CapabilityDescriptor(2, "Research Intelligence", DepartmentEnum.DEPT_A, "Scholarly source ingestion, citation extraction, and literature review synthesis.", "LinUCB"),
@@ -102,26 +101,26 @@ CAPABILITY_DEFINITIONS: List[CapabilityDescriptor] = [
 
 class CapabilityRegistry:
     def __init__(self) -> None:
-        self._capabilities: Dict[int, CapabilityDescriptor] = {
+        self._capabilities: dict[int, CapabilityDescriptor] = {
             c.id: c for c in CAPABILITY_DEFINITIONS
         }
 
-    def get_all(self) -> List[CapabilityDescriptor]:
+    def get_all(self) -> list[CapabilityDescriptor]:
         return list(self._capabilities.values())
 
-    def get_by_id(self, cap_id: int) -> Optional[CapabilityDescriptor]:
+    def get_by_id(self, cap_id: int) -> CapabilityDescriptor | None:
         return self._capabilities.get(cap_id)
 
-    def filter_by_department(self, dept: DepartmentEnum) -> List[CapabilityDescriptor]:
+    def filter_by_department(self, dept: DepartmentEnum) -> list[CapabilityDescriptor]:
         return [c for c in self._capabilities.values() if c.department == dept]
 
 
 _GLOBAL_REGISTRY = CapabilityRegistry()
 
 
-def get_all_capabilities() -> List[CapabilityDescriptor]:
+def get_all_capabilities() -> list[CapabilityDescriptor]:
     return _GLOBAL_REGISTRY.get_all()
 
 
-def get_capability_by_id(cap_id: int) -> Optional[CapabilityDescriptor]:
+def get_capability_by_id(cap_id: int) -> CapabilityDescriptor | None:
     return _GLOBAL_REGISTRY.get_by_id(cap_id)

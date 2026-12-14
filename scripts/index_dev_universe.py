@@ -12,20 +12,20 @@ Ingests and indexes:
 Builds SQLite with FTS5, JSON export, and web data JS for visual explorer.
 """
 
+import contextlib
+import json
 import os
 import re
-import sys
-import json
 import sqlite3
-import yaml
-from pathlib import Path
+import sys
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import yaml
 
 if hasattr(sys.stdout, "reconfigure"):
-    try:
+    with contextlib.suppress(OSError, AttributeError, ValueError):
         sys.stdout.reconfigure(encoding="utf-8", line_buffering=True, errors="replace")
-    except Exception:
-        pass
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
@@ -313,7 +313,7 @@ def parse_awesome_python(filepath: Path):
             in_projects = False
             in_resources = True
             continue
-        elif raw.startswith("## Contributing") or raw.startswith("## License"):
+        elif raw.startswith(("## Contributing", "## License")):
             break
 
         if raw.startswith("### "):
@@ -443,7 +443,7 @@ def _parse_single_roadmap_topic(item_tuple):
     try:
         with open(filepath, "r", encoding="utf-8", errors="replace") as f:
             text = f.read()
-    except Exception:
+    except (OSError, UnicodeDecodeError):
         return records
 
     lines = [l.strip() for l in text.splitlines() if l.strip()]
@@ -459,7 +459,7 @@ def _parse_single_roadmap_topic(item_tuple):
     # Extract concept description (skip headers and links)
     desc_lines = []
     for line in lines[1:]:
-        if line.startswith("Visit the following resources") or line.startswith("- [") or line.startswith("##") or line.startswith("```"):
+        if line.startswith(("Visit the following resources", "- [", "##", "```")):
             break
         desc_lines.append(line)
     desc = clean_text(" ".join(desc_lines))
@@ -526,7 +526,7 @@ def parse_developer_roadmaps(roadmaps_dir: Path):
 
     try:
         entries = sorted([d for d in roadmaps_dir.iterdir() if d.is_dir()])
-    except Exception:
+    except OSError:
         return records
 
     tasks = []
@@ -539,14 +539,11 @@ def parse_developer_roadmaps(roadmaps_dir: Path):
         content_dir = item / "content"
         topic_count_for_item = 0
         if content_dir.exists():
-            try:
-                with os.scandir(content_dir) as it:
-                    for entry in it:
-                        if entry.name.endswith(".md"):
-                            tasks.append((slug, clean_cat, entry.path))
-                            topic_count_for_item += 1
-            except Exception:
-                pass
+            with contextlib.suppress(OSError), os.scandir(content_dir) as it:
+                for entry in it:
+                    if entry.name.endswith(".md"):
+                        tasks.append((slug, clean_cat, entry.path))
+                        topic_count_for_item += 1
 
         records.append({
             "title": title,
@@ -679,7 +676,7 @@ def parse_system_design_primer(sdp_dir: Path):
                 continue
 
             if in_topics:
-                if raw.startswith("## Under development") or raw.startswith("## Credits") or raw.startswith("## License"):
+                if raw.startswith(("## Under development", "## Credits", "## License")):
                     break
 
                 # Track sections
@@ -691,9 +688,8 @@ def parse_system_design_primer(sdp_dir: Path):
                     current_section = "eng_blogs"
                 elif raw.startswith("### Additional system design interview questions"):
                     current_section = "more_questions"
-                elif raw.startswith("## ") or raw.startswith("### "):
-                    if not raw.startswith("### Source"):
-                        current_section = "general"
+                elif raw.startswith(("## ", "### ")) and not raw.startswith("### Source"):
+                    current_section = "general"
 
                 # Main Section H2
                 h2_match = re.match(r'^##\s+([^#\n]+)', raw)
@@ -1411,9 +1407,9 @@ def parse_freecodecamp(fcc_dir: Path):
     if certs_dir.exists():
         for yml in certs_dir.glob("*.yml"):
             try:
-                with open(yml, "r", encoding="utf-8", errors="replace") as f:
+                with open(yml, encoding="utf-8", errors="replace") as f:
                     data = yaml.safe_load(f)
-            except Exception:
+            except (OSError, yaml.YAMLError):
                 continue
 
             if not data or not isinstance(data, dict):
@@ -1685,10 +1681,8 @@ def main():
     print(f"\n[*] Initializing SQLite Database at: {DB_PATH}")
     for p in [DB_PATH, DATA_DIR / f"{DB_PATH.name}-journal", DATA_DIR / f"{DB_PATH.name}-wal", DATA_DIR / f"{DB_PATH.name}-shm"]:
         if p.exists():
-            try:
+            with contextlib.suppress(OSError, PermissionError):
                 p.unlink()
-            except Exception:
-                pass
 
     conn = sqlite3.connect(DB_PATH, timeout=60.0)
     init_db(conn)
@@ -1714,10 +1708,8 @@ def main():
     with open(tmp_json, "w", encoding="utf-8") as f:
         json.dump(sanitized_records, f, indent=2, ensure_ascii=False)
     if JSON_PATH.exists():
-        try:
+        with contextlib.suppress(OSError, PermissionError):
             JSON_PATH.unlink()
-        except Exception:
-            pass
     tmp_json.replace(JSON_PATH)
     print(f"  + JSON index written ({os.path.getsize(JSON_PATH) / (1024*1024):.2f} MB)")
 
@@ -1729,10 +1721,8 @@ def main():
         json.dump(sanitized_records, f, ensure_ascii=False)
         f.write(";\n")
     if JS_PATH.exists():
-        try:
+        with contextlib.suppress(OSError, PermissionError):
             JS_PATH.unlink()
-        except Exception:
-            pass
     tmp_js.replace(JS_PATH)
     print(f"  + JS export written ({os.path.getsize(JS_PATH) / (1024*1024):.2f} MB)")
 

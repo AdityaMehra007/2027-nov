@@ -1,0 +1,99 @@
+{
+  "name": "WF-070: V8B Macro Stagflation & DSO Shock Simulator",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node_trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        100,
+        200
+      ],
+      "parameters": {
+        "cronExpression": "0 11 * * 2,5"
+      }
+    },
+    {
+      "id": "node_1",
+      "name": "Step_1_simulate_dso_60",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        320,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "simulate_dso_60"
+      }
+    },
+    {
+      "id": "node_2",
+      "name": "Step_2_check_runway",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "check_runway"
+      }
+    },
+    {
+      "id": "node_3",
+      "name": "Step_3_alert_cfo",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "alert_cfo"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Step_1_simulate_dso_60",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_1_simulate_dso_60": {
+      "main": [
+        [
+          {
+            "node": "Step_2_check_runway",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_2_check_runway": {
+      "main": [
+        [
+          {
+            "node": "Step_3_alert_cfo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "safety_gate": "SANDBOX_SIMULATION",
+    "requires_governor_gate": false
+  }
+}

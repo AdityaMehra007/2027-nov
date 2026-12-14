@@ -1,29 +1,42 @@
 import os
 import sys
 import time
-import math
 import unittest
 
 sys.path.insert(0, os.path.abspath("src"))
 
-from pycontrolplane.core.telemetry import Tracer, Span, LatencyHistogram, MetricsRegistry
-from pycontrolplane.core.circuit_breaker import CircuitBreaker, CircuitState, CircuitBreakerOpenException
-from pycontrolplane.core.rate_limiter import TokenBucketRateLimiter
-from pycontrolplane.core.retry import RetryPolicy, ResilienceExecutor
-from pycontrolplane.core.audit import MerkleAuditLedger, AuditRecord
-
-from pycontrolplane.ai_gateway.router import SmartModelRouter, ModelTier, ModelEndpoint, RouteResult
-from pycontrolplane.ai_gateway.semantic_cache import SemanticCache
-from pycontrolplane.ai_gateway.guardrails import GuardrailFirewall, SecurityViolationException
+from pycontrolplane.ai_gateway.guardrails import (
+    GuardrailFirewall,
+    SecurityViolationException,
+)
 from pycontrolplane.ai_gateway.model_provider import MockModelProvider
-
+from pycontrolplane.ai_gateway.router import ModelEndpoint, ModelTier, SmartModelRouter
+from pycontrolplane.ai_gateway.semantic_cache import SemanticCache
 from pycontrolplane.cognitive_mesh.anomaly_detector import AnomalyDetector, AnomalyEvent
-from pycontrolplane.cognitive_mesh.rca_engine import RootCauseAnalyzer, IncidentReport
-from pycontrolplane.cognitive_mesh.self_healer import SelfHealingSupervisor, RemediationAction
+from pycontrolplane.cognitive_mesh.arbitrage import (
+    ComputeArbitrageEngine,
+    WorkloadObjective,
+)
 from pycontrolplane.cognitive_mesh.consensus import AgentConsensusGovernor, AgentVote
-from pycontrolplane.cognitive_mesh.arbitrage import ComputeArbitrageEngine, WorkloadObjective
-
-from pycontrolplane.orchestrator import ControlPlaneOrchestrator, ControlPlaneRequest, ControlPlaneResponse
+from pycontrolplane.cognitive_mesh.rca_engine import IncidentReport, RootCauseAnalyzer
+from pycontrolplane.cognitive_mesh.self_healer import (
+    RemediationAction,
+    SelfHealingSupervisor,
+)
+from pycontrolplane.core.audit import MerkleAuditLedger
+from pycontrolplane.core.circuit_breaker import (
+    CircuitBreaker,
+    CircuitBreakerOpenException,
+    CircuitState,
+)
+from pycontrolplane.core.rate_limiter import TokenBucketRateLimiter
+from pycontrolplane.core.retry import ResilienceExecutor, RetryPolicy
+from pycontrolplane.core.telemetry import LatencyHistogram, Tracer
+from pycontrolplane.orchestrator import (
+    ControlPlaneOrchestrator,
+    ControlPlaneRequest,
+    ControlPlaneResponse,
+)
 
 
 class TestPyControlPlaneEpoch1(unittest.TestCase):
@@ -160,7 +173,7 @@ class TestPyControlPlaneEpoch2(unittest.TestCase):
         self.assertTrue(is_semantic2)
 
         # Semantic miss with orthogonal vector
-        hit3, resp3, _ = cache.get("How to bake sourdough bread?", embedding=[0.0, 1.0, 0.0])
+        hit3, _resp3, _ = cache.get("How to bake sourdough bread?", embedding=[0.0, 1.0, 0.0])
         self.assertFalse(hit3)
 
     def test_guardrails_prompt_injection_and_pii_redaction(self):

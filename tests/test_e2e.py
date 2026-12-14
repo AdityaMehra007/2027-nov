@@ -1,22 +1,22 @@
-import pytest
 from fastapi.testclient import TestClient
-from sqlmodel import Session
-from omniverse.core.database import DatabaseEngine
-from omniverse.core.config import get_settings
-from omniverse.core.security import SecurityGovernor, ActionType
-from omniverse.core.telemetry import global_event_bus
-from omniverse.agents.executive import ChiefRevenueArchitect
-from omniverse.agents.commercial import SalesDirector
-from omniverse.agents.quant import QuantAnalyst
+
 from omniverse.agents.base import AgentTask
-from omniverse.modules.revenue.agency import GrowthKitGenerator
-from omniverse.modules.revenue.pipeline import LeadPipeline
-from omniverse.modules.revenue.payments import PaymentWorkflow
-from omniverse.modules.revenue.models import LeadStage
-from omniverse.modules.intelligence.quant_engine import Backtester, PaperTradingEngine, TradeDirection
-from omniverse.modules.intelligence.research import CompanyIntelligenceEngine
-from omniverse.operations.health import HealthDiagnostics
+from omniverse.agents.commercial import SalesDirector
+from omniverse.agents.executive import ChiefRevenueArchitect
+from omniverse.agents.quant import QuantAnalyst
 from omniverse.api.app import create_app
+from omniverse.core.database import DatabaseEngine
+from omniverse.modules.intelligence.quant_engine import (
+    Backtester,
+    PaperTradingEngine,
+    TradeDirection,
+)
+from omniverse.modules.revenue.agency import GrowthKitGenerator
+from omniverse.modules.revenue.models import LeadStage
+from omniverse.modules.revenue.payments import PaymentWorkflow
+from omniverse.modules.revenue.pipeline import LeadPipeline
+from omniverse.operations.health import HealthDiagnostics
+
 
 def test_full_omniverse_lifecycle_e2e(tmp_path):
     # 1. Setup isolated database

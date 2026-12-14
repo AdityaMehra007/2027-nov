@@ -1,7 +1,7 @@
-from typing import List, Dict, Any
 import math
 
-def calculate_rsi(prices: List[float], period: int = 14) -> float:
+
+def calculate_rsi(prices: list[float], period: int = 14) -> float:
     """Calculates Relative Strength Index (RSI)."""
     if len(prices) < period + 1:
         return 50.0
@@ -27,7 +27,7 @@ def calculate_rsi(prices: List[float], period: int = 14) -> float:
     rsi = 100.0 - (100.0 / (1.0 + rs))
     return round(rsi, 2)
 
-def calculate_ema(prices: List[float], period: int) -> List[float]:
+def calculate_ema(prices: list[float], period: int) -> list[float]:
     """Calculates Exponential Moving Average (EMA)."""
     if not prices:
         return []
@@ -38,11 +38,11 @@ def calculate_ema(prices: List[float], period: int) -> List[float]:
     return ema
 
 def calculate_macd(
-    prices: List[float],
+    prices: list[float],
     fast_period: int = 12,
     slow_period: int = 26,
     signal_period: int = 9
-) -> Dict[str, float]:
+) -> dict[str, float]:
     """Calculates MACD Line, Signal Line, and MACD Histogram."""
     if len(prices) < slow_period:
         return {"macd_line": 0.0, "signal_line": 0.0, "histogram": 0.0}
@@ -63,13 +63,12 @@ def calculate_macd(
     }
 
 def calculate_bollinger_bands(
-    prices: List[float],
+    prices: list[float],
     period: int = 20,
     num_std: float = 2.0
-) -> Dict[str, float]:
+) -> dict[str, float]:
     """Calculates Bollinger Upper, Middle (SMA), and Lower Bands."""
-    if len(prices) < period:
-        period = len(prices)
+    period = min(period, len(prices))
 
     sub = prices[-period:]
     sma = sum(sub) / period
@@ -87,9 +86,9 @@ def calculate_bollinger_bands(
     }
 
 def calculate_atr(
-    highs: List[float],
-    lows: List[float],
-    closes: List[float],
+    highs: list[float],
+    lows: list[float],
+    closes: list[float],
     period: int = 14
 ) -> float:
     """Calculates Average True Range (ATR) for volatility and stop-loss sizing."""

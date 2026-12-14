@@ -10,10 +10,9 @@ Tests for Extended Megaproject Systems:
 7. Planetary Mesh Deployment Manifest (deploy/k8s-planetary-mesh.yaml)
 """
 
-import os
 from pathlib import Path
+
 import numpy as np
-import pytest
 import yaml
 
 from src.quantum_core.grid_plasma_optimizer import QuantumClassicalPlasmaController
@@ -93,7 +92,7 @@ class TestLMAXDisruptorLedger:
         capacity = 1024
         mask = capacity - 1
         assert (capacity & mask) == 0
-        for seq in range(0, 5000):
+        for seq in range(5000):
             slot = seq & mask
             assert 0 <= slot < capacity
             assert slot == seq % capacity

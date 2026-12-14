@@ -1,6 +1,5 @@
 import time
 from enum import Enum
-from typing import Optional
 
 
 class CircuitState(str, Enum):
@@ -11,7 +10,6 @@ class CircuitState(str, Enum):
 
 class CircuitBreakerOpenException(Exception):
     """Raised when an operation is rejected by an open circuit breaker."""
-    pass
 
 
 class CircuitBreaker:

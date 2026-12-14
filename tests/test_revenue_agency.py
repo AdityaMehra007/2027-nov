@@ -1,9 +1,9 @@
-import pytest
-from pathlib import Path
-from sqlmodel import Session, select
-from omniverse.modules.revenue.models import Lead, LeadStage, Offer, GrowthKit
+from sqlmodel import Session
+
 from omniverse.modules.revenue.agency import GrowthKitGenerator
 from omniverse.modules.revenue.exporter import GrowthKitExporter
+from omniverse.modules.revenue.models import GrowthKit, Lead, LeadStage, Offer
+
 
 def test_growth_kit_generation():
     generator = GrowthKitGenerator()

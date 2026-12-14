@@ -3,9 +3,9 @@ End-to-End Civilization-Scale Verification Suite for ATLAS NEXUS
 Verifies complete user journeys, multi-department orchestration, and quality gates.
 """
 
-import pytest
 from src.nexus.client import NexusClient
 from src.nexus.departments import DepartmentEnum
+
 
 def test_e2e_university_research_journey():
     client = NexusClient()

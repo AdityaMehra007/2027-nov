@@ -6,8 +6,7 @@ Knowledge Graph, Claim Verification, and Research Synthesis.
 import hashlib
 import json
 from collections import deque
-from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Set, Tuple
+from dataclasses import dataclass
 
 
 @dataclass
@@ -16,21 +15,21 @@ class ClaimVerificationResult:
     is_verified: bool
     confidence: float
     evidence_hash: str
-    grounding_sources: List[str]
+    grounding_sources: list[str]
 
 
 @dataclass
 class ResearchDomainSummary:
     domain: str
-    key_findings: List[str]
-    suggested_directions: List[str]
+    key_findings: list[str]
+    suggested_directions: list[str]
 
 
 class NexusKnowledgeGraph:
     def __init__(self) -> None:
         # Adjacency list: subject -> List[(relation, object)]
-        self._adj: Dict[str, List[Tuple[str, str]]] = {}
-        self._nodes: Set[str] = set()
+        self._adj: dict[str, list[tuple[str, str]]] = {}
+        self._nodes: set[str] = set()
 
     def add_triplet(self, subject: str, relation: str, obj: str) -> None:
         self._nodes.add(subject)
@@ -39,10 +38,10 @@ class NexusKnowledgeGraph:
             self._adj[subject] = []
         self._adj[subject].append((relation, obj))
 
-    def get_outgoing(self, subject: str) -> List[Tuple[str, str]]:
+    def get_outgoing(self, subject: str) -> list[tuple[str, str]]:
         return self._adj.get(subject, [])
 
-    def find_path(self, start: str, end: str) -> Optional[List[str]]:
+    def find_path(self, start: str, end: str) -> list[str] | None:
         if start == end:
             return [start]
         if start not in self._nodes or end not in self._nodes:
@@ -68,7 +67,7 @@ class ClaimVerifier:
     def verify_claim(
         self,
         claim: str,
-        grounding_sources: Optional[List[str]] = None,
+        grounding_sources: list[str] | None = None,
     ) -> ClaimVerificationResult:
         sources = grounding_sources or ["Primary Literature", "Empirical Observation"]
         # Cryptographic provenance hash of claim + sources

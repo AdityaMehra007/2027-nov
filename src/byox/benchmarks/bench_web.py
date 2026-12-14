@@ -1,16 +1,17 @@
 """PyWeb Async HTTP/1.1 and RFC 6455 WebSocket Benchmark."""
 
 from __future__ import annotations
+
 import asyncio
 import time
-from typing import List
+
+from byox.benchmarks.metrics import BenchmarkResult
 from pyweb.http import HTTPResponse
 from pyweb.server import WebServer
 from pyweb.websocket import build_websocket_frame, parse_websocket_frame
-from byox.benchmarks.metrics import BenchmarkResult
 
 
-async def benchmark_pyweb(num_requests: int = 1000, concurrency: int = 10) -> List[BenchmarkResult]:
+async def benchmark_pyweb(num_requests: int = 1000, concurrency: int = 10) -> list[BenchmarkResult]:
     server = WebServer(host="127.0.0.1", port=0)
 
     @server.route("/bench/json", method="GET")
@@ -31,11 +32,11 @@ async def benchmark_pyweb(num_requests: int = 1000, concurrency: int = 10) -> Li
 
     await server.start()
     port = server.actual_port
-    results: List[BenchmarkResult] = []
+    results: list[BenchmarkResult] = []
 
     try:
         # 1. HTTP/1.1 Concurrent Request Benchmark
-        http_latencies: List[float] = []
+        http_latencies: list[float] = []
         reqs_per_worker = num_requests // concurrency
 
         async def http_worker():
@@ -65,7 +66,7 @@ async def benchmark_pyweb(num_requests: int = 1000, concurrency: int = 10) -> Li
         )
 
         # 2. WebSocket Roundtrip Ping-Pong Benchmark
-        ws_latencies: List[float] = []
+        ws_latencies: list[float] = []
         r_ws, w_ws = await asyncio.open_connection("127.0.0.1", port)
         ws_handshake = (
             b"GET /bench/ws HTTP/1.1\r\n"
@@ -110,5 +111,5 @@ async def benchmark_pyweb(num_requests: int = 1000, concurrency: int = 10) -> Li
     return results
 
 
-def run_web_benchmark_sync(num_requests: int = 500, concurrency: int = 5) -> List[BenchmarkResult]:
+def run_web_benchmark_sync(num_requests: int = 500, concurrency: int = 5) -> list[BenchmarkResult]:
     return asyncio.run(benchmark_pyweb(num_requests=num_requests, concurrency=concurrency))

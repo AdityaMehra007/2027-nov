@@ -1,23 +1,22 @@
 """Unit & Integration tests for the Production Webhook Ingress Gateway."""
 
+import hashlib
+import hmac
 import json
 import time
-import hmac
-import hashlib
 import uuid
+
 import pytest
 from fastapi.testclient import TestClient
-from sqlmodel import Session
 
 from omniverse.api.app import create_app
 from omniverse.core.database import DatabaseEngine
-from omniverse.modules.revenue.models import Lead, Invoice, InvoiceStatus
-from omniverse.modules.revenue.payments import PaymentWorkflow
 from omniverse.modules.revenue.gateways import (
-    StripeGatewayAdapter,
     RazorpayGatewayAdapter,
-    UnifiedPaymentRouter,
+    StripeGatewayAdapter,
 )
+from omniverse.modules.revenue.models import Invoice, InvoiceStatus, Lead
+from omniverse.modules.revenue.payments import PaymentWorkflow
 
 
 @pytest.fixture(name="client")
@@ -72,7 +71,7 @@ def test_stripe_webhook_flow(client):
         }
     }
     raw_payload = json.dumps(payload_dict).encode("utf-8")
-    signed_payload = f"{t}.".encode("utf-8") + raw_payload
+    signed_payload = f"{t}.".encode() + raw_payload
     v1_sig = hmac.new(webhook_secret.encode("utf-8"), signed_payload, hashlib.sha256).hexdigest()
     sig_header = f"t={t},v1={v1_sig}"
 
@@ -122,7 +121,7 @@ def test_razorpay_webhook_flow(client):
     order_id = "order_rzp_mock_67890"
     rzp_secret = "rzp_sec_mock"
     # Note: RazorpayGatewayAdapter computes msg = f"{payment_id}|{order_id}"
-    signed_msg = f"{payment_id}|{order_id}".encode("utf-8")
+    signed_msg = f"{payment_id}|{order_id}".encode()
     expected_sig = hmac.new(rzp_secret.encode("utf-8"), signed_msg, hashlib.sha256).hexdigest()
 
     resp = test_client.post(

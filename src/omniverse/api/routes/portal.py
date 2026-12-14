@@ -1,21 +1,23 @@
 """Public Customer Self-Service Portal Routes."""
 
-from fastapi import APIRouter, Depends, HTTPException
+from typing import Any
+
+from fastapi import APIRouter, Depends
 from fastapi.responses import HTMLResponse
 from sqlmodel import Session, select
-from typing import Dict, Any, List
 
-from omniverse.ui.portal_template import render_public_customer_portal_html
-from omniverse.modules.revenue.pipeline import LeadPipeline
+from omniverse.modules.revenue.models import Invoice, InvoiceStatus, Lead
 from omniverse.modules.revenue.payments import PaymentWorkflow
-from omniverse.modules.revenue.models import Invoice, Lead, InvoiceStatus
+from omniverse.modules.revenue.pipeline import LeadPipeline
+from omniverse.ui.portal_template import render_public_customer_portal_html
 
 
 def get_portal_router(get_session_dep):
     router = APIRouter(tags=["Portal"])
+    session_dep = Depends(get_session_dep)
 
     @router.get("/portal", response_class=HTMLResponse)
-    def view_public_portal(session: Session = Depends(get_session_dep)):
+    def view_public_portal(session: Session = session_dep):
         payments = PaymentWorkflow(session)
         pipeline = LeadPipeline(session)
         ledger = payments.get_financial_ledger()
@@ -29,7 +31,7 @@ def get_portal_router(get_session_dep):
         return HTMLResponse(content=render_public_customer_portal_html(stats))
 
     @router.get("/api/v1/portal/stats")
-    def get_portal_stats(session: Session = Depends(get_session_dep)) -> Dict[str, Any]:
+    def get_portal_stats(session: Session = session_dep) -> dict[str, Any]:
         payments = PaymentWorkflow(session)
         pipeline = LeadPipeline(session)
         ledger = payments.get_financial_ledger()
@@ -43,7 +45,7 @@ def get_portal_router(get_session_dep):
         }
 
     @router.get("/api/v1/portal/tracking/{tracking_id}")
-    def get_job_tracking(tracking_id: str, session: Session = Depends(get_session_dep)) -> Dict[str, Any]:
+    def get_job_tracking(tracking_id: str, session: Session = session_dep) -> dict[str, Any]:
         if tracking_id == "DEMO-PILOT-2026":
             return {
                 "tracking_id": "DEMO-PILOT-2026",

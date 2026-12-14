@@ -1,9 +1,9 @@
 """Public-Facing Multi-Tenant Customer & Client Self-Service Portal."""
 
-from typing import Dict, Any, Optional
+from typing import Any
 
 
-def render_public_customer_portal_html(stats: Optional[Dict[str, Any]] = None) -> str:
+def render_public_customer_portal_html(stats: dict[str, Any] | None = None) -> str:
     """Render the public-facing customer portal HTML with Beachhead Intake and Delivery Tracker."""
     stats = stats or {}
     total_leads = stats.get("total_leads", 101)

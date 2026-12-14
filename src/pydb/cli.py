@@ -1,8 +1,9 @@
 """CLI and interactive REPL for PyDB."""
 
 from __future__ import annotations
+
 import argparse
-import sys
+
 from pydb.engine import DatabaseEngine
 
 
@@ -54,7 +55,7 @@ def run_repl(db_path: str) -> None:
                 print(header)
                 print("-" * len(header))
                 for r in res.rows:
-                    print(" | ".join(f"{str(v):<12}" for v in r))
+                    print(" | ".join(f"{v!s:<12}" for v in r))
                 print(f"({len(res.rows)} rows)\n")
             elif res.message:
                 print(res.message)
@@ -62,7 +63,7 @@ def run_repl(db_path: str) -> None:
         except (KeyboardInterrupt, EOFError):
             print("\nExiting PyDB.")
             break
-        except Exception as e:
+        except (OSError, RuntimeError, ValueError, TypeError, LookupError) as e:
             print(f"Error: {e}")
 
     engine.close()

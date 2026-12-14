@@ -1,6 +1,5 @@
-import pytest
-from pathlib import Path
 from omniverse.modules.p_seo.engine import ProgrammaticSEOEngine
+
 
 def test_programmatic_seo_generation(tmp_path):
     engine = ProgrammaticSEOEngine(base_url="https://cashflow.test")

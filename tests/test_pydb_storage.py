@@ -1,7 +1,9 @@
 import os
 import tempfile
 import unittest
-from pydb.storage import Pager, Row, TableSchema, ColumnType
+
+from pydb.storage import ColumnType, Pager, Row, TableSchema
+
 
 class TestPyDBStorage(unittest.TestCase):
     def setUp(self):

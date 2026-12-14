@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from typing import Any, Dict, List, Tuple
+from typing import Any
 
 from omniverse.cosmos300.models import Project300Spec
 
@@ -27,7 +27,7 @@ def _nussinov_fold(seq: str) -> int:
     return dp[0][n - 1] if n > 0 else 0
 
 
-def _bell_statevector_sim() -> Tuple[float, float, List[float]]:
+def _bell_statevector_sim() -> tuple[float, float, list[float]]:
     # |00> -> (H x I) -> (|00> + |10>)/sqrt(2) -> CNOT(0,1) -> (|00> + |11>)/sqrt(2)
     inv_sqrt2 = 1.0 / math.sqrt(2.0)
     amps = [complex(inv_sqrt2, 0.0), 0j, 0j, complex(inv_sqrt2, 0.0)]
@@ -35,7 +35,7 @@ def _bell_statevector_sim() -> Tuple[float, float, List[float]]:
     return sum(probs), probs[0] + probs[3], probs
 
 
-def execute_d21(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d21(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """Computational Bio: Nussinov O(N^3) RNA folding, Smith-Waterman, LJ12-6 & SIR."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))
@@ -68,7 +68,7 @@ def execute_d21(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     return score, score >= 0.0, {"bio_score": score, "units": p}
 
 
-def execute_d22(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d22(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """Semiconductor EDA: HPWL wirelength, High-NA EUV Rayleigh, XOR miter & STA."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))
@@ -86,7 +86,7 @@ def execute_d22(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     return slack, slack >= -500.0, {"required_ps": req_ps, "arrival_ps": arr_ps, "worst_slack_ps": slack}
 
 
-def execute_d23(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d23(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """Aerospace: J2 nodal precession, Hohmann delta-V, FSO laser mesh, CR3BP & Tsiolkovsky."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))
@@ -107,7 +107,7 @@ def execute_d23(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     return rtt_ms, rtt_ms > 0.0, {"optical_distance_km": dist_km, "vacuum_rtt_ms": rtt_ms}
 
 
-def execute_d24(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d24(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """Fusion plasma Lawson triple product, q95 safety, Troyon beta & Carnot efficiency."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))
@@ -126,7 +126,7 @@ def execute_d24(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     return q95, q95 >= 2.0, {"q95": q95, "kink_stable": q95 >= 2.0}
 
 
-def execute_d25(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d25(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """Quantum statevector simulator, Surface-Code syndrome, CHSH & Margolus-Levitin."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))

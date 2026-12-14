@@ -13,30 +13,29 @@ Verifies:
 
 import os
 import subprocess
+
 import pytest
+
 from src.kernel.standalone_runner import (
     BullsharkDagEngine,
     DagVertex,
     KyberKemKeypair,
     NodeType,
     PlanetaryKernelNode,
-    PlanetaryState,
     PlanetaryStateTransition,
-    PostQuantumEnvelope,
     TelemetryPacket,
     WireMessage,
     compute_canonical_digest,
     sha3_512,
-    verify_rust_compilation,
 )
 
 WORKSPACE_ROOT = "e:/2027 nov"
 
 def is_rustc_responsive():
     try:
-        proc = subprocess.run(["rustc", "--version"], capture_output=True, text=True, timeout=15)
+        proc = subprocess.run(["rustc", "--version"], capture_output=True, text=True, timeout=15, check=False)
         return proc.returncode == 0
-    except Exception:
+    except (OSError, subprocess.SubprocessError):
         return False
 
 class TestRustKernelCompilation:
@@ -49,7 +48,7 @@ class TestRustKernelCompilation:
 
         temp_rlib = os.path.join(WORKSPACE_ROOT, ".agents", "teamwork", "worker_m2", "libaether_core_test.rlib")
         cmd = ["rustc", "--edition=2021", "--crate-type=rlib", filepath, "-o", temp_rlib]
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120, check=False)
         try:
             assert proc.returncode == 0, f"rustc failed with stderr: {proc.stderr}"
             assert os.path.exists(temp_rlib)
@@ -66,7 +65,7 @@ class TestRustKernelCompilation:
 
         temp_rlib = os.path.join(WORKSPACE_ROOT, ".agents", "teamwork", "worker_m2", "libplanetary_node_test.rlib")
         cmd = ["rustc", "--edition=2021", "--crate-type=rlib", filepath, "-o", temp_rlib]
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120, check=False)
         try:
             assert proc.returncode == 0, f"rustc failed with stderr: {proc.stderr}"
             assert os.path.exists(temp_rlib)

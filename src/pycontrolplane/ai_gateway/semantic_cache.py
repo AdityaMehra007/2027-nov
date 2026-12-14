@@ -1,9 +1,8 @@
-import math
 import hashlib
-from typing import Dict, List, Tuple, Optional
+import math
 
 
-def cosine_similarity(v1: List[float], v2: List[float]) -> float:
+def cosine_similarity(v1: list[float], v2: list[float]) -> float:
     """Calculates cosine similarity between two float vectors."""
     if len(v1) != len(v2) or not v1:
         return 0.0
@@ -24,8 +23,8 @@ class SemanticCache:
     def __init__(self, similarity_threshold: float = 0.90, max_entries: int = 1000):
         self.similarity_threshold = similarity_threshold
         self.max_entries = max_entries
-        self.exact_cache: Dict[str, str] = {}
-        self.vector_entries: List[Tuple[str, str, List[float]]] = []
+        self.exact_cache: dict[str, str] = {}
+        self.vector_entries: list[tuple[str, str, list[float]]] = []
 
     def _hash_key(self, prompt: str) -> str:
         return hashlib.sha256(prompt.strip().lower().encode("utf-8")).hexdigest()
@@ -33,8 +32,8 @@ class SemanticCache:
     def get(
         self,
         prompt: str,
-        embedding: Optional[List[float]] = None,
-    ) -> Tuple[bool, Optional[str], bool]:
+        embedding: list[float] | None = None,
+    ) -> tuple[bool, str | None, bool]:
         """
         Lookup prompt in cache.
         Returns:
@@ -48,7 +47,7 @@ class SemanticCache:
         # Tier 2: Vector Cosine Semantic Hit
         if embedding:
             best_sim = -1.0
-            best_response: Optional[str] = None
+            best_response: str | None = None
             for p_cached, r_cached, emb_cached in self.vector_entries:
                 sim = cosine_similarity(embedding, emb_cached)
                 if sim > best_sim:
@@ -64,7 +63,7 @@ class SemanticCache:
         self,
         prompt: str,
         response: str,
-        embedding: Optional[List[float]] = None,
+        embedding: list[float] | None = None,
     ) -> None:
         """Stores a prompt-response pair with optional vector embedding."""
         key = self._hash_key(prompt)

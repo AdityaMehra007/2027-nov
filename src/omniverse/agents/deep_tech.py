@@ -1,8 +1,10 @@
-from typing import Dict, Any
-from omniverse.agents.base import BaseAgent, AgentTask
+from typing import Any
+
+from omniverse.agents.base import AgentTask, BaseAgent
 from omniverse.core.telemetry import global_event_bus
-from omniverse.modules.aether.risk_engine import AetherRiskEngine
 from omniverse.modules.aether.models import HazardType
+from omniverse.modules.aether.risk_engine import AetherRiskEngine
+
 
 class DeepTechArchitect(BaseAgent):
     """Senior research engineer overseeing Aether geospatial resilience and physical risk models."""
@@ -15,7 +17,7 @@ class DeepTechArchitect(BaseAgent):
     def division(self) -> str:
         return "Deep-Tech Research"
 
-    def execute_task(self, task: AgentTask) -> Dict[str, Any]:
+    def execute_task(self, task: AgentTask) -> dict[str, Any]:
         payload = task.payload
         lat = payload.get("lat", 12.9716)
         lon = payload.get("lon", 77.5946)

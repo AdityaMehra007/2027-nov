@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from typing import Any, Dict, List, Tuple
+from typing import Any
 
 from omniverse.cosmos300.models import Project300Spec
 
@@ -18,7 +18,7 @@ def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     return 2.0 * _EARTH_RADIUS_KM * math.asin(min(1.0, math.sqrt(a)))
 
 
-def execute_d16(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d16(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """WGS84 geodesic routing, SAR floods, seismic attenuation & relief allocation."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))
@@ -45,7 +45,7 @@ def execute_d16(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     return pct, 0.0 <= pct <= 100.0, {"flooded_pixels": flooded, "flooded_pct": pct}
 
 
-def execute_d17(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d17(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """EOQ, safety stock ROP, Little's Law, Arrhenius cold-chain & quick commerce."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))
@@ -66,7 +66,7 @@ def execute_d17(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     return round(rop, 2), rop >= avg_d * lt, {"reorder_point_units": round(rop, 2), "avg_demand": avg_d, "lead_time": lt}
 
 
-def execute_d18(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d18(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """VPP merit-order dispatch, BESS arbitrage, Scope 1-2-3 carbon & PUE/COP."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))
@@ -91,7 +91,7 @@ def execute_d18(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     return co2e, co2e >= 0.0, {"total_kg_co2e": co2e, "activity_units": p, "scope_tiers": 3}
 
 
-def execute_d19(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d19(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """Analytical 2-bone IK, humanoid LIPM ZMP, 2-Opt VRP, Space-Time A* & OEE."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))
@@ -108,7 +108,7 @@ def execute_d19(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
         return round(err, 8), err < 1e-6, {"reach_error": err, "q1_rad": round(q1, 4), "q2_rad": round(q2, 4)}
     if spec.slug == "vrp-2opt-dispatcher":
         pts = [(0.0, 0.0), (2.0, 0.0), (0.0, 2.0), (2.0, 2.0)]
-        def _tour_len(order: List[int]) -> float:
+        def _tour_len(order: list[int]) -> float:
             return sum(math.hypot(pts[order[i]][0] - pts[order[(i + 1) % 4]][0], pts[order[i]][1] - pts[order[(i + 1) % 4]][1]) for i in range(4))
         crossed = _tour_len([0, 3, 1, 2])
         uncrossed = _tour_len([0, 1, 3, 2])
@@ -119,7 +119,7 @@ def execute_d19(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     return margin, margin >= 0.0, {"zmp_m": round(zmp, 4), "stability_margin_m": margin, "horizon": p * s}
 
 
-def execute_d20(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d20(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """Ray-AABB 3D intersection, symplectic Verlet, Gaussian splat, Biquad IIR & jitter."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))

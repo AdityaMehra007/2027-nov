@@ -1,6 +1,6 @@
-import pytest
-from omniverse.modules.commerce.models import BusinessUnitID, BusinessUnitSpec
 from omniverse.modules.commerce.catalog import CommerceMatrix
+from omniverse.modules.commerce.models import BusinessUnitID
+
 
 def test_commerce_matrix_all_10_units():
     matrix = CommerceMatrix()

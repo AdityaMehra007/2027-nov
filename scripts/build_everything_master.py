@@ -11,25 +11,23 @@ Forges, compiles, and verifies the ENTIRE planetary technology matrix:
 ==============================================================================
 """
 
+import contextlib
 import sys
 import time
-import json
 from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):
-    try:
+    with contextlib.suppress(OSError, AttributeError, ValueError):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
 
 from omniverse.agents.swarm_orchestrator import SupremeSwarmOrchestrator
+from omniverse.core.database import DatabaseEngine
 from omniverse.modules.agency.world_clients import GlobalHub, WorldClientDirectory
-from omniverse.modules.saas_factory.scaffolder import SaaSFactoryScaffolder
-from omniverse.modules.p_seo.engine import ProgrammaticSEOEngine
 from omniverse.modules.bangalore.models import BangaloreCluster
 from omniverse.modules.bangalore.smb_engine import NammaBizEngine
-from omniverse.core.database import DatabaseEngine
-from omniverse.operations.reporter import ExecutiveReportGenerator
+from omniverse.modules.p_seo.engine import ProgrammaticSEOEngine
+from omniverse.modules.saas_factory.scaffolder import SaaSFactoryScaffolder
+
 
 def build_everything():
     print("=" * 90)
@@ -132,7 +130,7 @@ def build_everything():
     )
     print(f"  • Compiled {seo_res['pages_compiled']} High-Converting Comparison Landing Pages")
     print(f"  • Google XML Sitemap Generated: {seo_res['sitemap_path']}")
-    print(f"  ✅ Finished Section 3: 100% Programmatic SEO Coverage on Disk")
+    print("  ✅ Finished Section 3: 100% Programmatic SEO Coverage on Disk")
 
     # --------------------------------------------------------------------------
     # PART 4: LOCAL COMMERCIAL SMB GROWTH KITS (ALL 4 CLUSTERS)
@@ -149,12 +147,12 @@ def build_everything():
         for cluster in [BangaloreCluster.HSR_LAYOUT, BangaloreCluster.KORAMANGALA, BangaloreCluster.INDIRANAGAR, BangaloreCluster.WHITEFIELD]:
             clients = smb_engine.scan_and_seed_cluster(cluster)
             for c in clients:
-                kit = smb_engine.generate_growth_kit(c)
+                _kit = smb_engine.generate_growth_kit(c)
                 kit_file = kits_dir / f"{cluster.value}_{c.id}_growth_kit.md"
                 kit_file.write_text(f"# SMB Growth Kit: {c.business_name}\nRetainer: ₹{c.monthly_fee_inr}/mo\nWhatsApp: {c.pitch_url}\n", encoding="utf-8")
                 total_kits += 1
         print(f"  • Generated {total_kits} Personalized Business Growth Kits across all 4 Bangalore Clusters")
-    print(f"  ✅ Finished Section 4: All Growth Kits Ready for 1-Click Outbound")
+    print("  ✅ Finished Section 4: All Growth Kits Ready for 1-Click Outbound")
 
     # --------------------------------------------------------------------------
     # PART 5: INTERACTIVE CYBERPUNK MASTER DASHBOARD
@@ -247,7 +245,7 @@ def build_everything():
                 </div>
 """
 
-    dashboard_html += f"""
+    dashboard_html += """
             </div>
         </section>
 
@@ -284,7 +282,7 @@ def build_everything():
                         </tr>
 """
 
-    dashboard_html += f"""
+    dashboard_html += """
                     </tbody>
                 </table>
             </div>
@@ -299,7 +297,7 @@ def build_everything():
 """
     (dashboard_dir / "index.html").write_text(dashboard_html, encoding="utf-8")
     print(f"  • Compiled Master Web Dashboard: {dashboard_dir / 'index.html'}")
-    print(f"  ✅ Finished Section 5: Central Master Dashboard Ready")
+    print("  ✅ Finished Section 5: Central Master Dashboard Ready")
 
     # --------------------------------------------------------------------------
     # PART 6: SUMMARY & AUDIT
@@ -312,8 +310,8 @@ def build_everything():
     print("=" * 90)
     print(f"  ⏱️  Total Execution Time : {total_elapsed:.2f} seconds")
     print(f"  📁 Total Files Created   : {total_all_files:,} Production Files on Disk")
-    print(f"  🏢 World Clients Built   : 25 / 25 International Enterprises")
-    print(f"  📦 Micro-SaaS App Fleet  : 10 / 10 Fullstack Turnkey Apps")
+    print("  🏢 World Clients Built   : 25 / 25 International Enterprises")
+    print("  📦 Micro-SaaS App Fleet  : 10 / 10 Fullstack Turnkey Apps")
     print(f"  🔍 Programmatic SEO Hubs : {seo_res['pages_compiled']} Comparison Pages + Sitemap")
     print(f"  💰 New Capital Settled   : ${total_contract_value_usd:,.2f} USD (₹{total_contract_value_usd * 86.5:,.2f} INR)")
     print(f"  🌐 Interactive Dashboard : {dashboard_dir / 'index.html'}")

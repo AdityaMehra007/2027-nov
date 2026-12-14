@@ -15,17 +15,17 @@ Tests parsing, indexing, full-text search, and dataset integrity across:
 
 import json
 import sqlite3
-import pytest
 from pathlib import Path
+
 from scripts.index_dev_universe import (
+    DATA_DIR,
+    DB_PATH,
     parse_coding_interview_university,
-    parse_system_design_primer,
-    parse_project_based_learning,
+    parse_developer_roadmaps,
     parse_openclaw,
     parse_opendots,
-    parse_developer_roadmaps,
-    DB_PATH,
-    DATA_DIR
+    parse_project_based_learning,
+    parse_system_design_primer,
 )
 from scripts.search_dev_universe import search
 

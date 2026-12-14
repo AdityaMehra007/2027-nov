@@ -1,8 +1,9 @@
-import pytest
 from sqlmodel import Session
-from omniverse.modules.intelligence.models import CompanyProfile, PaperTrade, TradeDirection
-from omniverse.modules.intelligence.research import CompanyIntelligenceEngine
+
+from omniverse.modules.intelligence.models import TradeDirection
 from omniverse.modules.intelligence.quant_engine import Backtester, PaperTradingEngine
+from omniverse.modules.intelligence.research import CompanyIntelligenceEngine
+
 
 def test_company_research_analysis():
     engine = CompanyIntelligenceEngine()

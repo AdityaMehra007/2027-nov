@@ -1,13 +1,20 @@
-from typing import List, Dict, Any
-import time
 import asyncio
-from omniverse.modules.planetary_mesh.models import MeshRegion, NodeStatus, MeshNode, TelemetryPacket
+import time
+from typing import Any
+
+from omniverse.modules.planetary_mesh.models import (
+    MeshNode,
+    MeshRegion,
+    NodeStatus,
+    TelemetryPacket,
+)
+
 
 class GlobalPlanetaryMesh:
     """Decentralized federated edge mesh connecting computational nodes across 6 continents."""
 
     def __init__(self):
-        self._nodes: Dict[str, MeshNode] = {
+        self._nodes: dict[str, MeshNode] = {
             "NODE-BLR-01": MeshNode(node_id="NODE-BLR-01", region=MeshRegion.ASIA_SOUTH, endpoint="blr1.mesh.omniverse.ai", latency_ms=4.2),
             "NODE-TYO-01": MeshNode(node_id="NODE-TYO-01", region=MeshRegion.ASIA_EAST, endpoint="tyo1.mesh.omniverse.ai", latency_ms=18.5),
             "NODE-IAD-01": MeshNode(node_id="NODE-IAD-01", region=MeshRegion.NORTH_AMERICA, endpoint="iad1.mesh.omniverse.ai", latency_ms=22.1),
@@ -16,10 +23,10 @@ class GlobalPlanetaryMesh:
             "NODE-CPT-01": MeshNode(node_id="NODE-CPT-01", region=MeshRegion.AFRICA_SOUTH, endpoint="cpt1.mesh.omniverse.ai", latency_ms=26.0)
         }
 
-    def list_nodes(self) -> List[MeshNode]:
+    def list_nodes(self) -> list[MeshNode]:
         return list(self._nodes.values())
 
-    def broadcast_packet(self, packet: TelemetryPacket) -> Dict[str, Any]:
+    def broadcast_packet(self, packet: TelemetryPacket) -> dict[str, Any]:
         delivered = [n.node_id for n in self._nodes.values() if n.status == NodeStatus.ONLINE]
         avg_latency = sum(n.latency_ms for n in self._nodes.values()) / len(self._nodes)
         
@@ -32,7 +39,7 @@ class GlobalPlanetaryMesh:
             "timestamp": time.time()
         }
 
-    async def broadcast_packet_async(self, packet: TelemetryPacket) -> Dict[str, Any]:
+    async def broadcast_packet_async(self, packet: TelemetryPacket) -> dict[str, Any]:
         """Concurrently broadcasts telemetry packets to all planetary edge nodes via asyncio.gather."""
         async def _dispatch_to_node(node: MeshNode):
             await asyncio.sleep(0.001)  # Simulated ultra-low latency mesh dispatch
@@ -51,7 +58,7 @@ class GlobalPlanetaryMesh:
             "timestamp": time.time()
         }
 
-    def reach_federated_consensus(self, proposal_id: str, proposed_value: Any) -> Dict[str, Any]:
+    def reach_federated_consensus(self, proposal_id: str, proposed_value: Any) -> dict[str, Any]:
         total_nodes = len(self._nodes)
         affirmative_votes = max(1, total_nodes - 1)  # 5 out of 6 nodes agree (83.3%)
         agreed_pct = (affirmative_votes / total_nodes) * 100.0

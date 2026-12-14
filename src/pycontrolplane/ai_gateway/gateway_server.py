@@ -1,23 +1,23 @@
 import json
-import time
 import threading
-from http.server import HTTPServer, BaseHTTPRequestHandler
-from typing import Optional, Dict, Any
-from .omniroute_engine import OmniRouteEngine
+import time
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from typing import Any
+
 from .compressor import CompressionMode
 from .guardrails import SecurityViolationException
+from .omniroute_engine import OmniRouteEngine
 
 
 class OmniRouteHTTPRequestHandler(BaseHTTPRequestHandler):
     """Zero-dependency HTTP handler compatible with standard OpenAI SDKs."""
 
-    engine: Optional[OmniRouteEngine] = None
+    engine: OmniRouteEngine | None = None
 
     def log_message(self, format: str, *args: Any) -> None:
         """Suppress standard HTTP server logging to stderr during normal test runs."""
-        pass
 
-    def _send_json(self, status_code: int, data: Dict[str, Any]) -> None:
+    def _send_json(self, status_code: int, data: dict[str, Any]) -> None:
         body = json.dumps(data, indent=2).encode("utf-8")
         self.send_response(status_code)
         self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -80,8 +80,8 @@ class OmniRouteHTTPRequestHandler(BaseHTTPRequestHandler):
             try:
                 raw_body = self.rfile.read(content_length).decode("utf-8")
                 payload = json.loads(raw_body)
-            except Exception as e:
-                self._send_json(400, {"error": {"message": f"Malformed JSON: {str(e)}", "code": 400}})
+            except (UnicodeDecodeError, json.JSONDecodeError, OSError, ValueError) as e:
+                self._send_json(400, {"error": {"message": f"Malformed JSON: {e!s}", "code": 400}})
                 return
 
             messages = payload.get("messages", [])
@@ -101,7 +101,7 @@ class OmniRouteHTTPRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(200, result)
             except SecurityViolationException as sve:
                 self._send_json(400, {"error": {"message": str(sve), "type": "security_violation", "code": 400}})
-            except Exception as exc:
+            except (RuntimeError, ValueError, TypeError, OSError) as exc:
                 self._send_json(503, {"error": {"message": str(exc), "type": "routing_failure", "code": 503}})
             return
 
@@ -111,12 +111,12 @@ class OmniRouteHTTPRequestHandler(BaseHTTPRequestHandler):
 class OmniRouteGatewayServer:
     """Threaded HTTP server running the OpenAI-compatible OmniRoute Gateway."""
 
-    def __init__(self, host: str = "127.0.0.1", port: int = 4000, engine: Optional[OmniRouteEngine] = None):
+    def __init__(self, host: str = "127.0.0.1", port: int = 4000, engine: OmniRouteEngine | None = None):
         self.host = host
         self.port = port
         self.engine = engine or OmniRouteEngine()
-        self.server: Optional[HTTPServer] = None
-        self.thread: Optional[threading.Thread] = None
+        self.server: HTTPServer | None = None
+        self.thread: threading.Thread | None = None
 
     def start(self, blocking: bool = False) -> None:
         handler = OmniRouteHTTPRequestHandler

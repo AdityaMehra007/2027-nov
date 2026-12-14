@@ -1,15 +1,13 @@
 """Shell command tokenizer with quote and redirect handling."""
 
 from __future__ import annotations
-import re
-from typing import List
 
 
 class ShellLexer:
     OPERATORS = (">>", "2>&1", "2>", "|", ">", "<", "&")
 
-    def tokenize(self, line: str) -> List[str]:
-        tokens: List[str] = []
+    def tokenize(self, line: str) -> list[str]:
+        tokens: list[str] = []
         i = 0
         n = len(line)
 

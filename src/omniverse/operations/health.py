@@ -1,9 +1,14 @@
 import ctypes
+import logging
 import shutil
 import sys
 import time
-from typing import Dict, Any
+from typing import Any
+
+from sqlalchemy.exc import SQLAlchemyError
 from sqlmodel import Session, text
+
+logger = logging.getLogger(__name__)
 
 
 def _measure_process_rss_mb() -> float:
@@ -11,8 +16,8 @@ def _measure_process_rss_mb() -> float:
     try:
         import psutil
         return round(psutil.Process().memory_info().rss / (1024 ** 2), 2)
-    except Exception:
-        pass
+    except (ImportError, OSError, RuntimeError) as exc:
+        logger.debug("psutil unavailable, falling back to OS memory probes: %s", exc)
 
     if sys.platform == "win32":
         try:
@@ -52,8 +57,8 @@ def _measure_process_rss_mb() -> float:
             handle = kernel32.GetCurrentProcess()
             if get_mem_info(handle, ctypes.byref(counters), counters.cb):
                 return round(counters.WorkingSetSize / (1024 ** 2), 2)
-        except Exception:
-            pass
+        except (OSError, RuntimeError, AttributeError, ValueError) as exc:
+            logger.debug("Windows memory counter fallback failed: %s", exc)
     else:
         try:
             with open("/proc/self/statm", "r", encoding="utf-8") as f:
@@ -61,15 +66,15 @@ def _measure_process_rss_mb() -> float:
             import os
             page_size = os.sysconf("SC_PAGE_SIZE")
             return round((rss_pages * page_size) / (1024 ** 2), 2)
-        except Exception:
-            pass
+        except (OSError, ValueError, RuntimeError, AttributeError) as exc:
+            logger.debug("/proc/self/statm probe failed: %s", exc)
         try:
             import resource
             ru_maxrss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
             divisor = (1024 ** 2) if sys.platform == "darwin" else 1024
             return round(ru_maxrss / divisor, 2)
-        except Exception:
-            pass
+        except (ImportError, OSError, RuntimeError) as exc:
+            logger.debug("resource.getrusage probe failed: %s", exc)
 
     return 0.0
 
@@ -80,16 +85,16 @@ class HealthDiagnostics:
     def __init__(self, session: Session):
         self.session = session
 
-    def run_diagnostics(self) -> Dict[str, Any]:
+    def run_diagnostics(self) -> dict[str, Any]:
         # 1. Database check
         db_status = "HEALTHY"
         try:
             self.session.exec(text("SELECT 1"))
-        except Exception as e:
-            db_status = f"ERROR: {str(e)}"
+        except (SQLAlchemyError, OSError, RuntimeError, ValueError) as e:
+            db_status = f"ERROR: {e!s}"
 
         # 2. Disk space
-        total, used, free = shutil.disk_usage(".")
+        _total, _used, free = shutil.disk_usage(".")
         free_gb = round(free / (1024 ** 3), 2)
 
         # 3. Memory usage

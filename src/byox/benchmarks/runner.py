@@ -1,21 +1,22 @@
 """Unified Benchmark Runner across all 10 BYOX systems."""
 
 from __future__ import annotations
+
 import json
 import os
 import time
-from typing import Any, Dict, List
+from typing import Any
 
+from byox.benchmarks.bench_chain import benchmark_pychain
+from byox.benchmarks.bench_controlplane import benchmark_pycontrolplane
 from byox.benchmarks.bench_db import benchmark_pydb
 from byox.benchmarks.bench_git import benchmark_pygit
 from byox.benchmarks.bench_redis import run_redis_benchmark_sync
+from byox.benchmarks.bench_search import benchmark_pysearch
 from byox.benchmarks.bench_shell import benchmark_pyshell
 from byox.benchmarks.bench_transformer import benchmark_pytransformer
-from byox.benchmarks.bench_web import run_web_benchmark_sync
-from byox.benchmarks.bench_chain import benchmark_pychain
-from byox.benchmarks.bench_search import benchmark_pysearch
 from byox.benchmarks.bench_vm import benchmark_pyvm
-from byox.benchmarks.bench_controlplane import benchmark_pycontrolplane
+from byox.benchmarks.bench_web import run_web_benchmark_sync
 from byox.benchmarks.metrics import BenchmarkResult
 
 
@@ -31,9 +32,9 @@ def run_all_benchmarks(
     cp_reqs: int = 150,
     export: bool = True,
     output_dir: str | None = None,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     print("[*] Running BYOX Unified 10-Engine Benchmark Suite...")
-    all_results: List[BenchmarkResult] = []
+    all_results: list[BenchmarkResult] = []
     t_start = time.perf_counter()
 
     # 1. PyRedis
@@ -116,10 +117,7 @@ def run_all_benchmarks(
             f.write("**Engines Evaluated:** 10 Systems (22 Benchmarks)\n\n")
             f.write("| Benchmark Target | Total Ops | Duration (s) | Throughput (ops/s) | p50 (ms) | p95 (ms) | p99 (ms) |\n")
             f.write("|:---|:---:|:---:|:---:|:---:|:---:|:---:|\n")
-            for r in all_results:
-                f.write(
-                    f"| **{r.name}** | {r.total_ops:,} | {r.duration_sec:.3f} | {r.ops_per_sec:,.1f} | {r.p50_ms:.2f} | {r.p95_ms:.2f} | {r.p99_ms:.2f} |\n"
-                )
+            f.writelines(f"| **{r.name}** | {r.total_ops:,} | {r.duration_sec:.3f} | {r.ops_per_sec:,.1f} | {r.p50_ms:.2f} | {r.p95_ms:.2f} | {r.p99_ms:.2f} |\n" for r in all_results)
 
     return output_data
 

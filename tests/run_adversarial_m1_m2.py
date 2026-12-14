@@ -5,7 +5,9 @@ Executed directly without third-party frameworks.
 """
 
 import sys
+
 import pytest
+
 
 def main():
     print("=" * 80)

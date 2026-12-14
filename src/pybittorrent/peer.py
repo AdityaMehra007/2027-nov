@@ -1,7 +1,7 @@
 import struct
-from enum import IntEnum
 from dataclasses import dataclass
-from typing import Optional
+from enum import IntEnum
+
 
 class MessageType(IntEnum):
     CHOKE = 0
@@ -46,7 +46,7 @@ class PeerHandshake:
 
 @dataclass
 class PeerMessage:
-    msg_type: Optional[MessageType]
+    msg_type: MessageType | None
     payload: bytes = b""
 
     @classmethod

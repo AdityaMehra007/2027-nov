@@ -1,7 +1,12 @@
-import asyncio
 import unittest
-from pyweb.http import HTTPRequest, HTTPResponse, parse_http_request
-from pyweb.websocket import compute_accept_key, parse_websocket_frame, build_websocket_frame
+
+from pyweb.http import HTTPResponse, parse_http_request
+from pyweb.websocket import (
+    build_websocket_frame,
+    compute_accept_key,
+    parse_websocket_frame,
+)
+
 
 class TestPyWeb(unittest.TestCase):
     def test_http_request_parsing(self):

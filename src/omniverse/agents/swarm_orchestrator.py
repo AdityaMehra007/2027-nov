@@ -3,25 +3,28 @@
 from __future__ import annotations
 
 import time
-from typing import Dict, Any, List, Optional
-from omniverse.agents.base import AgentTask, AgentDispatcher
-from omniverse.agents.global_prospector import GlobalProspectorAgent
-from omniverse.agents.client_diagnostic import ClientDiagnosticAgent
-from omniverse.agents.solution_architect import UniversalSolutionArchitectAgent
-from omniverse.agents.code_forge_agent import AutonomousCodeForgeAgent
-from omniverse.agents.agent_engineer_agent import AutonomousAgentEngineerAgent
-from omniverse.agents.growth_marketing_agent import GrowthMarketingAgent
-from omniverse.agents.commercial_closer import CommercialDealCloserAgent
-from omniverse.agents.treasury_reconciler import TreasuryReconciliationAgent
+from typing import Any
 
+from omniverse.agents.agent_engineer_agent import AutonomousAgentEngineerAgent
+from omniverse.agents.base import AgentDispatcher, AgentTask
+from omniverse.agents.client_diagnostic import ClientDiagnosticAgent
+from omniverse.agents.code_forge_agent import AutonomousCodeForgeAgent
+from omniverse.agents.commercial_closer import CommercialDealCloserAgent
+from omniverse.agents.global_prospector import GlobalProspectorAgent
+from omniverse.agents.growth_marketing_agent import GrowthMarketingAgent
+from omniverse.agents.solution_architect import UniversalSolutionArchitectAgent
+from omniverse.agents.treasury_reconciler import TreasuryReconciliationAgent
+from omniverse.core.telemetry import global_event_bus
+from omniverse.modules.agency.fulfillment.forge_pipeline import (
+    ForgedPackage,
+    UniversalForgePipeline,
+)
 from omniverse.modules.agency.world_clients import (
     GlobalHub,
     IndustrySector,
     WorldClient,
     WorldClientDirectory,
 )
-from omniverse.modules.agency.fulfillment.forge_pipeline import UniversalForgePipeline, ForgedPackage
-from omniverse.core.telemetry import global_event_bus
 
 
 class SupremeSwarmOrchestrator:
@@ -29,7 +32,7 @@ class SupremeSwarmOrchestrator:
 
     def __init__(
         self,
-        directory: Optional[WorldClientDirectory] = None,
+        directory: WorldClientDirectory | None = None,
         build_root: str = "artifacts/world_builds",
     ):
         self.directory = directory or WorldClientDirectory()
@@ -55,7 +58,7 @@ class SupremeSwarmOrchestrator:
         self.dispatcher.register(self.closer)
         self.dispatcher.register(self.treasury)
 
-    def list_fleet(self) -> Dict[str, str]:
+    def list_fleet(self) -> dict[str, str]:
         """Returns the registered fleet and their functional divisions."""
         return self.dispatcher.list_agents()
 
@@ -64,7 +67,7 @@ class SupremeSwarmOrchestrator:
         client: WorldClient,
         contract_value_usd: float = 15000.0,
         reconcile: bool = True,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Executes full 6-phase autonomous cycle for a given world client."""
         start_time = time.time()
         client_name = client.name
@@ -162,11 +165,11 @@ class SupremeSwarmOrchestrator:
 
     def run_global_cohort(
         self,
-        hub: Optional[GlobalHub] = None,
-        sector: Optional[IndustrySector] = None,
+        hub: GlobalHub | None = None,
+        sector: IndustrySector | None = None,
         limit: int = 3,
         contract_value_usd: float = 15000.0,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Runs the entire autonomous swarm across an international cohort."""
         hub_val = hub.value if isinstance(hub, GlobalHub) else (str(hub) if hub else None)
         sector_val = sector.value if isinstance(sector, IndustrySector) else (str(sector) if sector else None)

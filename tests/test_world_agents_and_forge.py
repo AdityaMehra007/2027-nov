@@ -1,22 +1,18 @@
-import pytest
-from omniverse.agents.base import AgentTask
-from omniverse.agents.global_prospector import GlobalProspectorAgent
-from omniverse.agents.client_diagnostic import ClientDiagnosticAgent
-from omniverse.agents.solution_architect import UniversalSolutionArchitectAgent
-from omniverse.agents.code_forge_agent import AutonomousCodeForgeAgent
 from omniverse.agents.agent_engineer_agent import AutonomousAgentEngineerAgent
-from omniverse.agents.growth_marketing_agent import GrowthMarketingAgent
+from omniverse.agents.base import AgentTask
+from omniverse.agents.client_diagnostic import ClientDiagnosticAgent
+from omniverse.agents.code_forge_agent import AutonomousCodeForgeAgent
 from omniverse.agents.commercial_closer import CommercialDealCloserAgent
-from omniverse.agents.treasury_reconciler import TreasuryReconciliationAgent
+from omniverse.agents.global_prospector import GlobalProspectorAgent
+from omniverse.agents.growth_marketing_agent import GrowthMarketingAgent
+from omniverse.agents.solution_architect import UniversalSolutionArchitectAgent
 from omniverse.agents.swarm_orchestrator import SupremeSwarmOrchestrator
-
+from omniverse.agents.treasury_reconciler import TreasuryReconciliationAgent
+from omniverse.modules.agency.fulfillment.forge_pipeline import UniversalForgePipeline
 from omniverse.modules.agency.world_clients import (
     GlobalHub,
-    IndustrySector,
-    WorldClient,
     WorldClientDirectory,
 )
-from omniverse.modules.agency.fulfillment.forge_pipeline import UniversalForgePipeline
 
 
 def test_global_prospector_agent():

@@ -1,11 +1,10 @@
-import pytest
 from src.nexus.departments import (
-    DepartmentEnum,
-    CapabilityDescriptor,
     CapabilityRegistry,
+    DepartmentEnum,
     get_all_capabilities,
     get_capability_by_id,
 )
+
 
 def test_departments_enum():
     departments = list(DepartmentEnum)

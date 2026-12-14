@@ -25,7 +25,8 @@ import time
 import unittest
 import zlib
 from collections import defaultdict
-from typing import Any, Callable, Dict, List, Optional, Set, Tuple
+from collections.abc import Callable
+from typing import Any
 
 
 # ============================================================================
@@ -39,15 +40,15 @@ class ApexVirtualMachine:
 
     def execute(
         self,
-        program: List[Tuple[Any, ...]],
-        initial_env: Optional[Dict[str, Any]] = None,
-    ) -> Dict[str, Any]:
-        stack: List[Any] = []
-        memory: Dict[str, Any] = dict(initial_env or {})
-        call_stack: List[int] = []
+        program: list[tuple[Any, ...]],
+        initial_env: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        stack: list[Any] = []
+        memory: dict[str, Any] = dict(initial_env or {})
+        call_stack: list[int] = []
         ip = 0
         gas_used = 0
-        labels: Dict[str, int] = {
+        labels: dict[str, int] = {
             instr[1]: idx
             for idx, instr in enumerate(program)
             if instr[0] == "LABEL"
@@ -140,7 +141,7 @@ class BloomFilter:
         self.num_hashes = num_hashes
         self.bits = bytearray(size_bits // 8)
 
-    def _hashes(self, key: str) -> List[int]:
+    def _hashes(self, key: str) -> list[int]:
         raw = key.encode("utf-8")
         h1 = int.from_bytes(hashlib.md5(raw).digest()[:8], "big")
         h2 = int.from_bytes(hashlib.sha1(raw).digest()[:8], "big")
@@ -164,9 +165,9 @@ class ApexLSMDatabase:
 
     def __init__(self, memtable_flush_threshold: int = 4) -> None:
         self.flush_threshold = memtable_flush_threshold
-        self.wal: List[Tuple[int, str]] = []
-        self.memtable: Dict[str, Any] = {}
-        self.sstables: List[Tuple[BloomFilter, Dict[str, Any]]] = []
+        self.wal: list[tuple[int, str]] = []
+        self.memtable: dict[str, Any] = {}
+        self.sstables: list[tuple[BloomFilter, dict[str, Any]]] = []
 
     def _append_wal(self, op: str, key: str, value: Any) -> None:
         record = json.dumps({"op": op, "k": key, "v": value}, sort_keys=True)
@@ -182,7 +183,7 @@ class ApexLSMDatabase:
         if not self.memtable:
             return
         bf = BloomFilter()
-        sorted_table: Dict[str, Any] = {}
+        sorted_table: dict[str, Any] = {}
         for k in sorted(self.memtable.keys()):
             bf.add(k)
             sorted_table[k] = self.memtable[k]
@@ -198,7 +199,7 @@ class ApexLSMDatabase:
     def delete(self, key: str) -> None:
         self.put(key, self.TOMBSTONE)
 
-    def get(self, key: str) -> Optional[Any]:
+    def get(self, key: str) -> Any | None:
         if key in self.memtable:
             val = self.memtable[key]
             return None if val == self.TOMBSTONE else val
@@ -217,8 +218,8 @@ class ConsistentHashRing:
 
     def __init__(self, replicas: int = 16) -> None:
         self.replicas = replicas
-        self.ring_keys: List[int] = []
-        self.ring_nodes: Dict[int, str] = {}
+        self.ring_keys: list[int] = []
+        self.ring_nodes: dict[int, str] = {}
 
     @staticmethod
     def _hash(val: str) -> int:
@@ -244,8 +245,8 @@ class ConsistentHashRing:
 class VectorClock:
     """Lamport/Fidge Vector Clock for causal ordering and concurrent conflict detection."""
 
-    def __init__(self, clock: Optional[Dict[str, int]] = None) -> None:
-        self.clock: Dict[str, int] = defaultdict(int, clock or {})
+    def __init__(self, clock: dict[str, int] | None = None) -> None:
+        self.clock: dict[str, int] = defaultdict(int, clock or {})
 
     def increment(self, node_id: str) -> "VectorClock":
         self.clock[node_id] += 1
@@ -283,13 +284,13 @@ class MerkleTreeProver:
     @staticmethod
     def _hash_pair(left: str, right: str) -> str:
         return hashlib.sha256(
-            (f"NODE:{left}:{right}").encode("utf-8")
+            (f"NODE:{left}:{right}").encode()
         ).hexdigest()
 
-    def __init__(self, leaves: List[str]) -> None:
+    def __init__(self, leaves: list[str]) -> None:
         if not leaves:
             raise ValueError("MerkleTreeProver requires at least 1 leaf")
-        self.levels: List[List[str]] = [[self._hash_leaf(x) for x in leaves]]
+        self.levels: list[list[str]] = [[self._hash_leaf(x) for x in leaves]]
         while len(self.levels[-1]) > 1:
             curr = self.levels[-1]
             if len(curr) % 2 == 1:
@@ -304,8 +305,8 @@ class MerkleTreeProver:
     def root(self) -> str:
         return self.levels[-1][0]
 
-    def get_proof(self, index: int) -> List[Tuple[str, str]]:
-        proof: List[Tuple[str, str]] = []
+    def get_proof(self, index: int) -> list[tuple[str, str]]:
+        proof: list[tuple[str, str]] = []
         idx = index
         for level in self.levels[:-1]:
             padded = level + ([level[-1]] if len(level) % 2 == 1 else [])
@@ -318,7 +319,7 @@ class MerkleTreeProver:
 
     @classmethod
     def verify_proof(
-        cls, leaf_data: str, proof: List[Tuple[str, str]], root_hash: str
+        cls, leaf_data: str, proof: list[tuple[str, str]], root_hash: str
     ) -> bool:
         curr = cls._hash_leaf(leaf_data)
         for direction, sibling in proof:
@@ -338,7 +339,7 @@ class AutogradValue:
     def __init__(
         self,
         data: float,
-        _children: Tuple["AutogradValue", ...] = (),
+        _children: tuple["AutogradValue", ...] = (),
         _op: str = "",
     ) -> None:
         self.data = float(data)
@@ -384,8 +385,8 @@ class AutogradValue:
         return out
 
     def backward(self) -> None:
-        topo: List[AutogradValue] = []
-        visited: Set[AutogradValue] = set()
+        topo: list[AutogradValue] = []
+        visited: set[AutogradValue] = set()
 
         def build_topo(v: AutogradValue) -> None:
             if v not in visited:
@@ -407,16 +408,16 @@ class LimitOrderBookEngine:
     """Price-Time Priority Limit Order Book with real-time trade matching."""
 
     def __init__(self) -> None:
-        self.bids: List[Tuple[float, int, str, float]] = []
-        self.asks: List[Tuple[float, int, str, float]] = []
+        self.bids: list[tuple[float, int, str, float]] = []
+        self.asks: list[tuple[float, int, str, float]] = []
         self.seq = 0
-        self.trades: List[Dict[str, Any]] = []
+        self.trades: list[dict[str, Any]] = []
 
     def submit_limit_order(
         self, side: str, order_id: str, price: float, qty: float
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         self.seq += 1
-        fills: List[Dict[str, Any]] = []
+        fills: list[dict[str, Any]] = []
         rem_qty = qty
 
         if side.upper() == "BUY":
@@ -473,8 +474,8 @@ class HybridGraphPageRankEngine:
 
     @staticmethod
     def compute_pagerank(
-        graph: Dict[str, List[str]], damping: float = 0.85, iterations: int = 30
-    ) -> Dict[str, float]:
+        graph: dict[str, list[str]], damping: float = 0.85, iterations: int = 30
+    ) -> dict[str, float]:
         nodes = list(graph.keys())
         n = len(nodes)
         if n == 0:
@@ -497,9 +498,9 @@ class HybridGraphPageRankEngine:
 
     @staticmethod
     def reciprocal_rank_fusion(
-        rankings: List[List[str]], k: int = 60
-    ) -> List[Tuple[str, float]]:
-        scores: Dict[str, float] = defaultdict(float)
+        rankings: list[list[str]], k: int = 60
+    ) -> list[tuple[str, float]]:
+        scores: dict[str, float] = defaultdict(float)
         for rank_list in rankings:
             for idx, doc_id in enumerate(rank_list):
                 scores[doc_id] += 1.0 / (k + idx + 1)
@@ -525,11 +526,11 @@ class ResilientCircuitBreaker:
             self.failure_count = 0
             self.state = "CLOSED"
             return res
-        except Exception as exc:
+        except Exception:
             self.failure_count += 1
             if self.failure_count >= self.failure_threshold:
                 self.state = "OPEN"
-            raise exc
+            raise
 
     def attempt_reset_half_open(self) -> None:
         if self.state == "OPEN":

@@ -1,19 +1,21 @@
 """Shell command execution engine with builtins, pipes, and redirects."""
 
 from __future__ import annotations
-import io
+
+import contextlib
 import os
 import shutil
 import subprocess
 import sys
-from typing import Dict, List, Optional
-from pyshell.parser import CommandLine, ShellParser, SimpleCommand
+from typing import Any
+
+from pyshell.parser import CommandLine, ShellParser
 
 
 class ShellExecutor:
     def __init__(self) -> None:
-        self.env: Dict[str, str] = dict(os.environ)
-        self.history: List[str] = []
+        self.env: dict[str, str] = dict(os.environ)
+        self.history: list[str] = []
         self.parser = ShellParser()
         self.builtins = {
             "cd": self._builtin_cd,
@@ -74,40 +76,37 @@ class ShellExecutor:
                     output_acc.append(builtin_out)
                 continue
 
-            # External process
-            stdout_target = subprocess.PIPE
-            if i == len(cmd_line.commands) - 1 and cmd.stdout_file:
-                mode = "ab" if cmd.stdout_append else "wb"
-                stdout_target = open(cmd.stdout_file, mode)
+            with contextlib.ExitStack() as stack:
+                stdout_target: Any = subprocess.PIPE
+                if i == len(cmd_line.commands) - 1 and cmd.stdout_file:
+                    mode = "ab" if cmd.stdout_append else "wb"
+                    stdout_target = stack.enter_context(open(cmd.stdout_file, mode))
 
-            stdin_target = subprocess.PIPE if current_input else None
-            if cmd.stdin_file and os.path.exists(cmd.stdin_file):
-                stdin_target = open(cmd.stdin_file, "rb")
+                stdin_target: Any = subprocess.PIPE if current_input else None
+                if cmd.stdin_file and os.path.exists(cmd.stdin_file):
+                    stdin_target = stack.enter_context(open(cmd.stdin_file, "rb"))
 
-            try:
-                proc = subprocess.Popen(
-                    expanded_args,
-                    stdin=stdin_target,
-                    stdout=stdout_target,
-                    stderr=subprocess.PIPE,
-                    env=self.env,
-                    shell=False,
-                )
+                try:
+                    proc = subprocess.Popen(
+                        expanded_args,
+                        stdin=stdin_target,
+                        stdout=stdout_target,
+                        stderr=subprocess.PIPE,
+                        env=self.env,
+                        shell=False,
+                    )
 
-                stdout_data, stderr_data = proc.communicate(input=current_input if stdin_target == subprocess.PIPE else None)
-                if stdout_target == subprocess.PIPE and stdout_data:
-                    current_input = stdout_data
-                    if i == len(cmd_line.commands) - 1:
-                        output_acc.append(stdout_data.decode("utf-8", errors="replace"))
+                    stdout_data, _stderr_data = proc.communicate(
+                        input=current_input if stdin_target == subprocess.PIPE else None
+                    )
+                    if stdout_target == subprocess.PIPE and stdout_data:
+                        current_input = stdout_data
+                        if i == len(cmd_line.commands) - 1:
+                            output_acc.append(stdout_data.decode("utf-8", errors="replace"))
 
-            except Exception as e:
-                err_msg = f"pyshell: {cmd_name}: {e}\n"
-                output_acc.append(err_msg)
-            finally:
-                if isinstance(stdout_target, io.IOBase) and not stdout_target.closed:
-                    stdout_target.close()
-                if isinstance(stdin_target, io.IOBase) and not stdin_target.closed:
-                    stdin_target.close()
+                except (OSError, ValueError, subprocess.SubprocessError) as e:
+                    err_msg = f"pyshell: {cmd_name}: {e}\n"
+                    output_acc.append(err_msg)
 
         return "".join(output_acc)
 
@@ -120,26 +119,26 @@ class ShellExecutor:
     # Builtin Implementations
     # -------------------------------------------------------------------------
 
-    def _builtin_cd(self, args: List[str]) -> str:
+    def _builtin_cd(self, args: list[str]) -> str:
         target = args[0] if args else self.env.get("HOME", ".")
         try:
             os.chdir(target)
             return ""
-        except Exception as e:
+        except OSError as e:
             return f"cd: {e}\n"
 
-    def _builtin_pwd(self, args: List[str]) -> str:
+    def _builtin_pwd(self, args: list[str]) -> str:
         return os.getcwd() + "\n"
 
-    def _builtin_exit(self, args: List[str]) -> str:
+    def _builtin_exit(self, args: list[str]) -> str:
         code = int(args[0]) if args and args[0].isdigit() else 0
         sys.exit(code)
 
-    def _builtin_echo(self, args: List[str]) -> str:
+    def _builtin_echo(self, args: list[str]) -> str:
         expanded = [self._expand_vars(a) for a in args]
         return " ".join(expanded) + "\n"
 
-    def _builtin_export(self, args: List[str]) -> str:
+    def _builtin_export(self, args: list[str]) -> str:
         for arg in args:
             if "=" in arg:
                 k, v = arg.split("=", 1)
@@ -147,13 +146,13 @@ class ShellExecutor:
                 os.environ[k] = v
         return ""
 
-    def _builtin_history(self, args: List[str]) -> str:
+    def _builtin_history(self, args: list[str]) -> str:
         lines = []
         for i, cmd in enumerate(self.history, 1):
             lines.append(f"{i:4d}  {cmd}")
         return "\n".join(lines) + "\n"
 
-    def _builtin_type(self, args: List[str]) -> str:
+    def _builtin_type(self, args: list[str]) -> str:
         if not args:
             return ""
         name = args[0]
@@ -164,7 +163,7 @@ class ShellExecutor:
             return f"{name} is {path}\n"
         return f"{name}: not found\n"
 
-    def _builtin_which(self, args: List[str]) -> str:
+    def _builtin_which(self, args: list[str]) -> str:
         if not args:
             return ""
         path = shutil.which(args[0])

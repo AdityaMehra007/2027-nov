@@ -11,17 +11,16 @@ Verifies:
   6. Immutable Double-Entry Ledger zero-sum conservation and SHA3-512 chaining
 """
 
-import time
-import pytest
 import numpy as np
+import pytest
 
 from src.omni_corp_engine import (
-    SpannerTrueTimeHLC,
     ConsistentHashRing,
+    ImmutableDoubleEntryLedger,
     MultiplayerCRDTDocument,
     PagedAttentionKVBlockManager,
     RealTimeLinUCBRecommender,
-    ImmutableDoubleEntryLedger,
+    SpannerTrueTimeHLC,
 )
 
 
@@ -32,7 +31,7 @@ def test_spanner_truetime_hlc_monotonicity():
     clock = SpannerTrueTimeHLC("dc-us-east-1", epsilon_uncertainty_ms=1.5)
 
     # 1. Bounded uncertainty interval width == 2 * epsilon
-    earliest, latest = clock.truetime_now()
+    _earliest, _latest = clock.truetime_now()
     n_early, n_late = clock.now()
     assert n_late - n_early == 2 * clock.epsilon_ns
 
@@ -153,10 +152,10 @@ def test_multiplayer_crdt_strong_eventual_consistency():
 
 def test_multiplayer_crdt_fractional_sequence_editing():
     doc = MultiplayerCRDTDocument()
-    id1 = doc.insert(0, "A")
-    id2 = doc.insert(1, "C")
+    _id1 = doc.insert(0, "A")
+    _id2 = doc.insert(1, "C")
     # Insert B between A and C
-    id3 = doc.insert(1, "B")
+    _id3 = doc.insert(1, "B")
     assert doc.get_text() == "ABC"
 
     # Delete 'B' at logical index 1
@@ -231,7 +230,7 @@ def test_linucb_recommender_exploration_exploitation():
     for _ in range(25):
         bandit.ingest_streaming_feedback(arm=2, user_context_vec=context, watch_reward=5.0)
 
-    favored_arm, favored_ucb = bandit.rank_item(context)
+    favored_arm, _favored_ucb = bandit.rank_item(context)
     assert favored_arm == 2
 
     # Updating with invalid dimension raises ValueError

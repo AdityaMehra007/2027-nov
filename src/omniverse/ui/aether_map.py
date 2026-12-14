@@ -6,10 +6,11 @@ SAR backscatter flood masks, critical infrastructure, and resilience routing.
 ==============================================================================
 """
 
-from typing import List, Dict, Any, Optional
 import json
+from typing import Any
 
-def get_default_sar_flood_zones() -> List[Dict[str, Any]]:
+
+def get_default_sar_flood_zones() -> list[dict[str, Any]]:
     """Returns curated Sentinel-1 SAR flood risk zones with WGS84 polygons."""
     return [
         {
@@ -82,7 +83,7 @@ def render_aether_map_html(
     initial_lat: float = 12.9400,
     initial_lon: float = 77.6800,
     initial_zoom: int = 12,
-    zones_data: Optional[List[Dict[str, Any]]] = None
+    zones_data: list[dict[str, Any]] | None = None
 ) -> str:
     """Renders high-fidelity Sentinel-1 geospatial inundation map HTML."""
     zones = zones_data if zones_data is not None else get_default_sar_flood_zones()

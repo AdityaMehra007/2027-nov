@@ -1,14 +1,13 @@
 """Enterprise VPC Security, Data Sovereignty, and Compliance Architecture Pack."""
 
-from typing import Optional, List, Dict, Any
-from omniverse.enterprise.models import SecurityPack, GCCAccount, Corridor
 from omniverse.enterprise.gcc_matrix import GCCMatrix
+from omniverse.enterprise.models import SecurityPack
 
 
 class EnterpriseSecurityBrief:
     """Generates institutional security whitepapers and compliance blueprints for GCC InfoSec teams."""
 
-    def __init__(self, matrix: Optional[GCCMatrix] = None):
+    def __init__(self, matrix: GCCMatrix | None = None):
         self.matrix = matrix or GCCMatrix()
 
     def generate_pack(

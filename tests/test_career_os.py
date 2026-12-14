@@ -3,17 +3,13 @@
 
 """Test suite for PROJECT GODMODE / ATLAS: Career OS Engine, APIs & UI."""
 
-import pytest
 from fastapi.testclient import TestClient
 
 from omniverse.api.app import create_app
 from omniverse.modules.career.engine import CareerOSEngine
 from omniverse.modules.career.models import (
-    JobOpportunity,
-    OpportunityStatus,
     ApprovalStatus,
 )
-from omniverse.ui.career_os_template import render_career_os_html
 
 
 def test_career_engine_profile_and_achievements():
@@ -78,7 +74,7 @@ def test_career_engine_outreach_and_approval_gate():
     # Verify approval gate was created
     approvals = engine.list_approvals(status=ApprovalStatus.PENDING)
     assert len(approvals) >= 1
-    target_appr = [a for a in approvals if a.target_entity_id == draft.id][0]
+    target_appr = next(a for a in approvals if a.target_entity_id == draft.id)
     assert target_appr.action_type == "SEND_OUTREACH"
 
     # Approve action

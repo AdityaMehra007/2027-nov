@@ -1,6 +1,8 @@
 import time
 import unittest
+
 from pyredis.store import DataStore, WrongTypeError
+
 
 class TestDataStore(unittest.TestCase):
     def setUp(self):

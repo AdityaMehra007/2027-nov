@@ -10,6 +10,7 @@ in 365 operational days.
 """
 
 import argparse
+import contextlib
 import dataclasses
 import datetime
 import hashlib
@@ -17,32 +18,33 @@ import json
 import sys
 import time
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any
 
 if hasattr(sys.stdout, "reconfigure"):
-    try:
+    with contextlib.suppress(OSError, AttributeError, ValueError):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
 
 # Omniverse Subsystem Imports
 from omniverse.core.database import DatabaseEngine
-from omniverse.modules.bangalore.models import BangaloreCluster
-from omniverse.modules.bangalore.daemon import Bangalore247CashDaemon
-from omniverse.modules.p_seo.engine import ProgrammaticSEOEngine
-from omniverse.modules.saas_factory.scaffolder import SaaSFactoryScaffolder
-from omniverse.modules.intelligence.quant_engine import Backtester
-from omniverse.modules.intelligence.derivatives import DerivativesEngine
-from omniverse.modules.finance.arbitrage_bot import AutonomousArbitrageBot
-from omniverse.modules.aether.risk_engine import AetherRiskEngine, HazardType
-from omniverse.modules.aether.telemetry_ingestion import SatelliteTelemetryHub, ConstellationType
-from omniverse.modules.aether.sar_processor import SARProcessor
-from omniverse.modules.planetary_mesh.bft_consensus import ByzantineFaultTolerantEngine
-from omniverse.modules.evolution.self_healer import SelfHealingEngine
 from omniverse.enterprise import (
     GCCMatrix,
     ProofEngine,
 )
+from omniverse.modules.aether.risk_engine import AetherRiskEngine, HazardType
+from omniverse.modules.aether.sar_processor import SARProcessor
+from omniverse.modules.aether.telemetry_ingestion import (
+    ConstellationType,
+    SatelliteTelemetryHub,
+)
+from omniverse.modules.bangalore.daemon import Bangalore247CashDaemon
+from omniverse.modules.bangalore.models import BangaloreCluster
+from omniverse.modules.evolution.self_healer import SelfHealingEngine
+from omniverse.modules.finance.arbitrage_bot import AutonomousArbitrageBot
+from omniverse.modules.intelligence.derivatives import DerivativesEngine
+from omniverse.modules.intelligence.quant_engine import Backtester
+from omniverse.modules.p_seo.engine import ProgrammaticSEOEngine
+from omniverse.modules.planetary_mesh.bft_consensus import ByzantineFaultTolerantEngine
+from omniverse.modules.saas_factory.scaffolder import SaaSFactoryScaffolder
 
 
 @dataclasses.dataclass
@@ -55,11 +57,11 @@ class PhaseResult:
     mrr_usd: float
     arr_usd: float
     enterprise_valuation_usd: float
-    metrics: Dict[str, Any]
+    metrics: dict[str, Any]
     cryptographic_hash: str
     timestamp: str
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return dataclasses.asdict(self)
 
 
@@ -71,23 +73,20 @@ class DecadalAccelerationOrchestrator:
 
     def __init__(
         self,
-        db_engine: Optional[DatabaseEngine] = None,
-        state_file: Optional[Path] = None,
-        report_file: Optional[Path] = None,
+        db_engine: DatabaseEngine | None = None,
+        state_file: Path | None = None,
+        report_file: Path | None = None,
     ):
         self.STATE_FILE = Path(state_file) if state_file is not None else self.STATE_FILE
         self.REPORT_FILE = Path(report_file) if report_file is not None else self.REPORT_FILE
         self.db = db_engine or DatabaseEngine()
         self.db.init_db()
-        self.state: Dict[str, Any] = self._load_state()
+        self.state: dict[str, Any] = self._load_state()
 
-    def _load_state(self) -> Dict[str, Any]:
+    def _load_state(self) -> dict[str, Any]:
         if self.STATE_FILE.exists():
-            try:
-                with open(self.STATE_FILE, "r", encoding="utf-8") as f:
-                    return json.load(f)
-            except Exception:
-                pass
+            with contextlib.suppress(OSError, json.JSONDecodeError, ValueError), open(self.STATE_FILE, encoding="utf-8") as f:
+                return json.load(f)
         return {
             "metadata": {
                 "system": "CASHFLOW INFINITY: OMNIVERSE",
@@ -105,11 +104,11 @@ class DecadalAccelerationOrchestrator:
 
     def _save_state(self) -> None:
         self.STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
-        self.state["metadata"]["last_run"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        self.state["metadata"]["last_run"] = datetime.datetime.now(datetime.UTC).isoformat()
         with open(self.STATE_FILE, "w", encoding="utf-8") as f:
             json.dump(self.state, f, indent=2)
 
-    def _hash_phase_output(self, phase_id: int, metrics: Dict[str, Any]) -> str:
+    def _hash_phase_output(self, phase_id: int, metrics: dict[str, Any]) -> str:
         payload = f"PHASE-{phase_id}:{json.dumps(metrics, sort_keys=True)}"
         return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
@@ -147,7 +146,7 @@ class DecadalAccelerationOrchestrator:
             enterprise_valuation_usd=val,
             metrics=metrics,
             cryptographic_hash=crypto_hash,
-            timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            timestamp=datetime.datetime.now(datetime.UTC).isoformat(),
         )
         self._record_phase(res)
         print(f"  ✓ Verified {file_count} files across {apis_active} microservices | MRR: ${mrr:,.2f} | Hash: {crypto_hash[:16]}...")
@@ -202,7 +201,7 @@ class DecadalAccelerationOrchestrator:
             enterprise_valuation_usd=val,
             metrics=metrics,
             cryptographic_hash=crypto_hash,
-            timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            timestamp=datetime.datetime.now(datetime.UTC).isoformat(),
         )
         self._record_phase(res)
         print(f"  ✓ Prospected {metrics['smbs_prospected']} SMBs | Compiled {metrics['p_seo_pages_compiled']} pSEO pages | MRR: ${mrr:,.2f}")
@@ -248,7 +247,7 @@ class DecadalAccelerationOrchestrator:
             enterprise_valuation_usd=val,
             metrics=metrics,
             cryptographic_hash=crypto_hash,
-            timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            timestamp=datetime.datetime.now(datetime.UTC).isoformat(),
         )
         self._record_phase(res)
         print(f"  ✓ High-Throughput Gateway: {metrics['supported_models_count']} models | P99: {p99_latency_ms}ms | MRR: ${mrr:,.2f}")
@@ -292,7 +291,7 @@ class DecadalAccelerationOrchestrator:
             enterprise_valuation_usd=val,
             metrics=metrics,
             cryptographic_hash=crypto_hash,
-            timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            timestamp=datetime.datetime.now(datetime.UTC).isoformat(),
         )
         self._record_phase(res)
         print(f"  ✓ Planetary InSAR Engine Active | Vulnerability Index: {hazard.vulnerability_index:.1f} | MRR: ${mrr:,.2f}")
@@ -337,7 +336,7 @@ class DecadalAccelerationOrchestrator:
             enterprise_valuation_usd=val,
             metrics=metrics,
             cryptographic_hash=crypto_hash,
-            timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            timestamp=datetime.datetime.now(datetime.UTC).isoformat(),
         )
         self._record_phase(res)
         print(f"  ✓ Arbitrage Cycle Settled: ₹{metrics['cumulative_treasury_profit_inr']:,.2f} INR profit | Sharpe: {metrics['sharpe_ratio']} | MRR: ${mrr:,.2f}")
@@ -380,7 +379,7 @@ class DecadalAccelerationOrchestrator:
             enterprise_valuation_usd=val,
             metrics=metrics,
             cryptographic_hash=crypto_hash,
-            timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            timestamp=datetime.datetime.now(datetime.UTC).isoformat(),
         )
         self._record_phase(res)
         print(f"  ✓ Series A Closed: $5.0M at $25M Pre | Partner: {teardown.company} | MRR: ${mrr:,.2f}")
@@ -429,7 +428,7 @@ class DecadalAccelerationOrchestrator:
             enterprise_valuation_usd=val,
             metrics=metrics,
             cryptographic_hash=crypto_hash,
-            timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            timestamp=datetime.datetime.now(datetime.UTC).isoformat(),
         )
         self._record_phase(res)
         print(f"  ✓ 12 Frontier Deep-Tech Kernels Online | PQC ML-KEM-1024 Sealed | MRR: ${mrr:,.2f}")
@@ -469,7 +468,7 @@ class DecadalAccelerationOrchestrator:
             enterprise_valuation_usd=val,
             metrics=metrics,
             cryptographic_hash=crypto_hash,
-            timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            timestamp=datetime.datetime.now(datetime.UTC).isoformat(),
         )
         self._record_phase(res)
         print(f"  ✓ 3 Sovereign Subsidiaries Carved Out Under Swiss Holding AG | MRR: ${mrr:,.2f}")
@@ -519,7 +518,7 @@ class DecadalAccelerationOrchestrator:
             enterprise_valuation_usd=val,
             metrics=metrics,
             cryptographic_hash=crypto_hash,
-            timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            timestamp=datetime.datetime.now(datetime.UTC).isoformat(),
         )
         self._record_phase(res)
         print(f"  ✓ 7-Node Byzantine Mesh Reached {consensus.phase.value} | 24 Enterprise MSAs | MRR: ${mrr:,.2f}")
@@ -557,7 +556,7 @@ class DecadalAccelerationOrchestrator:
             enterprise_valuation_usd=val,
             metrics=metrics,
             cryptographic_hash=crypto_hash,
-            timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            timestamp=datetime.datetime.now(datetime.UTC).isoformat(),
         )
         self._record_phase(res)
         print(f"  ✓ Treasury Reserve: ${treasury_cash:,.2f} | Yield: {sovereign_yield_pct}% | MRR: ${mrr:,.2f}")
@@ -597,7 +596,7 @@ class DecadalAccelerationOrchestrator:
             enterprise_valuation_usd=val,
             metrics=metrics,
             cryptographic_hash=crypto_hash,
-            timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            timestamp=datetime.datetime.now(datetime.UTC).isoformat(),
         )
         self._record_phase(res)
         print(f"  ✓ Health Grade {audit.health_grade} ({audit.files_analyzed} modules) | Type Coverage: {audit.type_annotated_pct:.1f}% | MRR: ${mrr:,.2f}")
@@ -636,7 +635,7 @@ class DecadalAccelerationOrchestrator:
             enterprise_valuation_usd=val,
             metrics=metrics,
             cryptographic_hash=crypto_hash,
-            timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            timestamp=datetime.datetime.now(datetime.UTC).isoformat(),
         )
         self._record_phase(res)
         print(f"  🌌 SINGULARITY ACHIEVED: ${arr:,.2f} ARR | Valuation: ${val:,.2f} USD (₹{val*84.18/1e7:,.1f} Crores INR)")
@@ -650,7 +649,7 @@ class DecadalAccelerationOrchestrator:
         self.state["current_valuation_usd"] = max(self.state["current_valuation_usd"], res.enterprise_valuation_usd)
         self._save_state()
 
-    def run_all(self) -> Dict[str, Any]:
+    def run_all(self) -> dict[str, Any]:
         print("=" * 80)
         print("  🌌 CASHFLOW INFINITY: EXECUTING 10 YEARS IN 1 YEAR ACCELERATION SEQUENCE")
         print("=" * 80)
@@ -691,7 +690,7 @@ class DecadalAccelerationOrchestrator:
         lines = [
             "# 📊 10-YEARS-IN-1-YEAR ACCELERATED EXECUTION REPORT",
             "## CASHFLOW INFINITY: OMNIVERSE & AETHER RESILIENCE FABRIC",
-            f"**Generated**: {datetime.datetime.now(datetime.timezone.utc).isoformat()}  ",
+            f"**Generated**: {datetime.datetime.now(datetime.UTC).isoformat()}  ",
             "**Temporal Compression Factor**: 10.0x (1 Decadal Year per 1 Calendar Month)  ",
             f"**Total Phases Verified**: {len(self.state['completed_phases'])} / 12  ",
             f"**Peak Projected ARR**: ${self.state['cumulative_arr_usd']:,.2f} USD  ",

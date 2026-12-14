@@ -5,26 +5,19 @@
 #               Milestone 4 (32 Universal Engines), and Milestone 5 (Verification Harness)
 # ============================================================================
 
-import asyncio
 import math
-import os
 import re
 import socket
 import threading
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set, Tuple
 
 import numpy as np
 import pytest
 
 import prometheus_universal_genesis as pug
 from src.omni_corp_engine import (
-    ConsistentHashRing,
     ImmutableDoubleEntryLedger,
-    MultiplayerCRDTDocument,
-    PagedAttentionKVBlockManager,
-    RealTimeLinUCBRecommender,
     SpannerTrueTimeHLC,
 )
 
@@ -37,7 +30,6 @@ WORKSPACE_ROOT = Path(__file__).resolve().parent.parent
 
 class ForbiddenExternalNetworkAccess(RuntimeError):
     """Raised when an unauthorized external network socket connection is attempted."""
-    pass
 
 
 _orig_connect = socket.socket.connect
@@ -415,7 +407,7 @@ class TestAdversarialUniversalEnginesAndLedger:
                 dst = f"acct_{(i + 1) % 5}"
                 try:
                     ledger.commit_transfer(key, src, dst, 25)
-                except Exception as e:
+                except (RuntimeError, ValueError, TypeError, AssertionError) as e:
                     errors.append(e)
 
         threads = [threading.Thread(target=worker, args=(i,)) for i in range(num_threads)]

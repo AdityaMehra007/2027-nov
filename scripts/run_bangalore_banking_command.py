@@ -11,26 +11,25 @@ Runs an end-to-end execution across:
 ==============================================================================
 """
 
+import contextlib
 import sys
-from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):
-    try:
+    with contextlib.suppress(OSError, AttributeError, ValueError):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
 
 from omniverse.core.database import DatabaseEngine
 from omniverse.modules.bangalore.banking import (
-    BankingCorridor,
-    BankCategory,
-    FitoutGrade,
-    RegulatoryStatus,
     BangaloreBankingEngine,
+    BankingCorridor,
+    FitoutGrade,
 )
 from omniverse.modules.bangalore.cash_logistics import BangaloreCITLogisticsEngine
-from omniverse.modules.bangalore.regulatory_returns import BangaloreRegulatoryReturnsEngine
 from omniverse.modules.bangalore.dashboard_html import render_banking_dashboard_html
+from omniverse.modules.bangalore.regulatory_returns import (
+    BangaloreRegulatoryReturnsEngine,
+)
+
 
 def run_banking_pipeline():
     print("================================================================================")
@@ -103,7 +102,7 @@ def run_banking_pipeline():
         # 8. Cash Logistics & Armored CIT Dispatch
         cit_engine = BangaloreCITLogisticsEngine()
         route = cit_engine.plan_armored_dispatch(origin_chest_id="CHEST-BLR-01", cash_needed_inr_cr=25.0, departure_hour=6)
-        print(f"\n[+] ARMORED CASH-IN-TRANSIT (CIT) DISPATCH (Off-Peak Protocol):")
+        print("\n[+] ARMORED CASH-IN-TRANSIT (CIT) DISPATCH (Off-Peak Protocol):")
         print(f"    • Route Ref       : {route.route_id} ({route.van_id})")
         print(f"    • Origin Chest    : {route.origin_chest} | Payload: ₹{route.cash_payload_inr_cr} Cr")
         print(f"    • Departure Window: {route.departure_time_window} | Transit: {route.estimated_transit_minutes} mins (Risk: {route.risk_index})")
@@ -114,7 +113,7 @@ def run_banking_pipeline():
         fa = ret_engine.generate_form_a_return()
         lcr = ret_engine.generate_lcr_return()
         psl = ret_engine.generate_karnataka_psl_return()
-        print(f"\n[+] RBI STATUTORY RETURNS AUTOMATION (RBI Regional Office, Bengaluru):")
+        print("\n[+] RBI STATUTORY RETURNS AUTOMATION (RBI Regional Office, Bengaluru):")
         print(f"    • Form A Return   : NDTL ₹{fa.net_demand_time_liabilities_ndtl_cr:,.0f} Cr | CRR Surplus +₹{fa.crr_surplus_cr} Cr | SLR Surplus +₹{fa.slr_surplus_cr} Cr")
         print(f"    • LCR Ratio       : {lcr.lcr_ratio_pct:.1f}% (Regulatory Min: {lcr.minimum_regulatory_threshold_pct:.0f}%) [{lcr.compliance_status}]")
         print(f"    • Karnataka PSL   : {psl.total_psl_pct:.1f}% (Target: {psl.total_psl_mandate_pct:.1f}%) [{psl.compliance_status}]")

@@ -1,0 +1,99 @@
+{
+  "name": "WF-061: V6B Tycoon Dual-Track Career Sync",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node_trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        100,
+        200
+      ],
+      "parameters": {
+        "cronExpression": "0 6 * * 1-5"
+      }
+    },
+    {
+      "id": "node_1",
+      "name": "Step_1_scan_hubs",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        320,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "scan_hubs"
+      }
+    },
+    {
+      "id": "node_2",
+      "name": "Step_2_score_dual_track",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "score_dual_track"
+      }
+    },
+    {
+      "id": "node_3",
+      "name": "Step_3_log_snapshot",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "log_snapshot"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Step_1_scan_hubs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_1_scan_hubs": {
+      "main": [
+        [
+          {
+            "node": "Step_2_score_dual_track",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_2_score_dual_track": {
+      "main": [
+        [
+          {
+            "node": "Step_3_log_snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "safety_gate": "SANDBOX_SIMULATION",
+    "requires_governor_gate": false
+  }
+}

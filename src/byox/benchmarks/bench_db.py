@@ -1,24 +1,25 @@
 """PyDB Paged B-Tree & Query Engine Benchmark."""
 
 from __future__ import annotations
+
 import os
 import tempfile
 import time
-from typing import List
-from pydb.engine import DatabaseEngine
+
 from byox.benchmarks.metrics import BenchmarkResult
+from pydb.engine import DatabaseEngine
 
 
-def benchmark_pydb(num_rows: int = 1000) -> List[BenchmarkResult]:
+def benchmark_pydb(num_rows: int = 1000) -> list[BenchmarkResult]:
     with tempfile.TemporaryDirectory() as tmp:
         db_path = os.path.join(tmp, "bench.db")
         engine = DatabaseEngine(db_path)
         engine.execute("CREATE TABLE accounts (id INT, holder TEXT, balance REAL);")
 
-        results: List[BenchmarkResult] = []
+        results: list[BenchmarkResult] = []
 
         # 1. Bulk Insertion Benchmark
-        insert_latencies: List[float] = []
+        insert_latencies: list[float] = []
         t0_insert = time.perf_counter()
 
         for i in range(num_rows):
@@ -44,7 +45,7 @@ def benchmark_pydb(num_rows: int = 1000) -> List[BenchmarkResult]:
         )
 
         # 2. Query Execution Benchmark (WHERE equality)
-        select_latencies: List[float] = []
+        select_latencies: list[float] = []
         t0_select = time.perf_counter()
         query_samples = 200
 

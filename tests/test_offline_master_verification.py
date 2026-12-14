@@ -18,46 +18,28 @@ Asserts:
 """
 
 import asyncio
-import os
 import socket
-from typing import Any, Dict, List
-from unittest.mock import patch
+
+# ============================================================================
+# SOCKET INTERCEPTOR FOR ZERO-NETWORK ENFORCEMENT
+from contextlib import contextmanager
+from typing import ClassVar
 
 import numpy as np
 import pytest
 
 import prometheus_universal_genesis as pug
 from src.agents.swarm_runtime import (
-    DAGVertex,
-    PlanetaryDAGLedger,
     canonical_vertex_sha3_512,
     run_planetary_swarm_cycle,
     skill_optimize_ising_grid,
     skill_orbital_ephemeris,
-    skill_solve_mhd,
-    skill_verify_lyapunov,
 )
 from src.kernel.standalone_runner import (
-    BullsharkDagEngine,
     KyberKemKeypair,
-    PlanetaryState,
-    PlanetaryStateTransition,
     run_consensus_simulation,
     run_wire_protocol_simulation,
 )
-from src.omni_corp_engine import (
-    ConsistentHashRing,
-    ImmutableDoubleEntryLedger,
-    MultiplayerCRDTDocument,
-    PagedAttentionKVBlockManager,
-    RealTimeLinUCBRecommender,
-    SpannerTrueTimeHLC,
-)
-
-
-# ============================================================================
-# SOCKET INTERCEPTOR FOR ZERO-NETWORK ENFORCEMENT
-from contextlib import contextmanager
 
 # ============================================================================
 # SOCKET INTERCEPTOR FOR ZERO-NETWORK ENFORCEMENT
@@ -65,7 +47,6 @@ from contextlib import contextmanager
 
 class ForbiddenExternalNetworkAccess(RuntimeError):
     """Raised when an unauthorized external network socket connection is attempted."""
-    pass
 
 
 _orig_connect = socket.socket.connect
@@ -154,7 +135,7 @@ class TestZeroExternalNetworkSockets:
 class TestZeroThirdPartyCredentialDependencies:
     """Verifies that the entire platform operates without any cloud or third-party credentials."""
 
-    CREDENTIAL_ENV_VARS = [
+    CREDENTIAL_ENV_VARS: ClassVar[list[str]] = [
         "OPENAI_API_KEY",
         "ANTHROPIC_API_KEY",
         "AWS_ACCESS_KEY_ID",

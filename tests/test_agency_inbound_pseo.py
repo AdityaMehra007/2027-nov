@@ -1,4 +1,3 @@
-import pytest
 from omniverse.modules.agency.inbound_pseo import ProgrammaticSEOMagnet, SEOLandingPage
 from omniverse.modules.agency.models import ServiceType
 

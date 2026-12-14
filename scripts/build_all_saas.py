@@ -8,16 +8,16 @@ Builds, scaffolds, and verifies 3 production micro-SaaS apps:
 ==============================================================================
 """
 
+import contextlib
 import sys
 from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):
-    try:
+    with contextlib.suppress(OSError, AttributeError, ValueError):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
 
 from omniverse.modules.saas_factory.scaffolder import SaaSFactoryScaffolder
+
 
 def build_all_saas():
     print("=" * 70)

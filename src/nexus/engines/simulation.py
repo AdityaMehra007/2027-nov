@@ -3,18 +3,18 @@ ATLAS NEXUS: Mission 04 - Simulation & Digital Twin Studio
 Real-time state synchronization, drift telemetry, and numerical Runge-Kutta integration.
 """
 
-from typing import Callable, Dict, List, Tuple
+from collections.abc import Callable
 
 
 class DigitalTwin:
-    def __init__(self, system_id: str, nominal_state: Dict[str, float]) -> None:
+    def __init__(self, system_id: str, nominal_state: dict[str, float]) -> None:
         self.system_id = system_id
         self.nominal_state = nominal_state
         self.current_state = dict(nominal_state)
         self.is_healthy = True
         self.last_drift = 0.0
 
-    def record_telemetry(self, readings: Dict[str, float]) -> float:
+    def record_telemetry(self, readings: dict[str, float]) -> float:
         self.current_state.update(readings)
         total_drift = 0.0
         count = 0
@@ -35,16 +35,16 @@ class DigitalTwin:
 class ScenarioSimulator:
     def rk4_integrate(
         self,
-        derivs: Callable[[float, List[float]], List[float]],
-        initial_state: List[float],
-        t_span: Tuple[float, float],
+        derivs: Callable[[float, list[float]], list[float]],
+        initial_state: list[float],
+        t_span: tuple[float, float],
         steps: int = 20,
-    ) -> List[Tuple[float, List[float]]]:
+    ) -> list[tuple[float, list[float]]]:
         t0, tf = t_span
         h = (tf - t0) / steps
         t = t0
         y = list(initial_state)
-        history: List[Tuple[float, List[float]]] = [(t, list(y))]
+        history: list[tuple[float, list[float]]] = [(t, list(y))]
 
         for _ in range(steps):
             k1 = derivs(t, y)

@@ -1,0 +1,99 @@
+{
+  "name": "WF-072: V9B MIT Modular RSA & Microgrid Kernel Check",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node_trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        100,
+        200
+      ],
+      "parameters": {
+        "cronExpression": "0 5 * * *"
+      }
+    },
+    {
+      "id": "node_1",
+      "name": "Step_1_verify_mod_pow",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        320,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "verify_mod_pow"
+      }
+    },
+    {
+      "id": "node_2",
+      "name": "Step_2_solve_dispatch",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "solve_dispatch"
+      }
+    },
+    {
+      "id": "node_3",
+      "name": "Step_3_assert_reserve",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "assert_reserve"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Step_1_verify_mod_pow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_1_verify_mod_pow": {
+      "main": [
+        [
+          {
+            "node": "Step_2_solve_dispatch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_2_solve_dispatch": {
+      "main": [
+        [
+          {
+            "node": "Step_3_assert_reserve",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "safety_gate": "SANDBOX_SIMULATION",
+    "requires_governor_gate": false
+  }
+}

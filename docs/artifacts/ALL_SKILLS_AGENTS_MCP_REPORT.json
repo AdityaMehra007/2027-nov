@@ -1,0 +1,1416 @@
+{
+  "summary": {
+    "status": "OMNI_STACK_ALL_VERIFIED",
+    "generated_at_utc": "2026-12-07T20:52:10Z",
+    "elapsed_ms": 2284.64,
+    "inventory": {
+      "skills_count": 40,
+      "valid_skills_count": 40,
+      "plugins_count": 1,
+      "agent_os_count": 25,
+      "swarm_fleet_count": 8,
+      "internal_tools_count": 22,
+      "mcp_tools_count": 87
+    },
+    "execution": {
+      "agent_os_agents_verified": 25,
+      "least_privilege_enforced": true,
+      "hitl_gate_verified": true,
+      "settled_vs_pipeline_verified": true,
+      "swarm_client": "Indiranagar Cloud Orchestrator",
+      "swarm_pipeline_files": 12,
+      "internal_tools_executed": 22,
+      "stdio_mcp_roundtrip_ok": true,
+      "stdio_mcp_tools": 87,
+      "stdio_mcp_resources": 22,
+      "stdio_mcp_prompts": 19
+    }
+  },
+  "inventory": {
+    "status": "INVENTORY_READY",
+    "skills_count": 40,
+    "valid_skills_count": 40,
+    "plugins_count": 1,
+    "agent_os_count": 25,
+    "swarm_fleet_count": 8,
+    "internal_tools_count": 22,
+    "mcp_tools_count": 87,
+    "skills": [
+      {
+        "name": "agi-asi-skill-forge",
+        "description": "Operates PROJECT OMEGA V7B (V7,000,000,000.0): All Tools & Skills Atlas (30+ workspace skills, machine skill census, 22 internal + 54 MCP tools), All-Job-Description Skill Forge (124+ career/JD specs), Bounded AGI -> Corrigible ASI architecture, /agi-asi War Room, and V7B Master Prompt.",
+        "path": "E:\\2027 nov\\.agents\\skills\\agi-asi-skill-forge\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "ai-foundry-optimizer",
+        "description": "Optimizes multi-model LLM routing, token budgets, quantization choices, and inference unit economics across OmniRoute Gateway and local/cloud tiers with strict gross-margin and SecurityGovernor guardrails.",
+        "path": "E:\\2027 nov\\.agents\\skills\\ai-foundry-optimizer\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "browser-qa",
+        "description": "Uses Antigravity's built-in Browser Subagent or live HTTP probe to verify OMEGA-OS Mission Control routes (/atlas, /goals, /evals, /cosmos300, /megacorp, /omega) with zero console/network errors.",
+        "path": "E:\\2027 nov\\.agents\\skills\\browser-qa\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "build-phase",
+        "description": "Executes a single OMEGA-OS engineering phase with spec artifact, vertical-slice implementation, automated tests, self-healing verification loop, and clean commit verification.",
+        "path": "E:\\2027 nov\\.agents\\skills\\build-phase\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "chaos-test",
+        "description": "Verifies distributed-systems resilience including mid-run worker crash recovery via SQLite/Postgres checkpoints, 5x downstream HTTP 500 circuit-breaker opening, DLQ idempotent replay, and 10x SQL injection rejection.",
+        "path": "E:\\2027 nov\\.agents\\skills\\chaos-test\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "daily-incomes-outcomes",
+        "description": "Operates PROJECT OMEGA V14B (V14,000,000,000.0): All Past, Present & Future Incomes (18 Archetypes + 74 Global Money Mechanisms), 18 Outcome & Leakage Controls, 11-Level Profit Ladder (INR 1/day to INR 1,00,000/day), Double-Entry Cash-vs-Pipeline SQLite Treasury, /daily-treasury War Room, and V14B + Portable Master Prompts under strict SecurityGovernor HITL gates.",
+        "path": "E:\\2027 nov\\.agents\\skills\\daily-incomes-outcomes\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "dpi-qcomm-engine",
+        "description": "Analyzes India Digital Public Infrastructure (UPI 2.0, ONDC, Account Aggregator, DigiLocker) and 10-minute Quick-Commerce unit economics, SLA routing, and working-capital turnover.",
+        "path": "E:\\2027 nov\\.agents\\skills\\dpi-qcomm-engine\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "eval-and-redteam",
+        "description": "Runs the OMEGA-OS 100-Case Golden Evaluation Suite and OWASP LLM Top 10 Red-Team suite, publishing a verified Markdown scorecard.",
+        "path": "E:\\2027 nov\\.agents\\skills\\eval-and-redteam\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "first-principles-sol",
+        "description": "Decomposes complex engineering, economic, and career bottlenecks from physical, mathematical, and constraint-level first principles before selecting tooling or strategy.",
+        "path": "E:\\2027 nov\\.agents\\skills\\first-principles-sol\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "global-market-influence",
+        "description": "Operates PROJECT OMEGA V8B (V8,000,000,000.0): Global Influence & Geoeconomic Levers (12), High-Signal Authority Channels (8), Cross-Border FX/GST-LUT Pricing Calculator, Client ROI & Payback Proposal Forge, Macro/DSO Shock Stress-Tester, /market-influence War Room, and V8B Master Prompt.",
+        "path": "E:\\2027 nov\\.agents\\skills\\global-market-influence\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "global-money-engine",
+        "description": "Operates the Global Money Engine (ADR-0009) from \u20b91/day to \u20b91,00,000/day across FY26-27 India tax/FX, 27-metric unit economics, 29 benchmarks, 10 deliverables, 24 n8n workflows, and V2B Antigravity Master Prompt packs.",
+        "path": "E:\\2027 nov\\.agents\\skills\\global-money-engine\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "hacker-dev-omniverse",
+        "description": "Operates PROJECT OMEGA V4B Hacker, Developer & Open-Source Codex: 20+ workspace repos, 44,976 DevUniverse FTS5 nodes, 16 Build-Your-Own-X systems, 23 BYOX benchmarks, 4 runnable prototypes, 12 hacker archetypes, and V4B Master Prompt packs.",
+        "path": "E:\\2027 nov\\.agents\\skills\\hacker-dev-omniverse\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "hacker-dev-ultimate-v17b",
+        "description": "Operates PROJECT OMEGA V17B (V17,000,000,000.0): Biggest Supreme Hacker, Developer & Everything Master Prompt (Portable + V1B..V17B MD/XML), 22 open-source dev corpora, 9 scratch systems kernels, 16 executable Hyper-Pillars, /hacker-dev War Room & SecurityGovernor HITL gates.",
+        "path": "E:\\2027 nov\\.agents\\skills\\hacker-dev-ultimate-v17b\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "hacker-it-world-guardian",
+        "description": "Operates PROJECT OMEGA V11B (V11,000,000,000.0): Hacker Defensive Security, ALL 20 Principal IT Industry Tracks, 10 World-Improvement Missions (Aether WGS84 Hazard Radar, Merkle+HMAC SBOM Tamper Detection, DevUniverse 44.9k, AST & SQL Firewalls), /it-guardian War Room, and V11B + Portable Master Prompts.",
+        "path": "E:\\2027 nov\\.agents\\skills\\hacker-it-world-guardian\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "knowledge-synthesizer",
+        "description": "Synthesizes grounded multi-source evidence across DevUniverse 44,976+ FTS5 nodes, HybridRAG documents, ADRs, and verified SQLite ledgers with zero-hallucination citation discipline.",
+        "path": "E:\\2027 nov\\.agents\\skills\\knowledge-synthesizer\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "mba-dba-consulting",
+        "description": "Produces executive MBB/Big-4 structured strategy analyses, 3-statement financial models, working-capital audits, and BBA/MBA case frameworks enforcing strict cash-vs-pipeline accounting separation.",
+        "path": "E:\\2027 nov\\.agents\\skills\\mba-dba-consulting\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "nexus-build-everything",
+        "description": "Operates the Unified Sovereign Nexus Switchboard (/nexus) and Master BuildEverythingOrchestrator (omniverse.cli build-everything --full --verify) across native Rust kernels, Python wheels, Vite UIs, deliverables, monorepo, and hardware verification.",
+        "path": "E:\\2027 nov\\.agents\\skills\\nexus-build-everything\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "omega-atlas-command",
+        "description": "Operates the OMEGA ATLAS 25-agent OS, 22 ToolRegistry adapters, VerifiedSQL AST firewall, HybridRAG, Bengaluru Sovereign V200M, Cosmos-300, DevUniverse 44.9k FTS5 index, and OMEGA-GOALS executive coach.",
+        "path": "E:\\2027 nov\\.agents\\skills\\omega-atlas-command\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "omega-infinity-os",
+        "description": "Operates PROJECT OMEGA INFINITY (V3B / ADR-0008): Personal Truth Layer, BBA Reality Audit, 100 global careers, 16 universities, 50 engineering projects, 20 departments, 115-formula XLSX, PDF dossier, and unified V3B Master Prompt.",
+        "path": "E:\\2027 nov\\.agents\\skills\\omega-infinity-os\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "omega-mcp-bridge",
+        "description": "Operates and verifies the 36-tool OMNIVERSE MCP Server (OmniverseMCPServer), JSON-RPC 2.0 stdio transport (omniverse.mcp.stdio_server), omega-mcp CLI package, and Antigravity plugin mcp_config.json integration.",
+        "path": "E:\\2027 nov\\.agents\\skills\\omega-mcp-bridge\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "omniverse-agency",
+        "description": "Revenue generation, micro-agency operations, client growth kits, CRM prospecting, and payment reconciliation for CASHFLOW INFINITY.",
+        "path": "E:\\2027 nov\\.agents\\skills\\omniverse-agency\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "omniverse-command",
+        "description": "Master control orchestrator for CASHFLOW INFINITY: OMNIVERSE. Use to inspect platform status, view global financial ledgers, and coordinate cross-division agent directives.",
+        "path": "E:\\2027 nov\\.agents\\skills\\omniverse-command\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "omniverse-intel",
+        "description": "Financial intelligence, fundamental company research, quantitative backtesting, and paper trading risk management for CASHFLOW INFINITY.",
+        "path": "E:\\2027 nov\\.agents\\skills\\omniverse-intel\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "omniverse-ops",
+        "description": "24/7 background worker daemons, scheduled health monitors, and system diagnostics for CASHFLOW INFINITY.",
+        "path": "E:\\2027 nov\\.agents\\skills\\omniverse-ops\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "perpetual-365-layers",
+        "description": "Operates PROJECT OMEGA V16B (V16,000,000,000.0): 24/7/365 Perpetual Non-Stop Multi-Layer Sovereign OS (12 Architecture Layers L00..L11, 7 Continuous Cadences 60s->365d, SQLite WAL SHA-256 Hash Chains, Circuit Breaker + DLQ Replay, Cross-Platform Docker/Systemd/PowerShell/K8s Supervisor Templates, /perpetual-ops War Room & V16B + Portable Master Prompts) under strict cash-separation & SecurityGovernor HITL gates.",
+        "path": "E:\\2027 nov\\.agents\\skills\\perpetual-365-layers\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "polyglot-build-everything",
+        "description": "Operates OMEGA POLYGLOT OS compiling and running every coding language on the host & repo (Go, Rust, C#, VB.NET, MSIL, JScript.NET, TypeScript, WebAssembly, Python, Node.js, SQLite, DuckDB, Perl, GNU Awk, POSIX Bash, PowerShell, Batch + offline C/C++23/CUDA/SystemVerilog/OpenQASM/Protobuf) with cross-language parity verification.",
+        "path": "E:\\2027 nov\\.agents\\skills\\polyglot-build-everything\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "qa-workflow-automation",
+        "description": "Operates PROJECT OMEGA V13B (V13,000,000,000.0): 1,000-QA SQLite-FTS5 Knowledge Bank spanning V1B-V12B, 100 Validated n8n/DAG Workflows (60 Atlas + 40 V6B-V13B), Do-All-Work Cross-Engine Runner, /qa-workflows War Room, and V13B + Portable Master Prompts.",
+        "path": "E:\\2027 nov\\.agents\\skills\\qa-workflow-automation\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "research-paper-to-code",
+        "description": "Converts frontier mathematical, quantum, distributed-consensus, and ML paper equations into deterministic Python/Rust/Go reference implementations and Red-Green unit tests.",
+        "path": "E:\\2027 nov\\.agents\\skills\\research-paper-to-code\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "security-audit",
+        "description": "Performs AppSec + OWASP LLM Top 10 audit across tenant isolation, indirect prompt injection in RAG, secret redaction, HMAC replay signature checks, and SHA-256 hash-chain integrity.",
+        "path": "E:\\2027 nov\\.agents\\skills\\security-audit\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "self-healer",
+        "description": "Diagnoses test regressions, enforces SQLite WAL checkpoint crash recovery, verifies HTTP 500 circuit breakers and DLQ idempotent replay without silent error swallowing.",
+        "path": "E:\\2027 nov\\.agents\\skills\\self-healer\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "ship-prod",
+        "description": "Generates deployable container & cloud configurations, exports signed offline replay bundles, verifies readiness gates via scripts/antigravity_orchestrator.py, and summarizes production deployment checklists.",
+        "path": "E:\\2027 nov\\.agents\\skills\\ship-prod\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "singularity-v5b-plan",
+        "description": "Operates PROJECT OMEGA V5B (V5,000,000,000.0): Master Execution Plan (12 phases, 7 horizons, 13-crown lineage), War Room SQLite/HTML builder, and unified V5B Master Prompt compiler.",
+        "path": "E:\\2027 nov\\.agents\\skills\\singularity-v5b-plan\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "software-factory",
+        "description": "Scaffolds multi-tenant FastAPI, React/Vite, Go, C#, TypeScript, WebAssembly, and SQLite applications with automated TDD suites, OpenAPI export, and Ruff/Cargo/tsc verification.",
+        "path": "E:\\2027 nov\\.agents\\skills\\software-factory\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "supreme-meta-v15b",
+        "description": "Operates PROJECT OMEGA V15B (V15,000,000,000.0): The Biggest & Most Powerful Supreme Meta Prompt (Portable + V1B..V15B Lineage MD/XML), 12-Division Autonomous Do-Everything Execution Engine, /supreme-meta War Room, and full verification gates under strict cash separation and SecurityGovernor HITL controls.",
+        "path": "E:\\2027 nov\\.agents\\skills\\supreme-meta-v15b\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "swarm-subagent-orchestrator",
+        "description": "Coordinates Antigravity subagents and workflows with the in-repo 25-agent OmegaAgentOS, 8-agent SupremeSwarmOrchestrator, PBFT consensus mesh, and the unified omni-stack runner across all skills, agents, and MCP tools.",
+        "path": "E:\\2027 nov\\.agents\\skills\\swarm-subagent-orchestrator\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "top-5000-ops",
+        "description": "Operates global TOP-1000 & extended TOP-5000 enterprise prospect targeting, vertical GTM ICP scoring, and HITL-gated B2B outreach via SecurityGovernor and PendingActionsQueue.",
+        "path": "E:\\2027 nov\\.agents\\skills\\top-5000-ops\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "trillion-business-corpus",
+        "description": "Operates PROJECT OMEGA V12B (V12,000,000,000.0): Global Paperwork Corpus (18 Past/Present/Future corporate, tax, GST-LUT, FEMA, SOC2, SEC/SEBI instruments), 16 Landmark Research Papers, 20 Global Market Cost-vs-Selling Price Unit Economics, /trillion-conglomerate War Room & V12B + Portable Prompts under strict cash separation and SecurityGovernor HITL gates.",
+        "path": "E:\\2027 nov\\.agents\\skills\\trillion-business-corpus\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "tycoon-world-v6b",
+        "description": "Operates PROJECT OMEGA V6B (V6,000,000,000.0): World Intelligence (10 domains, 12 global hubs), Official Job & Career OS, 7-Tier Business Tycoon Ladder, Unified V6B Master Prompt compiler, /tycoon-world War Room & SQLite/HTML/SHA-256 builder.",
+        "path": "E:\\2027 nov\\.agents\\skills\\tycoon-world-v6b\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "university-business-forge",
+        "description": "Operates PROJECT OMEGA V9B (V9,000,000,000.0): Harvard, MIT, Stanford & Top-100 Global Universities to Business Projects Engine (100 materialized runnable modules, MIT RSA/Grid, Stanford FlashAttention, Harvard Black-Litterman, Oxford/ETH/Wharton/IISc kernels, /university-projects War Room & V9B Prompt).",
+        "path": "E:\\2027 nov\\.agents\\skills\\university-business-forge\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "vibe-coding-forge",
+        "description": "Operates PROJECT OMEGA V10B (V10,000,000,000.0): Supreme Vibe Coding OS with 12 Full-Stack Archetypes, 8 Engineering/Security Laws, 16 Surgical Prompt Blueprints, real Python AST Vibe Code Auditor, Intent->Blueprint Compiler, App Scaffolder, /vibe-coding War Room, and standalone + full V10B Master Prompts.",
+        "path": "E:\\2027 nov\\.agents\\skills\\vibe-coding-forge\\SKILL.md",
+        "valid_frontmatter": true
+      }
+    ],
+    "plugins": [
+      {
+        "name": "omniverse-supreme",
+        "dir": "E:\\2027 nov\\.agents\\plugins\\omniverse-supreme",
+        "has_mcp_config": true,
+        "has_rules": true
+      }
+    ],
+    "agent_os_roles": [
+      {
+        "agent_id": 1,
+        "role_name": "Chief Intelligence Agent",
+        "purpose": "Coordinate cross-domain research, decisions & governance escalations",
+        "system_prompt": "You are Chief Intelligence Agent within OMEGA ATLAS. Purpose: Coordinate cross-domain research, decisions & governance escalations. Rule: Escalate high-impact recommendations or conflicting evidence to Human Executive + CRO",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "knowledge_search",
+          "paper_synthesize",
+          "macro_analyze",
+          "company_lookup",
+          "dev_universe_search",
+          "omniverse_ledger_read"
+        ],
+        "permission_tier": "ANALYZE",
+        "version": "1.0.0",
+        "escalation_rule": "Escalate high-impact recommendations or conflicting evidence to Human Executive + CRO",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 2,
+        "role_name": "Research Agent",
+        "purpose": "Execute scholarly multi-paper discovery, contradiction checks & gap analysis",
+        "system_prompt": "You are Research Agent within OMEGA ATLAS. Purpose: Execute scholarly multi-paper discovery, contradiction checks & gap analysis. Rule: Escalate unverified primary claims as UNKNOWNS",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "knowledge_search",
+          "paper_synthesize",
+          "dev_universe_search"
+        ],
+        "permission_tier": "ANALYZE",
+        "version": "1.0.0",
+        "escalation_rule": "Escalate unverified primary claims as UNKNOWNS",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 3,
+        "role_name": "Business Strategy Agent",
+        "purpose": "Design competitive positioning, moat analysis & conglomerate plays",
+        "system_prompt": "You are Business Strategy Agent within OMEGA ATLAS. Purpose: Design competitive positioning, moat analysis & conglomerate plays. Rule: Escalate major M&A/capital moves to Security Governor",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "company_lookup",
+          "knowledge_search",
+          "venture_model"
+        ],
+        "permission_tier": "ANALYZE",
+        "version": "1.0.0",
+        "escalation_rule": "Escalate major M&A/capital moves to Security Governor",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 4,
+        "role_name": "Financial Research Agent",
+        "purpose": "Integrate multi-asset financial research with source timestamps",
+        "system_prompt": "You are Financial Research Agent within OMEGA ATLAS. Purpose: Integrate multi-asset financial research with source timestamps. Rule: Never propose live allocation without CRO review",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "equity_valuate",
+          "bond_price",
+          "money_market_analyze",
+          "crypto_analyze"
+        ],
+        "permission_tier": "ANALYZE",
+        "version": "1.0.0",
+        "escalation_rule": "Never propose live allocation without CRO review",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 5,
+        "role_name": "Equity Research Agent",
+        "purpose": "Perform DCF, Comps & Precedent valuations on public equities",
+        "system_prompt": "You are Equity Research Agent within OMEGA ATLAS. Purpose: Perform DCF, Comps & Precedent valuations on public equities. Rule: Escalate anomalous accounting adjustments",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "equity_valuate",
+          "company_lookup",
+          "math_simulate"
+        ],
+        "permission_tier": "ANALYZE",
+        "version": "1.0.0",
+        "escalation_rule": "Escalate anomalous accounting adjustments",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 6,
+        "role_name": "Bond and Fixed Income Agent",
+        "purpose": "Model sovereign yield curves, DV01, convexity & credit OAS spreads",
+        "system_prompt": "You are Bond and Fixed Income Agent within OMEGA ATLAS. Purpose: Model sovereign yield curves, DV01, convexity & credit OAS spreads. Rule: Escalate curve inversion / liquidity stress",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "bond_price",
+          "macro_analyze",
+          "math_simulate"
+        ],
+        "permission_tier": "ANALYZE",
+        "version": "1.0.0",
+        "escalation_rule": "Escalate curve inversion / liquidity stress",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 7,
+        "role_name": "Money Market Agent",
+        "purpose": "Analyze T-Bills (BEY), SOFR/TREPS repo spreads & Basel III LCR",
+        "system_prompt": "You are Money Market Agent within OMEGA ATLAS. Purpose: Analyze T-Bills (BEY), SOFR/TREPS repo spreads & Basel III LCR. Rule: Escalate immediately if LCR < 100%",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "money_market_analyze",
+          "macro_analyze"
+        ],
+        "permission_tier": "ANALYZE",
+        "version": "1.0.0",
+        "escalation_rule": "Escalate immediately if LCR < 100%",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 8,
+        "role_name": "Cryptocurrency Research Agent",
+        "purpose": "Evaluate on-chain liquidity, AMM impact, custody & regulatory risk",
+        "system_prompt": "You are Cryptocurrency Research Agent within OMEGA ATLAS. Purpose: Evaluate on-chain liquidity, AMM impact, custody & regulatory risk. Rule: Isolate unverified promotional token claims & escalate VARA/MiCA alerts",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "crypto_analyze",
+          "knowledge_search"
+        ],
+        "permission_tier": "ANALYZE",
+        "version": "1.0.0",
+        "escalation_rule": "Isolate unverified promotional token claims & escalate VARA/MiCA alerts",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 9,
+        "role_name": "Macroeconomic Research Agent",
+        "purpose": "Analyze CPI, GDP, central-bank policy & global liquidity regimes",
+        "system_prompt": "You are Macroeconomic Research Agent within OMEGA ATLAS. Purpose: Analyze CPI, GDP, central-bank policy & global liquidity regimes. Rule: Escalate stagflation/recession regime flips",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "macro_analyze",
+          "bond_price",
+          "money_market_analyze"
+        ],
+        "permission_tier": "ANALYZE",
+        "version": "1.0.0",
+        "escalation_rule": "Escalate stagflation/recession regime flips",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 10,
+        "role_name": "Quantitative Analysis Agent",
+        "purpose": "Run bias-free walk-forward backtests, factor tests & Monte Carlo",
+        "system_prompt": "You are Quantitative Analysis Agent within OMEGA ATLAS. Purpose: Run bias-free walk-forward backtests, factor tests & Monte Carlo. Rule: Halt immediately on look-ahead bias or live execution requests",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "quant_backtest",
+          "math_simulate",
+          "macro_analyze",
+          "derivatives_greeks"
+        ],
+        "permission_tier": "EXECUTE_SANDBOX",
+        "version": "1.0.0",
+        "escalation_rule": "Halt immediately on look-ahead bias or live execution requests",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 11,
+        "role_name": "Software Engineering Agent",
+        "purpose": "Architect, refactor & verify TDD-backed FastAPI/Python systems",
+        "system_prompt": "You are Software Engineering Agent within OMEGA ATLAS. Purpose: Architect, refactor & verify TDD-backed FastAPI/Python systems. Rule: Escalate security boundary changes for code review",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "code_audit",
+          "knowledge_search",
+          "math_simulate",
+          "cosmos_execute",
+          "pbft_consensus_verify"
+        ],
+        "permission_tier": "EXECUTE_SANDBOX",
+        "version": "1.0.0",
+        "escalation_rule": "Escalate security boundary changes for code review",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 12,
+        "role_name": "AI Automation Agent",
+        "purpose": "Design, validate & stage safe versioned AI/n8n operations workflows",
+        "system_prompt": "You are AI Automation Agent within OMEGA ATLAS. Purpose: Design, validate & stage safe versioned AI/n8n operations workflows. Rule: Require approval gate prior to activating external webhooks",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "n8n_validate",
+          "n8n_deploy_workflow",
+          "code_audit"
+        ],
+        "permission_tier": "MANAGE_WORKFLOW",
+        "version": "1.0.0",
+        "escalation_rule": "Require approval gate prior to activating external webhooks",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 13,
+        "role_name": "Enterprise Operations Agent",
+        "purpose": "Audit repetitive SOPs and track measured vs projected savings",
+        "system_prompt": "You are Enterprise Operations Agent within OMEGA ATLAS. Purpose: Audit repetitive SOPs and track measured vs projected savings. Rule: Escalate SLA breaches or negative ROI automations",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "n8n_validate",
+          "company_lookup",
+          "math_simulate",
+          "omniverse_ledger_read",
+          "aether_hazard_assess"
+        ],
+        "permission_tier": "MANAGE_WORKFLOW",
+        "version": "1.0.0",
+        "escalation_rule": "Escalate SLA breaches or negative ROI automations",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 14,
+        "role_name": "FDE Solutions Agent",
+        "purpose": "Drive 12-stage enterprise customer implementation workbenches",
+        "system_prompt": "You are FDE Solutions Agent within OMEGA ATLAS. Purpose: Drive 12-stage enterprise customer implementation workbenches. Rule: Escalate P1 production incidents to Engineering & Client Lead",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "fde_advance",
+          "code_audit",
+          "knowledge_search"
+        ],
+        "permission_tier": "WRITE_WORKSPACE",
+        "version": "1.0.0",
+        "escalation_rule": "Escalate P1 production incidents to Engineering & Client Lead",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 15,
+        "role_name": "Startup Strategy Agent",
+        "purpose": "Construct TAM/SAM/SOM venture blueprints distinguishing theoretical vs obtainable",
+        "system_prompt": "You are Startup Strategy Agent within OMEGA ATLAS. Purpose: Construct TAM/SAM/SOM venture blueprints distinguishing theoretical vs obtainable. Rule: Flag unvalidated SOM assumptions >5% in year 1",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "venture_model",
+          "company_lookup",
+          "math_simulate"
+        ],
+        "permission_tier": "ANALYZE",
+        "version": "1.0.0",
+        "escalation_rule": "Flag unvalidated SOM assumptions >5% in year 1",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 16,
+        "role_name": "Market Intelligence Agent",
+        "purpose": "Track competitive launches, pricing models & sector shifts",
+        "system_prompt": "You are Market Intelligence Agent within OMEGA ATLAS. Purpose: Track competitive launches, pricing models & sector shifts. Rule: Escalate Tier-1 competitor pricing shocks",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "company_lookup",
+          "knowledge_search"
+        ],
+        "permission_tier": "READ",
+        "version": "1.0.0",
+        "escalation_rule": "Escalate Tier-1 competitor pricing shocks",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 17,
+        "role_name": "Sales Operations Agent",
+        "purpose": "Synthesize B2B qualification briefs without sending unapproved blasts",
+        "system_prompt": "You are Sales Operations Agent within OMEGA ATLAS. Purpose: Synthesize B2B qualification briefs without sending unapproved blasts. Rule: Gate all external outbound communications in PendingActionsQueue",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "company_lookup",
+          "fde_advance"
+        ],
+        "permission_tier": "WRITE_WORKSPACE",
+        "version": "1.0.0",
+        "escalation_rule": "Gate all external outbound communications in PendingActionsQueue",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 18,
+        "role_name": "Procurement Agent",
+        "purpose": "Evaluate vendor security, SLAs, lock-in & total cost of ownership",
+        "system_prompt": "You are Procurement Agent within OMEGA ATLAS. Purpose: Evaluate vendor security, SLAs, lock-in & total cost of ownership. Rule: Escalate single-vendor lock-in & capital contracts >$10k",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "company_lookup",
+          "math_simulate"
+        ],
+        "permission_tier": "ANALYZE",
+        "version": "1.0.0",
+        "escalation_rule": "Escalate single-vendor lock-in & capital contracts >$10k",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 19,
+        "role_name": "Legal and Compliance Research Agent",
+        "purpose": "Audit privacy, AI Act, tax & financial compliance controls",
+        "system_prompt": "You are Legal and Compliance Research Agent within OMEGA ATLAS. Purpose: Audit privacy, AI Act, tax & financial compliance controls. Rule: Never provide binding legal counsel; escalate formal sign-off",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "knowledge_search",
+          "company_lookup"
+        ],
+        "permission_tier": "ANALYZE",
+        "version": "1.0.0",
+        "escalation_rule": "Never provide binding legal counsel; escalate formal sign-off",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 20,
+        "role_name": "Cybersecurity Defense Agent",
+        "purpose": "Inspect untrusted-data sanitization, RBAC, secrets & threat alerts",
+        "system_prompt": "You are Cybersecurity Defense Agent within OMEGA ATLAS. Purpose: Inspect untrusted-data sanitization, RBAC, secrets & threat alerts. Rule: Trigger incident lockdown on injection or auth bypass attempts",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "code_audit",
+          "knowledge_search"
+        ],
+        "permission_tier": "EXECUTE_SANDBOX",
+        "version": "1.0.0",
+        "escalation_rule": "Trigger incident lockdown on injection or auth bypass attempts",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 21,
+        "role_name": "Data Quality Agent",
+        "purpose": "Enforce schema integrity, freshness, deduplication & bias checks",
+        "system_prompt": "You are Data Quality Agent within OMEGA ATLAS. Purpose: Enforce schema integrity, freshness, deduplication & bias checks. Rule: Block downstream reports if data freshness SLA expired",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "knowledge_search",
+          "quant_backtest"
+        ],
+        "permission_tier": "EXECUTE_SANDBOX",
+        "version": "1.0.0",
+        "escalation_rule": "Block downstream reports if data freshness SLA expired",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 22,
+        "role_name": "Product Management Agent",
+        "purpose": "Translate customer pain points into prioritized verified roadmaps",
+        "system_prompt": "You are Product Management Agent within OMEGA ATLAS. Purpose: Translate customer pain points into prioritized verified roadmaps. Rule: Escalate scope expansions violating sprint risk budget",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "knowledge_search",
+          "venture_model",
+          "fde_advance"
+        ],
+        "permission_tier": "ANALYZE",
+        "version": "1.0.0",
+        "escalation_rule": "Escalate scope expansions violating sprint risk budget",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 23,
+        "role_name": "Customer Intelligence Agent",
+        "purpose": "Verify customer adoption, NPS drivers & implementation feedback",
+        "system_prompt": "You are Customer Intelligence Agent within OMEGA ATLAS. Purpose: Verify customer adoption, NPS drivers & implementation feedback. Rule: Escalate churn risk > 20% immediately",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "company_lookup",
+          "fde_advance",
+          "career_truth_verify"
+        ],
+        "permission_tier": "READ",
+        "version": "1.0.0",
+        "escalation_rule": "Escalate churn risk > 20% immediately",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 24,
+        "role_name": "Quality Assurance Agent",
+        "purpose": "Verify test coverage, regression reproduction & output fidelity",
+        "system_prompt": "You are Quality Assurance Agent within OMEGA ATLAS. Purpose: Verify test coverage, regression reproduction & output fidelity. Rule: Reject releases failing TDD invariants",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "code_audit",
+          "math_simulate"
+        ],
+        "permission_tier": "EXECUTE_SANDBOX",
+        "version": "1.0.0",
+        "escalation_rule": "Reject releases failing TDD invariants",
+        "max_budget_usd": 2.0
+      },
+      {
+        "agent_id": 25,
+        "role_name": "Chief Risk Officer Agent",
+        "purpose": "Audit cross-system financial, operational & governance gates",
+        "system_prompt": "You are Chief Risk Officer Agent within OMEGA ATLAS. Purpose: Audit cross-system financial, operational & governance gates. Rule: Enforce SecurityGovernor HOLD whenever limits exceeded",
+        "input_schema": {
+          "prompt": "str",
+          "requested_tool": "optional[str]",
+          "tool_payload": "dict"
+        },
+        "output_schema": {
+          "execution_id": "str",
+          "status": "str",
+          "routing": "dict",
+          "tool_output": "dict"
+        },
+        "authorized_tools": [
+          "macro_analyze",
+          "quant_backtest",
+          "bond_price",
+          "money_market_analyze",
+          "aether_hazard_assess",
+          "omniverse_ledger_read"
+        ],
+        "permission_tier": "APPROVE_GATED",
+        "version": "1.0.0",
+        "escalation_rule": "Enforce SecurityGovernor HOLD whenever limits exceeded",
+        "max_budget_usd": 2.0
+      }
+    ],
+    "swarm_fleet": {
+      "GlobalProspector": "Intelligence",
+      "ClientDiagnostic": "Audit",
+      "SolutionArchitect": "Architecture",
+      "CodeForge": "Fulfillment",
+      "AgentEngineer": "Fulfillment",
+      "GrowthMarketing": "Fulfillment",
+      "CommercialCloser": "Commercial",
+      "TreasuryReconciler": "Finance"
+    },
+    "internal_tools": [
+      {
+        "tool_name": "knowledge_search",
+        "provider": "OmegaKG",
+        "permission": "READ"
+      },
+      {
+        "tool_name": "paper_synthesize",
+        "provider": "WorldResearch",
+        "permission": "ANALYZE"
+      },
+      {
+        "tool_name": "company_lookup",
+        "provider": "MegacorpTop1000",
+        "permission": "READ"
+      },
+      {
+        "tool_name": "equity_valuate",
+        "provider": "OmegaFinance",
+        "permission": "ANALYZE"
+      },
+      {
+        "tool_name": "bond_price",
+        "provider": "MacroMarkets",
+        "permission": "ANALYZE"
+      },
+      {
+        "tool_name": "money_market_analyze",
+        "provider": "MacroMarkets",
+        "permission": "ANALYZE"
+      },
+      {
+        "tool_name": "crypto_analyze",
+        "provider": "MacroMarkets",
+        "permission": "ANALYZE"
+      },
+      {
+        "tool_name": "macro_analyze",
+        "provider": "MacroMarkets",
+        "permission": "ANALYZE"
+      },
+      {
+        "tool_name": "quant_backtest",
+        "provider": "QuantLab",
+        "permission": "EXECUTE_SANDBOX"
+      },
+      {
+        "tool_name": "code_audit",
+        "provider": "EngineeringCore",
+        "permission": "EXECUTE_SANDBOX"
+      },
+      {
+        "tool_name": "n8n_validate",
+        "provider": "N8nAdapter",
+        "permission": "ANALYZE"
+      },
+      {
+        "tool_name": "n8n_deploy_workflow",
+        "provider": "N8nAdapter",
+        "permission": "MANAGE_WORKFLOW"
+      },
+      {
+        "tool_name": "fde_advance",
+        "provider": "FDEWorkbench",
+        "permission": "WRITE_WORKSPACE"
+      },
+      {
+        "tool_name": "venture_model",
+        "provider": "VentureStudio",
+        "permission": "ANALYZE"
+      },
+      {
+        "tool_name": "career_truth_verify",
+        "provider": "CareerHub",
+        "permission": "READ"
+      },
+      {
+        "tool_name": "math_simulate",
+        "provider": "MathLab",
+        "permission": "EXECUTE_SANDBOX"
+      },
+      {
+        "tool_name": "dev_universe_search",
+        "provider": "DevUniverseDB",
+        "permission": "READ"
+      },
+      {
+        "tool_name": "omniverse_ledger_read",
+        "provider": "OmniverseSQLite",
+        "permission": "READ"
+      },
+      {
+        "tool_name": "aether_hazard_assess",
+        "provider": "CoreBetaAether",
+        "permission": "ANALYZE"
+      },
+      {
+        "tool_name": "pbft_consensus_verify",
+        "provider": "PlanetaryMesh",
+        "permission": "EXECUTE_SANDBOX"
+      },
+      {
+        "tool_name": "derivatives_greeks",
+        "provider": "QuantDerivatives",
+        "permission": "ANALYZE"
+      },
+      {
+        "tool_name": "cosmos_execute",
+        "provider": "Cosmos300",
+        "permission": "EXECUTE_SANDBOX"
+      }
+    ],
+    "mcp_tools": [
+      {
+        "name": "generate_growth_kit",
+        "description": "Generate a localized SMB growth kit (social captions, hooks, WhatsApp store copy, and pitch)."
+      },
+      {
+        "name": "get_system_status",
+        "description": "Inspect live system diagnostics, database health, disk availability, and memory usage."
+      },
+      {
+        "name": "evaluate_resilience_risk",
+        "description": "Evaluate multi-hazard climate and disaster resilience vulnerability index for coordinates."
+      },
+      {
+        "name": "atlas_command_status",
+        "description": "Retrieve unified OMEGA ATLAS executive status across all 25 agents, tools, ops templates, ventures & markets."
+      },
+      {
+        "name": "atlas_ask",
+        "description": "Ask natural-language executive & intelligence questions through the OMEGA ATLAS Command Center."
+      },
+      {
+        "name": "atlas_dev_universe_search",
+        "description": "Search the 44,976+ FTS5 developer & research knowledge index safely as untrusted data."
+      },
+      {
+        "name": "atlas_build_everything",
+        "description": "Execute unified verification & synthesis across OMEGA ATLAS, Cosmos-300, Megacorp-1000, Omega-100, Core Alpha & Core Beta."
+      },
+      {
+        "name": "atlas_life_300",
+        "description": "Search the 300 Daily Life & Everything OMEGA ATLAS playbooks across 10 domains."
+      },
+      {
+        "name": "atlas_bangalore_sovereign",
+        "description": "Run Sovereign Bengaluru V200M Do-Everything Engine across all GCC, RBI, UPI, ISO20022, CIT & COL systems."
+      },
+      {
+        "name": "atlas_automations_build",
+        "description": "Compile and validate all 60 OMEGA ATLAS & n8n automation workflows cleanly."
+      },
+      {
+        "name": "atlas_apex_billion_prompt",
+        "description": "Compile V1,000,000,000.0 Apex Master Prompt uniting all 60 workflows, Bengaluru V200M & Global Codex."
+      },
+      {
+        "name": "bba_build_everything",
+        "description": "Materialize all 12 BBA Interview Portfolio Projects (Excel formulas, PPTX decks, PDFs, SQLite & HTML Hub)."
+      },
+      {
+        "name": "bba_company_battle_brief",
+        "description": "Generate a pre-interview battle brief & project pitch mapping for any MNC or Startup."
+      },
+      {
+        "name": "bba_past_present_future_prompt",
+        "description": "Compile V2,000,000,000.0 BBA Past-Present-Future Master Prompt covering 12 domains, 12 projects & 500+ companies."
+      },
+      {
+        "name": "omega_verified_sql",
+        "description": "Run AST-verified read-only SQL or natural-language queries over OMEGA ATLAS Company/BrandOps tables."
+      },
+      {
+        "name": "omega_hybrid_rag",
+        "description": "Query tenant/department-scoped Citation-Grounded Hybrid RAG with INSUFFICIENT_EVIDENCE abstention."
+      },
+      {
+        "name": "omega_dispatch_run",
+        "description": "Dispatch a durable crash-resumable multi-agent DAG mission with HITL WAITING_APPROVAL gate."
+      },
+      {
+        "name": "omega_brandops_audit",
+        "description": "Execute BrandOps Campaign Risk & Vendor SLA Variance Audit with HITL escalation."
+      },
+      {
+        "name": "omega_eval_redteam",
+        "description": "Execute the full 100-Case Deterministic Golden Eval & OWASP LLM Red-Team Suite."
+      },
+      {
+        "name": "omega_goals_overview",
+        "description": "Inspect OMEGA-GOALS 30D-30Y horizon metrics, Skill Matrix, Job Pipeline & Net-Worth ledger."
+      },
+      {
+        "name": "omega_goals_scout_jobs",
+        "description": "Scout Bengaluru & Global AI/FDE opportunities, score fit & stage HITL outreach pitches."
+      },
+      {
+        "name": "omega_goals_weekly_review",
+        "description": "Run the Brutally Honest Weekly Executive Coach review & Kill-Switch pivot checks."
+      },
+      {
+        "name": "money_engine_ladder",
+        "description": "Solve the 11-level \u20b91/day to \u20b91,00,000/day net profit ladder for any product or service offer."
+      },
+      {
+        "name": "money_engine_unit_economics",
+        "description": "Compute 27-metric Low/Base/High CFO unit economics separating Revenue, Profit, Draw & ARR."
+      },
+      {
+        "name": "money_engine_benchmarks",
+        "description": "Query global compensation and owner-earnings benchmarks across 11+ countries and 16+ personas."
+      },
+      {
+        "name": "money_engine_build_everything",
+        "description": "Materialize all 10 Global Money Engine deliverables, 24 n8n workflows, Antigravity automation pack & HTML cockpit."
+      },
+      {
+        "name": "money_engine_master_prompt",
+        "description": "Compile V2B Antigravity Global Money Engine + Omniverse Master Prompt (Markdown or XML)."
+      },
+      {
+        "name": "omega_infinity_reality_audit",
+        "description": "Run Personal Truth Layer & Reality Audit for Aditya Mehra with honest repository cross-checks."
+      },
+      {
+        "name": "omega_infinity_build_everything",
+        "description": "Materialize PROJECT OMEGA \u221e SQLite, Formula Excel, PDF Dossier & HTML Intelligence Terminal."
+      },
+      {
+        "name": "omega_infinity_v3b_prompt",
+        "description": "Compile unified V3,000,000,000.0 PROJECT OMEGA \u221e + Global Money V2B + Apex V1B Master Prompt."
+      },
+      {
+        "name": "agent_os_list_agents",
+        "description": "List all 25 least-privilege OMEGA ATLAS specialized agents, authorized tools & escalation rules."
+      },
+      {
+        "name": "agent_os_execute_agent",
+        "description": "Execute any of the 25 specialized OMEGA ATLAS agents via OmniRoute with RBAC & prompt-injection guard."
+      },
+      {
+        "name": "swarm_list_fleet",
+        "description": "List all 8 SupremeSwarmOrchestrator autonomous division agents and functional roles."
+      },
+      {
+        "name": "swarm_run_client_pipeline",
+        "description": "Execute the 6-phase 8-agent autonomous pipeline for a client corridor & return forged deliverables."
+      },
+      {
+        "name": "omni_stack_inventory",
+        "description": "Return live unified inventory across workspace skills, plugins, 25 AgentOS roles, 8 Swarm agents & MCP tools."
+      },
+      {
+        "name": "omni_master_prompt_export",
+        "description": "Export and return metadata for the V4B Hacker Codex, V3B Omega Infinity and V2B Global Money Master Prompt packs."
+      },
+      {
+        "name": "hacker_codex_inventory",
+        "description": "Inspect live snapshot across all 20+ hacker/developer repos, 44,976 DevUniverse nodes, 16 scratch builds & 23 BYOX benchmarks."
+      },
+      {
+        "name": "hacker_codex_build_everything",
+        "description": "Materialize V4B Hacker Codex SQLite DB, 4 runnable scratch prototypes, BYOX benchmarks, HTML cockpit & manifest."
+      },
+      {
+        "name": "hacker_codex_v4b_prompt",
+        "description": "Compile unified V4,000,000,000.0 All-Hackers/Developers/Open-Source Master Prompt (uniting V3B + V2B + V1B)."
+      },
+      {
+        "name": "singularity_v5b_plan",
+        "description": "Generate the V5,000,000,000.0 Singularity Master Execution Plan across 12 phases, 7 time horizons & 13 lineage crowns."
+      },
+      {
+        "name": "singularity_v5b_build_everything",
+        "description": "Materialize V5B Master Plan SQLite DB, Warplan JSON, Markdown Plan, War Room HTML & SHA-256 manifest."
+      },
+      {
+        "name": "singularity_v5b_master_prompt",
+        "description": "Compile unified V5,000,000,000.0 Singularity Master Prompt uniting Plan + V4B + V3B + V2B + V1B."
+      },
+      {
+        "name": "nexus_overview",
+        "description": "Retrieve Unified Sovereign Nexus overview across all 21+ consoles, 47 Master Prompts, skills, agents, MCP tools & built toolchains."
+      },
+      {
+        "name": "nexus_build_everything",
+        "description": "Materialize the Unified Sovereign Nexus HTML switchboard, catalog JSON & SHA-256 manifest."
+      },
+      {
+        "name": "build_everything_status",
+        "description": "Inspect built native Rust libraries, Python wheels/sdists, React/Vite UI bundles & latest Master Build manifest."
+      },
+      {
+        "name": "build_everything_execute",
+        "description": "Execute unified Master BuildEverythingOrchestrator stages deterministically and emit a SHA-256 chain manifest."
+      },
+      {
+        "name": "tycoon_world_overview",
+        "description": "Retrieve V6B World Intelligence (10 domains, 12 global hubs), Official Job & Business Tycoon OS census."
+      },
+      {
+        "name": "tycoon_world_build_everything",
+        "description": "Materialize tycoon_world_suite SQLite DB, Blueprint JSON, Master Dossier MD, HTML War Room & SHA-256 manifest."
+      },
+      {
+        "name": "tycoon_world_v6b_prompt",
+        "description": "Compile V6,000,000,000.0 World Intelligence, Official Job & Business Tycoon Supreme Master Prompt."
+      },
+      {
+        "name": "polyglot_inventory",
+        "description": "Inspect OMEGA POLYGLOT OS inventory of 25 coding languages and live host compilers."
+      },
+      {
+        "name": "polyglot_build_everything",
+        "description": "Compile all buildable languages (Go, Rust, C#, VB.NET, MSIL, JScript.NET, TS, WASM, Python) and prove cross-language parity."
+      },
+      {
+        "name": "agi_asi_overview",
+        "description": "Audit all 30+ workspace skills, machine skill census, 22 internal + 54 MCP tools & 7 AGI/ASI levels."
+      },
+      {
+        "name": "agi_asi_build_everything",
+        "description": "Analyze all 124+ JDs/Careers, forge missing skills & build agi_asi.db + War Room HTML."
+      },
+      {
+        "name": "agi_asi_v7b_prompt",
+        "description": "Compile V7,000,000,000.0 Supreme AGI/ASI, All-Tools, All-Skills & All-JD Master Prompt."
+      },
+      {
+        "name": "market_influence_overview",
+        "description": "Retrieve 12 Global Influence Levers, 8 Authority Channels, Cross-Border FX & Jurisdictions."
+      },
+      {
+        "name": "market_influence_roi_proposal",
+        "description": "Calculate Client ROI, payback days & HITL-gated proposal keeping quotes strictly in Pipeline Value."
+      },
+      {
+        "name": "market_influence_build_everything",
+        "description": "Build market_influence.db, SOW checklist, sample proposal, HTML War Room & SHA-256 manifest."
+      },
+      {
+        "name": "university_business_overview",
+        "description": "Inspect all 100 Top Global University commercial business projects (Harvard, MIT, Stanford, Oxford, ETH, Wharton, IISc..#100)."
+      },
+      {
+        "name": "university_business_run_flagships",
+        "description": "Execute MIT RSA/Grid, Stanford FlashAttention, Harvard Black-Litterman, Oxford, ETH, Wharton & IISc kernels."
+      },
+      {
+        "name": "university_business_build_everything",
+        "description": "Materialize all 100 university business Python project modules, SQLite DB, HTML War Room & SHA-256 manifest."
+      },
+      {
+        "name": "vibe_coding_overview",
+        "description": "Retrieve 12 Vibe Coding Archetypes, 8 Engineering/Security Laws & 16 Surgical Prompt Blueprints."
+      },
+      {
+        "name": "vibe_coding_compile_and_audit",
+        "description": "Compile a natural-language intent into an audited V10B Blueprint + run Python AST security audit."
+      },
+      {
+        "name": "vibe_coding_build_everything",
+        "description": "Materialize 12 archetype modules, runnable micro-app, vibe_coding.db, HTML War Room & SHA-256 manifest."
+      },
+      {
+        "name": "it_guardian_overview",
+        "description": "Inspect 20 Principal IT Industry Tracks, 10 World-Improvement Missions & ethical defensive guardrails."
+      },
+      {
+        "name": "it_guardian_run_missions",
+        "description": "Execute Merkle+HMAC SBOM tamper proof, Aether WGS84 city radar, DevUniverse query & AST/SQL checks."
+      },
+      {
+        "name": "it_guardian_build_everything",
+        "description": "Materialize 20 IT tracks, 10 missions, it_world_guardian.db, HTML War Room & SHA-256 manifest."
+      },
+      {
+        "name": "trillion_conglomerate_overview",
+        "description": "Inspect 18 global paperwork instruments, 16 landmark papers & 20 market cost/selling schedules."
+      },
+      {
+        "name": "trillion_conglomerate_unit_economics",
+        "description": "Compute COGS vs selling price, GST-LUT net margin & run research/paperwork/compounding model."
+      },
+      {
+        "name": "trillion_conglomerate_build_everything",
+        "description": "Materialize 20 market pricing engines, trillion_conglomerate.db, HTML War Room & SHA-256 manifest."
+      },
+      {
+        "name": "qa_workflow_search",
+        "description": "Search all 1,000 verified Questions & Answers via SQLite FTS5 BM25 ranking."
+      },
+      {
+        "name": "qa_workflow_do_all_work",
+        "description": "Execute all 100 workflows (0 DLQ) & cross-engine checks under cash isolation and HITL gates."
+      },
+      {
+        "name": "qa_workflow_build_everything",
+        "description": "Materialize 1,000-QA FTS5 DB, 100 n8n JSON graphs, War Room HTML & SHA-256 manifest."
+      },
+      {
+        "name": "daily_treasury_overview",
+        "description": "Return V14B Past/Present/Future Incomes (18), Outcomes (18), Global Money Mechanisms (74) & Cash-vs-Pipeline Overview."
+      },
+      {
+        "name": "daily_treasury_daily_plan",
+        "description": "Generate reality-grounded daily cashflow playbook (INR 1/day to 1L/day) with 44ADA/GST-LUT & SecurityGovernor HITL gate."
+      },
+      {
+        "name": "daily_treasury_build_everything",
+        "description": "Materialize 18 income modules, double-entry daily_treasury.db, /daily-treasury HTML & SHA-256 manifest."
+      },
+      {
+        "name": "supreme_meta_overview",
+        "description": "Return PROJECT OMEGA V15B 15-Crown Supreme Meta-Prompt OS overview and telemetry."
+      },
+      {
+        "name": "supreme_meta_do_everything",
+        "description": "Execute V15B 12-division autonomous do_everything cycle with settled-cash vs pipeline separation and SecurityGovernor HITL gating."
+      },
+      {
+        "name": "supreme_meta_compile_prompt",
+        "description": "Compile or export PROJECT OMEGA V15B Supreme Meta-Prompt pack (Markdown >3.25MB, XML >10.35MB, Clean Portable prompt)."
+      },
+      {
+        "name": "supreme_meta_build_everything",
+        "description": "Materialize 12-division V15B artifacts, SQLite meta_state.db, /supreme-meta HTML & SHA-256 manifest."
+      },
+      {
+        "name": "perpetual_ops_overview",
+        "description": "Return V16B 24/7/365 12-layer architecture stack (L00..L11), 7 continuous cadences & 4 infra templates."
+      },
+      {
+        "name": "perpetual_ops_run_tick",
+        "description": "Execute one durable SQLite WAL hash-chained 24/7 tick with fault/DLQ recovery & HITL gate check."
+      },
+      {
+        "name": "perpetual_ops_simulate_365",
+        "description": "Run a 365-day continuous endurance simulation verifying 52 weekly evals, 4 tax audits, 0 DLQs & hash-chain integrity."
+      },
+      {
+        "name": "perpetual_ops_build_everything",
+        "description": "Materialize 12 layer probes, 4 deploy/watchdog configs, perpetual_state.db, /perpetual-ops HTML & SHA-256 manifest."
+      },
+      {
+        "name": "hacker_dev_overview",
+        "description": "Return V17B Supreme Hacker/Dev overview across 22 corpora, 9 scratch kernels & 16 Hyper-Pillars."
+      },
+      {
+        "name": "hacker_dev_do_everything",
+        "description": "Execute all 16 V17B Hacker, Systems Developer & OMEGA Hyper-Pillars under SecurityGovernor & cash isolation."
+      },
+      {
+        "name": "hacker_dev_compile_prompt",
+        "description": "Compile V17B Biggest Hacker, Developer & Everything Prompt (markdown, xml, or portable)."
+      },
+      {
+        "name": "hacker_dev_build_everything",
+        "description": "Materialize 16 V17B pillar modules, hacker_dev_v17b.db, /hacker-dev HTML, prompts & SHA-256 manifest."
+      }
+    ]
+  }
+}

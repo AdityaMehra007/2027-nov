@@ -1,13 +1,13 @@
 import os
 import sys
-import math
 import unittest
 
 sys.path.insert(0, os.path.abspath("src"))
 
 from pytransformer.autograd import Value
-from pytransformer.model import Linear, MultiHeadAttention, MiniTransformer
+from pytransformer.model import Linear, MiniTransformer
 from pytransformer.tokenizer import CharacterTokenizer
+
 
 class TestPyTransformer(unittest.TestCase):
     def test_autograd_scalar_backprop(self):

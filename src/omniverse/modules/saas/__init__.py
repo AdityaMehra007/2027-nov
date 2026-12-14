@@ -1,8 +1,8 @@
 from omniverse.modules.saas.fleet import (
-    VerticalSaaSFleetEngine,
-    SaaSVertical,
     SaaSPlan,
     SaaSTenant,
+    SaaSVertical,
+    VerticalSaaSFleetEngine,
 )
 
-__all__ = ["VerticalSaaSFleetEngine", "SaaSVertical", "SaaSPlan", "SaaSTenant"]
+__all__ = ["SaaSPlan", "SaaSTenant", "SaaSVertical", "VerticalSaaSFleetEngine"]

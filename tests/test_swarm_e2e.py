@@ -3,7 +3,7 @@
 import asyncio
 import socket
 import time
-import pytest
+
 from omniverse.swarm.actor import SwarmActor
 from omniverse.swarm.kernel import SwarmKernel
 from omniverse.swarm.models import ActorState, MessagePriority, SwarmMessage

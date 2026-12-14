@@ -2,15 +2,13 @@
 
 from __future__ import annotations
 
-from typing import Dict, List, Optional, Tuple
-
 from omniverse.megacorp.models import CompanyHorizon
 
 # 20 Sectors x 50 Companies = 1,000 Unique Ranked Companies (#1 .. #1000)
 # Each sector entry defines:
 # (sector_code, monetization_mechanism, base_margin, moat_type, past_arc, present_arc, future_arc, megacorp_play, 15 flagship (name, region, era))
-_SECTOR_BLUEPRINTS: Tuple[
-    Tuple[
+_SECTOR_BLUEPRINTS: tuple[
+    tuple[
         str,
         str,
         float,
@@ -19,7 +17,7 @@ _SECTOR_BLUEPRINTS: Tuple[
         str,
         str,
         str,
-        Tuple[Tuple[str, str, str], ...],
+        tuple[tuple[str, str, str], ...],
     ],
     ...,
 ] = (
@@ -565,7 +563,7 @@ _SECTOR_BLUEPRINTS: Tuple[
     ),
 )
 
-_REGIONAL_COHORTS: Tuple[Tuple[str, str, str, float], ...] = (
+_REGIONAL_COHORTS: tuple[tuple[str, str, str, float], ...] = (
     ("North America", "US", "Past-Present", -2.0),
     ("India Innovation", "INDIA", "Present-Future", -4.0),
     ("European Union", "EU", "Past-Present", -3.0),
@@ -575,7 +573,7 @@ _REGIONAL_COHORTS: Tuple[Tuple[str, str, str, float], ...] = (
     ("UAE & MENA", "UAE", "Present-Future", -1.5),
 )
 
-_ARCHETYPE_ROLES: Tuple[str, ...] = (
+_ARCHETYPE_ROLES: tuple[str, ...] = (
     "Core Platform Operator",
     "Enterprise Infrastructure Provider",
     "Applied Automation Specialist",
@@ -584,8 +582,8 @@ _ARCHETYPE_ROLES: Tuple[str, ...] = (
 )
 
 
-def _build_top_1000() -> Tuple[CompanyHorizon, ...]:
-    companies: List[CompanyHorizon] = []
+def _build_top_1000() -> tuple[CompanyHorizon, ...]:
+    companies: list[CompanyHorizon] = []
     seen_names: set[str] = set()
     rank = 1
 
@@ -655,8 +653,8 @@ def _build_top_1000() -> Tuple[CompanyHorizon, ...]:
     return tuple(companies)
 
 
-TOP_1000_COMPANIES: Tuple[CompanyHorizon, ...] = _build_top_1000()
-COMPANY_BY_RANK: Dict[int, CompanyHorizon] = {c.rank: c for c in TOP_1000_COMPANIES}
+TOP_1000_COMPANIES: tuple[CompanyHorizon, ...] = _build_top_1000()
+COMPANY_BY_RANK: dict[int, CompanyHorizon] = {c.rank: c for c in TOP_1000_COMPANIES}
 
 
 def get_company_profile(rank: int) -> CompanyHorizon:
@@ -667,11 +665,11 @@ def get_company_profile(rank: int) -> CompanyHorizon:
 
 
 def search_top1000(
-    query: Optional[str] = None,
-    sector: Optional[str] = None,
-    region: Optional[str] = None,
+    query: str | None = None,
+    sector: str | None = None,
+    region: str | None = None,
     limit: int = 50,
-) -> List[CompanyHorizon]:
+) -> list[CompanyHorizon]:
     """Filter or search the 1,000-company matrix by name, sector, or region."""
     matches = list(TOP_1000_COMPANIES)
     if sector:

@@ -1,6 +1,11 @@
-import pytest
 from pathlib import Path
-from omniverse.modules.evolution.self_healer import SelfHealingEngine, CodeHealthAudit, OptimizationProposal
+
+from omniverse.modules.evolution.self_healer import (
+    CodeHealthAudit,
+    OptimizationProposal,
+    SelfHealingEngine,
+)
+
 
 def test_codebase_health_audit():
     healer = SelfHealingEngine(root_dir=Path("./src/omniverse"))

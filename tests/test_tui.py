@@ -1,6 +1,6 @@
-import pytest
-from omniverse.ui.tui import CyberpunkTUI
 from omniverse.core.database import DatabaseEngine
+from omniverse.ui.tui import CyberpunkTUI
+
 
 def test_tui_initialization():
     tui_ansi = CyberpunkTUI(use_ansi=True)

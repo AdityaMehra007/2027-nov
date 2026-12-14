@@ -12,7 +12,10 @@ from fastapi.testclient import TestClient
 from omniverse.api.app import create_app
 from omniverse.mcp.server import OmniverseMCPServer
 from omniverse.omega_atlas import OmegaAgentOS, Role, TenantContext, ToolRegistry
-from omniverse.omega_atlas.daily_life_300 import DAILY_LIFE_300_CATALOG, DailyLifePlaybookEngine
+from omniverse.omega_atlas.daily_life_300 import (
+    DAILY_LIFE_300_CATALOG,
+    DailyLifePlaybookEngine,
+)
 
 
 def test_300_daily_life_ways_catalog_completeness_and_least_privilege_alignment():
@@ -106,6 +109,7 @@ def test_life_300_api_ui_mcp_and_cli():
         capture_output=True,
         text=True,
         encoding="utf-8",
+        check=False,
     )
     assert proc.returncode == 0, f"STDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
     assert "300 / 300" in proc.stdout

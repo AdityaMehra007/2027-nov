@@ -3,20 +3,21 @@ Wires together all 6 canonical engines: PyWeb, PyRedis, PyDB, PyGit, PyShell, an
 """
 
 from __future__ import annotations
+
 import asyncio
 import json
 import logging
 import os
 import time
 from pathlib import Path
-from typing import Optional
+
+from pydb.engine import DatabaseEngine
+from pygit.commands import cmd_branch, cmd_log, cmd_status
+from pygit.repository import GitRepository, init_repo
 
 # Import the 6 engines
 from pyredis.commands import CommandDispatcher
 from pyredis.store import DataStore
-from pydb.engine import DatabaseEngine
-from pygit.repository import GitRepository, init_repo
-from pygit.commands import cmd_log, cmd_status, cmd_branch
 from pyshell.executor import ShellExecutor
 from pytransformer.model import MiniTransformer
 from pytransformer.tokenizer import CharacterTokenizer
@@ -36,7 +37,7 @@ class WorkbenchServer:
         host: str = "127.0.0.1",
         port: int = 9000,
         db_path: str = "data/workbench.db",
-        repo_path: Optional[str] = None,
+        repo_path: str | None = None,
     ) -> None:
         self.host = host
         self.port = port
@@ -78,7 +79,7 @@ class WorkbenchServer:
                         f.write("# BYOX Workbench Demo Repo\nEngine initialized from scratch.\n")
                     cmd_add(self.repo, ["README.md"])
                     cmd_commit(self.repo, message="Initial commit: BYOX Studio Workbench seed", author="Omniverse <cto@cashflow.infinity>")
-            except Exception as e:
+            except (OSError, RuntimeError, ValueError, KeyError, TypeError) as e:
                 logger.debug("Demo commit error: %s", e)
 
         # 4. PyShell executor instance
@@ -150,7 +151,7 @@ class WorkbenchServer:
                 # Decode RESP preview
                 resp_preview = resp_bytes.decode("utf-8", errors="replace")
                 return HTTPResponse.json({"raw_resp": resp_preview, "is_mutation": is_mut})
-            except Exception as e:
+            except (OSError, RuntimeError, ValueError, KeyError, TypeError) as e:
                 return HTTPResponse.json({"error": str(e)}, status_code=500)
 
         # API: PyRedis Keyspace
@@ -188,7 +189,7 @@ class WorkbenchServer:
                         "duration_ms": duration_ms,
                     }
                 )
-            except Exception as e:
+            except (OSError, RuntimeError, ValueError, KeyError, TypeError) as e:
                 return HTTPResponse.json({"error": str(e)}, status_code=500)
 
         # API: PyGit Commit Graph
@@ -211,7 +212,7 @@ class WorkbenchServer:
                         },
                     }
                 )
-            except Exception as e:
+            except (OSError, RuntimeError, ValueError, KeyError, TypeError) as e:
                 return HTTPResponse.json({"error": str(e)}, status_code=500)
 
         # API: Benchmarks Results
@@ -286,7 +287,7 @@ class WorkbenchServer:
 
                         writer.write(build_websocket_frame(json.dumps({"token": "", "done": True})))
                         await writer.drain()
-                    except Exception as e:
+                    except (OSError, RuntimeError, ValueError, KeyError, TypeError) as e:
                         err = json.dumps({"error": str(e), "done": True})
                         writer.write(build_websocket_frame(err))
                         await writer.drain()

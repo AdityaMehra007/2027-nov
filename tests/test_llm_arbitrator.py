@@ -1,13 +1,14 @@
 import pytest
+
 from omniverse.core.llm_arbitrator import (
+    ArbitrationRequest,
     HybridLLMArbitrator,
     ModelProvider,
     ModelTier,
     TaskCategory,
-    ArbitrationRequest,
-    ModelSpec
 )
 from omniverse.core.telemetry import global_event_bus
+
 
 def test_llm_arbitrator_registry():
     arbitrator = HybridLLMArbitrator()

@@ -2,11 +2,12 @@ from __future__ import annotations
 
 import time
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
-from typing import List, Optional
+
 from pydantic import BaseModel, Field, computed_field
-from sqlmodel import SQLModel, Field as SQLField
+from sqlmodel import Field as SQLField
+from sqlmodel import SQLModel
 
 
 class ProspectArchetype(str, Enum):
@@ -49,14 +50,14 @@ class Lead(BaseModel):
     id: str = Field(default_factory=lambda: f"lead_{uuid.uuid4().hex[:12]}")
     business_name: str
     archetype: ProspectArchetype
-    website: Optional[str] = None
-    contact_email: Optional[str] = None
-    contact_phone: Optional[str] = None
+    website: str | None = None
+    contact_email: str | None = None
+    contact_phone: str | None = None
     city: str = "Bengaluru"
     niche: str = "Technology"
     estimated_annual_revenue_usd: float = 0.0
     stage: LeadStage = LeadStage.DISCOVERED
-    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
 
 class AuditReport(BaseModel):
@@ -65,8 +66,8 @@ class AuditReport(BaseModel):
     seo_score: float
     conversion_score: float
     estimated_monthly_loss_usd: float
-    bottlenecks: List[str] = Field(default_factory=list)
-    opportunities: List[str] = Field(default_factory=list)
+    bottlenecks: list[str] = Field(default_factory=list)
+    opportunities: list[str] = Field(default_factory=list)
 
     @computed_field
     @property
@@ -96,7 +97,7 @@ class JobOrder(BaseModel):
     brief: str
     budget_usd: float
     status: OrderStatus = OrderStatus.QUEUED
-    deliverables: List[Deliverable] = Field(default_factory=list)
+    deliverables: list[Deliverable] = Field(default_factory=list)
 
     @property
     def order_id(self) -> str:
@@ -152,7 +153,7 @@ class AgencyMetrics(BaseModel):
 class ClientAuditRecord(SQLModel, table=True):
     __tablename__ = "client_audit_records"
 
-    id: Optional[int] = SQLField(default=None, primary_key=True)
+    id: int | None = SQLField(default=None, primary_key=True)
     client_name: str = SQLField(index=True)
     hub: str = SQLField(index=True)
     sector: str = SQLField(index=True)

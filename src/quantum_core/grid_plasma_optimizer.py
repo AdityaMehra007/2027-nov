@@ -15,7 +15,7 @@ from scipy.optimize import minimize
 
 try:
     import torch
-    import torch.nn as nn
+    from torch import nn
     HAS_TORCH = True
 except ImportError:
     HAS_TORCH = False

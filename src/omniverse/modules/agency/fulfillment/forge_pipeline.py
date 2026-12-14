@@ -5,18 +5,18 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
-from typing import List, Optional
+
 from pydantic import BaseModel, Field
 
+from omniverse.modules.agency.fulfillment.automation_factory import AutomationFactory
+from omniverse.modules.agency.fulfillment.code_factory import CodeFactory
+from omniverse.modules.agency.fulfillment.marketing_factory import MarketingFactory
 from omniverse.modules.agency.models import (
     Deliverable,
     JobOrder,
     OrderStatus,
     ServiceType,
 )
-from omniverse.modules.agency.fulfillment.code_factory import CodeFactory
-from omniverse.modules.agency.fulfillment.automation_factory import AutomationFactory
-from omniverse.modules.agency.fulfillment.marketing_factory import MarketingFactory
 from omniverse.modules.agency.world_clients import WorldClient
 
 
@@ -28,9 +28,9 @@ class ForgedPackage(BaseModel):
     hub: str
     sector: str
     order_id: str
-    code_deliverables: List[Deliverable] = Field(default_factory=list)
-    agent_deliverables: List[Deliverable] = Field(default_factory=list)
-    marketing_deliverables: List[Deliverable] = Field(default_factory=list)
+    code_deliverables: list[Deliverable] = Field(default_factory=list)
+    agent_deliverables: list[Deliverable] = Field(default_factory=list)
+    marketing_deliverables: list[Deliverable] = Field(default_factory=list)
     total_files: int = 0
     total_bytes: int = 0
     qa_passed: bool = True
@@ -38,7 +38,7 @@ class ForgedPackage(BaseModel):
     manifest_path: str
 
     @property
-    def all_deliverables(self) -> List[Deliverable]:
+    def all_deliverables(self) -> list[Deliverable]:
         return self.code_deliverables + self.agent_deliverables + self.marketing_deliverables
 
 
@@ -108,7 +108,7 @@ def test_api_endpoints():
         test_path.write_text(test_content, encoding="utf-8")
         code_deliverables.append(self._hash_deliverable("test_service.py", str(test_path), "CODE_TEST"))
 
-        docker_content = f'''FROM python:3.11-slim
+        docker_content = '''FROM python:3.11-slim
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt

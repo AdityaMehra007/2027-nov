@@ -1,8 +1,7 @@
-import pytest
-import time
-from src.pychain.transaction import Transaction
 from src.pychain.block import Block, calculate_merkle_root
 from src.pychain.blockchain import Blockchain
+from src.pychain.transaction import Transaction
+
 
 def test_transaction_creation_and_hashing():
     tx = Transaction(

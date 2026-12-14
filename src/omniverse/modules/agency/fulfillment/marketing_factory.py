@@ -3,8 +3,8 @@
 import hashlib
 import json
 from pathlib import Path
-from typing import List
-from omniverse.modules.agency.models import JobOrder, Deliverable
+
+from omniverse.modules.agency.models import Deliverable, JobOrder
 
 
 class MarketingFactory:
@@ -14,12 +14,12 @@ class MarketingFactory:
         self.output_root = Path(output_root)
         self.output_root.mkdir(parents=True, exist_ok=True)
 
-    def build_campaign(self, order: JobOrder) -> List[Deliverable]:
+    def build_campaign(self, order: JobOrder) -> list[Deliverable]:
         """Generate comprehensive growth marketing and copy bundle."""
         build_dir = self.output_root / order.order_id
         build_dir.mkdir(parents=True, exist_ok=True)
 
-        deliverables: List[Deliverable] = []
+        deliverables: list[Deliverable] = []
 
         # 1. High-Converting Sales Copy (sales_copy.md)
         copy_content = self._render_sales_copy(order)

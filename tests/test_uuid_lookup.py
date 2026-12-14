@@ -1,13 +1,20 @@
 import uuid
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlmodel import Session
 
 from omniverse.api.app import create_app
 from omniverse.core.database import DatabaseEngine
-from omniverse.modules.revenue.models import Lead, Invoice, Proposal, Offer, LeadStage, InvoiceStatus
-from omniverse.modules.revenue.pipeline import LeadPipeline
+from omniverse.modules.revenue.models import (
+    Invoice,
+    InvoiceStatus,
+    Lead,
+    Offer,
+    Proposal,
+)
 from omniverse.modules.revenue.payments import PaymentWorkflow
+from omniverse.modules.revenue.pipeline import LeadPipeline
 
 
 def is_valid_uuid4(val: str) -> bool:

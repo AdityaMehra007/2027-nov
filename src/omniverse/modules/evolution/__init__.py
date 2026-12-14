@@ -3,7 +3,7 @@
 from omniverse.modules.evolution.self_healer import (
     CodeHealthAudit,
     OptimizationProposal,
-    SelfHealingEngine
+    SelfHealingEngine,
 )
 
 __all__ = [

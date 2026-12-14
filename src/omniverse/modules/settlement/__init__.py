@@ -2,12 +2,12 @@
 
 from omniverse.modules.settlement.clearing import (
     CurrencyCode,
+    GlobalClearingHouse,
     SettlementTransaction,
-    GlobalClearingHouse
 )
 
 __all__ = [
     "CurrencyCode",
-    "SettlementTransaction",
-    "GlobalClearingHouse"
+    "GlobalClearingHouse",
+    "SettlementTransaction"
 ]

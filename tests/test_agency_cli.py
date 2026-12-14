@@ -1,6 +1,5 @@
-import sys
 import subprocess
-import pytest
+import sys
 
 
 def test_cli_agency_hunt():
@@ -9,6 +8,7 @@ def test_cli_agency_hunt():
         capture_output=True,
         text=True,
         encoding="utf-8",
+        check=False,
     )
     assert res.returncode == 0
     assert "AUTONOMOUS LEAD ACQUISITION" in res.stdout
@@ -21,6 +21,7 @@ def test_cli_agency_audit():
         capture_output=True,
         text=True,
         encoding="utf-8",
+        check=False,
     )
     assert res.returncode == 0
     assert "DIAGNOSTIC GAP ANALYSIS" in res.stdout
@@ -33,6 +34,7 @@ def test_cli_agency_pitch():
         capture_output=True,
         text=True,
         encoding="utf-8",
+        check=False,
     )
     assert res.returncode == 0
     assert "CONVERSION PITCH & OUTREACH CTA" in res.stdout
@@ -58,6 +60,7 @@ def test_cli_agency_fulfill(tmp_path):
         capture_output=True,
         text=True,
         encoding="utf-8",
+        check=False,
     )
     assert res.returncode == 0
     assert "AUTONOMOUS FULFILLMENT & QA GATING" in res.stdout
@@ -70,6 +73,7 @@ def test_cli_agency_status():
         capture_output=True,
         text=True,
         encoding="utf-8",
+        check=False,
     )
     assert res.returncode == 0
     assert "AUTONOMOUS AGENCY OPERATING MATRIX" in res.stdout

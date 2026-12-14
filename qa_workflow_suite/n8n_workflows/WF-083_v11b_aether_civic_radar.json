@@ -1,0 +1,99 @@
+{
+  "name": "WF-083: V11B Aether WGS84 Multi-City Hazard Telemetry",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node_trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        100,
+        200
+      ],
+      "parameters": {
+        "path": "/webhook/v11b_aether_civic_radar"
+      }
+    },
+    {
+      "id": "node_1",
+      "name": "Step_1_poll_4_cities",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        320,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "poll_4_cities"
+      }
+    },
+    {
+      "id": "node_2",
+      "name": "Step_2_score_hazard",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "score_hazard"
+      }
+    },
+    {
+      "id": "node_3",
+      "name": "Step_3_stage_alert_gate",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "stage_alert_gate"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Step_1_poll_4_cities",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_1_poll_4_cities": {
+      "main": [
+        [
+          {
+            "node": "Step_2_score_hazard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_2_score_hazard": {
+      "main": [
+        [
+          {
+            "node": "Step_3_stage_alert_gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "safety_gate": "GOVERNOR_HUMAN_APPROVAL",
+    "requires_governor_gate": true
+  }
+}

@@ -1,8 +1,9 @@
-import pytest
 from sqlmodel import Session
-from omniverse.modules.revenue.models import Lead, LeadStage, InvoiceStatus
-from omniverse.modules.revenue.pipeline import LeadPipeline
+
+from omniverse.modules.revenue.models import InvoiceStatus, LeadStage
 from omniverse.modules.revenue.payments import PaymentWorkflow
+from omniverse.modules.revenue.pipeline import LeadPipeline
+
 
 def test_lead_pipeline_workflow(test_db: Session):
     pipeline = LeadPipeline(session=test_db)

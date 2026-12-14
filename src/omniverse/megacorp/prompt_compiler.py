@@ -5,11 +5,14 @@ from __future__ import annotations
 import hashlib
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any
 from xml.sax.saxutils import escape as xml_escape
 
 from omniverse.cosmos300 import COSMOS_300_CATALOG, DOMAIN_SUMMARIES, MasteryLevel
-from omniverse.megacorp.governments_markets import GLOBAL_JURISDICTIONS, GLOBAL_MARKET_TAXONOMY
+from omniverse.megacorp.governments_markets import (
+    GLOBAL_JURISDICTIONS,
+    GLOBAL_MARKET_TAXONOMY,
+)
 from omniverse.megacorp.top1000 import TOP_1000_COMPANIES
 from omniverse.megacorp.wealth_and_investors import (
     GLOBAL_WEALTH_ARCHETYPES,
@@ -26,7 +29,7 @@ def _build_markdown_codex(founder_company: str) -> str:
     rev_models = wealth.catalog_50_models()
     cust_cats = wealth._catalogue
 
-    lines: List[str] = [
+    lines: list[str] = [
         f"# OMNIVERSE {VERSION_TAG}: THE SUPREME ALL-IN-ONE SYSTEM PROMPT & PLANETARY CODEX",
         "",
         f"**Lineage:** `V10 Sovereign` -> `V100 Omega` -> `V10,000 Maximus` -> `V100,000 Apex-Cosmos` -> `V1,000,000 Megacorp` -> **`{VERSION_TAG}`**  ",
@@ -236,7 +239,7 @@ def _build_xml_codex(founder_company: str) -> str:
     wealth = WealthMonetizationEngine()
     rev_models = wealth.catalog_50_models()
 
-    parts: List[str] = [
+    parts: list[str] = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         f'<omniverse_infinity_codex_prompt version="{XML_VERSION}" lineage="V10-&gt;V100-&gt;V10000-&gt;V100000-&gt;V1000000-&gt;V10000000">',
         "  <sovereign_directive>",
@@ -323,7 +326,7 @@ def _build_xml_codex(founder_company: str) -> str:
 def compile_infinity_prompt(
     fmt: str = "markdown",
     founder_company: str = "Aditya Sovereign Megacorp",
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Compile the full V10,000,000.0 Infinity Codex Master Prompt in Markdown or XML."""
     norm_fmt = fmt.strip().lower()
     if norm_fmt in ("md", "markdown"):
@@ -355,7 +358,7 @@ def export_infinity_prompt_pack(
     prompts_dir: Path | str = Path("prompts"),
     root_dir: Path | str = Path("."),
     founder_company: str = "Aditya Sovereign Megacorp",
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Write compiled V10,000,000.0 Markdown & XML codex artifacts and verify integrity."""
     p_dir = Path(prompts_dir)
     r_dir = Path(root_dir)

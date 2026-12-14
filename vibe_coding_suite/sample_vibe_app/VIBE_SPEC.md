@@ -1,0 +1,7 @@
+### VIBE EXECUTION BLUEPRINT: Build a B2B SaaS compliance & clearinghouse platform
+- **Primary Archetype:** `VB-01` (Multi-Tenant AI SaaS Control Plane | `Python + TypeScript + SQLite/Postgres`)
+- **Workflow Law (Red-Green-Refactor):** Write failing tests BEFORE production code; never swallow exceptions or skip assertions.
+- **Accounting Rule:** Keep **Reconciled Collected Revenue** (settled cash, currently `INR 0.00`) strictly separated from **Pipeline Value**.
+- **Security Rule:** Enforce **SecurityGovernor** (`PendingActionsQueue`) HITL approval before external emails, blasts, or financial transfers.
+- **Target Files:** `docs/adr/ADR-build_a_b2b_saas_compliance_clearinghous.md`, `tests/test_build_a_b2b_saas_compliance_clearinghous.py`, `src/omniverse/build_a_b2b_saas_compliance_clearinghous/models.py`, `src/omniverse/build_a_b2b_saas_compliance_clearinghous/engine.py`, `src/omniverse/api/routes/build_a_b2b_saas_compliance_clearinghous.py`, `ui/build_a_b2b_saas_compliance_clearinghous_war_room.html`
+- **Required Verification Commands:** ruff check src/omniverse/build_a_b2b_saas_compliance_clearinghous src/omniverse/api/routes/build_a_b2b_saas_compliance_clearinghous.py tests/test_build_a_b2b_saas_compliance_clearinghous.py ; python -u -m pytest tests/test_build_a_b2b_saas_compliance_clearinghous.py -v ; python -u scripts/antigravity_orchestrator.py

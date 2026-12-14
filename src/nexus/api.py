@@ -3,21 +3,14 @@ ATLAS NEXUS: FastAPI REST Gateway
 Exposes institutional command intake, capability discovery, orchestration execution, and telemetry.
 """
 
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
-from src.nexus.command import NexusCommandCenter, ProjectDirective
-from src.nexus.departments import (
-    CapabilityDescriptor,
-    CapabilityRegistry,
-    get_all_capabilities,
-    get_capability_by_id,
-)
+from src.nexus.command import NexusCommandCenter
 from src.nexus.orchestrator import (
-    ExecutionManifest,
-    OrchestratorTelemetry,
     UniversalOrchestrator,
 )
 
@@ -33,18 +26,18 @@ orchestrator = UniversalOrchestrator()
 
 class IntakeRequest(BaseModel):
     raw_input: str
-    user_id: Optional[str] = "aditya"
-    priority: Optional[str] = "NORMAL"
+    user_id: str | None = "aditya"
+    priority: str | None = "NORMAL"
 
 
 class ExecuteRequest(BaseModel):
     raw_input: str
-    user_id: Optional[str] = "aditya"
-    priority: Optional[str] = "NORMAL"
+    user_id: str | None = "aditya"
+    priority: str | None = "NORMAL"
 
 
 @app.get("/healthz")
-def healthz() -> Dict[str, str]:
+def healthz() -> dict[str, str]:
     return {
         "status": "HEALTHY",
         "system": "ATLAS_NEXUS",
@@ -242,7 +235,7 @@ def visual_cockpit() -> str:
 
 
 @app.post("/api/v1/nexus/intake")
-def intake(req: IntakeRequest) -> Dict[str, Any]:
+def intake(req: IntakeRequest) -> dict[str, Any]:
     try:
         directive = command_center.parse_intake(
             raw_input=req.raw_input,
@@ -264,7 +257,7 @@ def intake(req: IntakeRequest) -> Dict[str, Any]:
 
 
 @app.get("/api/v1/nexus/capabilities")
-def list_capabilities() -> List[Dict[str, Any]]:
+def list_capabilities() -> list[dict[str, Any]]:
     caps = command_center.list_capabilities()
     return [
         {
@@ -280,7 +273,7 @@ def list_capabilities() -> List[Dict[str, Any]]:
 
 
 @app.get("/api/v1/nexus/capabilities/{cap_id}")
-def get_capability(cap_id: int) -> Dict[str, Any]:
+def get_capability(cap_id: int) -> dict[str, Any]:
     cap = command_center.get_capability(cap_id)
     if not cap:
         raise HTTPException(status_code=404, detail=f"Capability {cap_id} not found")
@@ -295,7 +288,7 @@ def get_capability(cap_id: int) -> Dict[str, Any]:
 
 
 @app.post("/api/v1/nexus/execute")
-def execute(req: ExecuteRequest) -> Dict[str, Any]:
+def execute(req: ExecuteRequest) -> dict[str, Any]:
     try:
         directive = command_center.parse_intake(
             raw_input=req.raw_input,
@@ -317,7 +310,7 @@ def execute(req: ExecuteRequest) -> Dict[str, Any]:
 
 
 @app.get("/api/v1/nexus/telemetry")
-def get_telemetry() -> Dict[str, Any]:
+def get_telemetry() -> dict[str, Any]:
     telemetry = orchestrator.get_telemetry()
     return {
         "active_agents": telemetry.active_agents,

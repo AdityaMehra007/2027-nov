@@ -1,9 +1,9 @@
 import os
-import pytest
-from omniverse.modules.agency.models import JobOrder, ServiceType, OrderStatus
+
+from omniverse.modules.agency.fulfillment.automation_factory import AutomationFactory
 from omniverse.modules.agency.fulfillment.code_factory import CodeFactory
 from omniverse.modules.agency.fulfillment.marketing_factory import MarketingFactory
-from omniverse.modules.agency.fulfillment.automation_factory import AutomationFactory
+from omniverse.modules.agency.models import JobOrder, ServiceType
 
 
 def test_code_factory_builds_fullstack_project(tmp_path):

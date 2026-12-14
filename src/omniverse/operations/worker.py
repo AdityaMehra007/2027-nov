@@ -1,9 +1,12 @@
 import time
-from typing import Dict, Any, Optional
+from typing import Any
+
 from sqlmodel import Session
+
+from omniverse.core.telemetry import global_event_bus
 from omniverse.operations.health import HealthDiagnostics
 from omniverse.operations.scheduler import OmniverseScheduler
-from omniverse.core.telemetry import global_event_bus
+
 
 class WorkerDaemon:
     """Continuous operations worker managing periodic health checks,
@@ -11,7 +14,7 @@ class WorkerDaemon:
     pipeline integrity audits, and reporting.
     """
 
-    def __init__(self, session: Session, max_cycles: Optional[int] = None):
+    def __init__(self, session: Session, max_cycles: int | None = None):
         self.session = session
         self.max_cycles = max_cycles
         self.diagnostics = HealthDiagnostics(session)
@@ -25,7 +28,7 @@ class WorkerDaemon:
             job_func=self.diagnostics.run_diagnostics
         )
 
-    def run_cycle(self) -> Dict[str, Any]:
+    def run_cycle(self) -> dict[str, Any]:
         """Runs a single background evaluation cycle."""
         now = time.time()
         health = self.diagnostics.run_diagnostics()

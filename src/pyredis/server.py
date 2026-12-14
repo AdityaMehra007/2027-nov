@@ -1,9 +1,10 @@
 """Asyncio TCP Socket Server for Redis Clone."""
 
 from __future__ import annotations
+
 import asyncio
 import logging
-from typing import Optional, Set
+
 from pyredis.commands import CommandDispatcher
 from pyredis.persistence import AOFEngine
 from pyredis.protocol import RESPParser
@@ -17,19 +18,19 @@ class RedisServer:
         self,
         host: str = "127.0.0.1",
         port: int = 6379,
-        aof_filepath: Optional[str] = None,
+        aof_filepath: str | None = None,
     ) -> None:
         self.host = host
         self.port = port
         self.aof_filepath = aof_filepath
         self.store = DataStore()
         self.dispatcher = CommandDispatcher(self.store)
-        self.aof: Optional[AOFEngine] = None
+        self.aof: AOFEngine | None = None
         if aof_filepath:
             self.aof = AOFEngine(aof_filepath, self.store, self.dispatcher)
 
-        self._server: Optional[asyncio.Server] = None
-        self._active_writers: Set[asyncio.StreamWriter] = set()
+        self._server: asyncio.Server | None = None
+        self._active_writers: set[asyncio.StreamWriter] = set()
         self.actual_port = port
 
     async def start(self) -> asyncio.Server:
@@ -67,8 +68,8 @@ class RedisServer:
             try:
                 writer.close()
                 await writer.wait_closed()
-            except Exception:
-                pass
+            except (OSError, RuntimeError) as exc:
+                logger.debug("Error closing active writer on stop: %s", exc)
         self._active_writers.clear()
 
         if self.aof:
@@ -109,12 +110,12 @@ class RedisServer:
                         pass
         except (ConnectionResetError, BrokenPipeError):
             pass
-        except Exception as e:
+        except (OSError, ValueError, RuntimeError, LookupError) as e:
             logger.debug("Error handling client connection: %s", e)
         finally:
             self._active_writers.discard(writer)
             try:
                 writer.close()
                 await writer.wait_closed()
-            except Exception:
-                pass
+            except (OSError, RuntimeError) as exc:
+                logger.debug("Error closing writer in finally: %s", exc)

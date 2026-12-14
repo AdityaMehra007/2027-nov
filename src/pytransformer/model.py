@@ -1,9 +1,10 @@
 """Mini-Transformer neural architecture in pure Python micro-autograd."""
 
 from __future__ import annotations
+
 import math
 import random
-from typing import List
+
 from pytransformer.autograd import Value
 
 
@@ -15,14 +16,14 @@ class Linear:
         self.out_features = out_features
         # He / Xavier initialization
         scale = math.sqrt(2.0 / (in_features + out_features))
-        self.weight: List[List[Value]] = [
+        self.weight: list[list[Value]] = [
             [Value(random.uniform(-scale, scale)) for _ in range(in_features)]
             for _ in range(out_features)
         ]
-        self.bias: List[Value] = [Value(0.0) for _ in range(out_features)] if bias else []
+        self.bias: list[Value] = [Value(0.0) for _ in range(out_features)] if bias else []
 
-    def forward(self, x: List[Value]) -> List[Value]:
-        out: List[Value] = []
+    def forward(self, x: list[Value]) -> list[Value]:
+        out: list[Value] = []
         for i in range(self.out_features):
             acc: Value = self.bias[i] if self.bias else Value(0.0)
             for j in range(self.in_features):
@@ -30,10 +31,10 @@ class Linear:
             out.append(acc)
         return out
 
-    def __call__(self, x: List[Value]) -> List[Value]:
+    def __call__(self, x: list[Value]) -> list[Value]:
         return self.forward(x)
 
-    def parameters(self) -> List[Value]:
+    def parameters(self) -> list[Value]:
         params = [w for row in self.weight for w in row]
         if self.bias:
             params.extend(self.bias)
@@ -53,7 +54,7 @@ class MultiHeadAttention:
         self.v_proj = Linear(embed_dim, embed_dim)
         self.out_proj = Linear(embed_dim, embed_dim)
 
-    def forward(self, x_seq: List[List[Value]]) -> List[List[Value]]:
+    def forward(self, x_seq: list[list[Value]]) -> list[list[Value]]:
         seq_len = len(x_seq)
         if seq_len == 0:
             return []
@@ -63,13 +64,13 @@ class MultiHeadAttention:
         k_seq = [self.k_proj.forward(x) for x in x_seq]
         v_seq = [self.v_proj.forward(x) for x in x_seq]
 
-        out_seq: List[List[Value]] = []
+        out_seq: list[list[Value]] = []
         scale = 1.0 / math.sqrt(self.embed_dim)
 
         # Simplified causal self-attention over sequence
         for t in range(seq_len):
             # Compute attention scores against preceding tokens (causal)
-            scores: List[Value] = []
+            scores: list[Value] = []
             for s in range(t + 1):
                 # Dot product q[t] . k[s]
                 dot = Value(0.0)
@@ -85,7 +86,7 @@ class MultiHeadAttention:
             attn_weights = [es / sum_exp for es in exp_scores]
 
             # Weighted sum of values
-            context_t: List[Value] = [Value(0.0) for _ in range(self.embed_dim)]
+            context_t: list[Value] = [Value(0.0) for _ in range(self.embed_dim)]
             for s in range(t + 1):
                 w = attn_weights[s]
                 for d in range(self.embed_dim):
@@ -97,7 +98,7 @@ class MultiHeadAttention:
 
         return out_seq
 
-    def parameters(self) -> List[Value]:
+    def parameters(self) -> list[Value]:
         return (
             self.q_proj.parameters()
             + self.k_proj.parameters()
@@ -123,13 +124,13 @@ class MiniTransformer:
 
         # Token embedding lookup table
         scale = math.sqrt(1.0 / embed_dim)
-        self.token_embeddings: List[List[Value]] = [
+        self.token_embeddings: list[list[Value]] = [
             [Value(random.uniform(-scale, scale)) for _ in range(embed_dim)]
             for _ in range(vocab_size)
         ]
 
         # Learnable positional embeddings
-        self.pos_embeddings: List[List[Value]] = [
+        self.pos_embeddings: list[list[Value]] = [
             [Value(random.uniform(-scale, scale)) for _ in range(embed_dim)]
             for _ in range(context_len)
         ]
@@ -139,7 +140,7 @@ class MiniTransformer:
         self.ffn2 = Linear(embed_dim * 2, embed_dim)
         self.lm_head = Linear(embed_dim, vocab_size)
 
-    def forward(self, input_ids: List[int]) -> List[List[Value]]:
+    def forward(self, input_ids: list[int]) -> list[list[Value]]:
         # Truncate to context length
         tokens = input_ids[-self.context_len:]
         seq_len = len(tokens)
@@ -147,7 +148,7 @@ class MiniTransformer:
             return []
 
         # Embed tokens and add positional encodings
-        x_seq: List[List[Value]] = []
+        x_seq: list[list[Value]] = []
         for pos, tid in enumerate(tokens):
             safe_tid = tid % self.vocab_size
             tok_emb = self.token_embeddings[safe_tid]
@@ -156,12 +157,12 @@ class MiniTransformer:
 
         # Transformer Block: Self-Attention + Residual
         attn_out = self.mha.forward(x_seq)
-        h_seq: List[List[Value]] = []
+        h_seq: list[list[Value]] = []
         for t in range(seq_len):
             h_seq.append([x_seq[t][d] + attn_out[t][d] for d in range(self.embed_dim)])
 
         # Feed-Forward Network + Residual
-        logits_seq: List[List[Value]] = []
+        logits_seq: list[list[Value]] = []
         for t in range(seq_len):
             ffn_hidden = [v.relu() for v in self.ffn1.forward(h_seq[t])]
             ffn_out = self.ffn2.forward(ffn_hidden)
@@ -171,7 +172,7 @@ class MiniTransformer:
 
         return logits_seq
 
-    def generate(self, input_ids: List[int], max_new_tokens: int = 5) -> List[int]:
+    def generate(self, input_ids: list[int], max_new_tokens: int = 5) -> list[int]:
         tokens = list(input_ids)
         for _ in range(max_new_tokens):
             logits_seq = self.forward(tokens)
@@ -183,8 +184,8 @@ class MiniTransformer:
             tokens.append(next_token)
         return tokens
 
-    def parameters(self) -> List[Value]:
-        params: List[Value] = [v for row in self.token_embeddings for v in row]
+    def parameters(self) -> list[Value]:
+        params: list[Value] = [v for row in self.token_embeddings for v in row]
         params.extend([v for row in self.pos_embeddings for v in row])
         params.extend(self.mha.parameters())
         params.extend(self.ffn1.parameters())

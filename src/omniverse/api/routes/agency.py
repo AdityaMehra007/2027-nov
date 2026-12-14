@@ -1,44 +1,49 @@
 """FastAPI Routes for the Autonomous Agency & Multi-Vertical Fulfillment Suite."""
 
-from typing import Optional, List, Dict, Any
-from fastapi import APIRouter, HTTPException, Depends
-from fastapi.responses import FileResponse, HTMLResponse
-from pydantic import BaseModel, Field, field_validator
+from typing import Any
 
-from omniverse.modules.agency.models import (
-    ProspectArchetype,
-    LeadStage,
-    OrderStatus,
-    ServiceType,
-    Lead,
-    AuditReport,
-    PersonalizedPitch,
-    JobOrder,
-    Deliverable,
-    ClientAccount,
-    AgencyMetrics,
-)
-from omniverse.modules.agency.acquisition import LeadHunter, TechAuditor, PitchGenerator
-from omniverse.modules.agency.fulfillment.code_factory import CodeFactory
-from omniverse.modules.agency.fulfillment.marketing_factory import MarketingFactory
-from omniverse.modules.agency.fulfillment.automation_factory import AutomationFactory
-from omniverse.modules.agency.qa_governor import QAGovernor
-from omniverse.modules.agency.portal_engine import AgencyPortalEngine
-from omniverse.modules.agency.outreach import MultiChannelOutreachDispatcher, OutreachMessage
-from omniverse.modules.agency.upi_gateway import InstantUPIEngine, UPIPaymentIntent
-from omniverse.modules.agency.crypto_gateway import Web3CryptoEscrow, CryptoChain, CryptoDepositIntent
-from omniverse.modules.agency.inbound_pseo import ProgrammaticSEOMagnet, SEOLandingPage
-from omniverse.modules.agency.daemon import AutonomousAgencyDaemon, AgencyCycleReport
-from omniverse.modules.agency.revision_manager import AutonomousRevisionAgent, RevisionResult
+from fastapi import APIRouter, HTTPException
+from fastapi.responses import FileResponse, HTMLResponse
+from pydantic import BaseModel, field_validator
+
 from omniverse.api.routes.agency_ui import (
     render_agency_cockpit_html,
     render_client_portal_html,
+)
+from omniverse.modules.agency.acquisition import LeadHunter, PitchGenerator, TechAuditor
+from omniverse.modules.agency.crypto_gateway import (
+    CryptoChain,
+    Web3CryptoEscrow,
+)
+from omniverse.modules.agency.daemon import AutonomousAgencyDaemon
+from omniverse.modules.agency.fulfillment.automation_factory import AutomationFactory
+from omniverse.modules.agency.fulfillment.code_factory import CodeFactory
+from omniverse.modules.agency.fulfillment.marketing_factory import MarketingFactory
+from omniverse.modules.agency.inbound_pseo import ProgrammaticSEOMagnet
+from omniverse.modules.agency.models import (
+    AgencyMetrics,
+    AuditReport,
+    JobOrder,
+    Lead,
+    LeadStage,
+    OrderStatus,
+    ProspectArchetype,
+    ServiceType,
+)
+from omniverse.modules.agency.outreach import (
+    MultiChannelOutreachDispatcher,
 )
 from omniverse.modules.agency.pipeline_runner import (
     AutonomousAgencyPipelineRunner,
     AutonomousCampaignResult,
 )
-
+from omniverse.modules.agency.portal_engine import AgencyPortalEngine
+from omniverse.modules.agency.qa_governor import QAGovernor
+from omniverse.modules.agency.revision_manager import (
+    AutonomousRevisionAgent,
+    RevisionResult,
+)
+from omniverse.modules.agency.upi_gateway import InstantUPIEngine
 
 # In-memory singletons for operational agency runtime
 hunter = LeadHunter()
@@ -58,13 +63,13 @@ revision_agent = AutonomousRevisionAgent(portal_engine=portal_engine, qa_governo
 pipeline_runner = AutonomousAgencyPipelineRunner()
 
 # State caches
-_discovered_leads: Dict[str, Lead] = {}
-_orders: Dict[str, JobOrder] = {}
+_discovered_leads: dict[str, Lead] = {}
+_orders: dict[str, JobOrder] = {}
 
 
 class HuntRequest(BaseModel):
-    archetype: Optional[ProspectArchetype] = None
-    city: Optional[str] = None
+    archetype: ProspectArchetype | None = None
+    city: str | None = None
     limit: int = 5
 
 
@@ -111,7 +116,7 @@ class CryptoDepositIntentRequest(BaseModel):
 class CryptoVerifyRequest(BaseModel):
     order_id: str
     tx_hash: str
-    chain: Optional[CryptoChain] = None
+    chain: CryptoChain | None = None
 
 
 class PSEOGenerateRequest(BaseModel):
@@ -146,7 +151,7 @@ def get_agency_router() -> APIRouter:
     router = APIRouter(prefix="/agency", tags=["Autonomous Agency"])
 
     @router.get("/overview")
-    def get_overview() -> Dict[str, Any]:
+    def get_overview() -> dict[str, Any]:
         """Return executive KPIs and operational agency metrics."""
         completed = sum(1 for o in _orders.values() if o.status in (OrderStatus.DELIVERED, OrderStatus.PAID))
         active = sum(1 for o in _orders.values() if o.status in (OrderStatus.QUEUED, OrderStatus.BUILDING, OrderStatus.QA_VERIFIED))
@@ -168,7 +173,7 @@ def get_agency_router() -> APIRouter:
         }
 
     @router.post("/hunt")
-    def hunt_leads(req: HuntRequest) -> Dict[str, Any]:
+    def hunt_leads(req: HuntRequest) -> dict[str, Any]:
         """Discover qualified commercial leads across target sectors."""
         leads = hunter.discover_leads(archetype=req.archetype, city=req.city, limit=req.limit)
         for lead in leads:
@@ -180,7 +185,7 @@ def get_agency_router() -> APIRouter:
         }
 
     @router.post("/audit")
-    def audit_lead(lead: Lead) -> Dict[str, Any]:
+    def audit_lead(lead: Lead) -> dict[str, Any]:
         """Perform automated deep technical, SEO, and conversion audit."""
         report = auditor.audit_lead(lead)
         lead.stage = LeadStage.AUDITED
@@ -188,7 +193,7 @@ def get_agency_router() -> APIRouter:
         return report.model_dump()
 
     @router.post("/outreach")
-    def generate_outreach(lead: Lead) -> Dict[str, Any]:
+    def generate_outreach(lead: Lead) -> dict[str, Any]:
         """Generate multi-channel outreach campaigns (WhatsApp and Email) for lead."""
         messages = outreach_dispatcher.generate_campaign_for_lead(lead)
         return {
@@ -198,7 +203,7 @@ def get_agency_router() -> APIRouter:
         }
 
     @router.post("/pitch")
-    def generate_pitch(req: PitchRequest) -> Dict[str, Any]:
+    def generate_pitch(req: PitchRequest) -> dict[str, Any]:
         """Generate tailored pitch proposal with 1-click WhatsApp link."""
         pitch = pitcher.generate_pitch(req.lead, req.audit)
         req.lead.stage = LeadStage.PITCHED
@@ -206,7 +211,7 @@ def get_agency_router() -> APIRouter:
         return pitch.model_dump()
 
     @router.post("/clients")
-    def register_client(req: CreateClientRequest) -> Dict[str, Any]:
+    def register_client(req: CreateClientRequest) -> dict[str, Any]:
         """Register a new client account and issue portal access token."""
         client = portal_engine.create_client(name=req.name, email=req.email, company=req.company)
         return {
@@ -215,7 +220,7 @@ def get_agency_router() -> APIRouter:
         }
 
     @router.post("/orders")
-    def create_order(req: CreateOrderRequest) -> Dict[str, Any]:
+    def create_order(req: CreateOrderRequest) -> dict[str, Any]:
         """Create and queue a client job order."""
         order = JobOrder(
             client_id=req.client_id,
@@ -232,7 +237,7 @@ def get_agency_router() -> APIRouter:
         }
 
     @router.post("/orders/{order_id}/execute")
-    def execute_order(order_id: str) -> Dict[str, Any]:
+    def execute_order(order_id: str) -> dict[str, Any]:
         """Trigger autonomous agent fulfillment, QA gating, and packaging."""
         order = _orders.get(order_id)
         if not order:
@@ -286,7 +291,7 @@ def get_agency_router() -> APIRouter:
         )
 
     @router.get("/portal/{token}")
-    def get_client_portal(token: str) -> Dict[str, Any]:
+    def get_client_portal(token: str) -> dict[str, Any]:
         """Authenticate and fetch client portal information."""
         client = portal_engine.authenticate_client(token)
         if not client:
@@ -299,7 +304,7 @@ def get_agency_router() -> APIRouter:
         }
 
     @router.post("/portal/{token}/pay")
-    def settle_order_payment(token: str, req: PaymentRequest) -> Dict[str, Any]:
+    def settle_order_payment(token: str, req: PaymentRequest) -> dict[str, Any]:
         """Process verified invoice settlement and credit collected revenue."""
         client = portal_engine.authenticate_client(token)
         if not client:
@@ -337,7 +342,7 @@ def get_agency_router() -> APIRouter:
 
     @router.post("/autonomous-cycle", response_model=AutonomousCampaignResult)
     def run_autonomous_cycle(
-        archetype: Optional[ProspectArchetype] = None,
+        archetype: ProspectArchetype | None = None,
         limit: int = 2,
         budget_per_order: float = 3000.0,
     ):
@@ -349,7 +354,7 @@ def get_agency_router() -> APIRouter:
         )
 
     @router.get("/autonomous-cycle/history")
-    def get_autonomous_cycle_history() -> List[Dict[str, Any]]:
+    def get_autonomous_cycle_history() -> list[dict[str, Any]]:
         """Returns history of all autonomous campaign cycles executed."""
         return pipeline_runner.get_pipeline_history()
 
@@ -363,7 +368,7 @@ def get_agency_router() -> APIRouter:
         return result
 
     @router.post("/payments/upi/generate")
-    def generate_upi_payment_intent(req: UPIGenerateRequest) -> Dict[str, Any]:
+    def generate_upi_payment_intent(req: UPIGenerateRequest) -> dict[str, Any]:
         """Generate instant NPCI UPI payment intent and dynamic QR."""
         intent = upi_engine.generate_upi_intent(
             order_id=req.order_id,
@@ -373,7 +378,7 @@ def get_agency_router() -> APIRouter:
         return intent.model_dump()
 
     @router.post("/payments/upi/confirm")
-    def confirm_upi_payment(req: UPIConfirmRequest) -> Dict[str, Any]:
+    def confirm_upi_payment(req: UPIConfirmRequest) -> dict[str, Any]:
         """Confirm and settle UPI payment with replay protection."""
         res = upi_engine.confirm_upi_payment(order_id=req.order_id, utr_number=req.utr_number)
         if not res.get("settled"):
@@ -382,7 +387,7 @@ def get_agency_router() -> APIRouter:
         return res
 
     @router.post("/payments/crypto/deposit-intent")
-    def create_crypto_deposit_intent(req: CryptoDepositIntentRequest) -> Dict[str, Any]:
+    def create_crypto_deposit_intent(req: CryptoDepositIntentRequest) -> dict[str, Any]:
         """Create a segregated Web3 crypto escrow deposit intent."""
         intent = crypto_escrow.create_deposit_intent(
             order_id=req.order_id,
@@ -392,7 +397,7 @@ def get_agency_router() -> APIRouter:
         return intent.model_dump()
 
     @router.post("/payments/crypto/verify")
-    def verify_crypto_payment(req: CryptoVerifyRequest) -> Dict[str, Any]:
+    def verify_crypto_payment(req: CryptoVerifyRequest) -> dict[str, Any]:
         """Verify on-chain crypto payment with zero-trust replay protection."""
         res = crypto_escrow.verify_transaction(order_id=req.order_id, tx_hash=req.tx_hash)
         if not res.get("verified"):
@@ -406,7 +411,7 @@ def get_agency_router() -> APIRouter:
         }
 
     @router.post("/pseo/generate")
-    def generate_pseo_page(req: PSEOGenerateRequest) -> Dict[str, Any]:
+    def generate_pseo_page(req: PSEOGenerateRequest) -> dict[str, Any]:
         """Manufacture automated competitor comparison pSEO landing page."""
         page = pseo_magnet.generate_competitor_alternative(
             competitor_name=req.competitor_name,
@@ -417,7 +422,7 @@ def get_agency_router() -> APIRouter:
         return page.model_dump()
 
     @router.post("/daemon/cycle")
-    def run_agency_daemon_cycle(req: DaemonCycleRequest) -> Dict[str, Any]:
+    def run_agency_daemon_cycle(req: DaemonCycleRequest) -> dict[str, Any]:
         """Trigger one 24/7 autonomous prospecting and delivery cycle."""
         report = agency_daemon.run_cycle(limit=req.limit, budget_per_order=req.budget_per_order)
         return report.model_dump()

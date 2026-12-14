@@ -6,12 +6,12 @@
 import os
 import tempfile
 
-from byox.workbench import WorkbenchServer
 from byox.benchmarks.bench_chain import benchmark_pychain
+from byox.benchmarks.bench_controlplane import benchmark_pycontrolplane
 from byox.benchmarks.bench_search import benchmark_pysearch
 from byox.benchmarks.bench_vm import benchmark_pyvm
-from byox.benchmarks.bench_controlplane import benchmark_pycontrolplane
 from byox.benchmarks.runner import run_all_benchmarks
+from byox.workbench import WorkbenchServer
 
 
 def test_byox_workbench_initialization():

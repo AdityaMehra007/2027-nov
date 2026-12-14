@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 
 @dataclass(frozen=True)
@@ -17,17 +17,17 @@ class BBAProjectSpec:
     domain: str
     title: str
     business_problem: str
-    target_roles: Tuple[str, ...]
-    target_companies: Tuple[str, ...]
-    tools: Tuple[str, ...]
+    target_roles: tuple[str, ...]
+    target_companies: tuple[str, ...]
+    tools: tuple[str, ...]
     dataset_name: str
-    deliverable_files: Tuple[str, ...]
-    headline_metrics: Tuple[str, ...]
+    deliverable_files: tuple[str, ...]
+    headline_metrics: tuple[str, ...]
     elevator_pitch_30s: str
     walkthrough_3min: str
-    grilling_qas: Tuple[Tuple[str, str], ...]
+    grilling_qas: tuple[tuple[str, str], ...]
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -40,10 +40,10 @@ class PastPresentFutureDomain:
     past_era_1900_2015: str
     present_era_2016_2026: str
     future_era_2027_2050: str
-    core_frameworks: Tuple[str, ...]
-    interview_bridge_qa: Tuple[str, str]
+    core_frameworks: tuple[str, ...]
+    interview_bridge_qa: tuple[str, str]
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -56,14 +56,14 @@ class CompanyCrackingPlaybook:
     tier: str
     sector: str
     region: str
-    bba_roles: Tuple[str, ...]
-    hiring_funnel_rounds: Tuple[str, ...]
-    core_evaluation_criteria: Tuple[str, ...]
-    recommended_projects: Tuple[str, ...]
+    bba_roles: tuple[str, ...]
+    hiring_funnel_rounds: tuple[str, ...]
+    core_evaluation_criteria: tuple[str, ...]
+    recommended_projects: tuple[str, ...]
     winning_angle: str
-    smart_interviewer_questions: Tuple[str, ...]
+    smart_interviewer_questions: tuple[str, ...]
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -71,7 +71,7 @@ class CompanyCrackingPlaybook:
 # 1. THE 12 KILLER BBA PORTFOLIO PROJECTS
 # ---------------------------------------------------------------------------
 
-BBA_12_PROJECTS: Tuple[BBAProjectSpec, ...] = (
+BBA_12_PROJECTS: tuple[BBAProjectSpec, ...] = (
     BBAProjectSpec(
         project_id=1,
         code="PRJ-01",
@@ -540,7 +540,7 @@ BBA_12_PROJECTS: Tuple[BBAProjectSpec, ...] = (
 # 2. PAST (1900-2015) -> PRESENT (2016-2026) -> FUTURE (2027-2050+) MATRIX
 # ---------------------------------------------------------------------------
 
-PAST_PRESENT_FUTURE_MATRIX: Tuple[PastPresentFutureDomain, ...] = (
+PAST_PRESENT_FUTURE_MATRIX: tuple[PastPresentFutureDomain, ...] = (
     PastPresentFutureDomain(
         domain_id="PPF-01",
         domain_name="Corporate Finance & Valuation",
@@ -656,7 +656,7 @@ PAST_PRESENT_FUTURE_MATRIX: Tuple[PastPresentFutureDomain, ...] = (
 # 3. 100+ FLAGSHIP COMPANY CRACKING PLAYBOOKS + BRIDGE TO TOP-1000
 # ---------------------------------------------------------------------------
 
-_TIER_TEMPLATES: Dict[str, Dict[str, Any]] = {
+_TIER_TEMPLATES: dict[str, dict[str, Any]] = {
     "MBB_STRATEGY": {
         "bba_roles": ("Business Analyst", "Junior Associate", "Research & Knowledge Analyst"),
         "rounds": ("Resume + Portfolio Screen", "Problem Solving Test (PST/Game)", "2-3 Case + PEI Rounds", "Partner Final"),
@@ -737,7 +737,7 @@ _TIER_TEMPLATES: Dict[str, Dict[str, Any]] = {
 }
 
 # (company_name, tier, sector, region, winning_angle, custom_roles_or_none)
-_FLAGSHIP_COMPANY_SEEDS: Tuple[Tuple[str, str, str, str, str, Optional[Tuple[str, ...]]], ...] = (
+_FLAGSHIP_COMPANY_SEEDS: tuple[tuple[str, str, str, str, str, tuple[str, ...] | None], ...] = (
     # MBB & Elite Strategy (10)
     ("McKinsey & Company", "MBB_STRATEGY", "Strategy Consulting", "Global / India", "Lead with PRJ-09 SCR Market Entry & MECE bottoms-up sizing; prep PEI stories around personal leadership impact.", ("Business Analyst", "Junior Research Analyst", "Capabilities & Insights Analyst")),
     ("Boston Consulting Group (BCG)", "MBB_STRATEGY", "Strategy Consulting", "Global / India", "Emphasize quantitative business model innovation (PRJ-09 + PRJ-04) and hypothesis-first structured trees.", ("Associate", "Knowledge Analyst", "Business Operations Analyst")),
@@ -857,7 +857,7 @@ _FLAGSHIP_COMPANY_SEEDS: Tuple[Tuple[str, str, str, str, str, Optional[Tuple[str
 )
 
 
-_CUSTOM_CRITERIA: Dict[str, Tuple[str, ...]] = {
+_CUSTOM_CRITERIA: dict[str, tuple[str, ...]] = {
     "Amazon": ("16 Leadership Principles", "Customer Obsession", "Dive Deep Metrics", "Operational Ownership"),
     "Google": ("General Cognitive Ability (GCA)", "Googleyness & Leadership", "Structured Data Thinking", "Attribution Fluency"),
     "McKinsey & Company": ("MECE Structuring", "Personal Experience Impact (PEI)", "Mental Math Speed", "SCR Pyramid Synthesis"),
@@ -865,8 +865,8 @@ _CUSTOM_CRITERIA: Dict[str, Tuple[str, ...]] = {
 }
 
 
-def _build_flagship_playbooks() -> Tuple[CompanyCrackingPlaybook, ...]:
-    items: List[CompanyCrackingPlaybook] = []
+def _build_flagship_playbooks() -> tuple[CompanyCrackingPlaybook, ...]:
+    items: list[CompanyCrackingPlaybook] = []
     for idx, (name, tier, sector, region, angle, custom_roles) in enumerate(_FLAGSHIP_COMPANY_SEEDS, start=1):
         tmpl = _TIER_TEMPLATES[tier]
         items.append(
@@ -887,15 +887,15 @@ def _build_flagship_playbooks() -> Tuple[CompanyCrackingPlaybook, ...]:
     return tuple(items)
 
 
-FLAGSHIP_COMPANY_PLAYBOOKS: Tuple[CompanyCrackingPlaybook, ...] = _build_flagship_playbooks()
+FLAGSHIP_COMPANY_PLAYBOOKS: tuple[CompanyCrackingPlaybook, ...] = _build_flagship_playbooks()
 
 
 def list_target_companies(
     *,
-    tier: Optional[str] = None,
-    query: Optional[str] = None,
+    tier: str | None = None,
+    query: str | None = None,
     limit: int = 600,
-) -> List[Dict[str, Any]]:
+) -> list[dict[str, Any]]:
     """Return 103 flagship BBA company playbooks enriched seamlessly with Top-1000 Global Companies (500+ total)."""
     # Lazy import avoids pulling megacorp graph on initial module load unless listing 500+ companies
     from omniverse.megacorp.top1000 import TOP_1000_COMPANIES
@@ -903,7 +903,7 @@ def list_target_companies(
     tier_norm = tier.strip().upper() if tier else None
     q_norm = query.strip().lower() if query else None
 
-    results: List[Dict[str, Any]] = []
+    results: list[dict[str, Any]] = []
     seen_names: set[str] = set()
 
     for pb in FLAGSHIP_COMPANY_PLAYBOOKS:
@@ -972,7 +972,7 @@ def list_target_companies(
     return results[:limit]
 
 
-def get_company_battle_brief(company_name: str, role_title: Optional[str] = None) -> Dict[str, Any]:
+def get_company_battle_brief(company_name: str, role_title: str | None = None) -> dict[str, Any]:
     """Generate a tailored pre-interview battle brief for any MNC or Startup."""
     norm = company_name.strip().lower()
     matches = list_target_companies(query=norm, limit=20)
@@ -1025,7 +1025,7 @@ def get_company_battle_brief(company_name: str, role_title: Optional[str] = None
     }
 
 
-from omniverse.bba_portfolio.warfare_bank import (  # noqa: E402
+from omniverse.bba_portfolio.warfare_bank import (
     APTITUDE_FORMULAS_25,
     BEHAVIORAL_STAR_BANK_30,
     CASE_AND_GUESSTIMATE_BANK,
@@ -1038,17 +1038,17 @@ from omniverse.bba_portfolio.warfare_bank import (  # noqa: E402
 __all__ = [
     "APTITUDE_FORMULAS_25",
     "BBA_12_PROJECTS",
-    "BBAProjectSpec",
     "BEHAVIORAL_STAR_BANK_30",
     "CASE_AND_GUESSTIMATE_BANK",
-    "CompanyCrackingPlaybook",
     "FLAGSHIP_COMPANY_PLAYBOOKS",
     "GD_TOPIC_BRIEFS",
     "MASTER_AI_PROMPTS_25",
     "OUTREACH_TEMPLATES_10",
     "PAST_PRESENT_FUTURE_MATRIX",
-    "PastPresentFutureDomain",
     "TECHNICAL_QA_BANK",
+    "BBAProjectSpec",
+    "CompanyCrackingPlaybook",
+    "PastPresentFutureDomain",
     "get_company_battle_brief",
     "list_target_companies",
 ]

@@ -1,7 +1,8 @@
-import pytest
 from fastapi.testclient import TestClient
+
 from omniverse.api.app import create_app
 from omniverse.core.database import DatabaseEngine
+
 
 def test_websocket_telemetry(tmp_path):
     db_file = tmp_path / "ws_test.db"

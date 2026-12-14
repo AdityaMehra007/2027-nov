@@ -1,4 +1,4 @@
-from typing import List
+
 
 def insert_explicit_concat(regex: str) -> str:
     """Inserts explicit concatenation operator '.' where appropriate."""
@@ -26,8 +26,8 @@ def insert_explicit_concat(regex: str) -> str:
 def to_postfix(regex: str) -> str:
     """Converts infix regex to postfix notation using Shunting-yard algorithm."""
     expanded = insert_explicit_concat(regex)
-    output: List[str] = []
-    operators: List[str] = []
+    output: list[str] = []
+    operators: list[str] = []
 
     precedence = {
         '*': 3, '+': 3, '?': 3,

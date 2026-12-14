@@ -10,12 +10,12 @@
 #   5. SystemVerilog Neuromorphic STDP Core (src/neuromorphic/stdp_crossbar_core.sv)
 # ============================================================================
 
-import os
-import re
 import math
+import re
+from pathlib import Path
+
 import numpy as np
 import pytest
-from pathlib import Path
 
 WORKSPACE_ROOT = Path(__file__).resolve().parent.parent
 
@@ -517,8 +517,7 @@ class TestPrometheusTensorISA:
                     q0_new = q0 ^ (q2 & q1)
                     self.q_out = (q2 << 2) | (q1 << 1) | q0_new
                 elif opcode == 0b11:  # ReLU Clip
-                    if self.acc < 0:
-                        self.acc = 0
+                    self.acc = max(self.acc, 0)
                     self.q_out = q_in
 
                 return self.acc, self.act_out, self.weight_out, self.q_out
@@ -667,8 +666,7 @@ class TestNeuromorphicSTDPCore:
                     self.trace = 255
                 elif self.trace > 0:
                     self.trace = self.trace - (self.trace >> 3) - 1
-                    if self.trace < 0:
-                        self.trace = 0
+                    self.trace = max(self.trace, 0)
 
                 # 2. LIF membrane calculation
                 i_syn = self.weight if pre_spike else 0
@@ -707,7 +705,7 @@ class TestNeuromorphicSTDPCore:
         # Stimulate towards action potential threshold (-500)
         fired = False
         for _ in range(10):
-            sp, wt, vm, tr = sim.clock_step(1, 0, 150)
+            sp, _wt, _vm, _tr = sim.clock_step(1, 0, 150)
             if sp == 1:
                 fired = True
                 break

@@ -3,11 +3,12 @@ OMEGA-MCP Server
 Standard JSON-RPC 2.0 stdio server compliant with the Model Context Protocol (MCP) specification.
 """
 
-import sys
 import json
 import logging
-from typing import Dict, Any
-from .tools import get_registered_tools, execute_tool
+import sys
+from typing import Any
+
+from .tools import execute_tool, get_registered_tools
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
 logger = logging.getLogger("omega-mcp")
@@ -18,7 +19,7 @@ class OmegaMCPServer:
     def __init__(self):
         self.tools = get_registered_tools()
 
-    def handle_request(self, request: Dict[str, Any]) -> Dict[str, Any]:
+    def handle_request(self, request: dict[str, Any]) -> dict[str, Any]:
         msg_id = request.get("id")
         method = request.get("method")
         params = request.get("params", {})
@@ -87,13 +88,13 @@ class OmegaMCPServer:
                 if response is not None:
                     sys.stdout.write(json.dumps(response) + "\n")
                     sys.stdout.flush()
-            except Exception as e:
+            except (json.JSONDecodeError, ValueError, TypeError, KeyError, RuntimeError, OSError) as e:
                 err_resp = {
                     "jsonrpc": "2.0",
                     "id": None,
                     "error": {
                         "code": -32700,
-                        "message": f"Parse error: {str(e)}"
+                        "message": f"Parse error: {e!s}"
                     }
                 }
                 sys.stdout.write(json.dumps(err_resp) + "\n")

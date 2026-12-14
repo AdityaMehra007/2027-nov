@@ -1,9 +1,8 @@
-import pytest
-import os
 from omniverse.core.config import OmniverseSettings
-from omniverse.core.security import SecurityGovernor, ActionType, ApprovalStatus
-from omniverse.core.telemetry import EventBus
 from omniverse.core.database import DatabaseEngine
+from omniverse.core.security import ActionType, ApprovalStatus, SecurityGovernor
+from omniverse.core.telemetry import EventBus
+
 
 def test_config_defaults():
     settings = OmniverseSettings()

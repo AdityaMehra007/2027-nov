@@ -18,7 +18,6 @@ from omniverse.modules.agency.models import (
     ProspectArchetype,
     ServiceType,
 )
-
 from omniverse.modules.agency.portal_engine import AgencyPortalEngine
 from omniverse.modules.agency.qa_governor import (
     QAGovernor,

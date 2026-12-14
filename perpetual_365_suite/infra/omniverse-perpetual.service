@@ -1,0 +1,19 @@
+[Unit]
+Description=PROJECT OMEGA V16B 24/7/365 Perpetual Multi-Layer Daemon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/omniverse
+ExecStart=/usr/bin/python3 -u -m omniverse.cli perpetual-ops --run-cycles 0 --interval-seconds 60
+Restart=always
+RestartSec=5
+StartLimitIntervalSec=0
+MemoryMax=2G
+CPUQuota=150%
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

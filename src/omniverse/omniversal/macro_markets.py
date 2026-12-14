@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, Tuple
+from typing import Any
 
 from omniverse.core.security import ActionType, SecurityGovernor
 from omniverse.modules.markets.engine import MultiMarketEngine
 
 # Analytical macro reference sizing (strictly research indices, NOT owned capital)
-GLOBAL_MACRO_REFERENCE_POOLS_TRILLIONS_USD: Dict[str, float] = {
+GLOBAL_MACRO_REFERENCE_POOLS_TRILLIONS_USD: dict[str, float] = {
     "global_derivatives_notional_ref_t": 710.0,
     "global_bond_market_sovereign_corp_t": 141.0,
     "global_equities_market_cap_t": 124.0,
@@ -25,7 +25,7 @@ class GlobalMacroMarketsEngine:
         self._markets = MultiMarketEngine()
         self._governor = governor or SecurityGovernor(strict_mode=True)
 
-    def get_reference_pools(self) -> Dict[str, Any]:
+    def get_reference_pools(self) -> dict[str, Any]:
         """Return analytical global reference market sizing across multi-trillion liquidity pools."""
         total = round(sum(GLOBAL_MACRO_REFERENCE_POOLS_TRILLIONS_USD.values()), 2)
         return {
@@ -45,7 +45,7 @@ class GlobalMacroMarketsEngine:
         haircut_pct: float = 2.0,
         hqla_usd: float = 12_500_000.0,
         net_30d_outflow_usd: float = 10_000_000.0,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Compute T-Bill/CP purchase price, Bond-Equivalent Yield (BEY), repo spread & Basel LCR."""
         if face_value_usd <= 0 or tenor_days <= 0:
             raise ValueError("face_value_usd and tenor_days must be positive")
@@ -83,7 +83,7 @@ class GlobalMacroMarketsEngine:
         yield_2y_pct: float = 4.2,
         yield_10y_pct: float = 4.5,
         oas_spread_bps: float = 12.0,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Compute discrete bond PV, Macaulay/Modified Duration, Convexity, DV01 & curve slope."""
         if face_value_usd <= 0 or years_to_maturity <= 0 or frequency <= 0:
             raise ValueError("Bond principal, maturity, and frequency must be positive")
@@ -150,7 +150,7 @@ class GlobalMacroMarketsEngine:
         basis_horizon_days: int = 30,
         staking_apr_pct: float = 4.2,
         slashing_penalty_prob: float = 0.01,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Compute AMM constant-product swap slippage, annualized basis & net PoS yield."""
         if pool_base_reserve <= 0 or pool_quote_reserve <= 0 or spot_price_usd <= 0:
             raise ValueError("AMM reserves and spot_price_usd must be positive")
@@ -190,7 +190,7 @@ class GlobalMacroMarketsEngine:
         repo_rate_pct: float = 5.25,
         gdp_growth_pct: float = 6.8,
         rebalance_trade_usd: float = 250_000.0,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Run unified Money + Bond + Crypto + Equity macro simulation gated by SecurityGovernor."""
         macro = self._markets.assess_macro_environment(
             inflation_cpi_pct=inflation_cpi_pct,
@@ -234,7 +234,7 @@ class GlobalMacroMarketsEngine:
         }
 
 
-MARKET_PILLARS_SUMMARY: Tuple[Tuple[str, str], ...] = (
+MARKET_PILLARS_SUMMARY: tuple[tuple[str, str], ...] = (
     ("MONEY_MARKET", "Overnight Repo (SOFR/TREPS/ESTR), T-Bills (ACT/360->BEY), Commercial Paper & Basel III LCR >= 100%"),
     ("FIXED_INCOME", "Sovereign Yield Curves (2s10s slope), Coupon Bond PV, Macaulay/Modified Duration, Convexity & DV01"),
     ("DIGITAL_ASSET", "AMM Constant-Product x*y=k Slippage, Cash-and-Carry Basis, PoS Validator Yield & MiCA/VARA/Travel-Rule"),

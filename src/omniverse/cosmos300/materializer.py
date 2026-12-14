@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Any, Dict, Iterable
+from typing import Any
 
 from omniverse.cosmos300.catalog import COSMOS_300_CATALOG
 from omniverse.cosmos300.models import Project300Spec
@@ -95,26 +97,39 @@ def _audit_tree(root: Path, expected_dirs: Iterable[Path]) -> tuple[int, int]:
     return empty_files, placeholder_violations
 
 
-def materialize_cosmos_300(output_dir: Path | str = Path("dist/cosmos_300_projects")) -> Dict[str, Any]:
+def _write_cosmos_project(target_root: Path, spec: Project300Spec) -> tuple[Path, int, int, int]:
+    proj_dir = target_root / f"{spec.project_id:03d}-{spec.slug}"
+    proj_dir.mkdir(parents=True, exist_ok=True)
+    files_payload = (
+        ("spec.json", _render_spec_json(spec)),
+        ("engine.py", _render_engine_py(spec)),
+        ("README.md", _render_readme_md(spec)),
+    )
+    empty = 0
+    violations = 0
+    for fname, body in files_payload:
+        (proj_dir / fname).write_text(body, encoding="utf-8")
+        if not body:
+            empty += 1
+        elif any(tok in body for tok in FORBIDDEN_TOKENS):
+            violations += 1
+    return proj_dir, len(files_payload), empty, violations
+
+
+def materialize_cosmos_300(output_dir: Path | str = Path("dist/cosmos_300_projects")) -> dict[str, Any]:
     """Generate all 300 Cosmos project directories and audit every file for zero placeholders."""
     target_root = Path(output_dir)
     target_root.mkdir(parents=True, exist_ok=True)
 
-    proj_dirs: list[Path] = []
-    files_written = 0
-    for spec in COSMOS_300_CATALOG:
-        proj_dir = target_root / f"{spec.project_id:03d}-{spec.slug}"
-        proj_dir.mkdir(parents=True, exist_ok=True)
-        (proj_dir / "spec.json").write_text(_render_spec_json(spec), encoding="utf-8")
-        (proj_dir / "engine.py").write_text(_render_engine_py(spec), encoding="utf-8")
-        (proj_dir / "README.md").write_text(_render_readme_md(spec), encoding="utf-8")
-        proj_dirs.append(proj_dir)
-        files_written += 3
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        outcomes = list(pool.map(lambda sp: _write_cosmos_project(target_root, sp), COSMOS_300_CATALOG))
 
-    empty_files, placeholder_violations = _audit_tree(target_root, proj_dirs)
+    files_written = sum(item[1] for item in outcomes)
+    empty_files = sum(item[2] for item in outcomes)
+    placeholder_violations = sum(item[3] for item in outcomes)
     return {
         "output_dir": str(target_root.resolve()),
-        "total_projects": len(proj_dirs),
+        "total_projects": len(outcomes),
         "total_files": files_written,
         "empty_files": empty_files,
         "placeholder_violations": placeholder_violations,

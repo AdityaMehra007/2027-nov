@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from typing import Dict, Any
-from omniverse.agents.base import BaseAgent, AgentTask
+from typing import Any
+
+from omniverse.agents.base import AgentTask, BaseAgent
 from omniverse.core.telemetry import global_event_bus
 from omniverse.modules.agency.fulfillment.marketing_factory import MarketingFactory
-from omniverse.modules.agency.models import JobOrder, ServiceType, OrderStatus
+from omniverse.modules.agency.models import JobOrder, OrderStatus, ServiceType
 
 
 class GrowthMarketingAgent(BaseAgent):
@@ -23,7 +24,7 @@ class GrowthMarketingAgent(BaseAgent):
     def division(self) -> str:
         return "Fulfillment"
 
-    def execute_task(self, task: AgentTask) -> Dict[str, Any]:
+    def execute_task(self, task: AgentTask) -> dict[str, Any]:
         payload = task.payload
         client_name = payload.get("client_name", "Target Client")
         client_id = payload.get("client_id", "wclient_demo")

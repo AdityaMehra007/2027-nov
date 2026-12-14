@@ -1,5 +1,9 @@
-import pytest
-from omniverse.modules.settlement.clearing import GlobalClearingHouse, CurrencyCode, SettlementTransaction
+from omniverse.modules.settlement.clearing import (
+    CurrencyCode,
+    GlobalClearingHouse,
+    SettlementTransaction,
+)
+
 
 def test_multi_currency_atomic_settlement():
     clearing = GlobalClearingHouse()

@@ -9,7 +9,8 @@ landing pages with valid JSON-LD schema, conversion CTAs, and XML sitemaps.
 import json
 import re
 from pathlib import Path
-from typing import List, Dict, Any, Optional, Union
+from typing import Any
+
 
 class ProgrammaticSEOEngine:
     """High-velocity programmatic landing page and directory compiler."""
@@ -28,11 +29,11 @@ class ProgrammaticSEOEngine:
         competitor_name: str,
         our_product_name: str,
         niche: str,
-        features_diff: List[Dict[str, Any]],
+        features_diff: list[dict[str, Any]],
         pricing_our: str,
         pricing_competitor: str,
-        category: Optional[str] = None,
-    ) -> Dict[str, Any]:
+        category: str | None = None,
+    ) -> dict[str, Any]:
         """Generates a high-converting 'X Alternative' landing page."""
         slug = self.slugify(competitor_name)
         url = f"{self.base_url}/alternatives/{slug}"
@@ -99,7 +100,7 @@ If you are frustrated by {competitor_name}'s rising prices ({pricing_competitor}
             "content_markdown": markdown
         }
 
-    def generate_sitemap(self, pages: List[Dict[str, Any]]) -> str:
+    def generate_sitemap(self, pages: list[dict[str, Any]]) -> str:
         """Generates standard Google XML sitemap."""
         xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
         xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -114,11 +115,11 @@ If you are frustrated by {competitor_name}'s rising prices ({pricing_competitor}
 
     def batch_compile_to_disk(
         self,
-        competitors: List[Union[str, Dict[str, Any]]],
+        competitors: list[str | dict[str, Any]],
         our_product: str,
         niche: str,
         output_dir: Path
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Compiles a batch of programmatic pages and writes them to output_dir."""
         output_dir = Path(output_dir)
         output_dir.mkdir(parents=True, exist_ok=True)

@@ -1,7 +1,9 @@
-from enum import Enum
-from pydantic import BaseModel, Field
-from typing import Dict, Any, List
 import time
+from enum import Enum
+from typing import Any
+
+from pydantic import BaseModel, Field
+
 
 class ConstellationType(str, Enum):
     SENTINEL_2 = "SENTINEL_2"
@@ -14,8 +16,8 @@ class SatelliteObservation(BaseModel):
     constellation: ConstellationType
     target_latitude: float
     target_longitude: float
-    geojson_bounding_box: List[List[float]]
-    metrics: Dict[str, float]
+    geojson_bounding_box: list[list[float]]
+    metrics: dict[str, float]
     cloud_cover_pct: float
     timestamp: float = Field(default_factory=time.time)
 
@@ -61,7 +63,7 @@ class SatelliteTelemetryHub:
         lat: float,
         lon: float,
         precipitation_anomaly_mm: float
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         severity = min(10.0, precipitation_anomaly_mm / 15.0)
         confidence = 92.5 if precipitation_anomaly_mm > 100.0 else 86.0
 
@@ -76,7 +78,7 @@ class SatelliteTelemetryHub:
             "timestamp": time.time()
         }
 
-    def simulate_satellite_passes(self) -> List[SatelliteObservation]:
+    def simulate_satellite_passes(self) -> list[SatelliteObservation]:
         """Simulate recent orbital passes across key regional observation coordinates."""
         passes = []
         targets = [
@@ -89,7 +91,7 @@ class SatelliteTelemetryHub:
             passes.append(self.capture_latest_pass(const, lat, lon))
         return passes
 
-    def generate_composite_hazard_alert(self, observations: List[SatelliteObservation] | None = None) -> Dict[str, Any]:
+    def generate_composite_hazard_alert(self, observations: list[SatelliteObservation] | None = None) -> dict[str, Any]:
         """Synthesize composite hazard alert across ingested observations."""
         obs = observations or self.simulate_satellite_passes()
         max_soil_moisture = max((o.metrics.get("soil_moisture_index", 0.5) for o in obs), default=0.5)

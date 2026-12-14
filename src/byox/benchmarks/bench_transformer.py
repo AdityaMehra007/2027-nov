@@ -1,19 +1,20 @@
 """PyTransformer Autograd & Inference Generation Benchmark."""
 
 from __future__ import annotations
+
 import time
-from typing import List
+
+from byox.benchmarks.metrics import BenchmarkResult
 from pytransformer.autograd import Value
 from pytransformer.model import MiniTransformer
 from pytransformer.tokenizer import CharacterTokenizer
-from byox.benchmarks.metrics import BenchmarkResult
 
 
-def benchmark_pytransformer() -> List[BenchmarkResult]:
-    results: List[BenchmarkResult] = []
+def benchmark_pytransformer() -> list[BenchmarkResult]:
+    results: list[BenchmarkResult] = []
 
     # 1. Autograd Backpropagation Benchmark (Deep Graph)
-    autograd_latencies: List[float] = []
+    autograd_latencies: list[float] = []
     t0_autograd = time.perf_counter()
     num_graphs = 200
 
@@ -52,7 +53,7 @@ def benchmark_pytransformer() -> List[BenchmarkResult]:
     prompt = "The"
     input_ids = tok.encode(prompt)
 
-    token_latencies: List[float] = []
+    token_latencies: list[float] = []
     tokens_to_generate = 15
     curr_tokens = list(input_ids)
     t0_gen = time.perf_counter()

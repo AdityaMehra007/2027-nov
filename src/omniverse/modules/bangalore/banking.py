@@ -10,11 +10,13 @@ Covers:
 - Electronic City & Koramangala Fintech Corridors
 """
 
-from sqlmodel import SQLModel, Field, Session, select
-from pydantic import BaseModel
-from typing import Optional, List, Dict, Any
-from enum import Enum
 import time
+from enum import Enum
+from typing import Any, ClassVar
+
+from pydantic import BaseModel
+from sqlmodel import Field, Session, SQLModel, select
+
 
 class BankCategory(str, Enum):
     GLOBAL_GCC_INVESTMENT = "GLOBAL_GCC_INVESTMENT"      # Goldman Sachs, JPMC, Morgan Stanley
@@ -55,7 +57,7 @@ class BranchNetworkPlan(BaseModel):
     setup_capex_inr_cr: float
     monthly_opex_inr_lakhs: float
     target_clientele: str
-    features: List[str]
+    features: list[str]
 
 class TalentCompensationBand(BaseModel):
     role_title: str
@@ -64,13 +66,13 @@ class TalentCompensationBand(BaseModel):
     fixed_base_inr_lakhs_max: float
     performance_bonus_pct: float
     annual_rsu_usd_k: float
-    feeder_institutions: List[str]
-    retention_mechanisms: List[str]
+    feeder_institutions: list[str]
+    retention_mechanisms: list[str]
 
 class BangaloreBankOffice(SQLModel, table=True):
     __tablename__ = "bangalore_bank_offices"
 
-    id: Optional[int] = Field(default=None, primary_key=True)
+    id: int | None = Field(default=None, primary_key=True)
     name: str = Field(index=True)
     category: BankCategory
     corridor: BankingCorridor
@@ -122,8 +124,8 @@ class RBIAuditResult(BaseModel):
     cert_in_6hr_reporting_check: bool
     npl_clock_sync_check: bool
     class_a_vault_cctv_90day_check: bool
-    detected_violations: List[str]
-    remediation_playbook: List[str]
+    detected_violations: list[str]
+    remediation_playbook: list[str]
 
 class BangaloreBankingEngine:
     """Enterprise Operational Engine for Bangalore Banking Infrastructure."""
@@ -131,7 +133,7 @@ class BangaloreBankingEngine:
     def __init__(self, session: Session):
         self.session = session
 
-    def seed_verified_directory(self) -> List[BangaloreBankOffice]:
+    def seed_verified_directory(self) -> list[BangaloreBankOffice]:
         """Seeds major verified banking offices and GCCs across Bengaluru."""
         existing = self.session.exec(select(BangaloreBankOffice)).all()
         if existing:
@@ -347,9 +349,9 @@ class BangaloreBankingEngine:
 
     def get_offices(
         self,
-        corridor: Optional[BankingCorridor] = None,
-        category: Optional[BankCategory] = None
-    ) -> List[BangaloreBankOffice]:
+        corridor: BankingCorridor | None = None,
+        category: BankCategory | None = None
+    ) -> list[BangaloreBankOffice]:
         """Queries banking offices by corridor or category."""
         self.seed_verified_directory()
         query = select(BangaloreBankOffice)
@@ -498,7 +500,7 @@ class BangaloreBankingEngine:
             remediation_playbook=playbook
         )
 
-    def get_corridor_intelligence(self) -> Dict[str, Any]:
+    def get_corridor_intelligence(self) -> dict[str, Any]:
         """Provides analytical comparison of Bengaluru's prime banking corridors."""
         return {
             "OUTER_RING_ROAD": {
@@ -531,7 +533,7 @@ class BangaloreBankingEngine:
             }
         }
 
-    def get_branch_network_plans(self) -> List[BranchNetworkPlan]:
+    def get_branch_network_plans(self) -> list[BranchNetworkPlan]:
         """Returns optimal smart branch plans tailored to Bengaluru micro-markets."""
         return [
             BranchNetworkPlan(
@@ -576,7 +578,7 @@ class BangaloreBankingEngine:
             ),
         ]
 
-    def get_talent_benchmarks(self) -> List[TalentCompensationBand]:
+    def get_talent_benchmarks(self) -> list[TalentCompensationBand]:
         """Provides verified compensation benchmarking for Bengaluru GCCs and Investment Banks."""
         return [
             TalentCompensationBand(
@@ -641,20 +643,20 @@ class CurrencyChestHub(BaseModel):
 class ArmoredDispatchRoute(BaseModel):
     dispatch_id: str
     origin_chest_id: str
-    target_branches: List[str]
+    target_branches: list[str]
     total_cash_cr: float
     departure_hour: int
     estimated_duration_mins: int
     security_escort: str
     status: str
     recommended_departure_time: str
-    waypoints: List[str]
+    waypoints: list[str]
 
 
 class BangaloreCITLogisticsEngine:
     """Manages cash-in-transit (CIT) and central currency chest logistics across Bengaluru."""
 
-    CHESTS: List[CurrencyChestHub] = [
+    CHESTS: ClassVar[list[CurrencyChestHub]] = [
         CurrencyChestHub(
             chest_id="CHEST-BLR-01",
             bank_name="Canara Bank (Principal Apex Chest)",
@@ -701,13 +703,13 @@ class BangaloreCITLogisticsEngine:
         ),
     ]
 
-    def get_chests(self) -> List[CurrencyChestHub]:
+    def get_chests(self) -> list[CurrencyChestHub]:
         return self.CHESTS
 
     def plan_armored_dispatch(
         self,
         origin_chest_id: str = "CHEST-BLR-01",
-        target_branches: Optional[List[str]] = None,
+        target_branches: list[str] | None = None,
         cash_needed_inr_cr: float = 24.50,
         departure_hour: int = 6
     ) -> ArmoredDispatchRoute:

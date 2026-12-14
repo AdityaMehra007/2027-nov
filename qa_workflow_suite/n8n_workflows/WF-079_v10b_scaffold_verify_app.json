@@ -1,0 +1,99 @@
+{
+  "name": "WF-079: V10B Automated Micro-App Scaffolder & Compile",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node_trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        100,
+        200
+      ],
+      "parameters": {
+        "cronExpression": "0 12 * * 1-5"
+      }
+    },
+    {
+      "id": "node_1",
+      "name": "Step_1_scaffold_files",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        320,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "scaffold_files"
+      }
+    },
+    {
+      "id": "node_2",
+      "name": "Step_2_py_compile",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "py_compile"
+      }
+    },
+    {
+      "id": "node_3",
+      "name": "Step_3_audit_code",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "audit_code"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Step_1_scaffold_files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_1_scaffold_files": {
+      "main": [
+        [
+          {
+            "node": "Step_2_py_compile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_2_py_compile": {
+      "main": [
+        [
+          {
+            "node": "Step_3_audit_code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "safety_gate": "SANDBOX_SIMULATION",
+    "requires_governor_gate": false
+  }
+}

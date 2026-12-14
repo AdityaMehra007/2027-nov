@@ -1,0 +1,150 @@
+{
+  "version": "V8,000,000,000.0-GLOBAL-INFLUENCE-MARKET-VALUE-OMNIVERSE",
+  "status": "MARKET_INFLUENCE_V8B_COMPLETE",
+  "leverage": {
+    "jurisdiction": "INDIA",
+    "target_region": "US",
+    "leverage_index_100": 76.0,
+    "pricing_power_multiplier": 3.4,
+    "breakdown": {
+      "base_technical_foundation": 28.0,
+      "open_source_proof_score": 20.0,
+      "verified_case_study_score": 16.0,
+      "distribution_cadence_score": 12.0
+    },
+    "actionable_moves": [
+      "Publish verified repo benchmark + 2-min Loom tailored to US buyers (3.4x purchasing power leverage vs domestic INR baseline).",
+      "Generate a client-specific ROI & Payback worksheet BEFORE quoting price; stage outreach strictly through SecurityGovernor HITL.",
+      "Enforce GST 0% Export under LUT + SWIFT/wise FX settlement separation so invoiced Pipeline Value never mixes with Reconciled Collected Revenue."
+    ]
+  },
+  "cross_border_offers": [
+    {
+      "client_currency": "USD",
+      "fx_rate_to_inr": 84.1,
+      "gst_rate_pct": 0.0,
+      "gst_lut_applied": true,
+      "monthly_fee_foreign": 3500.0,
+      "setup_fee_foreign": 2500.0,
+      "gross_month1_quote_inr": 504600.0,
+      "fx_gateway_fee_inr": 11353.5,
+      "net_realizable_month1_inr": 493246.5,
+      "india_delivery_cost_inr": 65000.0,
+      "estimated_month1_net_inr": 428246.5,
+      "net_margin_pct": 86.82,
+      "pipeline_quote_only": true,
+      "reconciled_collected_revenue_inr": 0.0,
+      "pipeline_value_inr": 504600.0
+    },
+    {
+      "client_currency": "EUR",
+      "fx_rate_to_inr": 89.2,
+      "gst_rate_pct": 0.0,
+      "gst_lut_applied": true,
+      "monthly_fee_foreign": 3200.0,
+      "setup_fee_foreign": 2000.0,
+      "gross_month1_quote_inr": 463840.0,
+      "fx_gateway_fee_inr": 10436.4,
+      "net_realizable_month1_inr": 453403.6,
+      "india_delivery_cost_inr": 65000.0,
+      "estimated_month1_net_inr": 388403.6,
+      "net_margin_pct": 85.66,
+      "pipeline_quote_only": true,
+      "reconciled_collected_revenue_inr": 0.0,
+      "pipeline_value_inr": 463840.0
+    },
+    {
+      "client_currency": "GBP",
+      "fx_rate_to_inr": 106.5,
+      "gst_rate_pct": 0.0,
+      "gst_lut_applied": true,
+      "monthly_fee_foreign": 2800.0,
+      "setup_fee_foreign": 2000.0,
+      "gross_month1_quote_inr": 511200.0,
+      "fx_gateway_fee_inr": 11502.0,
+      "net_realizable_month1_inr": 499698.0,
+      "india_delivery_cost_inr": 65000.0,
+      "estimated_month1_net_inr": 434698.0,
+      "net_margin_pct": 86.99,
+      "pipeline_quote_only": true,
+      "reconciled_collected_revenue_inr": 0.0,
+      "pipeline_value_inr": 511200.0
+    },
+    {
+      "client_currency": "SGD",
+      "fx_rate_to_inr": 62.8,
+      "gst_rate_pct": 0.0,
+      "gst_lut_applied": true,
+      "monthly_fee_foreign": 4500.0,
+      "setup_fee_foreign": 3000.0,
+      "gross_month1_quote_inr": 471000.0,
+      "fx_gateway_fee_inr": 10597.5,
+      "net_realizable_month1_inr": 460402.5,
+      "india_delivery_cost_inr": 65000.0,
+      "estimated_month1_net_inr": 395402.5,
+      "net_margin_pct": 85.88,
+      "pipeline_quote_only": true,
+      "reconciled_collected_revenue_inr": 0.0,
+      "pipeline_value_inr": 471000.0
+    },
+    {
+      "client_currency": "AED",
+      "fx_rate_to_inr": 22.9,
+      "gst_rate_pct": 0.0,
+      "gst_lut_applied": true,
+      "monthly_fee_foreign": 12000.0,
+      "setup_fee_foreign": 8000.0,
+      "gross_month1_quote_inr": 458000.0,
+      "fx_gateway_fee_inr": 10305.0,
+      "net_realizable_month1_inr": 447695.0,
+      "india_delivery_cost_inr": 65000.0,
+      "estimated_month1_net_inr": 382695.0,
+      "net_margin_pct": 85.48,
+      "pipeline_quote_only": true,
+      "reconciled_collected_revenue_inr": 0.0,
+      "pipeline_value_inr": 458000.0
+    }
+  ],
+  "sample_proposal": {
+    "client_name": "Northwind Logistics US",
+    "bottleneck": "Manual multi-vendor invoice reconciliation",
+    "client_annual_gross_savings_usd": 84500.0,
+    "year1_total_fee_usd": 38000.0,
+    "client_roi_multiple": 2.22,
+    "payback_days": 21.3,
+    "proposal_markdown": "# Executive Value Proposal \u2014 Northwind Logistics US\n\n- **Target Bottleneck:** Manual multi-vendor invoice reconciliation\n- **Estimated Annual Client Savings:** USD 84,500.00/yr (`25.0` hrs/week @ USD 65.0/hr)\n- **14-Day Pilot Setup + Monthly Retainer:** USD 2,000.00 setup + USD 3,000.00/mo\n- **Year-1 Net ROI Multiple:** `2.22x` | **Estimated Payback:** `21.3` days\n- **Accounting Rule:** Drafted quote held in Pipeline Value (`INR 420,500.00`); settled cash remains `INR 0.00` until settlement confirmation.\n- **Outreach Dispatch Gate:** `GATED_PENDING_APPROVAL` (`5222684d-2bca-4f63-a0c9-e120bbd847eb`)",
+    "accounting": {
+      "settled_vs_pipeline_enforced": true,
+      "reconciled_collected_revenue_inr": 0.0,
+      "pipeline_value_inr": 420500.0
+    },
+    "security_governor": {
+      "status": "GATED_PENDING_APPROVAL",
+      "outbound_send_allowed": false,
+      "approval_id": "5222684d-2bca-4f63-a0c9-e120bbd847eb"
+    }
+  },
+  "shock_stress_test": {
+    "macro_regime": "STAGFLATION",
+    "monetary_stance": "HAWKISH",
+    "strategic_asset_allocation": {
+      "Commodities": 0.35,
+      "Cash": 0.35,
+      "Fixed Income": 0.2,
+      "Equities": 0.1
+    },
+    "fx_shock_pct": -6.0,
+    "dso_days": 60,
+    "dso_working_capital_drag_inr": 120000.0,
+    "effective_monthly_burn_inr": 127200.0,
+    "stressed_runway_months": 8.49,
+    "recommended_min_cash_buffer_inr": 883200.0,
+    "action_guidance": "Enforce milestone billing (50% upfront) + 0% GST LUT export collection to compress DSO under 21 days."
+  },
+  "overview_totals": {
+    "influence_levers_count": 12,
+    "distribution_channels_count": 8,
+    "market_quotes_count": 7,
+    "jurisdictions_count": 8
+  }
+}

@@ -1,8 +1,7 @@
 """Tests for OmniSwarm cryptographic identity and wire envelope models."""
 
-import pytest
 from omniverse.swarm.crypto import SwarmCrypto
-from omniverse.swarm.models import ActorState, MessagePriority, PeerNode, SwarmMessage
+from omniverse.swarm.models import MessagePriority, PeerNode, SwarmMessage
 
 
 def test_keypair_generation_and_address_derivation():

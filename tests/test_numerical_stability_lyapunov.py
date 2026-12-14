@@ -18,8 +18,6 @@ Comprehensive Formal Verification Suite for:
    d) Thermodynamic energy bounds in DAG state transitions (|Delta E| <= 1 TW)
 """
 
-import math
-from typing import Any, Dict, List, Tuple
 
 import numpy as np
 import pytest
@@ -40,14 +38,13 @@ from src.pinn.navier_stokes_mhd_pinn import (
     NumpyDivergenceFreeMHDPINN,
 )
 
-
 # ============================================================================
 # HELPER: DIRECT LYAPUNOV SOLVER & RESIDUAL COMPUTATION
 # ============================================================================
 
 def solve_lyapunov_direct(
     A: np.ndarray, Q: np.ndarray | None = None
-) -> Tuple[np.ndarray, float, float, float]:
+) -> tuple[np.ndarray, float, float, float]:
     """
     Solves A^T P + P A = -Q directly using Bartels-Stewart Schur decomposition.
     Returns:
@@ -123,7 +120,7 @@ class TestLyapunovEquationFormalVerification:
         ], dtype=np.float64)
         Q = M.T @ M + np.eye(dim) * 0.5  # Guaranteed strictly positive definite
 
-        P, min_eig_P, max_real_A, residual_norm = solve_lyapunov_direct(A, Q)
+        _P, min_eig_P, _max_real_A, residual_norm = solve_lyapunov_direct(A, Q)
 
         assert min_eig_P > 0.0, "P must be positive definite for any Q > 0"
         assert residual_norm < 1e-10, f"Residual must be < 1e-10, got {residual_norm}"
@@ -135,7 +132,7 @@ class TestLyapunovEquationFormalVerification:
             [-0.5, -3.0],
         ], dtype=np.float64)
         Q = np.eye(2, dtype=np.float64)
-        P, min_eig_P, max_real_A, _ = solve_lyapunov_direct(A, Q)
+        P, _min_eig_P, _max_real_A, _ = solve_lyapunov_direct(A, Q)
 
         rng = np.random.default_rng(2027)
         for _ in range(50):
@@ -502,7 +499,7 @@ class TestNumericalConservationLaws:
         # Test 2: Direct NumPy high-order central difference verification
         numpy_pinn = NumpyDivergenceFreeMHDPINN(hidden_dim=32, num_layers=2, seed=2027)
         for (xp, yp, zp, tp) in zip(x_pts, y_pts, z_pts, t_pts):
-            u, v, w, Bx, By, Bz, _ = numpy_pinn.compute_fields(xp, yp, zp, tp)
+            _u, _v, _w, _Bx, _By, _Bz, _ = numpy_pinn.compute_fields(xp, yp, zp, tp)
             # Evaluate spatial derivatives with central finite difference
             h = 1e-4
             u_xp, _, _, _, _, _, _ = numpy_pinn.compute_fields(xp + h, yp, zp, tp)
@@ -520,8 +517,8 @@ class TestNumericalConservationLaws:
             div_u = du_dx + dv_dy + dw_dz
             assert abs(div_u) < 1e-4, f"Numerical div(u) at ({xp},{yp},{zp}) exceeded bound: {div_u}"
 
-            Bx_xp, _, _, _, _, _, _ = numpy_pinn.compute_fields(xp + h, yp, zp, tp)
-            Bx_xm, _, _, _, _, _, _ = numpy_pinn.compute_fields(xp - h, yp, zp, tp)
+            _Bx_xp, _, _, _, _, _, _ = numpy_pinn.compute_fields(xp + h, yp, zp, tp)
+            _Bx_xm, _, _, _, _, _, _ = numpy_pinn.compute_fields(xp - h, yp, zp, tp)
             # Check magnetic field divergence
             _, _, _, Bx_p, _, _, _ = numpy_pinn.compute_fields(xp + h, yp, zp, tp)
             _, _, _, Bx_m, _, _, _ = numpy_pinn.compute_fields(xp - h, yp, zp, tp)
@@ -550,7 +547,7 @@ class TestNumericalConservationLaws:
         """
         state = PlanetaryState.genesis()
         assert state.cumulative_energy_uw == 0
-        genesis_root = state.state_root
+        _genesis_root = state.state_root
 
         # 1. Valid energy delta: +450 Megawatts = +450 * 10^12 uW
         delta_valid_1 = 450_000_000_000_000
@@ -575,7 +572,8 @@ class TestNumericalConservationLaws:
             tokamak_quench_flags=0,
             orbital_laser_azimuth_urad=2000,
         )
-        root_2 = t_bound.verify_and_apply(state)
+        _root_2 = t_bound.verify_and_apply(state)
+        assert len(_root_2) == 64
         assert state.cumulative_energy_uw == delta_valid_1 + max_delta
 
         # 3. Violation: 10^18 + 1 uW exceeds thermodynamic bound -> must fail

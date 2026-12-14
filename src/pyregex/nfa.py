@@ -1,9 +1,10 @@
-from typing import Optional, List, Tuple
+from typing import Optional
+
 
 class State:
     _id_counter = 0
 
-    def __init__(self, c: Optional[str] = None, out1: Optional['State'] = None, out2: Optional['State'] = None):
+    def __init__(self, c: str | None = None, out1: Optional['State'] = None, out2: Optional['State'] = None):
         State._id_counter += 1
         self.id = State._id_counter
         self.c = c                  # None means epsilon transition
@@ -15,7 +16,7 @@ class State:
         return f"<State {self.id} c={self.c} match={self.is_match}>"
 
 class Fragment:
-    def __init__(self, start: State, dangling_outs: List[Tuple[State, int]]):
+    def __init__(self, start: State, dangling_outs: list[tuple[State, int]]):
         self.start = start
         # Each item is (state, 1) or (state, 2) representing state.out1 or state.out2
         self.dangling_outs = dangling_outs

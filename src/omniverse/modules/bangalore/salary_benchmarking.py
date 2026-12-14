@@ -1,9 +1,10 @@
-from typing import List, Dict, Tuple, Optional
+
 from omniverse.modules.bangalore.models import (
     CompanyTier,
-    TechRole,
     SalaryBenchmark,
+    TechRole,
 )
+
 
 def compute_new_regime_tax(annual_gross_inr: float) -> float:
     """Calculates income tax under the Indian New Tax Regime (FY 2026-27).
@@ -47,7 +48,7 @@ def compute_new_regime_tax(annual_gross_inr: float) -> float:
 
 
 # Baseline Salary Matrices: (Base_INR, Variable_Percent, Equity_Percent_Of_Base, Default_Exp_Years)
-COMPENSATION_MATRIX: Dict[Tuple[CompanyTier, TechRole], Tuple[float, float, float, float]] = {
+COMPENSATION_MATRIX: dict[tuple[CompanyTier, TechRole], tuple[float, float, float, float]] = {
     # 1. Tier 1 GCCs (Google, Uber, Walmart Tech, Goldman Sachs, Target)
     (CompanyTier.TIER_1_GCC, TechRole.SDE_1): (2600000.0, 0.15, 0.35, 1.5),
     (CompanyTier.TIER_1_GCC, TechRole.SDE_2): (4400000.0, 0.15, 0.45, 3.5),
@@ -98,7 +99,7 @@ COMPENSATION_MATRIX: Dict[Tuple[CompanyTier, TechRole], Tuple[float, float, floa
 def get_salary_benchmark(
     tier: CompanyTier,
     role: TechRole,
-    experience_years: Optional[float] = None,
+    experience_years: float | None = None,
 ) -> SalaryBenchmark:
     """Computes a realistic salary benchmark with take-home pay and tax."""
     key = (tier, role)
@@ -141,7 +142,7 @@ def get_salary_benchmark(
     )
 
 
-def compare_tiers(role: TechRole, experience_years: Optional[float] = None) -> List[SalaryBenchmark]:
+def compare_tiers(role: TechRole, experience_years: float | None = None) -> list[SalaryBenchmark]:
     """Returns salary benchmarks across all 5 company tiers for a given role."""
     tiers = [
         CompanyTier.TIER_1_GCC,

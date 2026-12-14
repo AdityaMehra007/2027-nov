@@ -3,15 +3,15 @@ pybittorrent: Zero-dependency BitTorrent Protocol & Bencoding Engine
 Built for CASHFLOW INFINITY / ATLAS NEXUS reference architectures.
 """
 
-from .bencode import bencode, bdecode
+from .bencode import bdecode, bencode
 from .metainfo import Torrent
-from .peer import PeerHandshake, PeerMessage, MessageType
+from .peer import MessageType, PeerHandshake, PeerMessage
 
 __all__ = [
-    "bencode",
-    "bdecode",
-    "Torrent",
+    "MessageType",
     "PeerHandshake",
     "PeerMessage",
-    "MessageType",
+    "Torrent",
+    "bdecode",
+    "bencode",
 ]

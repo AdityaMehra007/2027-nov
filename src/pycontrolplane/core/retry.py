@@ -1,6 +1,7 @@
-import time
 import random
-from typing import Callable, Any, Optional, Tuple, Type
+import time
+from collections.abc import Callable
+from typing import Any
 
 
 class RetryPolicy:
@@ -13,7 +14,7 @@ class RetryPolicy:
         backoff_factor: float = 2.0,
         max_delay_sec: float = 5.0,
         jitter: bool = True,
-        retryable_exceptions: Optional[Tuple[Type[Exception], ...]] = None,
+        retryable_exceptions: tuple[type[Exception], ...] | None = None,
     ):
         self.max_retries = max_retries
         self.initial_delay_sec = initial_delay_sec
@@ -33,11 +34,11 @@ class RetryPolicy:
 class ResilienceExecutor:
     """Resilient execution wrapper applying retries, backoff, and circuit integration."""
 
-    def __init__(self, retry_policy: Optional[RetryPolicy] = None):
+    def __init__(self, retry_policy: RetryPolicy | None = None):
         self.retry_policy = retry_policy or RetryPolicy()
 
     def execute(self, func: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
-        last_exception: Optional[Exception] = None
+        last_exception: Exception | None = None
         for attempt in range(self.retry_policy.max_retries + 1):
             try:
                 return func(*args, **kwargs)

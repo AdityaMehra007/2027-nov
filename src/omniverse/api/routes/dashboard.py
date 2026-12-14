@@ -1,18 +1,21 @@
 from fastapi import APIRouter, Depends
 from fastapi.responses import HTMLResponse
 from sqlmodel import Session
+
 from omniverse.core.config import get_settings
-from omniverse.modules.revenue.pipeline import LeadPipeline
-from omniverse.modules.revenue.payments import PaymentWorkflow
-from omniverse.modules.markets.engine import MultiMarketEngine
 from omniverse.modules.commerce.catalog import CommerceMatrix
+from omniverse.modules.markets.engine import MultiMarketEngine
+from omniverse.modules.revenue.payments import PaymentWorkflow
+from omniverse.modules.revenue.pipeline import LeadPipeline
 from omniverse.operations.health import HealthDiagnostics
+
 
 def get_dashboard_router(get_session_dep):
     router = APIRouter(prefix="/dashboard", tags=["Dashboard"])
+    session_dep = Depends(get_session_dep)
 
     @router.get("/summary")
-    def get_summary(session: Session = Depends(get_session_dep)):
+    def get_summary(session: Session = session_dep):
         settings = get_settings()
         pipeline = LeadPipeline(session)
         payments = PaymentWorkflow(session)

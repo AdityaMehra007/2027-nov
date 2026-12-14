@@ -1,0 +1,132 @@
+{
+  "name": "AUTO-024 \u2014 SaaS 1-Click: Geospatial Climate Hazard & Critical Infrastructure Resilience Scorer",
+  "active": false,
+  "nodes": [
+    {
+      "id": "AUTO-024-trigger",
+      "name": "CronTrigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "cronExpression": "*/30 * * * *"
+        }
+      }
+    },
+    {
+      "id": "AUTO-024-sanitize",
+      "name": "UntrustedDataFirewall",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "jsCode": "return items.map(i => ({json: {...i.json, trustLevel: 'UNTRUSTED_DATA'}}));"
+      }
+    },
+    {
+      "id": "AUTO-024-worker",
+      "name": "AtlasWorkerEndpoint",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        720,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.OMNIVERSE_API_BASE || 'http://127.0.0.1:8000' }}/api/v1/saas/templates/tpl_aether_disaster_risk/install",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Service-Auth",
+              "value": "={{ $env.OMNIVERSE_SERVICE_TOKEN }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AUTO-024-governor",
+      "name": "SecurityGovernorCheck",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        960,
+        300
+      ],
+      "parameters": {
+        "requiresGovernorSignOff": false
+      }
+    },
+    {
+      "id": "AUTO-024-dlq",
+      "name": "DeadLetterCapture",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        960,
+        520
+      ],
+      "parameters": {
+        "automationId": "AUTO-024"
+      }
+    }
+  ],
+  "connections": {
+    "CronTrigger": {
+      "main": [
+        [
+          {
+            "node": "UntrustedDataFirewall",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UntrustedDataFirewall": {
+      "main": [
+        [
+          {
+            "node": "AtlasWorkerEndpoint",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AtlasWorkerEndpoint": {
+      "main": [
+        [
+          {
+            "node": "SecurityGovernorCheck",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "meta": {
+    "automationId": "AUTO-024",
+    "sourceTemplateId": "tpl_aether_disaster_risk",
+    "safetyGate": "SANDBOX_SIMULATION",
+    "steps": [
+      "evaluate_spatial_risk",
+      "route_relief_corridors"
+    ]
+  }
+}

@@ -1,6 +1,7 @@
-from enum import Enum, auto
 from dataclasses import dataclass
-from typing import Any, Optional
+from enum import Enum
+from typing import Any
+
 
 class Opcode(Enum):
     # Stack Operations

@@ -1,15 +1,15 @@
 from .engine import (
     EvidenceLevel,
-    OpportunityRubric,
-    OpportunityFactorScores,
     Opportunity,
+    OpportunityFactorScores,
+    OpportunityRubric,
     OpportunityScoringEngine,
 )
 
 __all__ = [
     "EvidenceLevel",
-    "OpportunityRubric",
-    "OpportunityFactorScores",
     "Opportunity",
+    "OpportunityFactorScores",
+    "OpportunityRubric",
     "OpportunityScoringEngine",
 ]

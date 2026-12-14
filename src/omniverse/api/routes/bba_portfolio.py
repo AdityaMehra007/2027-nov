@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, Optional
+from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import HTMLResponse
@@ -38,14 +38,14 @@ def get_bba_portfolio_router() -> APIRouter:
     engine = BBAPortfolioEngine()
 
     @router.get("/projects")
-    def list_projects() -> Dict[str, Any]:
+    def list_projects() -> dict[str, Any]:
         return {
             "total": len(BBA_12_PROJECTS),
             "projects": [p.to_dict() for p in BBA_12_PROJECTS],
         }
 
     @router.get("/analytics")
-    def get_analytics_summary() -> Dict[str, Any]:
+    def get_analytics_summary() -> dict[str, Any]:
         snap = compute_all_project_analytics()
         return {
             "PRJ-01": {
@@ -65,7 +65,7 @@ def get_bba_portfolio_router() -> APIRouter:
         }
 
     @router.get("/past-present-future")
-    def past_present_future() -> Dict[str, Any]:
+    def past_present_future() -> dict[str, Any]:
         return {
             "total_domains": len(PAST_PRESENT_FUTURE_MATRIX),
             "domains": [d.to_dict() for d in PAST_PRESENT_FUTURE_MATRIX],
@@ -73,22 +73,22 @@ def get_bba_portfolio_router() -> APIRouter:
 
     @router.get("/companies")
     def list_companies(
-        tier: Optional[str] = Query(default=None),
-        query: Optional[str] = Query(default=None),
+        tier: str | None = Query(default=None),
+        query: str | None = Query(default=None),
         limit: int = Query(default=100, ge=1, le=1000),
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         items = list_target_companies(tier=tier, query=query, limit=limit)
         return {"total_returned": len(items), "companies": items}
 
     @router.get("/companies/battle-brief")
     def company_battle_brief(
         company: str = Query(..., min_length=1),
-        role_title: Optional[str] = Query(default=None),
-    ) -> Dict[str, Any]:
+        role_title: str | None = Query(default=None),
+    ) -> dict[str, Any]:
         return get_company_battle_brief(company, role_title=role_title)
 
     @router.get("/warfare")
-    def warfare_bank() -> Dict[str, Any]:
+    def warfare_bank() -> dict[str, Any]:
         return {
             "aptitude_formulas_count": len(APTITUDE_FORMULAS_25),
             "gd_topics_count": len(GD_TOPIC_BRIEFS),
@@ -107,7 +107,7 @@ def get_bba_portfolio_router() -> APIRouter:
         fmt: str = Query(default="markdown"),
         candidate_name: str = Query(default="Aditya Mehra"),
         include_body: bool = Query(default=False),
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         try:
             res = compile_bba_master_prompt(fmt=fmt, candidate_name=candidate_name)
         except ValueError as exc:
@@ -117,7 +117,7 @@ def get_bba_portfolio_router() -> APIRouter:
         return res
 
     @router.post("/build-everything")
-    def build_everything(body: BBABuildRequest) -> Dict[str, Any]:
+    def build_everything(body: BBABuildRequest) -> dict[str, Any]:
         return engine.build_everything(
             output_dir=body.output_dir,
             candidate_name=body.candidate_name,

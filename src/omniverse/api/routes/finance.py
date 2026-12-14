@@ -6,17 +6,19 @@ and multi-asset macroeconomic regime analytics.
 ==============================================================================
 """
 
+from typing import Any
+
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
-from typing import Dict, Any, Optional, List
+
+from omniverse.modules.finance.arbitrage_bot import AutonomousArbitrageBot
 from omniverse.modules.intelligence.derivatives import (
     DerivativesEngine,
     OptionGreeks,
-    TriangularArbitrageOpportunity
+    TriangularArbitrageOpportunity,
 )
 from omniverse.modules.markets.engine import MultiMarketEngine
-from omniverse.modules.markets.models import MarketQuote, MacroEnvironment
-from omniverse.modules.finance.arbitrage_bot import AutonomousArbitrageBot
+from omniverse.modules.markets.models import MacroEnvironment, MarketQuote
 
 _derivatives_engine = DerivativesEngine()
 _market_engine = MultiMarketEngine()
@@ -33,7 +35,7 @@ class OptionGreeksRequest(BaseModel):
 
 class ArbitrageScanRequest(BaseModel):
     initial_capital: float = Field(default=100000.0, gt=0.0)
-    rates: Optional[Dict[str, float]] = None
+    rates: dict[str, float] | None = None
 
 
 class MacroAssessRequest(BaseModel):
@@ -65,7 +67,7 @@ def get_finance_router():
             initial_capital=req.initial_capital
         )
 
-    @router.get("/quotes", response_model=List[MarketQuote])
+    @router.get("/quotes", response_model=list[MarketQuote])
     def get_market_quotes():
         """Returns live multi-asset benchmark quotes across equity, fixed income, and FX."""
         return _market_engine.get_global_overview()
@@ -80,17 +82,17 @@ def get_finance_router():
         )
 
     @router.get("/arbitrage/bot/status")
-    def get_arbitrage_bot_status() -> Dict[str, Any]:
+    def get_arbitrage_bot_status() -> dict[str, Any]:
         """Returns runtime health, executed trade count, and cumulative treasury profit."""
         return _arbitrage_bot.get_bot_status()
 
     @router.post("/arbitrage/bot/cycle")
-    def trigger_arbitrage_cycle(capital: float = 100000.0, min_profit_pct: float = 0.05) -> Dict[str, Any]:
+    def trigger_arbitrage_cycle(capital: float = 100000.0, min_profit_pct: float = 0.05) -> dict[str, Any]:
         """Triggers autonomous scan and execution of profitable triangular arbitrage cycles."""
         return _arbitrage_bot.execute_arbitrage_cycle(capital=capital, min_profit_pct=min_profit_pct)
 
     @router.get("/arbitrage/bot/scan")
-    def scan_triangles(capital: float = 100000.0) -> Dict[str, Any]:
+    def scan_triangles(capital: float = 100000.0) -> dict[str, Any]:
         """Scans all supported cross-currency triangles without executing orders."""
         return {
             "capital": capital,

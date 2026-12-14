@@ -1,13 +1,13 @@
 """Benchmark metrics collection and latency percentile calculations."""
 
 from __future__ import annotations
-from dataclasses import dataclass, field
+
 import statistics
-import time
-from typing import Any, Dict, List, Optional
+from dataclasses import dataclass, field
+from typing import Any
 
 
-def compute_percentiles(latencies: List[float]) -> Dict[str, float]:
+def compute_percentiles(latencies: list[float]) -> dict[str, float]:
     if not latencies:
         return {"p50": 0.0, "p95": 0.0, "p99": 0.0, "min": 0.0, "max": 0.0, "mean": 0.0}
 
@@ -40,15 +40,15 @@ class BenchmarkResult:
     min_ms: float
     max_ms: float
     mean_ms: float
-    metadata: Dict[str, Any] = field(default_factory=dict)
+    metadata: dict[str, Any] = field(default_factory=dict)
 
     @classmethod
     def from_latencies(
         cls,
         name: str,
-        latencies_ms: List[float],
+        latencies_ms: list[float],
         duration_sec: float,
-        metadata: Optional[Dict[str, Any]] = None,
+        metadata: dict[str, Any] | None = None,
     ) -> BenchmarkResult:
         stats = compute_percentiles(latencies_ms)
         ops_per_sec = round(len(latencies_ms) / max(duration_sec, 0.000001), 2)
@@ -66,7 +66,7 @@ class BenchmarkResult:
             metadata=metadata or {},
         )
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "name": self.name,
             "total_ops": self.total_ops,

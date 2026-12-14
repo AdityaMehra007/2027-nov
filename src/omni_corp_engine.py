@@ -14,10 +14,10 @@ Core Enterprise Engines powering Top 1,000 Unicorns and Trillion-Dollar MNCs:
 
 import bisect
 import hashlib
-import math
 import time
 from collections import defaultdict
-from typing import Any, Dict, List, Optional, Set, Tuple, Union
+from typing import Any
+
 import numpy as np
 
 
@@ -45,22 +45,22 @@ class SpannerTrueTimeHLC:
         self.last_physical_ns = 0
         self.logical_counter = 0
 
-    def truetime_now(self) -> Tuple[int, int]:
+    def truetime_now(self) -> tuple[int, int]:
         """Returns bounded uncertainty window [earliest_ns, latest_ns]."""
         t = time.time_ns()
         return (t - self.epsilon_ns, t + self.epsilon_ns)
 
-    def now(self) -> Tuple[int, int]:
+    def now(self) -> tuple[int, int]:
         """Interface alias for truetime_now()."""
         return self.truetime_now()
 
-    def now_interval(self) -> Tuple[int, int]:
+    def now_interval(self) -> tuple[int, int]:
         """Interface alias for truetime_now()."""
         return self.truetime_now()
 
     def issue_timestamp(
         self, remote_phys_ns: int = 0, remote_logical: int = 0
-    ) -> Tuple[int, int, str]:
+    ) -> tuple[int, int, str]:
         """
         Advances the HLC state machine given optional remote causal event timestamps.
         Returns a canonical 3-tuple: (physical_ns, logical_counter, node_id).
@@ -82,13 +82,13 @@ class SpannerTrueTimeHLC:
 
     def tick(
         self, remote_phys_ns: int = 0, remote_logical: int = 0
-    ) -> Tuple[int, int, str]:
+    ) -> tuple[int, int, str]:
         """Alias for issue_timestamp."""
         return self.issue_timestamp(remote_phys_ns, remote_logical)
 
     @staticmethod
     def compare_timestamps(
-        ts1: Tuple[int, int, str], ts2: Tuple[int, int, str]
+        ts1: tuple[int, int, str], ts2: tuple[int, int, str]
     ) -> int:
         """
         Compares two HLC timestamps (phys, logical, node_id).
@@ -115,9 +115,9 @@ class ConsistentHashRing:
 
     def __init__(self, vnodes_per_shard: int = 128) -> None:
         self.vnodes = max(1, int(vnodes_per_shard))
-        self.ring_keys: List[int] = []
-        self.ring_map: Dict[int, str] = {}
-        self.nodes: Set[str] = set()
+        self.ring_keys: list[int] = []
+        self.ring_map: dict[int, str] = {}
+        self.nodes: set[str] = set()
 
     @staticmethod
     def _hash64(key: str) -> int:
@@ -167,7 +167,7 @@ class ConsistentHashRing:
 
     def get_preference_list(
         self, partition_key: str, replication_factor: int = 3
-    ) -> List[str]:
+    ) -> list[str]:
         """
         Returns an ordered list of distinct physical shards (up to replication_factor)
         following clockwise ring traversal from the key's hashed position.
@@ -177,8 +177,8 @@ class ConsistentHashRing:
         h = self._hash64(partition_key)
         idx = bisect.bisect_left(self.ring_keys, h)
         target_count = min(int(replication_factor), len(self.nodes))
-        replicas: List[str] = []
-        seen: Set[str] = set()
+        replicas: list[str] = []
+        seen: set[str] = set()
 
         for offset in range(len(self.ring_keys)):
             vnode_hash = self.ring_keys[(idx + offset) % len(self.ring_keys)]
@@ -202,12 +202,12 @@ class MultiplayerCRDTDocument:
     Guarantees Strong Eventual Consistency (SEC): Commutative, Associative, Idempotent.
     """
 
-    def __init__(self, clock: Optional[SpannerTrueTimeHLC] = None) -> None:
+    def __init__(self, clock: SpannerTrueTimeHLC | None = None) -> None:
         self.clock = clock or SpannerTrueTimeHLC("default-crdt-node")
         # registers: prop_path -> (value, (phys_ns, logical, node_id), deleted_tombstone)
-        self.registers: Dict[str, Tuple[Any, Tuple[int, int, str], bool]] = {}
+        self.registers: dict[str, tuple[Any, tuple[int, int, str], bool]] = {}
         # sequence items: list of (fractional_pos, char_id, char, deleted)
-        self.sequence: List[Tuple[float, str, str, bool]] = []
+        self.sequence: list[tuple[float, str, str, bool]] = []
         self._seq_counter = 0
 
     def mutate(self, prop_path: str, value: Any, deleted: bool = False) -> None:
@@ -224,7 +224,7 @@ class MultiplayerCRDTDocument:
         self.mutate(key, None, deleted=True)
 
     def merge_remote(
-        self, remote_registers: Dict[str, Tuple[Any, Tuple[int, int, str], bool]]
+        self, remote_registers: dict[str, tuple[Any, tuple[int, int, str], bool]]
     ) -> None:
         """
         Merges remote state into local document. Resolves conflicts using HLC
@@ -240,7 +240,7 @@ class MultiplayerCRDTDocument:
                 if SpannerTrueTimeHLC.compare_timestamps(r_ts, local_ts) > 0:
                     self.registers[key] = (r_val, r_ts, r_del)
 
-    def materialize_view(self) -> Dict[str, Any]:
+    def materialize_view(self) -> dict[str, Any]:
         """Returns the converged key-value state omitting deleted tombstones."""
         return {
             k: val
@@ -304,15 +304,15 @@ class PagedAttentionKVBlockManager:
     ) -> None:
         self.block_size = max(1, int(tokens_per_block))
         self.total_blocks = max(1, int(total_hbm_blocks))
-        self.free_blocks: List[int] = list(range(self.total_blocks))
-        self.seq_page_tables: Dict[str, List[int]] = {}
-        self.block_ref_counts: Dict[int, int] = defaultdict(int)
-        self.block_contents: Dict[int, List[str]] = {}
-        self.radix_prefix_table: Dict[str, int] = {}
+        self.free_blocks: list[int] = list(range(self.total_blocks))
+        self.seq_page_tables: dict[str, list[int]] = {}
+        self.block_ref_counts: dict[int, int] = defaultdict(int)
+        self.block_contents: dict[int, list[str]] = {}
+        self.radix_prefix_table: dict[str, int] = {}
 
     def allocate_sequence(
-        self, request_id: str, token_stream: List[str]
-    ) -> Dict[str, Any]:
+        self, request_id: str, token_stream: list[str]
+    ) -> dict[str, Any]:
         """
         Allocates physical page blocks for a new request token stream.
         Deduplicates shared prefixes via Radix hashing and tracks HBM pool utilization.
@@ -321,7 +321,7 @@ class PagedAttentionKVBlockManager:
         if request_id in self.seq_page_tables:
             self.free_sequence(request_id)
 
-        page_table: List[int] = []
+        page_table: list[int] = []
         prefix_hits = 0
         rolling_hash = ""
 
@@ -359,8 +359,8 @@ class PagedAttentionKVBlockManager:
         }
 
     def allocate(
-        self, prompt_tokens: List[str], request_id: str = "default_seq"
-    ) -> List[int]:
+        self, prompt_tokens: list[str], request_id: str = "default_seq"
+    ) -> list[int]:
         """Interface helper returning allocated physical pages."""
         return self.allocate_sequence(request_id, prompt_tokens)[
             "physical_hbm_pages"
@@ -413,7 +413,7 @@ class PagedAttentionKVBlockManager:
 
     def fork_sequence(
         self, source_request_id: str, forked_request_id: str
-    ) -> List[int]:
+    ) -> list[int]:
         """
         Performs a zero-copy sequence fork by sharing physical page blocks
         and incrementing their reference counts.
@@ -467,7 +467,7 @@ class RealTimeLinUCBRecommender:
         self.A = [np.eye(self.d, dtype=np.float64) for _ in range(self.n_arms)]
         self.b = [np.zeros((self.d, 1), dtype=np.float64) for _ in range(self.n_arms)]
 
-    def rank_item(self, user_context_vec: np.ndarray) -> Tuple[int, float]:
+    def rank_item(self, user_context_vec: np.ndarray) -> tuple[int, float]:
         """
         Evaluates UCB score for all arms given user context x_t and selects the best arm.
         Returns: (best_arm_index, rounded_max_ucb_score).
@@ -540,10 +540,10 @@ class ImmutableDoubleEntryLedger:
     """
 
     def __init__(self) -> None:
-        self.balances_cents: Dict[str, int] = {}
-        self.idempotency_vault: Dict[str, Dict[str, Any]] = {}
+        self.balances_cents: dict[str, int] = {}
+        self.idempotency_vault: dict[str, dict[str, Any]] = {}
         self.chain_head_hash: str = "GENESIS_" + "0" * 120
-        self.journal: List[Dict[str, Any]] = []
+        self.journal: list[dict[str, Any]] = []
 
     def commit_transfer(
         self,
@@ -551,7 +551,7 @@ class ImmutableDoubleEntryLedger:
         debit_account: str,
         credit_account: str,
         amount_cents: int,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         Executes a 2-leg transfer: debit decreases balance, credit increases balance.
         Guarantees idempotency and zero-sum conservation.
@@ -607,8 +607,8 @@ class ImmutableDoubleEntryLedger:
         return entry
 
     def commit_multileg_transfer(
-        self, idempotency_key: str, legs: List[Tuple[str, int]]
-    ) -> Dict[str, Any]:
+        self, idempotency_key: str, legs: list[tuple[str, int]]
+    ) -> dict[str, Any]:
         """
         Executes an atomic N-leg journal transfer where sum(deltas) must equal 0.
         legs: list of (account_name, delta_cents).
@@ -658,7 +658,7 @@ class ImmutableDoubleEntryLedger:
 
     def record_transaction(
         self, from_acct: str, to_acct: str, amount: int
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Interface helper recording an atomic transfer."""
         idem_key = f"tx_{len(self.journal) + 1}_{time.time_ns()}"
         return self.commit_transfer(idem_key, from_acct, to_acct, amount)
@@ -673,10 +673,10 @@ class ImmutableDoubleEntryLedger:
 
 
 __all__ = [
-    "SpannerTrueTimeHLC",
     "ConsistentHashRing",
+    "ImmutableDoubleEntryLedger",
     "MultiplayerCRDTDocument",
     "PagedAttentionKVBlockManager",
     "RealTimeLinUCBRecommender",
-    "ImmutableDoubleEntryLedger",
+    "SpannerTrueTimeHLC",
 ]

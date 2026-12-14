@@ -1,7 +1,6 @@
 # Copyright 2026 CASHFLOW INFINITY: OMNIVERSE
 # Apache License, Version 2.0
 
-import pytest
 from fastapi.testclient import TestClient
 
 from omniverse.api.app import create_app

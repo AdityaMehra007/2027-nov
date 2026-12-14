@@ -6,14 +6,13 @@ schema.org metadata, comparison matrices, and XML sitemaps across 20 industries.
 ==============================================================================
 """
 
+import contextlib
 import sys
 from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):
-    try:
+    with contextlib.suppress(OSError, AttributeError, ValueError):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
 
 from omniverse.modules.p_seo.engine import ProgrammaticSEOEngine
 

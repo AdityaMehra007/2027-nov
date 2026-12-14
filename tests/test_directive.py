@@ -1,5 +1,5 @@
-import pytest
-from omniverse.core.directive import MasterDirectiveRegistry, GlobalService, AgentPersona
+from omniverse.core.directive import MasterDirectiveRegistry
+
 
 def test_registry_services_count():
     services = MasterDirectiveRegistry.get_services()

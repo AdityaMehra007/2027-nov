@@ -12,17 +12,18 @@ from __future__ import annotations
 
 import time
 import uuid
-from typing import Dict, Any, List, Optional
+from typing import Any, ClassVar
+
 from pydantic import BaseModel, Field
 
-from omniverse.modules.settlement import GlobalClearingHouse, CurrencyCode
 from omniverse.modules.intelligence.derivatives import DerivativesEngine
+from omniverse.modules.settlement import CurrencyCode, GlobalClearingHouse
 
 
 class ArbitrageTradeRecord(BaseModel):
     trade_id: str = Field(default_factory=lambda: f"arb_{uuid.uuid4().hex[:12]}")
     timestamp: float = Field(default_factory=time.time)
-    path: List[str]
+    path: list[str]
     initial_capital: float
     final_capital: float
     gross_profit: float
@@ -35,20 +36,20 @@ class ArbitrageTradeRecord(BaseModel):
 class AutonomousArbitrageBot:
     """Executes continuous triangular cross-currency arbitrage and treasury harvesting."""
 
-    TRIANGLES = [
+    TRIANGLES: ClassVar[list[dict[str, Any]]] = [
         {"path": ["INR", "USD", "EUR", "INR"], "pairs": {"USD_INR": 84.15, "EUR_USD": 1.085, "EUR_INR": 91.50}},
         {"path": ["INR", "USD", "GBP", "INR"], "pairs": {"USD_INR": 84.15, "GBP_USD": 1.295, "GBP_INR": 109.20}},
         {"path": ["INR", "USD", "SGD", "INR"], "pairs": {"USD_INR": 84.15, "SGD_USD": 0.760, "SGD_INR": 64.20}},
         {"path": ["INR", "EUR", "AED", "INR"], "pairs": {"EUR_INR": 91.20, "AED_EUR": 0.245, "AED_INR": 22.95}},
     ]
 
-    def __init__(self, clearing_house: Optional[GlobalClearingHouse] = None):
+    def __init__(self, clearing_house: GlobalClearingHouse | None = None):
         self.clearing_house = clearing_house or GlobalClearingHouse()
         self.derivatives = DerivativesEngine()
-        self._trade_history: List[ArbitrageTradeRecord] = []
+        self._trade_history: list[ArbitrageTradeRecord] = []
         self._total_profit_inr: float = 0.0
 
-    def scan_all_triangles(self, capital: float = 100000.0) -> List[Dict[str, Any]]:
+    def scan_all_triangles(self, capital: float = 100000.0) -> list[dict[str, Any]]:
         """Scans all configured cross-currency triangles for pricing spreads."""
         opportunities = []
         for tri in self.TRIANGLES:
@@ -79,7 +80,7 @@ class AutonomousArbitrageBot:
         self,
         capital: float = 100000.0,
         min_profit_pct: float = 0.05
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Runs a scan and immediately executes atomic settlement for profitable spreads."""
         scans = self.scan_all_triangles(capital=capital)
         executed = []
@@ -118,7 +119,7 @@ class AutonomousArbitrageBot:
             "status": "COMPLETED"
         }
 
-    def get_bot_status(self) -> Dict[str, Any]:
+    def get_bot_status(self) -> dict[str, Any]:
         """Returns bot runtime status and performance statistics."""
         return {
             "status": "ACTIVE_MONITORING",

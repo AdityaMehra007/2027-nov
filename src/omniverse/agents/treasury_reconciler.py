@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-import time
-from typing import Dict, Any, List
-from omniverse.agents.base import BaseAgent, AgentTask
+from typing import Any
+
+from omniverse.agents.base import AgentTask, BaseAgent
 from omniverse.core.telemetry import global_event_bus
-from omniverse.modules.agency.models import Lead, LeadStage, Deliverable
-from omniverse.modules.settlement import GlobalClearingHouse, CurrencyCode
+from omniverse.modules.settlement import CurrencyCode, GlobalClearingHouse
 
 
 class TreasuryReconciliationAgent(BaseAgent):
@@ -24,7 +23,7 @@ class TreasuryReconciliationAgent(BaseAgent):
     def division(self) -> str:
         return "Finance"
 
-    def execute_task(self, task: AgentTask) -> Dict[str, Any]:
+    def execute_task(self, task: AgentTask) -> dict[str, Any]:
         payload = task.payload
         client_name = payload.get("client_name", "Target Client")
         amount_usd = float(payload.get("amount_usd", 15000.0))

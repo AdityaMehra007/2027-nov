@@ -7,8 +7,9 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Dict, Any, List, Optional
-from pydantic import BaseModel, Field
+from typing import Any
+
+from pydantic import BaseModel
 
 from omniverse.modules.agency.models import ServiceType
 
@@ -18,11 +19,11 @@ class SEOLandingPage(BaseModel):
     title: str
     content_markdown: str
     content_html: str
-    schema_json_ld: Dict[str, Any]
+    schema_json_ld: dict[str, Any]
     booking_cta_url: str
-    city: Optional[str] = None
-    competitor_name: Optional[str] = None
-    service_type: Optional[ServiceType] = None
+    city: str | None = None
+    competitor_name: str | None = None
+    service_type: ServiceType | None = None
 
 
 class ProgrammaticSEOMagnet:
@@ -31,7 +32,7 @@ class ProgrammaticSEOMagnet:
     def __init__(self, output_dir: str = "artifacts/seo_pages"):
         self.output_dir = Path(output_dir)
         self.output_dir.mkdir(parents=True, exist_ok=True)
-        self.pages: List[SEOLandingPage] = []
+        self.pages: list[SEOLandingPage] = []
 
     def generate_competitor_alternative(
         self,
@@ -158,9 +159,9 @@ Our autonomous systems power scaleups and enterprises across {city}, eliminating
 
     def generate_pseo_cluster(
         self,
-        competitors: List[str],
-        cities: List[str]
-    ) -> List[SEOLandingPage]:
+        competitors: list[str],
+        cities: list[str]
+    ) -> list[SEOLandingPage]:
         cluster_pages = []
         for comp in competitors:
             p = self.generate_competitor_alternative(

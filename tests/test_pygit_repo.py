@@ -1,7 +1,9 @@
 import os
 import tempfile
 import unittest
-from pygit.repository import GitRepository, find_repo, init_repo
+
+from pygit.repository import find_repo, init_repo
+
 
 class TestPyGitRepo(unittest.TestCase):
     def setUp(self):
@@ -22,7 +24,7 @@ class TestPyGitRepo(unittest.TestCase):
         self.assertIsNone(repo.get_head_commit())
 
     def test_find_repo_from_nested_subdir(self):
-        repo = init_repo(self.repo_root)
+        _repo = init_repo(self.repo_root)
         nested = os.path.join(self.repo_root, "a", "b", "c")
         os.makedirs(nested, exist_ok=True)
 

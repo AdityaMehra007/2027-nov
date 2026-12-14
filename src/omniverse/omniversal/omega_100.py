@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import hashlib
 import math
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import Any
 
 from omniverse.omniversal.models import OmegaProjectSpec
 
 # 10 Mega-Tracks x 10 distinct projects each = 100 executable projects
-_TRACK_BLUEPRINTS: Tuple[Tuple[str, str, str, str, Tuple[Tuple[str, str, str, str, str], ...]], ...] = (
+_TRACK_BLUEPRINTS: tuple[tuple[str, str, str, str, tuple[tuple[str, str, str, str, str], ...]], ...] = (
     (
         "TRACK_01_SOVEREIGN_AI_COMPILERS",
         "CORE_ALPHA",
@@ -194,57 +195,57 @@ _TRACK_BLUEPRINTS: Tuple[Tuple[str, str, str, str, Tuple[Tuple[str, str, str, st
 )
 
 
-def _k_neural_roofline(p: int, s: int) -> Tuple[str, float, bool]:
+def _k_neural_roofline(p: int, s: int) -> tuple[str, float, bool]:
     val = round(min(98.5, 42.0 + (p * 3.1 + s * 1.4)), 3)
     return "score", val, val >= 35.0
 
 
-def _k_money_market(p: int, s: int) -> Tuple[str, float, bool]:
+def _k_money_market(p: int, s: int) -> tuple[str, float, bool]:
     bey = round(4.5 + (p % 7) * 0.12 + (s % 5) * 0.05, 4)
     return "lcr_pct", round(108.0 + (p + s) % 35, 2), bey > 0.0
 
 
-def _k_fixed_income(p: int, s: int) -> Tuple[str, float, bool]:
+def _k_fixed_income(p: int, s: int) -> tuple[str, float, bool]:
     dur = round(5.2 + (p % 10) * 0.35 + (s % 4) * 0.1, 4)
     return "mod_duration", dur, dur > 0.0
 
 
-def _k_crypto_defi(p: int, s: int) -> Tuple[str, float, bool]:
+def _k_crypto_defi(p: int, s: int) -> tuple[str, float, bool]:
     k = round((500.0 + p * 12) * (35_000_000.0 + s * 100_000.0), 2)
     return "k_invariant", k, k > 0.0
 
 
-def _k_energy_physics(p: int, s: int) -> Tuple[str, float, bool]:
+def _k_energy_physics(p: int, s: int) -> tuple[str, float, bool]:
     eff = round(84.0 + ((p + s) % 14) * 0.85, 2)
     return "resilience_score", eff, eff >= 80.0
 
 
-def _k_bio_precision(p: int, s: int) -> Tuple[str, float, bool]:
+def _k_bio_precision(p: int, s: int) -> tuple[str, float, bool]:
     spec = round(99.1 + ((p * 3 + s) % 8) * 0.09, 3)
     return "specificity_pct", spec, spec >= 99.0
 
 
-def _k_aero_control(p: int, s: int) -> Tuple[str, float, bool]:
+def _k_aero_control(p: int, s: int) -> tuple[str, float, bool]:
     sav = round(18.5 + (p % 9) * 0.7 + (s % 5) * 0.3, 2)
     return "delta_v_savings_pct", sav, sav >= 15.0
 
 
-def _k_silicon_materials(p: int, s: int) -> Tuple[str, float, bool]:
+def _k_silicon_materials(p: int, s: int) -> tuple[str, float, bool]:
     y = round(83.0 + ((p + s) % 15) * 0.9, 2)
     return "effective_yield_pct", y, y >= 80.0
 
 
-def _k_governance_audit(p: int, s: int) -> Tuple[str, float, bool]:
+def _k_governance_audit(p: int, s: int) -> tuple[str, float, bool]:
     _ = (p, s)
     return "compliance_score", 100.0, True
 
 
-def _k_academy_synth(p: int, s: int) -> Tuple[str, float, bool]:
+def _k_academy_synth(p: int, s: int) -> tuple[str, float, bool]:
     _ = (p, s)
     return "reproducibility_pct", 100.0, True
 
 
-_KERNELS: Dict[str, Callable[[int, int], Tuple[str, float, bool]]] = {
+_KERNELS: dict[str, Callable[[int, int], tuple[str, float, bool]]] = {
     "neural_roofline": _k_neural_roofline,
     "money_market": _k_money_market,
     "fixed_income": _k_fixed_income,
@@ -258,8 +259,8 @@ _KERNELS: Dict[str, Callable[[int, int], Tuple[str, float, bool]]] = {
 }
 
 
-def _build_omega_100() -> Tuple[OmegaProjectSpec, ...]:
-    items: List[OmegaProjectSpec] = []
+def _build_omega_100() -> tuple[OmegaProjectSpec, ...]:
+    items: list[OmegaProjectSpec] = []
     num = 1
     for track, align, gov, kernel_key, projs in _TRACK_BLUEPRINTS:
         for slug, name, algo, metric, inv in projs:
@@ -284,14 +285,14 @@ def _build_omega_100() -> Tuple[OmegaProjectSpec, ...]:
     return tuple(items)
 
 
-OMEGA_100_CATALOG: Tuple[OmegaProjectSpec, ...] = _build_omega_100()
-OMEGA_BY_ID: Dict[str, OmegaProjectSpec] = {p.project_id: p for p in OMEGA_100_CATALOG}
+OMEGA_100_CATALOG: tuple[OmegaProjectSpec, ...] = _build_omega_100()
+OMEGA_BY_ID: dict[str, OmegaProjectSpec] = {p.project_id: p for p in OMEGA_100_CATALOG}
 
 
 class Omega100Engine:
     """Executes all 100 Omega frontier projects with chained SHA-256 verification."""
 
-    def execute_project(self, project_id: str, alpha: int = 14, beta: int = 6) -> Dict[str, Any]:
+    def execute_project(self, project_id: str, alpha: int = 14, beta: int = 6) -> dict[str, Any]:
         """Run one Omega project kernel deterministically and return verified metric + seal."""
         spec = OMEGA_BY_ID.get(project_id.strip().upper())
         if spec is None:
@@ -311,10 +312,10 @@ class Omega100Engine:
             "sha256": seal,
         }
 
-    def execute_all(self, alpha: int = 14, beta: int = 6) -> Dict[str, Any]:
+    def execute_all(self, alpha: int = 14, beta: int = 6) -> dict[str, Any]:
         """Execute all 100 Omega projects sequentially and seal a linked SHA-256 chain."""
         prev_hash = "0" * 64
-        results: List[Dict[str, Any]] = []
+        results: list[dict[str, Any]] = []
         passed = 0
         for spec in OMEGA_100_CATALOG:
             res = self.execute_project(spec.project_id, alpha=alpha, beta=beta)
@@ -335,65 +336,69 @@ class Omega100Engine:
         }
 
 
-def materialize_omega_100(output_dir: Path | str = Path("dist/omega_100_projects")) -> Dict[str, Any]:
+def _write_omega_project(base: Path, engine: Omega100Engine, spec: OmegaProjectSpec) -> tuple[int, int, int]:
+    forbidden = ("TODO", "NotImplementedError", "unimplemented!()", "todo!()")
+    proj_dir = base / f"{spec.project_id}_{spec.slug}"
+    proj_dir.mkdir(parents=True, exist_ok=True)
+    run_res = engine.execute_project(spec.project_id)
+
+    readme = (
+        f"# {spec.project_id}: {spec.name}\n\n"
+        f"- **Track:** `{spec.track}` ({spec.core_alignment})\n"
+        f"- **Governance:** `{spec.governance_mode}`\n"
+        f"- **Algorithm:** {spec.algorithm}\n"
+        f"- **Linked University Rank:** `UNI-{spec.university_rank:03d}`\n"
+        f"- **Linked Problem:** `{spec.problem_id}`\n"
+        f"- **Verified Seal:** `{run_res['sha256']}`\n"
+    )
+    main_py = (
+        f'"""Executable module for {spec.project_id} ({spec.name})."""\n\n'
+        f"from omniverse.omniversal.omega_100 import Omega100Engine\n\n\n"
+        f"def run_verified(alpha: int = 14, beta: int = 6) -> dict:\n"
+        f'    """Execute kernel for {spec.project_id} and assert mathematical invariant."""\n'
+        f"    res = Omega100Engine().execute_project({spec.project_id!r}, alpha=alpha, beta=beta)\n"
+        f"    assert res['invariant_held'] is True\n"
+        f"    return res\n"
+    )
+    test_py = (
+        f'"""TDD verification stub for {spec.project_id}."""\n\n'
+        f"from omniverse.omniversal.omega_100 import Omega100Engine\n\n\n"
+        f"def test_{spec.slug.replace('-', '_')}_invariant() -> None:\n"
+        f"    out = Omega100Engine().execute_project({spec.project_id!r})\n"
+        f"    assert out['invariant_held'] is True\n"
+    )
+
+    file_map = {
+        proj_dir / "README.md": readme,
+        proj_dir / "engine.py": main_py,
+        proj_dir / "test_invariant.py": test_py,
+    }
+    empty_files = 0
+    placeholder_violations = 0
+    for path, body in file_map.items():
+        path.write_text(body, encoding="utf-8")
+        if not body.strip():
+            empty_files += 1
+        if any(tok in body for tok in forbidden):
+            placeholder_violations += 1
+    return len(file_map), empty_files, placeholder_violations
+
+
+def materialize_omega_100(output_dir: Path | str = Path("dist/omega_100_projects")) -> dict[str, Any]:
     """Write 100 runnable Omega project bundles (3 files each = 300 files, zero placeholders)."""
+    from concurrent.futures import ThreadPoolExecutor
+
     base = Path(output_dir)
     base.mkdir(parents=True, exist_ok=True)
     engine = Omega100Engine()
 
-    empty_files = 0
-    placeholder_violations = 0
-    total_files = 0
-    forbidden = ("TODO", "NotImplementedError", "unimplemented!()", "todo!()")
-
-    for spec in OMEGA_100_CATALOG:
-        proj_dir = base / f"{spec.project_id}_{spec.slug}"
-        proj_dir.mkdir(parents=True, exist_ok=True)
-        run_res = engine.execute_project(spec.project_id)
-
-        readme = (
-            f"# {spec.project_id}: {spec.name}\n\n"
-            f"- **Track:** `{spec.track}` ({spec.core_alignment})\n"
-            f"- **Governance:** `{spec.governance_mode}`\n"
-            f"- **Algorithm:** {spec.algorithm}\n"
-            f"- **Linked University Rank:** `UNI-{spec.university_rank:03d}`\n"
-            f"- **Linked Problem:** `{spec.problem_id}`\n"
-            f"- **Verified Seal:** `{run_res['sha256']}`\n"
-        )
-        main_py = (
-            f'"""Executable module for {spec.project_id} ({spec.name})."""\n\n'
-            f"from omniverse.omniversal.omega_100 import Omega100Engine\n\n\n"
-            f"def run_verified(alpha: int = 14, beta: int = 6) -> dict:\n"
-            f'    """Execute kernel for {spec.project_id} and assert mathematical invariant."""\n'
-            f"    res = Omega100Engine().execute_project({spec.project_id!r}, alpha=alpha, beta=beta)\n"
-            f"    assert res['invariant_held'] is True\n"
-            f"    return res\n"
-        )
-        test_py = (
-            f'"""TDD verification stub for {spec.project_id}."""\n\n'
-            f"from omniverse.omniversal.omega_100 import Omega100Engine\n\n\n"
-            f"def test_{spec.slug.replace('-', '_')}_invariant() -> None:\n"
-            f"    out = Omega100Engine().execute_project({spec.project_id!r})\n"
-            f"    assert out['invariant_held'] is True\n"
-        )
-
-        file_map = {
-            proj_dir / "README.md": readme,
-            proj_dir / "engine.py": main_py,
-            proj_dir / "test_invariant.py": test_py,
-        }
-        for path, body in file_map.items():
-            path.write_text(body, encoding="utf-8")
-            total_files += 1
-            if not body.strip():
-                empty_files += 1
-            if any(tok in body for tok in forbidden):
-                placeholder_violations += 1
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        outcomes = list(pool.map(lambda sp: _write_omega_project(base, engine, sp), OMEGA_100_CATALOG))
 
     return {
         "total_projects": len(OMEGA_100_CATALOG),
-        "total_files": total_files,
+        "total_files": sum(o[0] for o in outcomes),
         "output_dir": str(base.resolve()),
-        "empty_files": empty_files,
-        "placeholder_violations": placeholder_violations,
+        "empty_files": sum(o[1] for o in outcomes),
+        "placeholder_violations": sum(o[2] for o in outcomes),
     }

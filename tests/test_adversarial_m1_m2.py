@@ -14,36 +14,32 @@ Rigorous empirical challenge coverage:
 
 import asyncio
 import hashlib
-import os
+
 import pytest
-import numpy as np
 
 from src.agents.swarm_runtime import (
     SKILL_REGISTRY,
+    AutonomousAgentNode,
     DAGVertex,
     PlanetaryDAGLedger,
-    AutonomousAgentNode,
     canonical_vertex_sha3_512,
-    skill_solve_mhd,
     skill_optimize_ising_grid,
     skill_orbital_ephemeris,
+    skill_solve_mhd,
     skill_verify_lyapunov,
 )
 from src.kernel.standalone_runner import (
     BullsharkDagEngine,
-    DagVertex as KernelDagVertex,
     KyberKemKeypair,
     NodeType,
     PlanetaryKernelNode,
     PlanetaryState,
     PlanetaryStateTransition,
-    PostQuantumEnvelope,
-    TelemetryPacket,
     WireMessage,
-    compute_canonical_digest,
-    sha3_512,
 )
-
+from src.kernel.standalone_runner import (
+    DagVertex as KernelDagVertex,
+)
 
 # ============================================================================
 # 1. RBAC CLEARANCE REJECTION & UNAUTHORIZED MESSAGE FORGERY
@@ -227,7 +223,7 @@ class TestAdversarialDAGTamperDetection:
         # Count differing bits
         diff_bits = 0
         for b1, b2 in zip(h1, h2):
-            diff_bits += bin(b1 ^ b2).count("1")
+            diff_bits += (b1 ^ b2).bit_count()
 
         # In a 512-bit hash, expected difference is ~256 bits (> 200 bits strictly required)
         assert diff_bits > 200, f"Avalanche insufficient: only {diff_bits} bits flipped"
@@ -235,7 +231,7 @@ class TestAdversarialDAGTamperDetection:
     def test_ledger_detects_orphan_parent_insertion(self):
         """Ledger integrity check fails when a vertex points to a non-existent parent hash."""
         ledger = PlanetaryDAGLedger()
-        v1 = ledger.append_vertex(sender="HELIOS-MHD", round_num=1, payload={"step": 1})
+        _v1 = ledger.append_vertex(sender="HELIOS-MHD", round_num=1, payload={"step": 1})
 
         # Manually create vertex with fake parent
         fake_parent = "f" * 128
@@ -479,7 +475,7 @@ class TestAdversarialBullsharkConsensus:
                     parents,
                     PlanetaryStateTransition(r, 1_000_000 * r + node_id, 10_000),
                 )
-                commit = engine.insert_vertex(v)
+                _commit = engine.insert_vertex(v)
                 hashes.append(v.vertex_digest)
             return hashes
 
@@ -491,7 +487,7 @@ class TestAdversarialBullsharkConsensus:
         assert count_after_r3 >= 4
 
         r4 = make_round(4, r3)
-        r5 = make_round(5, r4)  # Commits Round 4 anchor
+        _r5 = make_round(5, r4)  # Commits Round 4 anchor
         assert len(engine.committed_anchors) == 2
         count_after_r5 = len(engine.linearized_history)
         assert count_after_r5 > count_after_r3

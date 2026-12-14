@@ -78,6 +78,7 @@ def test_cosmos300_cli_and_master_prompt_pack(tmp_path: Path):
         capture_output=True,
         text=True,
         encoding="utf-8",
+        check=False,
     )
     assert proc.returncode == 0, f"STDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
     assert "300 / 300" in proc.stdout

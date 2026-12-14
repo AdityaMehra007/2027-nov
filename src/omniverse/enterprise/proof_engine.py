@@ -2,15 +2,14 @@
 
 from __future__ import annotations
 
-from typing import List, Optional
-from omniverse.enterprise.models import Corridor, TeardownReport
 from omniverse.enterprise.gcc_matrix import GCCMatrix
+from omniverse.enterprise.models import Corridor, TeardownReport
 
 
 class ProofEngine:
     """Generates technical architectural teardowns, quantified ROI models, and demo scripts."""
 
-    def __init__(self, matrix: Optional[GCCMatrix] = None):
+    def __init__(self, matrix: GCCMatrix | None = None):
         self.matrix = matrix or GCCMatrix()
 
     def generate_teardown(self, company_name: str, workflow: str = "supply-chain-reconciliation") -> TeardownReport:

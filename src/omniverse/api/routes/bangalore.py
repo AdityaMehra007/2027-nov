@@ -1,63 +1,63 @@
-from fastapi import APIRouter, Depends, HTTPException, Query
+from collections.abc import Callable, Generator
+
+from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import HTMLResponse
-from typing import Callable, Generator, List, Dict, Any, Optional
 from pydantic import BaseModel
 from sqlmodel import Session, select
-from omniverse.modules.bangalore.models import (
-    BangaloreCluster,
-    SMBGrowthClient,
-    RentalListing,
-    FlatRadarSubscriber,
-    BangaloreCashTransaction,
-    BangaloreCashflowSummary,
-    RadarSubscriptionTier,
-    CompanyTier,
-    TechRole,
-    SalaryBenchmark,
-    ClusterLivingAnalysis,
-    MoneyFlowSimulationResult,
-    ProjectArchetype,
+
+from omniverse.modules.bangalore.banking import (
+    BangaloreBankingEngine,
+    BangaloreBankOffice,
+    BankCategory,
+    BankingCorridor,
+    BranchNetworkPlan,
+    FitoutGrade,
+    GCCCapexOpexModel,
+    RBIAuditResult,
+    TalentCompensationBand,
 )
-from omniverse.modules.bangalore.radar import BangaloreFlatRadar
-from omniverse.modules.bangalore.smb_engine import NammaBizEngine
-from omniverse.modules.bangalore.payment_engine import BangaloreUPIEngine
-from omniverse.modules.bangalore.daemon import Bangalore247CashDaemon
-from omniverse.modules.bangalore.salary_benchmarking import (
-    get_salary_benchmark,
-    compare_tiers,
+from omniverse.modules.bangalore.cash_logistics import (
+    ArmoredDispatchRoute,
+    BangaloreCITLogisticsEngine,
+    CurrencyChestHub,
 )
 from omniverse.modules.bangalore.cost_of_living import (
     analyze_cluster_living,
-    get_cluster_col,
 )
-from omniverse.modules.bangalore.banking import (
-    BankCategory,
-    BankingCorridor,
-    FitoutGrade,
-    BangaloreBankOffice,
-    GCCCapexOpexModel,
-    RBIAuditResult,
-    BranchNetworkPlan,
-    TalentCompensationBand,
-    BangaloreBankingEngine,
-)
-from omniverse.modules.bangalore.cash_logistics import (
-    CurrencyChestHub,
-    ArmoredDispatchRoute,
-    BangaloreCITLogisticsEngine,
-)
-from omniverse.modules.bangalore.regulatory_returns import (
-    FormAFortnightlyReturn,
-    LiquidityCoverageRatioReturn,
-    KarnatakaPSLAllocationReturn,
-    BangaloreRegulatoryReturnsEngine,
-)
+from omniverse.modules.bangalore.daemon import Bangalore247CashDaemon
 from omniverse.modules.bangalore.dashboard_html import render_banking_dashboard_html
+from omniverse.modules.bangalore.models import (
+    BangaloreCashflowSummary,
+    BangaloreCluster,
+    ClusterLivingAnalysis,
+    CompanyTier,
+    MoneyFlowSimulationResult,
+    ProjectArchetype,
+    RadarSubscriptionTier,
+    RentalListing,
+    SalaryBenchmark,
+    SMBGrowthClient,
+    TechRole,
+)
 from omniverse.modules.bangalore.money_flow import simulate_capital_flow
+from omniverse.modules.bangalore.payment_engine import BangaloreUPIEngine
 from omniverse.modules.bangalore.projects import (
     get_project_archetypes,
     get_project_by_id,
 )
+from omniverse.modules.bangalore.radar import BangaloreFlatRadar
+from omniverse.modules.bangalore.regulatory_returns import (
+    BangaloreRegulatoryReturnsEngine,
+    FormAFortnightlyReturn,
+    KarnatakaPSLAllocationReturn,
+    LiquidityCoverageRatioReturn,
+)
+from omniverse.modules.bangalore.salary_benchmarking import (
+    compare_tiers,
+    get_salary_benchmark,
+)
+from omniverse.modules.bangalore.smb_engine import NammaBizEngine
+
 
 class ScanClusterRequest(BaseModel):
     cluster: BangaloreCluster = BangaloreCluster.HSR_LAYOUT
@@ -79,19 +79,19 @@ class SettleRadarRequest(BaseModel):
     phone_whatsapp: str
     tier: RadarSubscriptionTier = RadarSubscriptionTier.PRO_RELOCATOR
     amount_inr: float = 499.0
-    gateway_ref: Optional[str] = None
+    gateway_ref: str | None = None
 
 class SettleSMBRequest(BaseModel):
     client_id: int
     amount_inr: float
-    gateway_ref: Optional[str] = None
+    gateway_ref: str | None = None
 
 class ColSimulateRequest(BaseModel):
     cluster: BangaloreCluster = BangaloreCluster.HSR_LAYOUT
     bhk: int = 2
     company_tier: CompanyTier = CompanyTier.TIER_1_GCC
     role: TechRole = TechRole.SDE_2
-    experience_years: Optional[float] = None
+    experience_years: float | None = None
 
 class MoneyFlowSimulateRequest(BaseModel):
     inflow_amount_inr: float = 100000000.0
@@ -104,7 +104,7 @@ class GCCBlueprintRequest(BaseModel):
 
 class CITDispatchRequest(BaseModel):
     origin_chest_id: str = "CHEST-BLR-01"
-    target_branches: Optional[List[str]] = None
+    target_branches: list[str] | None = None
     cash_needed_inr_cr: float = 24.50
     departure_hour: int = 6
 
@@ -119,16 +119,17 @@ class RBIAuditRequest(BaseModel):
 
 def get_bangalore_router(session_factory: Callable[[], Generator[Session, None, None]]) -> APIRouter:
     router = APIRouter(prefix="/bangalore", tags=["Bangalore 24/7 Cashflow Engine"])
+    session_dep = Depends(session_factory)
 
     @router.get("/status", response_model=BangaloreCashflowSummary)
-    def get_bangalore_status(session: Session = Depends(session_factory)):
+    def get_bangalore_status(session: Session = session_dep):
         daemon = Bangalore247CashDaemon(session)
         return daemon.get_summary()
 
-    @router.get("/prospects", response_model=List[SMBGrowthClient])
+    @router.get("/prospects", response_model=list[SMBGrowthClient])
     def get_prospects(
-        cluster: Optional[BangaloreCluster] = None,
-        session: Session = Depends(session_factory)
+        cluster: BangaloreCluster | None = None,
+        session: Session = session_dep
     ):
         query = select(SMBGrowthClient)
         if cluster:
@@ -138,7 +139,7 @@ def get_bangalore_router(session_factory: Callable[[], Generator[Session, None, 
     @router.post("/prospects/scan")
     def scan_prospects(
         req: ScanClusterRequest,
-        session: Session = Depends(session_factory)
+        session: Session = session_dep
     ):
         engine = NammaBizEngine(session)
         clients = engine.scan_and_seed_cluster(req.cluster)
@@ -149,11 +150,11 @@ def get_bangalore_router(session_factory: Callable[[], Generator[Session, None, 
             "prospects": kits
         }
 
-    @router.get("/flat-radar/listings", response_model=List[RentalListing])
+    @router.get("/flat-radar/listings", response_model=list[RentalListing])
     def get_listings(
         zero_brokerage_only: bool = True,
-        cluster: Optional[BangaloreCluster] = None,
-        session: Session = Depends(session_factory)
+        cluster: BangaloreCluster | None = None,
+        session: Session = session_dep
     ):
         query = select(RentalListing)
         if zero_brokerage_only:
@@ -165,7 +166,7 @@ def get_bangalore_router(session_factory: Callable[[], Generator[Session, None, 
     @router.post("/flat-radar/evaluate")
     def evaluate_listing(
         req: EvaluateListingRequest,
-        session: Session = Depends(session_factory)
+        session: Session = session_dep
     ):
         radar = BangaloreFlatRadar(session)
         is_zero_brokerage, confidence = radar.evaluate_listing_content(req.raw_text)
@@ -178,7 +179,7 @@ def get_bangalore_router(session_factory: Callable[[], Generator[Session, None, 
     @router.post("/checkout/radar")
     def checkout_radar(
         req: RadarCheckoutRequest,
-        session: Session = Depends(session_factory)
+        session: Session = session_dep
     ):
         engine = BangaloreUPIEngine(session)
         return engine.checkout_radar_subscription(
@@ -193,7 +194,7 @@ def get_bangalore_router(session_factory: Callable[[], Generator[Session, None, 
     @router.post("/settle/radar")
     def settle_radar(
         req: SettleRadarRequest,
-        session: Session = Depends(session_factory)
+        session: Session = session_dep
     ):
         engine = BangaloreUPIEngine(session)
         txn, sub = engine.settle_radar_payment(
@@ -217,7 +218,7 @@ def get_bangalore_router(session_factory: Callable[[], Generator[Session, None, 
     @router.post("/settle/smb")
     def settle_smb(
         req: SettleSMBRequest,
-        session: Session = Depends(session_factory)
+        session: Session = session_dep
     ):
         engine = BangaloreUPIEngine(session)
         try:
@@ -240,7 +241,7 @@ def get_bangalore_router(session_factory: Callable[[], Generator[Session, None, 
     @router.post("/daemon/cycle")
     def execute_daemon_cycle(
         cluster: BangaloreCluster = BangaloreCluster.HSR_LAYOUT,
-        session: Session = Depends(session_factory)
+        session: Session = session_dep
     ):
         daemon = Bangalore247CashDaemon(session)
         result = daemon.run_cycle(cluster=cluster, simulate_listings=True)
@@ -252,14 +253,14 @@ def get_bangalore_router(session_factory: Callable[[], Generator[Session, None, 
     def get_salary_benchmarks(
         tier: CompanyTier = CompanyTier.TIER_1_GCC,
         role: TechRole = TechRole.SDE_2,
-        experience_years: Optional[float] = None,
+        experience_years: float | None = None,
     ):
         return get_salary_benchmark(tier=tier, role=role, experience_years=experience_years)
 
-    @router.get("/salary-compare", response_model=List[SalaryBenchmark])
+    @router.get("/salary-compare", response_model=list[SalaryBenchmark])
     def get_salary_comparison(
         role: TechRole = TechRole.SDE_2,
-        experience_years: Optional[float] = None,
+        experience_years: float | None = None,
     ):
         return compare_tiers(role=role, experience_years=experience_years)
 
@@ -283,7 +284,7 @@ def get_bangalore_router(session_factory: Callable[[], Generator[Session, None, 
             source=req.source
         )
 
-    @router.get("/projects", response_model=List[ProjectArchetype])
+    @router.get("/projects", response_model=list[ProjectArchetype])
     def list_projects():
         return get_project_archetypes()
 
@@ -294,24 +295,24 @@ def get_bangalore_router(session_factory: Callable[[], Generator[Session, None, 
             raise HTTPException(status_code=404, detail=f"Project {project_id} not found")
         return project
 
-    @router.get("/banking/offices", response_model=List[BangaloreBankOffice])
+    @router.get("/banking/offices", response_model=list[BangaloreBankOffice])
     def get_banking_offices(
-        corridor: Optional[BankingCorridor] = None,
-        category: Optional[BankCategory] = None,
-        session: Session = Depends(session_factory)
+        corridor: BankingCorridor | None = None,
+        category: BankCategory | None = None,
+        session: Session = session_dep
     ):
         engine = BangaloreBankingEngine(session)
         return engine.get_offices(corridor=corridor, category=category)
 
     @router.get("/banking/corridors")
-    def get_banking_corridors(session: Session = Depends(session_factory)):
+    def get_banking_corridors(session: Session = session_dep):
         engine = BangaloreBankingEngine(session)
         return engine.get_corridor_intelligence()
 
     @router.post("/banking/gcc-blueprint", response_model=GCCCapexOpexModel)
     def generate_gcc_blueprint(
         req: GCCBlueprintRequest,
-        session: Session = Depends(session_factory)
+        session: Session = session_dep
     ):
         engine = BangaloreBankingEngine(session)
         return engine.calculate_gcc_cost_model(
@@ -323,7 +324,7 @@ def get_bangalore_router(session_factory: Callable[[], Generator[Session, None, 
     @router.post("/banking/audit", response_model=RBIAuditResult)
     def audit_banking_compliance(
         req: RBIAuditRequest,
-        session: Session = Depends(session_factory)
+        session: Session = session_dep
     ):
         engine = BangaloreBankingEngine(session)
         return engine.audit_rbi_compliance(
@@ -335,13 +336,13 @@ def get_bangalore_router(session_factory: Callable[[], Generator[Session, None, 
             vault_cctv_90day=req.vault_cctv_90day
         )
 
-    @router.get("/banking/branches", response_model=List[BranchNetworkPlan])
-    def get_banking_branches(session: Session = Depends(session_factory)):
+    @router.get("/banking/branches", response_model=list[BranchNetworkPlan])
+    def get_banking_branches(session: Session = session_dep):
         engine = BangaloreBankingEngine(session)
         return engine.get_branch_network_plans()
 
-    @router.get("/banking/talent", response_model=List[TalentCompensationBand])
-    def get_banking_talent(session: Session = Depends(session_factory)):
+    @router.get("/banking/talent", response_model=list[TalentCompensationBand])
+    def get_banking_talent(session: Session = session_dep):
         engine = BangaloreBankingEngine(session)
         return engine.get_talent_benchmarks()
 
@@ -349,7 +350,7 @@ def get_bangalore_router(session_factory: Callable[[], Generator[Session, None, 
     def render_banking_dashboard():
         return HTMLResponse(content=render_banking_dashboard_html(), status_code=200)
 
-    @router.get("/banking/cit/chests", response_model=List[CurrencyChestHub])
+    @router.get("/banking/cit/chests", response_model=list[CurrencyChestHub])
     def get_currency_chests():
         engine = BangaloreCITLogisticsEngine()
         return engine.get_chests()

@@ -1,26 +1,27 @@
 """PyGit Object Hashing, Index Staging, and Tree Serialization Benchmark."""
 
 from __future__ import annotations
+
 import os
 import tempfile
 import time
-from typing import List
-from pygit.commands import cmd_add, cmd_commit, cmd_init, cmd_log
-from pygit.objects import Blob, hash_object
+
 from byox.benchmarks.metrics import BenchmarkResult
+from pygit.commands import cmd_add, cmd_commit, cmd_init
+from pygit.objects import Blob, hash_object
 
 
-def benchmark_pygit(num_files: int = 150) -> List[BenchmarkResult]:
+def benchmark_pygit(num_files: int = 150) -> list[BenchmarkResult]:
     with tempfile.TemporaryDirectory() as tmp:
         old_cwd = os.getcwd()
         os.chdir(tmp)
-        results: List[BenchmarkResult] = []
+        results: list[BenchmarkResult] = []
 
         try:
             repo = cmd_init(".")
 
             # 1. Raw Object Hashing & zlib Storage Benchmark
-            blob_latencies: List[float] = []
+            blob_latencies: list[float] = []
             t0_blob = time.perf_counter()
 
             for i in range(num_files):

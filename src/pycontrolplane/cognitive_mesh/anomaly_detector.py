@@ -1,7 +1,6 @@
 import math
 import time
 from dataclasses import dataclass
-from typing import Dict, List, Optional
 
 
 @dataclass
@@ -23,9 +22,9 @@ class AnomalyDetector:
     def __init__(self, window_size: int = 30, z_score_threshold: float = 2.5):
         self.window_size = window_size
         self.z_score_threshold = z_score_threshold
-        self.windows: Dict[str, List[float]] = {}
+        self.windows: dict[str, list[float]] = {}
 
-    def record_metric(self, metric_name: str, value: float) -> Optional[AnomalyEvent]:
+    def record_metric(self, metric_name: str, value: float) -> AnomalyEvent | None:
         if metric_name not in self.windows:
             self.windows[metric_name] = []
 

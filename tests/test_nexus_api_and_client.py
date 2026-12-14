@@ -1,7 +1,9 @@
 import pytest
 from starlette.testclient import TestClient
+
 from src.nexus.api import app
 from src.nexus.client import NexusClient
+
 
 @pytest.fixture
 def api_client():

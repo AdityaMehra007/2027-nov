@@ -6,7 +6,7 @@ import datetime as dt
 import hashlib
 import math
 import random
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 from omniverse.megacorp.top1000 import TOP_1000_COMPANIES, search_top1000
 from omniverse.modules.career.engine import CareerOSEngine
@@ -18,14 +18,14 @@ class CompanyIntelligenceService:
     def search_companies(
         self,
         *,
-        query: Optional[str] = None,
-        sector: Optional[str] = None,
+        query: str | None = None,
+        sector: str | None = None,
         limit: int = 25,
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         matches = search_top1000(query=query, sector=sector, limit=limit)
-        now = dt.datetime.now(dt.timezone.utc).isoformat()
+        now = dt.datetime.now(dt.UTC).isoformat()
         seen: set[str] = set()
-        results: List[Dict[str, Any]] = []
+        results: list[dict[str, Any]] = []
         for comp in matches:
             key = comp.company_name.lower()
             if key in seen:
@@ -47,7 +47,7 @@ class CompanyIntelligenceService:
 class VentureStudioEngine:
     """13-Category Venture Studio enforcing realistic SOM <= SAM <= TAM discipline."""
 
-    CATEGORIES: Tuple[str, ...] = (
+    CATEGORIES: tuple[str, ...] = (
         "AI",
         "SaaS",
         "FinTech",
@@ -63,7 +63,7 @@ class VentureStudioEngine:
         "Financial services",
     )
 
-    def list_categories(self) -> Tuple[str, ...]:
+    def list_categories(self) -> tuple[str, ...]:
         return self.CATEGORIES
 
     def create_blueprint(
@@ -78,7 +78,7 @@ class VentureStudioEngine:
         cac_usd: float,
         gross_margin_pct: float = 80.0,
         monthly_churn: float = 0.025,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         if category not in self.CATEGORIES:
             raise ValueError(f"Unsupported startup category={category!r}")
         if not (0.0 < som_realistically_obtainable_usd <= sam_usd <= tam_usd):
@@ -108,10 +108,10 @@ class VentureStudioEngine:
 class CareerHubTruthService:
     """CareerHub & Candidate Truth Layer cleanly wrapping existing CareerOSEngine without fabrication."""
 
-    def __init__(self, career_os: Optional[CareerOSEngine] = None) -> None:
+    def __init__(self, career_os: CareerOSEngine | None = None) -> None:
         self._career = career_os or CareerOSEngine()
 
-    def get_verified_candidate_summary(self) -> Dict[str, Any]:
+    def get_verified_candidate_summary(self) -> dict[str, Any]:
         profile = self._career.get_profile()
         achievements = [a.title for a in profile.achievements]
         digest_input = "|".join([profile.user_id, profile.full_name, *achievements])
@@ -125,7 +125,7 @@ class CareerHubTruthService:
             "zero_fabrication_policy": True,
         }
 
-    def verify_claim_against_truth_layer(self, *, claim: str) -> Dict[str, Any]:
+    def verify_claim_against_truth_layer(self, *, claim: str) -> dict[str, Any]:
         """Strictly verify candidate claims against recorded evidence; never fabricate match."""
         profile = self._career.get_profile()
         norm = claim.strip().lower()
@@ -147,7 +147,7 @@ class MathSimulationLab:
         years: float,
         paths: int = 500,
         seed: int = 42,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Simulate terminal geometric Brownian motion prices cleanly with fixed seed."""
         rng = random.Random(seed)
         drift = (mu - 0.5 * (sigma**2)) * years
@@ -170,7 +170,7 @@ class MathSimulationLab:
             ],
         }
 
-    def analyze_mm1_queue(self, *, arrival_rate: float, service_rate: float) -> Dict[str, Any]:
+    def analyze_mm1_queue(self, *, arrival_rate: float, service_rate: float) -> dict[str, Any]:
         """Exact M/M/1 queueing steady-state wait-time and utilization equations."""
         if arrival_rate <= 0 or service_rate <= arrival_rate:
             raise ValueError("Steady-state M/M/1 requires 0 < arrival_rate < service_rate")

@@ -1,0 +1,2123 @@
+{
+  "version": "V14,000,000,000.0-GLOBAL-INCOMES-OUTCOMES-DAILY-TREASURY-OMNIVERSE",
+  "generated_at_utc": "2026-12-07T19:36:14Z",
+  "totals": {
+    "incomes_evolution_count": 18,
+    "outcomes_matrix_count": 18,
+    "global_money_mechanisms_count": 74,
+    "profit_ladder_levels_count": 11,
+    "era_distribution": {
+      "PAST": 6,
+      "PRESENT": 6,
+      "FUTURE": 6
+    },
+    "outcome_direction_distribution": {
+      "VALUE_OUTCOME": 8,
+      "COST_LEAKAGE": 10
+    },
+    "zero_speculative_guarantees": true
+  },
+  "accounting_invariants": {
+    "real_settled_revenue_inr": 0.0,
+    "settled_vs_pipeline_enforced": true,
+    "sandbox_verification": {
+      "mode": "SANDBOX_SIMULATION",
+      "sandbox_gross_inr": 25000.0,
+      "sandbox_outflow_inr": 7000.0,
+      "sandbox_net_inr": 18000.0,
+      "sandbox_pipeline_inr": 75000.0,
+      "ledger_rows_count": 4
+    }
+  },
+  "daily_plan_5k_inr": {
+    "version": "V14,000,000,000.0-GLOBAL-INCOMES-OUTCOMES-DAILY-TREASURY-OMNIVERSE",
+    "target_daily_inr": 5000.0,
+    "nearest_profit_ladder_level": {
+      "level": 7,
+      "label": "Level 7: \u20b91.5L/Month Run-Rate",
+      "daily_net_profit_inr": 5000.0,
+      "monthly_30d_equivalent_inr": 150000.0,
+      "annual_365d_equivalent_inr": 1825000.0,
+      "usd_per_day_ref": 54.05
+    },
+    "reference_unit_economics_solution": {
+      "offer_name": "B2B AI & Cloud Outcome Retainer",
+      "required_monthly_units": 9,
+      "required_monthly_revenue_inr": 225000.0,
+      "required_working_capital_inr": 0.0,
+      "estimated_monthly_tax_inr": 20540.0
+    },
+    "daily_action_steps": [
+      {
+        "step": 1,
+        "window": "09:00 - 10:30",
+        "phase": "OUTCOME_DISCOVERY",
+        "action": "Select 5 high-ICP B2B accounts and quantify verified cost, cloud, or DSO leakage before pitching.",
+        "hitl_required": false
+      },
+      {
+        "step": 2,
+        "window": "10:30 - 14:30",
+        "phase": "DELIVERABLE_SHIPPING",
+        "action": "Build or upgrade reusable software/automation module (>75% gross margin, SHA-256 tested).",
+        "hitl_required": false
+      },
+      {
+        "step": 3,
+        "window": "14:30 - 16:00",
+        "phase": "TAX_FX_GST_HYGIENE",
+        "action": "Enforce 50% upfront milestone or prepaid billing (DSO <= 14d), 0% GST Export LUT compliance, and separate 25% tax escrow.",
+        "hitl_required": false
+      },
+      {
+        "step": 4,
+        "window": "16:00 - 17:30",
+        "phase": "OUTBOUND_AND_CHECKOUT",
+        "action": "Stage client proposals, Razorpay/Wise/Stripe payment links, and outreach messages in PendingActionsQueue for HITL review.",
+        "hitl_required": true
+      },
+      {
+        "step": 5,
+        "window": "17:30 - 18:30",
+        "phase": "TREASURY_RECONCILIATION",
+        "action": "Reconcile strictly bank-settled cash separately from unpaid Pipeline Value; sweep idle reserve only into regulated bank sweep / T-Bills.",
+        "hitl_required": true
+      },
+      {
+        "step": 6,
+        "window": "18:30 - 19:00",
+        "phase": "COMPOUNDING_RETROSPECTIVE",
+        "action": "Audit client payback telemetry (< 60 days) and turn today's custom fix into tomorrow's reusable SaaS asset.",
+        "hitl_required": false
+      }
+    ],
+    "recommended_high_margin_mechanisms": [
+      {
+        "mechanism_id": "MECH-55",
+        "name": "High-Yield Bank FDs & Treasury Sweeps",
+        "universe": "E_ASSET_AND_INVESTMENT",
+        "who_pays": "Scheduled Commercial Banks",
+        "what_is_sold": "Term cash deposits",
+        "gross_margin_band_pct": "98%+",
+        "automation_potential_pct": 99
+      },
+      {
+        "mechanism_id": "MECH-60",
+        "name": "Broad-Market Index Funds & ETFs (Nifty 50 / S&P 500)",
+        "universe": "E_ASSET_AND_INVESTMENT",
+        "who_pays": "Global Equity Markets",
+        "what_is_sold": "Diversified long-horizon capital",
+        "gross_margin_band_pct": "98%+",
+        "automation_potential_pct": 98
+      },
+      {
+        "mechanism_id": "MECH-59",
+        "name": "Listed REITs & InvITs (Fractional Commercial)",
+        "universe": "E_ASSET_AND_INVESTMENT",
+        "who_pays": "SEBI-Regulated Trust Portfolios",
+        "what_is_sold": "Liquid fractional real-estate units",
+        "gross_margin_band_pct": "95%+",
+        "automation_potential_pct": 98
+      },
+      {
+        "mechanism_id": "MECH-53",
+        "name": "Sovereign T-Bills, G-Secs & Liquid Mutual Funds",
+        "universe": "E_ASSET_AND_INVESTMENT",
+        "who_pays": "RBI / Sovereign Issuers",
+        "what_is_sold": "Short-term risk-free liquidity",
+        "gross_margin_band_pct": "95%+",
+        "automation_potential_pct": 98
+      },
+      {
+        "mechanism_id": "MECH-61",
+        "name": "Intellectual Property, Patent & Book Royalties",
+        "universe": "E_ASSET_AND_INVESTMENT",
+        "who_pays": "Publishers & Commercial Licensees",
+        "what_is_sold": "Reusable creative/technical IP",
+        "gross_margin_band_pct": "95%+",
+        "automation_potential_pct": 95
+      },
+      {
+        "mechanism_id": "MECH-56",
+        "name": "Dividend-Paying Blue-Chip Equity Portfolio",
+        "universe": "E_ASSET_AND_INVESTMENT",
+        "who_pays": "Cash-Rich Public Corporates",
+        "what_is_sold": "Long-term equity capital",
+        "gross_margin_band_pct": "98%+",
+        "automation_potential_pct": 95
+      },
+      {
+        "mechanism_id": "MECH-54",
+        "name": "Investment-Grade Corporate Bonds & Debt Funds",
+        "universe": "E_ASSET_AND_INVESTMENT",
+        "who_pays": "AAA/AA Corporate Borrowers",
+        "what_is_sold": "Fixed coupon debt capital",
+        "gross_margin_band_pct": "95%+",
+        "automation_potential_pct": 95
+      },
+      {
+        "mechanism_id": "MECH-47",
+        "name": "API-as-a-Service & Metered Micro-Endpoints",
+        "universe": "D_INTERNET_AND_DIGITAL",
+        "who_pays": "Developers & Apps",
+        "what_is_sold": "PDF/OCR/Enrichment/Tax API calls",
+        "gross_margin_band_pct": "70\u201385%",
+        "automation_potential_pct": 95
+      },
+      {
+        "mechanism_id": "MECH-46",
+        "name": "Developer Boilerplates, n8n Packs & Notion Systems",
+        "universe": "D_INTERNET_AND_DIGITAL",
+        "who_pays": "Indie Hackers & Agencies",
+        "what_is_sold": "Ready-to-deploy code & workflow kits",
+        "gross_margin_band_pct": "92\u201398%",
+        "automation_potential_pct": 95
+      },
+      {
+        "mechanism_id": "MECH-42",
+        "name": "Programmatic SEO & SaaS Affiliate Hubs",
+        "universe": "D_INTERNET_AND_DIGITAL",
+        "who_pays": "SaaS Vendors & Search Users",
+        "what_is_sold": "Comparison pages & interactive tools",
+        "gross_margin_band_pct": "85\u201395%",
+        "automation_potential_pct": 92
+      }
+    ],
+    "tax_and_fx_brief": {
+      "section_44ada": {
+        "section": "44ADA",
+        "eligible": true,
+        "gross_receipts_inr": 1825000.0,
+        "digital_receipts_pct": 100.0,
+        "deemed_taxable_profit_inr": 912500.0,
+        "total_tax_inr": 0.0,
+        "effective_tax_on_gross_pct": 0.0,
+        "net_after_tax_inr": 1825000.0,
+        "as_of_date": "2026-12-02"
+      },
+      "new_regime_individual": {
+        "regime": "INDIA_NEW_REGIME_FY26_27",
+        "gross_income_inr": 1825000.0,
+        "standard_deduction_inr": 0.0,
+        "taxable_income_inr": 1825000.0,
+        "slab_tax_before_rebate_inr": 165000.0,
+        "rebate_87a_applied": false,
+        "marginal_relief_applied": false,
+        "surcharge_inr": 0.0,
+        "cess_inr": 6600.0,
+        "total_tax_inr": 171600.0,
+        "effective_tax_rate_pct": 9.4,
+        "annual_net_after_tax_inr": 1653400.0,
+        "as_of_date": "2026-12-02"
+      },
+      "corporate_115baa": {
+        "section": "115BAA",
+        "profit_before_tax_inr": 1825000.0,
+        "effective_rate_pct": 25.17,
+        "exact_rate_pct": 25.168,
+        "tax_inr": 459316.0,
+        "profit_after_tax_inr": 1365684.0,
+        "as_of_date": "2026-12-02"
+      },
+      "gst_export_lut": {
+        "supply_type": "SERVICES",
+        "annual_turnover_inr": 1825000.0,
+        "threshold_inr": 2000000.0,
+        "registration_required": false,
+        "lut_zero_rated_eligible": true,
+        "applicable_gst_rate_pct": 0.0,
+        "note": "Export of services/software is zero-rated under LUT; consult a CA before filing.",
+        "as_of_date": "2026-12-02"
+      },
+      "currency_purchasing_power": {
+        "base_amount_inr": 5000.0,
+        "as_of_date": "2026-12-02",
+        "data_basis": "REPORTED_BENCHMARK",
+        "equivalents": {
+          "USD": {
+            "label": "United States Dollar",
+            "fx_rate_inr": 92.5,
+            "foreign_amount": 54.05,
+            "ppp_adjusted_inr_equivalent": 17000.0
+          },
+          "GBP": {
+            "label": "British Pound",
+            "fx_rate_inr": 117.0,
+            "foreign_amount": 42.74,
+            "ppp_adjusted_inr_equivalent": 18500.0
+          },
+          "EUR": {
+            "label": "Eurozone Euro",
+            "fx_rate_inr": 98.5,
+            "foreign_amount": 50.76,
+            "ppp_adjusted_inr_equivalent": 16000.0
+          },
+          "AED": {
+            "label": "UAE Dirham",
+            "fx_rate_inr": 25.18,
+            "foreign_amount": 198.57,
+            "ppp_adjusted_inr_equivalent": 12000.0
+          },
+          "SGD": {
+            "label": "Singapore Dollar",
+            "fx_rate_inr": 68.8,
+            "foreign_amount": 72.67,
+            "ppp_adjusted_inr_equivalent": 14500.0
+          },
+          "AUD": {
+            "label": "Australian Dollar",
+            "fx_rate_inr": 60.2,
+            "foreign_amount": 83.06,
+            "ppp_adjusted_inr_equivalent": 15500.0
+          },
+          "CAD": {
+            "label": "Canadian Dollar",
+            "fx_rate_inr": 65.8,
+            "foreign_amount": 75.99,
+            "ppp_adjusted_inr_equivalent": 15000.0
+          },
+          "JPY": {
+            "label": "Japanese Yen",
+            "fx_rate_inr": 0.61,
+            "foreign_amount": 8196.72,
+            "ppp_adjusted_inr_equivalent": 13000.0
+          },
+          "KRW": {
+            "label": "South Korean Won",
+            "fx_rate_inr": 0.066,
+            "foreign_amount": 75757.58,
+            "ppp_adjusted_inr_equivalent": 11500.0
+          },
+          "CNY": {
+            "label": "Chinese Yuan",
+            "fx_rate_inr": 12.75,
+            "foreign_amount": 392.16,
+            "ppp_adjusted_inr_equivalent": 9000.0
+          }
+        }
+      }
+    },
+    "accounting": {
+      "settled_vs_pipeline_enforced": true,
+      "real_settled_revenue_inr": 0.0,
+      "projected_pipeline_daily_target_inr": 5000.0,
+      "projected_monthly_30d_target_inr": 150000.0,
+      "annualized_365d_pipeline_target_inr": 1825000.0,
+      "warning": "Projections are planning targets, NOT bank-settled cash."
+    },
+    "security_governor": {
+      "status": "GATED_PENDING_APPROVAL",
+      "live_outreach_or_payout_allowed": false,
+      "pending_actions_queue_enforced": true,
+      "speculative_guarantees_forbidden": true
+    }
+  },
+  "daily_plan_100k_inr": {
+    "version": "V14,000,000,000.0-GLOBAL-INCOMES-OUTCOMES-DAILY-TREASURY-OMNIVERSE",
+    "target_daily_inr": 100000.0,
+    "nearest_profit_ladder_level": {
+      "level": 11,
+      "label": "Level 11: \u20b91,00,000/Day Target",
+      "daily_net_profit_inr": 100000.0,
+      "monthly_30d_equivalent_inr": 3000000.0,
+      "annual_365d_equivalent_inr": 36500000.0,
+      "usd_per_day_ref": 1081.08
+    },
+    "reference_unit_economics_solution": {
+      "offer_name": "B2B AI & Cloud Outcome Retainer",
+      "required_monthly_units": 232,
+      "required_monthly_revenue_inr": 5800000.0,
+      "required_working_capital_inr": 0.0,
+      "estimated_monthly_tax_inr": 1850680.0
+    },
+    "daily_action_steps": [
+      {
+        "step": 1,
+        "window": "09:00 - 10:30",
+        "phase": "OUTCOME_DISCOVERY",
+        "action": "Select 5 high-ICP B2B accounts and quantify verified cost, cloud, or DSO leakage before pitching.",
+        "hitl_required": false
+      },
+      {
+        "step": 2,
+        "window": "10:30 - 14:30",
+        "phase": "DELIVERABLE_SHIPPING",
+        "action": "Build or upgrade reusable software/automation module (>75% gross margin, SHA-256 tested).",
+        "hitl_required": false
+      },
+      {
+        "step": 3,
+        "window": "14:30 - 16:00",
+        "phase": "TAX_FX_GST_HYGIENE",
+        "action": "Enforce 50% upfront milestone or prepaid billing (DSO <= 14d), 0% GST Export LUT compliance, and separate 25% tax escrow.",
+        "hitl_required": false
+      },
+      {
+        "step": 4,
+        "window": "16:00 - 17:30",
+        "phase": "OUTBOUND_AND_CHECKOUT",
+        "action": "Stage client proposals, Razorpay/Wise/Stripe payment links, and outreach messages in PendingActionsQueue for HITL review.",
+        "hitl_required": true
+      },
+      {
+        "step": 5,
+        "window": "17:30 - 18:30",
+        "phase": "TREASURY_RECONCILIATION",
+        "action": "Reconcile strictly bank-settled cash separately from unpaid Pipeline Value; sweep idle reserve only into regulated bank sweep / T-Bills.",
+        "hitl_required": true
+      },
+      {
+        "step": 6,
+        "window": "18:30 - 19:00",
+        "phase": "COMPOUNDING_RETROSPECTIVE",
+        "action": "Audit client payback telemetry (< 60 days) and turn today's custom fix into tomorrow's reusable SaaS asset.",
+        "hitl_required": false
+      }
+    ],
+    "recommended_high_margin_mechanisms": [
+      {
+        "mechanism_id": "MECH-55",
+        "name": "High-Yield Bank FDs & Treasury Sweeps",
+        "universe": "E_ASSET_AND_INVESTMENT",
+        "who_pays": "Scheduled Commercial Banks",
+        "what_is_sold": "Term cash deposits",
+        "gross_margin_band_pct": "98%+",
+        "automation_potential_pct": 99
+      },
+      {
+        "mechanism_id": "MECH-60",
+        "name": "Broad-Market Index Funds & ETFs (Nifty 50 / S&P 500)",
+        "universe": "E_ASSET_AND_INVESTMENT",
+        "who_pays": "Global Equity Markets",
+        "what_is_sold": "Diversified long-horizon capital",
+        "gross_margin_band_pct": "98%+",
+        "automation_potential_pct": 98
+      },
+      {
+        "mechanism_id": "MECH-59",
+        "name": "Listed REITs & InvITs (Fractional Commercial)",
+        "universe": "E_ASSET_AND_INVESTMENT",
+        "who_pays": "SEBI-Regulated Trust Portfolios",
+        "what_is_sold": "Liquid fractional real-estate units",
+        "gross_margin_band_pct": "95%+",
+        "automation_potential_pct": 98
+      },
+      {
+        "mechanism_id": "MECH-53",
+        "name": "Sovereign T-Bills, G-Secs & Liquid Mutual Funds",
+        "universe": "E_ASSET_AND_INVESTMENT",
+        "who_pays": "RBI / Sovereign Issuers",
+        "what_is_sold": "Short-term risk-free liquidity",
+        "gross_margin_band_pct": "95%+",
+        "automation_potential_pct": 98
+      },
+      {
+        "mechanism_id": "MECH-61",
+        "name": "Intellectual Property, Patent & Book Royalties",
+        "universe": "E_ASSET_AND_INVESTMENT",
+        "who_pays": "Publishers & Commercial Licensees",
+        "what_is_sold": "Reusable creative/technical IP",
+        "gross_margin_band_pct": "95%+",
+        "automation_potential_pct": 95
+      },
+      {
+        "mechanism_id": "MECH-56",
+        "name": "Dividend-Paying Blue-Chip Equity Portfolio",
+        "universe": "E_ASSET_AND_INVESTMENT",
+        "who_pays": "Cash-Rich Public Corporates",
+        "what_is_sold": "Long-term equity capital",
+        "gross_margin_band_pct": "98%+",
+        "automation_potential_pct": 95
+      },
+      {
+        "mechanism_id": "MECH-54",
+        "name": "Investment-Grade Corporate Bonds & Debt Funds",
+        "universe": "E_ASSET_AND_INVESTMENT",
+        "who_pays": "AAA/AA Corporate Borrowers",
+        "what_is_sold": "Fixed coupon debt capital",
+        "gross_margin_band_pct": "95%+",
+        "automation_potential_pct": 95
+      },
+      {
+        "mechanism_id": "MECH-47",
+        "name": "API-as-a-Service & Metered Micro-Endpoints",
+        "universe": "D_INTERNET_AND_DIGITAL",
+        "who_pays": "Developers & Apps",
+        "what_is_sold": "PDF/OCR/Enrichment/Tax API calls",
+        "gross_margin_band_pct": "70\u201385%",
+        "automation_potential_pct": 95
+      },
+      {
+        "mechanism_id": "MECH-46",
+        "name": "Developer Boilerplates, n8n Packs & Notion Systems",
+        "universe": "D_INTERNET_AND_DIGITAL",
+        "who_pays": "Indie Hackers & Agencies",
+        "what_is_sold": "Ready-to-deploy code & workflow kits",
+        "gross_margin_band_pct": "92\u201398%",
+        "automation_potential_pct": 95
+      },
+      {
+        "mechanism_id": "MECH-42",
+        "name": "Programmatic SEO & SaaS Affiliate Hubs",
+        "universe": "D_INTERNET_AND_DIGITAL",
+        "who_pays": "SaaS Vendors & Search Users",
+        "what_is_sold": "Comparison pages & interactive tools",
+        "gross_margin_band_pct": "85\u201395%",
+        "automation_potential_pct": 92
+      }
+    ],
+    "tax_and_fx_brief": {
+      "section_44ada": {
+        "section": "44ADA",
+        "eligible": false,
+        "gross_receipts_inr": 36500000.0,
+        "digital_receipts_pct": 100.0,
+        "reason": "Exceeds \u20b950L ceiling without >=95% digital receipts or exceeds \u20b975L ceiling; regular books & audit apply.",
+        "deemed_taxable_profit_inr": null,
+        "total_tax_inr": null,
+        "as_of_date": "2026-12-02"
+      },
+      "new_regime_individual": {
+        "regime": "INDIA_NEW_REGIME_FY26_27",
+        "gross_income_inr": 36500000.0,
+        "standard_deduction_inr": 0.0,
+        "taxable_income_inr": 36500000.0,
+        "slab_tax_before_rebate_inr": 10530000.0,
+        "rebate_87a_applied": false,
+        "marginal_relief_applied": false,
+        "surcharge_inr": 2632500.0,
+        "cess_inr": 526500.0,
+        "total_tax_inr": 13689000.0,
+        "effective_tax_rate_pct": 37.5,
+        "annual_net_after_tax_inr": 22811000.0,
+        "as_of_date": "2026-12-02"
+      },
+      "corporate_115baa": {
+        "section": "115BAA",
+        "profit_before_tax_inr": 36500000.0,
+        "effective_rate_pct": 25.17,
+        "exact_rate_pct": 25.168,
+        "tax_inr": 9186320.0,
+        "profit_after_tax_inr": 27313680.0,
+        "as_of_date": "2026-12-02"
+      },
+      "gst_export_lut": {
+        "supply_type": "SERVICES",
+        "annual_turnover_inr": 36500000.0,
+        "threshold_inr": 2000000.0,
+        "registration_required": true,
+        "lut_zero_rated_eligible": true,
+        "applicable_gst_rate_pct": 0.0,
+        "note": "Export of services/software is zero-rated under LUT; consult a CA before filing.",
+        "as_of_date": "2026-12-02"
+      },
+      "currency_purchasing_power": {
+        "base_amount_inr": 100000.0,
+        "as_of_date": "2026-12-02",
+        "data_basis": "REPORTED_BENCHMARK",
+        "equivalents": {
+          "USD": {
+            "label": "United States Dollar",
+            "fx_rate_inr": 92.5,
+            "foreign_amount": 1081.08,
+            "ppp_adjusted_inr_equivalent": 340000.0
+          },
+          "GBP": {
+            "label": "British Pound",
+            "fx_rate_inr": 117.0,
+            "foreign_amount": 854.7,
+            "ppp_adjusted_inr_equivalent": 370000.0
+          },
+          "EUR": {
+            "label": "Eurozone Euro",
+            "fx_rate_inr": 98.5,
+            "foreign_amount": 1015.23,
+            "ppp_adjusted_inr_equivalent": 320000.0
+          },
+          "AED": {
+            "label": "UAE Dirham",
+            "fx_rate_inr": 25.18,
+            "foreign_amount": 3971.41,
+            "ppp_adjusted_inr_equivalent": 240000.0
+          },
+          "SGD": {
+            "label": "Singapore Dollar",
+            "fx_rate_inr": 68.8,
+            "foreign_amount": 1453.49,
+            "ppp_adjusted_inr_equivalent": 290000.0
+          },
+          "AUD": {
+            "label": "Australian Dollar",
+            "fx_rate_inr": 60.2,
+            "foreign_amount": 1661.13,
+            "ppp_adjusted_inr_equivalent": 310000.0
+          },
+          "CAD": {
+            "label": "Canadian Dollar",
+            "fx_rate_inr": 65.8,
+            "foreign_amount": 1519.76,
+            "ppp_adjusted_inr_equivalent": 300000.0
+          },
+          "JPY": {
+            "label": "Japanese Yen",
+            "fx_rate_inr": 0.61,
+            "foreign_amount": 163934.43,
+            "ppp_adjusted_inr_equivalent": 260000.0
+          },
+          "KRW": {
+            "label": "South Korean Won",
+            "fx_rate_inr": 0.066,
+            "foreign_amount": 1515151.52,
+            "ppp_adjusted_inr_equivalent": 230000.0
+          },
+          "CNY": {
+            "label": "Chinese Yuan",
+            "fx_rate_inr": 12.75,
+            "foreign_amount": 7843.14,
+            "ppp_adjusted_inr_equivalent": 180000.0
+          }
+        }
+      }
+    },
+    "accounting": {
+      "settled_vs_pipeline_enforced": true,
+      "real_settled_revenue_inr": 0.0,
+      "projected_pipeline_daily_target_inr": 100000.0,
+      "projected_monthly_30d_target_inr": 3000000.0,
+      "annualized_365d_pipeline_target_inr": 36500000.0,
+      "warning": "Projections are planning targets, NOT bank-settled cash."
+    },
+    "security_governor": {
+      "status": "GATED_PENDING_APPROVAL",
+      "live_outreach_or_payout_allowed": false,
+      "pending_actions_queue_enforced": true,
+      "speculative_guarantees_forbidden": true
+    }
+  },
+  "incomes_evolution_18": [
+    {
+      "archetype_id": "IN-01",
+      "era": "PAST",
+      "era_window": "3000 BCE - 600 BCE",
+      "title": "Agrarian Surplus & Granary Commodity Settlement",
+      "settlement_rail": "Physical grain tallies, clay tablets, silver hacksilver weight",
+      "value_exchanged": "Caloric surplus, textile staples, storage security",
+      "unit_economics_lever": "Seed-to-yield multiplier minus spoilage & storage rent",
+      "working_capital_cycle_days": 180,
+      "typical_gross_margin_band_pct": "15% - 30%",
+      "automation_readiness_pct": 5,
+      "daily_repeatability_score": 25,
+      "speculative_guarantee": false,
+      "script_slug": "agrarian_surplus_barter"
+    },
+    {
+      "archetype_id": "IN-02",
+      "era": "PAST",
+      "era_window": "500 CE - 1600 CE",
+      "title": "Guild Apprenticeship & Artisanal Craft Fee-for-Work",
+      "settlement_rail": "Minted gold/silver specie & town guild tokens",
+      "value_exchanged": "Bespoke metalwork, masonry, navigation, manuscript labor",
+      "unit_economics_lever": "Hourly artisanal scarcity capped by physical hand-hours",
+      "working_capital_cycle_days": 30,
+      "typical_gross_margin_band_pct": "35% - 55%",
+      "automation_readiness_pct": 10,
+      "daily_repeatability_score": 45,
+      "speculative_guarantee": false,
+      "script_slug": "guild_artisanal_craft"
+    },
+    {
+      "archetype_id": "IN-03",
+      "era": "PAST",
+      "era_window": "1100 CE - 1750 CE",
+      "title": "Hundi & Venetian Bills of Exchange Trade Finance",
+      "settlement_rail": "Cross-border promissory bills, banker-house clearing",
+      "value_exchanged": "Safe long-distance capital settlement & cargo underwriting",
+      "unit_economics_lever": "Spread across spatial liquidity shortages minus default risk",
+      "working_capital_cycle_days": 75,
+      "typical_gross_margin_band_pct": "20% - 40%",
+      "automation_readiness_pct": 20,
+      "daily_repeatability_score": 55,
+      "speculative_guarantee": false,
+      "script_slug": "bills_of_exchange_hundi"
+    },
+    {
+      "archetype_id": "IN-04",
+      "era": "PAST",
+      "era_window": "1602 CE - 1900 CE",
+      "title": "Joint-Stock Equity & Industrial Dividend Pooling",
+      "settlement_rail": "Ledger share transfers & bank clearing drafts",
+      "value_exchanged": "Pooled high-capex risk sharing & residual cashflow rights",
+      "unit_economics_lever": "Compound capital scale plus secondary-market liquidity",
+      "working_capital_cycle_days": 90,
+      "typical_gross_margin_band_pct": "12% - 28%",
+      "automation_readiness_pct": 35,
+      "daily_repeatability_score": 60,
+      "speculative_guarantee": false,
+      "script_slug": "joint_stock_dividends"
+    },
+    {
+      "archetype_id": "IN-05",
+      "era": "PAST",
+      "era_window": "1780 CE - 1950 CE",
+      "title": "Standardized Factory Throughput & Assembly Margin",
+      "settlement_rail": "Central-bank fiat checks & double-entry commercial ledgers",
+      "value_exchanged": "Interchangeable mass-produced physical goods",
+      "unit_economics_lever": "Declining marginal unit cost along Wright's learning curve",
+      "working_capital_cycle_days": 45,
+      "typical_gross_margin_band_pct": "25% - 45%",
+      "automation_readiness_pct": 45,
+      "daily_repeatability_score": 75,
+      "speculative_guarantee": false,
+      "script_slug": "industrial_factory_margin"
+    },
+    {
+      "archetype_id": "IN-06",
+      "era": "PAST",
+      "era_window": "1900 CE - 1975 CE",
+      "title": "Metered Utilities & Branded Franchise Royalty Systems",
+      "settlement_rail": "Monthly paper invoicing, clearinghouse ACH precursors",
+      "value_exchanged": "Reliable power/telecom access & replicable operating playbooks",
+      "unit_economics_lever": "Predictable recurring subscription revenue atop fixed grid capex",
+      "working_capital_cycle_days": 30,
+      "typical_gross_margin_band_pct": "40% - 65%",
+      "automation_readiness_pct": 55,
+      "daily_repeatability_score": 85,
+      "speculative_guarantee": false,
+      "script_slug": "metered_utilities_franchises"
+    },
+    {
+      "archetype_id": "IN-07",
+      "era": "PRESENT",
+      "era_window": "2010 - 2026+",
+      "title": "Cross-Border B2B SaaS & Enterprise Annual Retainers",
+      "settlement_rail": "Stripe, Wise, RazorpayX FX, 0% GST Export LUT wires",
+      "value_exchanged": "Automated workflow reliability & compliance uptime for SMB/Enterprise",
+      "unit_economics_lever": "Near-zero marginal replication cost + Net Dollar Retention > 105%",
+      "working_capital_cycle_days": 7,
+      "typical_gross_margin_band_pct": "78% - 92%",
+      "automation_readiness_pct": 88,
+      "daily_repeatability_score": 95,
+      "speculative_guarantee": false,
+      "script_slug": "cross_border_b2b_saas"
+    },
+    {
+      "archetype_id": "IN-08",
+      "era": "PRESENT",
+      "era_window": "2020 - 2026+",
+      "title": "Productized AI Engineering & Cloud Cost-Audit Sprints",
+      "settlement_rail": "USD/EUR milestone invoices, Section 44ADA digital receipts",
+      "value_exchanged": "Verified cloud/latency savings & shipped production systems",
+      "unit_economics_lever": "Reusable templates + Bengaluru cost base billing global value",
+      "working_capital_cycle_days": 14,
+      "typical_gross_margin_band_pct": "70% - 88%",
+      "automation_readiness_pct": 75,
+      "daily_repeatability_score": 82,
+      "speculative_guarantee": false,
+      "script_slug": "productized_engineering_sprints"
+    },
+    {
+      "archetype_id": "IN-09",
+      "era": "PRESENT",
+      "era_window": "2020 - 2026+",
+      "title": "Remote Dollarized Principal Engineering & Fractional Leadership",
+      "settlement_rail": "Deel, Remote.com, direct SWIFT/LRS compliant retainers",
+      "value_exchanged": "Executive architecture, reliability, and shipping velocity",
+      "unit_economics_lever": "High deterministic base cashflow funding proprietary IP",
+      "working_capital_cycle_days": 15,
+      "typical_gross_margin_band_pct": "85% - 96%",
+      "automation_readiness_pct": 40,
+      "daily_repeatability_score": 92,
+      "speculative_guarantee": false,
+      "script_slug": "remote_dollarized_engineering"
+    },
+    {
+      "archetype_id": "IN-10",
+      "era": "PRESENT",
+      "era_window": "2018 - 2026+",
+      "title": "India DPI Micro-Commerce & Recurring Mandate Rail",
+      "settlement_rail": "UPI 2.0 AutoPay, ONDC open protocol, Account Aggregator",
+      "value_exchanged": "Frictionless instant domestic SaaS, tools & micro-services",
+      "unit_economics_lever": "Near-zero UPI MDR converting long-tail SMB volume daily",
+      "working_capital_cycle_days": 1,
+      "typical_gross_margin_band_pct": "60% - 85%",
+      "automation_readiness_pct": 90,
+      "daily_repeatability_score": 96,
+      "speculative_guarantee": false,
+      "script_slug": "india_dpi_upi_ondc"
+    },
+    {
+      "archetype_id": "IN-11",
+      "era": "PRESENT",
+      "era_window": "2015 - 2026+",
+      "title": "Programmatic Developer APIs, SDKs & Usage-Metered Tooling",
+      "settlement_rail": "Prepaid API credits, usage-metered webhook billing",
+      "value_exchanged": "Deterministic validation, data enrichment, and compliance APIs",
+      "unit_economics_lever": "Self-serve PLG acquisition compounding daily per API request",
+      "working_capital_cycle_days": 2,
+      "typical_gross_margin_band_pct": "75% - 90%",
+      "automation_readiness_pct": 94,
+      "daily_repeatability_score": 94,
+      "speculative_guarantee": false,
+      "script_slug": "programmatic_developer_apis"
+    },
+    {
+      "archetype_id": "IN-12",
+      "era": "PRESENT",
+      "era_window": "2015 - 2026+",
+      "title": "Idle Treasury Yield Sweep (Bank Auto-Sweep & T-Bill Reserves)",
+      "settlement_rail": "Regulated scheduled bank sweep, RBI Retail Direct T-Bills",
+      "value_exchanged": "Inflation-offsetting liquidity reserve on genuinely settled cash",
+      "unit_economics_lever": "Risk-managed yield ONLY after core operating cashflow settles",
+      "working_capital_cycle_days": 1,
+      "typical_gross_margin_band_pct": "95% - 99% of yield",
+      "automation_readiness_pct": 85,
+      "daily_repeatability_score": 90,
+      "speculative_guarantee": false,
+      "script_slug": "treasury_cash_sweep_tbills"
+    },
+    {
+      "archetype_id": "IN-13",
+      "era": "FUTURE",
+      "era_window": "2026 - 2032+",
+      "title": "Verifiable Agentic Workflow-as-a-Service (Signed SLA Outputs)",
+      "settlement_rail": "Automated enterprise API billing with SHA-256 execution receipts",
+      "value_exchanged": "Audited end-to-end back-office QA, compliance, and ops throughput",
+      "unit_economics_lever": "Token/eval cost drops while fixed B2B workflow value holds",
+      "working_capital_cycle_days": 7,
+      "typical_gross_margin_band_pct": "72% - 88%",
+      "automation_readiness_pct": 92,
+      "daily_repeatability_score": 93,
+      "speculative_guarantee": false,
+      "script_slug": "verifiable_agentic_workflows"
+    },
+    {
+      "archetype_id": "IN-14",
+      "era": "FUTURE",
+      "era_window": "2026 - 2035+",
+      "title": "Machine-to-Machine Compute, Model Routing & Latency Clearing",
+      "settlement_rail": "Sub-cent metered HTTP/L402/enterprise credit escrow",
+      "value_exchanged": "Cheapest SLA-compliant LLM routing across local/cloud tiers",
+      "unit_economics_lever": "Automated gross-margin floor via OmniRoute tier arbitrage",
+      "working_capital_cycle_days": 3,
+      "typical_gross_margin_band_pct": "55% - 80%",
+      "automation_readiness_pct": 96,
+      "daily_repeatability_score": 91,
+      "speculative_guarantee": false,
+      "script_slug": "m2m_compute_router_clearing"
+    },
+    {
+      "archetype_id": "IN-15",
+      "era": "FUTURE",
+      "era_window": "2026 - 2035+",
+      "title": "Outcome-Indexed B2B Contracts (Verified Savings Share)",
+      "settlement_rail": "Milestone escrow released upon SQL/telemetry outcome proof",
+      "value_exchanged": "Mathematically proven cloud, fraud, or DSO leakage recovered",
+      "unit_economics_lever": "Uncapped enterprise ticket sizes tied directly to ROI",
+      "working_capital_cycle_days": 14,
+      "typical_gross_margin_band_pct": "80% - 92%",
+      "automation_readiness_pct": 78,
+      "daily_repeatability_score": 80,
+      "speculative_guarantee": false,
+      "script_slug": "outcome_indexed_b2b_sla"
+    },
+    {
+      "archetype_id": "IN-16",
+      "era": "FUTURE",
+      "era_window": "2026 - 2033+",
+      "title": "Real-Time e-Invoice Verification & Instant Working-Capital Clearing",
+      "settlement_rail": "OCEN / TReDS / Account Aggregator verified B2B settlement",
+      "value_exchanged": "Converting 60-day SME receivables into same-day audited liquidity",
+      "unit_economics_lever": "Software verification fee per settled B2B invoice without balance-sheet risk",
+      "working_capital_cycle_days": 2,
+      "typical_gross_margin_band_pct": "70% - 86%",
+      "automation_readiness_pct": 88,
+      "daily_repeatability_score": 87,
+      "speculative_guarantee": false,
+      "script_slug": "realtime_einvoice_clearing"
+    },
+    {
+      "archetype_id": "IN-17",
+      "era": "FUTURE",
+      "era_window": "2026 - 2035+",
+      "title": "Autonomous Zero-Trust SBOM & Supply-Chain Patch Subscriptions",
+      "settlement_rail": "Annual enterprise security licensing + continuous CI attestation",
+      "value_exchanged": "Cryptographic Merkle/HMAC proof blocking supply-chain tampering",
+      "unit_economics_lever": "Compliance urgency + zero marginal validation cost per repo",
+      "working_capital_cycle_days": 10,
+      "typical_gross_margin_band_pct": "82% - 94%",
+      "automation_readiness_pct": 91,
+      "daily_repeatability_score": 89,
+      "speculative_guarantee": false,
+      "script_slug": "autonomous_sbom_security"
+    },
+    {
+      "archetype_id": "IN-18",
+      "era": "FUTURE",
+      "era_window": "2027 - 2035+",
+      "title": "Sovereign Microgrid, Clean-Compute & Carbon Telemetry Settlement",
+      "settlement_rail": "Regulated grid dispatch settlement & audited carbon registries",
+      "value_exchanged": "Peak-load balancing for edge inference clusters and industrial estates",
+      "unit_economics_lever": "Energy-to-compute scheduling spread with hardware-attested uptime",
+      "working_capital_cycle_days": 15,
+      "typical_gross_margin_band_pct": "35% - 60%",
+      "automation_readiness_pct": 86,
+      "daily_repeatability_score": 84,
+      "speculative_guarantee": false,
+      "script_slug": "clean_compute_grid_telemetry"
+    }
+  ],
+  "outcomes_matrix_18": [
+    {
+      "outcome_id": "OUT-01",
+      "era": "PAST",
+      "category": "MONETARY_DEBASEMENT",
+      "financial_impact_direction": "COST_LEAKAGE",
+      "title": "Debased Coinage & Transit Spoilage Haircut",
+      "quantified_formula": "real_value = face_value * (1 - purity_haircut - transit_loss_pct)",
+      "mitigation_or_proof_protocol": "Assay weights + diversified convoy routing + verified bills of exchange",
+      "daily_monitoring_metric": "settlement_purity_ratio",
+      "target_benchmark": ">= 0.995 settled bullion parity"
+    },
+    {
+      "outcome_id": "OUT-02",
+      "era": "PAST",
+      "category": "GUILD_RENT_TAX",
+      "financial_impact_direction": "COST_LEAKAGE",
+      "title": "Monopoly Guild Tolls & Sovereign Charter Extraction",
+      "quantified_formula": "margin_drag = guild_levy + customs_tariff + monopoly_licensing_fee",
+      "mitigation_or_proof_protocol": "Direct customer contracts + open port trade hubs",
+      "daily_monitoring_metric": "take_home_retention_pct",
+      "target_benchmark": ">= 70% retained net contribution"
+    },
+    {
+      "outcome_id": "OUT-03",
+      "era": "PAST",
+      "category": "SEASONAL_LIQUIDITY",
+      "financial_impact_direction": "COST_LEAKAGE",
+      "title": "Harvest-Cycle Working Capital Gap & Predatory Debt Drag",
+      "quantified_formula": "interest_leak = borrowed_bridge_capital * annualized_usury_rate * (cycle_days / 365)",
+      "mitigation_or_proof_protocol": "Maintain multi-month cash buffer; eliminate negative-carry debt",
+      "daily_monitoring_metric": "debt_service_coverage_ratio",
+      "target_benchmark": "Zero predatory short-term debt"
+    },
+    {
+      "outcome_id": "OUT-04",
+      "era": "PAST",
+      "category": "VALUE_OUTCOME",
+      "financial_impact_direction": "VALUE_OUTCOME",
+      "title": "Verified Granary & Cargo Arrival Proof",
+      "quantified_formula": "settled_outcome = delivered_units_passing_weight_assay / contracted_units",
+      "mitigation_or_proof_protocol": "Dual-key tallies matched before final silver settlement",
+      "daily_monitoring_metric": "delivered_quality_pass_pct",
+      "target_benchmark": ">= 99% contracted delivery"
+    },
+    {
+      "outcome_id": "OUT-05",
+      "era": "PAST",
+      "category": "VALUE_OUTCOME",
+      "financial_impact_direction": "VALUE_OUTCOME",
+      "title": "Interchangeable Part Yield & Industrial Scrap Reduction",
+      "quantified_formula": "unit_savings = (legacy_scrap_rate - gauge_controlled_scrap_rate) * unit_cost",
+      "mitigation_or_proof_protocol": "Go/no-go tolerance gauges on every batch step",
+      "daily_monitoring_metric": "first_pass_yield_pct",
+      "target_benchmark": ">= 98% batch acceptance"
+    },
+    {
+      "outcome_id": "OUT-06",
+      "era": "PAST",
+      "category": "VALUE_OUTCOME",
+      "financial_impact_direction": "VALUE_OUTCOME",
+      "title": "Actuarial Marine & Property Risk Mutualization",
+      "quantified_formula": "expected_solvency = reserve_pool - (loss_frequency * severity)",
+      "mitigation_or_proof_protocol": "Empirical mortality/voyage loss tables prior to underwriting",
+      "daily_monitoring_metric": "reserve_solvency_ratio",
+      "target_benchmark": ">= 1.5x catastrophic loss buffer"
+    },
+    {
+      "outcome_id": "OUT-07",
+      "era": "PRESENT",
+      "category": "TAX_COMPLIANCE",
+      "financial_impact_direction": "COST_LEAKAGE",
+      "title": "India FY26-27 Income Tax, 87A 12L Rebate & 44ADA Shield Optimization",
+      "quantified_formula": "tax_saved = regular_slab_tax(gross) - section_44ada_new_regime_tax(gross * 0.50)",
+      "mitigation_or_proof_protocol": ">=95% digital receipts <=75L qualifying for Section 44ADA; CA sign-off",
+      "daily_monitoring_metric": "tax_escrow_reserve_pct",
+      "target_benchmark": "100% advance tax funded in separate escrow"
+    },
+    {
+      "outcome_id": "OUT-08",
+      "era": "PRESENT",
+      "category": "FX_SPREAD",
+      "financial_impact_direction": "COST_LEAKAGE",
+      "title": "Cross-Border FX Spread & Payment Gateway MDR Bleed",
+      "quantified_formula": "fx_bleed_inr = monthly_usd_volume * rate_inr * (retail_bank_spread_pct - wisefx_spread_pct)",
+      "mitigation_or_proof_protocol": "Transparent mid-market multi-currency rail + FIRA documentation",
+      "daily_monitoring_metric": "effective_fx_gateway_fee_pct",
+      "target_benchmark": "<= 1.2% total collection + FX friction"
+    },
+    {
+      "outcome_id": "OUT-09",
+      "era": "PRESENT",
+      "category": "GST_LOCKUP",
+      "financial_impact_direction": "COST_LEAKAGE",
+      "title": "Export Services 0% GST LUT vs 18% Working-Capital Lockup",
+      "quantified_formula": "working_capital_freed = export_turnover * 0.18 * (refund_lag_days / 365)",
+      "mitigation_or_proof_protocol": "File annual GST Letter of Undertaking (LUT) prior to export invoicing",
+      "daily_monitoring_metric": "lut_compliance_status",
+      "target_benchmark": "0% GST charged on valid export LUT invoices"
+    },
+    {
+      "outcome_id": "OUT-10",
+      "era": "PRESENT",
+      "category": "WORKING_CAPITAL_DSO",
+      "financial_impact_direction": "COST_LEAKAGE",
+      "title": "Accounts Receivable DSO Delay & Cash-Conversion Freeze",
+      "quantified_formula": "trapped_cash_inr = (monthly_revenue_inr / 30) * max(0, receivable_days - payable_days)",
+      "mitigation_or_proof_protocol": "50% upfront milestone or prepaid card/UPI AutoPay before delivery",
+      "daily_monitoring_metric": "days_sales_outstanding",
+      "target_benchmark": "DSO <= 14 days on B2B retainers"
+    },
+    {
+      "outcome_id": "OUT-11",
+      "era": "PRESENT",
+      "category": "CLOUD_WASTE",
+      "financial_impact_direction": "COST_LEAKAGE",
+      "title": "Unmonitored LLM Token Burn & Idle Cloud Instance Leakage",
+      "quantified_formula": "gross_margin_saved = (unrouted_frontier_spend - tier_routed_spend) / revenue",
+      "mitigation_or_proof_protocol": "OmniRoute Gateway cheap-tier routing + strict hard daily token cap",
+      "daily_monitoring_metric": "inference_cogs_pct_of_revenue",
+      "target_benchmark": "<= 8% SaaS revenue spent on inference/cloud"
+    },
+    {
+      "outcome_id": "OUT-12",
+      "era": "PRESENT",
+      "category": "CLIENT_ROI_OUTCOME",
+      "financial_impact_direction": "VALUE_OUTCOME",
+      "title": "Measurable B2B Client Payback & Pipeline Conversion Outcome",
+      "quantified_formula": "client_net_gain = (hours_saved * loaded_rate + cost_cut + net_rev) - vendor_fee",
+      "mitigation_or_proof_protocol": "Deliver before/after SQL telemetry & 3x payback proof inside 90 days",
+      "daily_monitoring_metric": "verified_client_payback_days",
+      "target_benchmark": "<= 60 days verified client payback"
+    },
+    {
+      "outcome_id": "OUT-13",
+      "era": "FUTURE",
+      "category": "RUIN_SPECULATION_TRAP",
+      "financial_impact_direction": "COST_LEAKAGE",
+      "title": "Speculative Leverage & 'Guaranteed Return' Counterparty Wipeout",
+      "quantified_formula": "geometric_growth = arithmetic_mean - 0.5 * variance^2 (kelly ruin when leverage > threshold)",
+      "mitigation_or_proof_protocol": "Hard ban on guaranteed-return promises, martingale, or unhedged leverage",
+      "daily_monitoring_metric": "speculative_leverage_exposure_pct",
+      "target_benchmark": "0.0% unapproved speculative exposure"
+    },
+    {
+      "outcome_id": "OUT-14",
+      "era": "FUTURE",
+      "category": "AGENT_SPEND_RUNAWAY",
+      "financial_impact_direction": "COST_LEAKAGE",
+      "title": "Autonomous Agent Loop Runaway & Indirect Prompt-Injection Drain",
+      "quantified_formula": "prevented_loss = blocked_unbounded_loops + halted_unauthorized_transfers",
+      "mitigation_or_proof_protocol": "SecurityGovernor HITL queue + circuit breaker on 5x errors + SQL AST block",
+      "daily_monitoring_metric": "governor_blocked_violations_count",
+      "target_benchmark": "Zero bypassed HITL financial approvals"
+    },
+    {
+      "outcome_id": "OUT-15",
+      "era": "FUTURE",
+      "category": "AGENTIC_SLA_OUTCOME",
+      "financial_impact_direction": "VALUE_OUTCOME",
+      "title": "Cryptographically Proven Agentic Task Outcome & Replay Audit",
+      "quantified_formula": "sla_settlement = eligible_runs * verified_golden_eval_pass_rate",
+      "mitigation_or_proof_protocol": "SHA-256 hash-chained audit logs + Golden 100 Eval regression score >= 99%",
+      "daily_monitoring_metric": "golden_eval_pass_rate_pct",
+      "target_benchmark": ">= 99% deterministic workflow pass"
+    },
+    {
+      "outcome_id": "OUT-16",
+      "era": "FUTURE",
+      "category": "TREASURY_ESCROW_OUTCOME",
+      "financial_impact_direction": "VALUE_OUTCOME",
+      "title": "Real-Time Cash-vs-Pipeline Separation & Instant Tax Escrow",
+      "quantified_formula": "spendable_cash = reconciled_collected_bank_inr - tax_reserve - 6m_runway_floor",
+      "mitigation_or_proof_protocol": "Strict ledger rule blocking Pipeline/Sandbox from treasury drawdown",
+      "daily_monitoring_metric": "real_settled_vs_pipeline_divergence",
+      "target_benchmark": "Zero confusion between pipeline and settled cash"
+    },
+    {
+      "outcome_id": "OUT-17",
+      "era": "FUTURE",
+      "category": "SBOM_PROVENANCE_OUTCOME",
+      "financial_impact_direction": "VALUE_OUTCOME",
+      "title": "Zero-Trust Artifact Merkle Provenance & Uptime Warranty",
+      "quantified_formula": "enterprise_trust_premium = retention_uplift_pct * acv_inr",
+      "mitigation_or_proof_protocol": "Merkle + HMAC-SHA256 SBOM verification gate before every release",
+      "daily_monitoring_metric": "sbom_verification_integrity_pct",
+      "target_benchmark": "100% artifact hash-chain verification"
+    },
+    {
+      "outcome_id": "OUT-18",
+      "era": "FUTURE",
+      "category": "AUTONOMOUS_UNIT_ECON",
+      "financial_impact_direction": "VALUE_OUTCOME",
+      "title": "Continuous Daily Treasury Margin & Cash-Cycle Compression",
+      "quantified_formula": "daily_free_cash = (settled_rev - cogs - opex - tax_reserve) / 30",
+      "mitigation_or_proof_protocol": "Automated daily checkpoint review against 11 Profit Ladder milestones",
+      "daily_monitoring_metric": "net_free_cash_conversion_pct",
+      "target_benchmark": ">= 65% contribution margin converting to settled cash"
+    }
+  ],
+  "global_money_universe_74": [
+    {
+      "mechanism_id": "MECH-01",
+      "universe": "A_EMPLOYMENT_AND_PROFESSIONAL",
+      "name": "Entry-Level Corporate Analyst (BBA/Ops)",
+      "who_pays": "Indian Corporates / MNCs",
+      "what_is_sold": "Monthly analytical & ops output",
+      "value_created": "Structured reporting & execution",
+      "how_money_reaches_owner": "Monthly payroll NEFT/IMPS",
+      "startup_capital_band_inr": "\u20b90",
+      "gross_margin_band_pct": "100% salary",
+      "automation_potential_pct": 15,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-02",
+      "universe": "A_EMPLOYMENT_AND_PROFESSIONAL",
+      "name": "MNC & Global Capability Center (GCC) Role",
+      "who_pays": "Fortune-500 GCCs (Bengaluru)",
+      "what_is_sold": "Engineering / Product / FinOps capacity",
+      "value_created": "Global platform reliability & speed",
+      "how_money_reaches_owner": "Monthly payroll + RSU/bonus",
+      "startup_capital_band_inr": "\u20b90",
+      "gross_margin_band_pct": "100% salary",
+      "automation_potential_pct": 20,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-03",
+      "universe": "A_EMPLOYMENT_AND_PROFESSIONAL",
+      "name": "Investment Banking / Corporate Finance / FP&A",
+      "who_pays": "Banks, PE/VC, Corporates",
+      "what_is_sold": "Financial modeling & M&A execution",
+      "value_created": "Capital allocation accuracy",
+      "how_money_reaches_owner": "Salary + annual bonus",
+      "startup_capital_band_inr": "\u20b90",
+      "gross_margin_band_pct": "100% salary",
+      "automation_potential_pct": 25,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-04",
+      "universe": "A_EMPLOYMENT_AND_PROFESSIONAL",
+      "name": "Software, Data & Applied AI Engineering",
+      "who_pays": "Tech Companies & Startups",
+      "what_is_sold": "Production software & AI pipelines",
+      "value_created": "Scalable product velocity",
+      "how_money_reaches_owner": "Payroll + equity",
+      "startup_capital_band_inr": "\u20b90",
+      "gross_margin_band_pct": "100% salary",
+      "automation_potential_pct": 35,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-05",
+      "universe": "A_EMPLOYMENT_AND_PROFESSIONAL",
+      "name": "Business Operations & Revenue Ops Management",
+      "who_pays": "Scaleups & SaaS Firms",
+      "what_is_sold": "CRM/pipeline & SOP optimization",
+      "value_created": "Conversion & retention lift",
+      "how_money_reaches_owner": "Payroll + KPI bonus",
+      "startup_capital_band_inr": "\u20b90",
+      "gross_margin_band_pct": "100% salary",
+      "automation_potential_pct": 30,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-06",
+      "universe": "A_EMPLOYMENT_AND_PROFESSIONAL",
+      "name": "B2B Enterprise Sales / Business Development",
+      "who_pays": "SaaS & Services Firms",
+      "what_is_sold": "Closed B2B contracts",
+      "value_created": "Net-new ARR acquisition",
+      "how_money_reaches_owner": "Base + commission %",
+      "startup_capital_band_inr": "\u20b90",
+      "gross_margin_band_pct": "100% comp",
+      "automation_potential_pct": 20,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-07",
+      "universe": "A_EMPLOYMENT_AND_PROFESSIONAL",
+      "name": "Remote International Full-Time Employment",
+      "who_pays": "US/UK/EU/SG Employers via EOR",
+      "what_is_sold": "Remote product/ops/eng work",
+      "value_created": "40\u201360% talent cost arbitrage",
+      "how_money_reaches_owner": "Monthly USD/EUR EOR wire",
+      "startup_capital_band_inr": "\u20b90\u2013\u20b915,000",
+      "gross_margin_band_pct": "95% net",
+      "automation_potential_pct": 30,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-08",
+      "universe": "A_EMPLOYMENT_AND_PROFESSIONAL",
+      "name": "Management Consulting & Strategy Specialist",
+      "who_pays": "Consulting Firms & Enterprises",
+      "what_is_sold": "Market entry & turnaround advisory",
+      "value_created": "Executive decision certainty",
+      "how_money_reaches_owner": "Salary + performance bonus",
+      "startup_capital_band_inr": "\u20b90",
+      "gross_margin_band_pct": "100% salary",
+      "automation_potential_pct": 20,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-09",
+      "universe": "A_EMPLOYMENT_AND_PROFESSIONAL",
+      "name": "Executive & VP Leadership Roles",
+      "who_pays": "Mid-Market & Enterprise Firms",
+      "what_is_sold": "P&L ownership & org scaling",
+      "value_created": "Compounded EBITDA & ARR",
+      "how_money_reaches_owner": "Salary + bonus + ESOP",
+      "startup_capital_band_inr": "\u20b90",
+      "gross_margin_band_pct": "100% comp",
+      "automation_potential_pct": 10,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-10",
+      "universe": "A_EMPLOYMENT_AND_PROFESSIONAL",
+      "name": "Independent Fixed-Term Contractor",
+      "who_pays": "Global & Domestic Tech Teams",
+      "what_is_sold": "Sprint deliverables / daily rate",
+      "value_created": "Zero-overhead specialist speed",
+      "how_money_reaches_owner": "Bi-weekly SWIFT/ACH/NEFT",
+      "startup_capital_band_inr": "\u20b90\u2013\u20b910,000",
+      "gross_margin_band_pct": "90\u201395%",
+      "automation_potential_pct": 35,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-11",
+      "universe": "B_FREELANCING_AND_SERVICES",
+      "name": "Fractional Business & Operations Consulting",
+      "who_pays": "SMB & D2C Founders",
+      "what_is_sold": "SOPs, unit economics & margin audits",
+      "value_created": "Lower burn & faster payback",
+      "how_money_reaches_owner": "Retainer invoice (UPI/Wire)",
+      "startup_capital_band_inr": "\u20b90\u2013\u20b95,000",
+      "gross_margin_band_pct": "85\u201395%",
+      "automation_potential_pct": 45,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-12",
+      "universe": "B_FREELANCING_AND_SERVICES",
+      "name": "AI Workflow & Agent Automation Services",
+      "who_pays": "Agencies, Clinics, Logistics, SaaS",
+      "what_is_sold": "n8n/Python/API lead & ops bots",
+      "value_created": "10\u201340 hrs/week labor saved",
+      "how_money_reaches_owner": "Setup + monthly retainer",
+      "startup_capital_band_inr": "\u20b90\u2013\u20b910,000",
+      "gross_margin_band_pct": "75\u201390%",
+      "automation_potential_pct": 80,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-13",
+      "universe": "B_FREELANCING_AND_SERVICES",
+      "name": "Full-Stack Software & Web App Development",
+      "who_pays": "Startups & Local Businesses",
+      "what_is_sold": "FastAPI/Next.js MVPs & portals",
+      "value_created": "Time-to-market acceleration",
+      "how_money_reaches_owner": "Milestone escrow / Stripe",
+      "startup_capital_band_inr": "\u20b90\u2013\u20b910,000",
+      "gross_margin_band_pct": "75\u201390%",
+      "automation_potential_pct": 55,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-14",
+      "universe": "B_FREELANCING_AND_SERVICES",
+      "name": "Performance Digital Marketing & CRO",
+      "who_pays": "D2C Brands & Clinics",
+      "what_is_sold": "Paid ads, funnels & landing pages",
+      "value_created": "Lower CAC & higher ROAS",
+      "how_money_reaches_owner": "Retainer + % ad spend",
+      "startup_capital_band_inr": "\u20b90\u2013\u20b95,000",
+      "gross_margin_band_pct": "70\u201385%",
+      "automation_potential_pct": 50,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-15",
+      "universe": "B_FREELANCING_AND_SERVICES",
+      "name": "Short-Form Video Editing & Content Systems",
+      "who_pays": "Creators & B2B Founders",
+      "what_is_sold": "Reels, YouTube edits & distribution",
+      "value_created": "Organic attention & leads",
+      "how_money_reaches_owner": "Monthly content retainer",
+      "startup_capital_band_inr": "\u20b90\u2013\u20b915,000",
+      "gross_margin_band_pct": "65\u201385%",
+      "automation_potential_pct": 45,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-16",
+      "universe": "B_FREELANCING_AND_SERVICES",
+      "name": "Brand Identity, UI/UX & Conversion Design",
+      "who_pays": "SaaS & Consumer Brands",
+      "what_is_sold": "Figma systems & pitch decks",
+      "value_created": "Higher perceived trust & conversion",
+      "how_money_reaches_owner": "Project fee / retainer",
+      "startup_capital_band_inr": "\u20b90\u2013\u20b95,000",
+      "gross_margin_band_pct": "80\u201390%",
+      "automation_potential_pct": 40,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-17",
+      "universe": "B_FREELANCING_AND_SERVICES",
+      "name": "Market Research, Financial & Data Analytics",
+      "who_pays": "Consultancies, VCs, Founders",
+      "what_is_sold": "SQL/Excel models & competitive briefs",
+      "value_created": "Grounded strategic clarity",
+      "how_money_reaches_owner": "Per-report / retainer",
+      "startup_capital_band_inr": "\u20b90\u2013\u20b95,000",
+      "gross_margin_band_pct": "85\u201395%",
+      "automation_potential_pct": 70,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-18",
+      "universe": "B_FREELANCING_AND_SERVICES",
+      "name": "Bookkeeping, Reconciliation & FinOps Support",
+      "who_pays": "US/India SMBs & E-commerce",
+      "what_is_sold": "Clean P&L, GST prep, invoice chase",
+      "value_created": "Audit readiness & cash visibility",
+      "how_money_reaches_owner": "Monthly subscription fee",
+      "startup_capital_band_inr": "\u20b90\u2013\u20b95,000",
+      "gross_margin_band_pct": "75\u201390%",
+      "automation_potential_pct": 75,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-19",
+      "universe": "B_FREELANCING_AND_SERVICES",
+      "name": "Executive Virtual Assistance & Inbox Ops",
+      "who_pays": "Founders & VPs",
+      "what_is_sold": "Calendar, travel, CRM & research ops",
+      "value_created": "Executive hours reclaimed",
+      "how_money_reaches_owner": "Monthly retainer",
+      "startup_capital_band_inr": "\u20b90\u2013\u20b93,000",
+      "gross_margin_band_pct": "80\u201390%",
+      "automation_potential_pct": 50,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-20",
+      "universe": "B_FREELANCING_AND_SERVICES",
+      "name": "Managed BPO / Back-Office SLA Desk",
+      "who_pays": "Logistics, Insurance, Ecom",
+      "what_is_sold": "Ticket triage, KYC & catalog ops",
+      "value_created": "Lower unit support cost",
+      "how_money_reaches_owner": "Per-seat / SLA contract",
+      "startup_capital_band_inr": "\u20b915,000\u2013\u20b91L",
+      "gross_margin_band_pct": "45\u201365%",
+      "automation_potential_pct": 65,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-21",
+      "universe": "B_FREELANCING_AND_SERVICES",
+      "name": "Specialized Tech & GTM Recruitment",
+      "who_pays": "Startups & GCCs",
+      "what_is_sold": "Pre-vetted candidate placements",
+      "value_created": "Faster key hires",
+      "how_money_reaches_owner": "8%\u201315% annual CTC fee",
+      "startup_capital_band_inr": "\u20b90\u2013\u20b910,000",
+      "gross_margin_band_pct": "80\u201395%",
+      "automation_potential_pct": 55,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-22",
+      "universe": "B_FREELANCING_AND_SERVICES",
+      "name": "Proof-First B2B Lead Generation & Outbound",
+      "who_pays": "B2B Agencies & SaaS",
+      "what_is_sold": "Enriched leads & booked qualified calls",
+      "value_created": "Predictable pipeline flow",
+      "how_money_reaches_owner": "Retainer + per-meeting fee",
+      "startup_capital_band_inr": "\u20b95,000\u2013\u20b920,000",
+      "gross_margin_band_pct": "70\u201385%",
+      "automation_potential_pct": 80,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-23",
+      "universe": "C_BUSINESSES_AND_ENTREPRENEURSHIP",
+      "name": "B2B Vertical Micro-SaaS",
+      "who_pays": "Niche SMBs & Teams",
+      "what_is_sold": "Cloud workflow subscription",
+      "value_created": "Recurring time/cost reduction",
+      "how_money_reaches_owner": "Razorpay AutoPay / Stripe / MoR",
+      "startup_capital_band_inr": "\u20b95,000\u2013\u20b950,000",
+      "gross_margin_band_pct": "75\u201385%",
+      "automation_potential_pct": 90,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-24",
+      "universe": "C_BUSINESSES_AND_ENTREPRENEURSHIP",
+      "name": "AI Agents & Vertical Copilot Products",
+      "who_pays": "Support, Sales & Finance Teams",
+      "what_is_sold": "Autonomous ticket/doc/lead agents",
+      "value_created": "24/7 sub-minute SLA resolution",
+      "how_money_reaches_owner": "Seat + usage credit billing",
+      "startup_capital_band_inr": "\u20b910,000\u2013\u20b91L",
+      "gross_margin_band_pct": "65\u201378%",
+      "automation_potential_pct": 88,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-25",
+      "universe": "C_BUSINESSES_AND_ENTREPRENEURSHIP",
+      "name": "Productized AI Automation Agency",
+      "who_pays": "High-LTV SMBs & Mid-Market",
+      "what_is_sold": "Turnkey automation deployment",
+      "value_created": "Immediate labor ROI",
+      "how_money_reaches_owner": "Upfront setup + MRR",
+      "startup_capital_band_inr": "\u20b910,000\u2013\u20b930,000",
+      "gross_margin_band_pct": "65\u201380%",
+      "automation_potential_pct": 75,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-26",
+      "universe": "C_BUSINESSES_AND_ENTREPRENEURSHIP",
+      "name": "Specialized IT & Cloud Engineering Firm",
+      "who_pays": "Mid-Market & GCCs",
+      "what_is_sold": "Data, cloud migration & API builds",
+      "value_created": "Modernized reliable systems",
+      "how_money_reaches_owner": "T&M / fixed-scope SOW",
+      "startup_capital_band_inr": "\u20b925,000\u2013\u20b92L",
+      "gross_margin_band_pct": "45\u201365%",
+      "automation_potential_pct": 50,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-27",
+      "universe": "C_BUSINESSES_AND_ENTREPRENEURSHIP",
+      "name": "B2B Managed Services & Compliance Ops",
+      "who_pays": "Enterprises & Healthcare/FinTech",
+      "what_is_sold": "Audit, SOC2/DPDP & SLA management",
+      "value_created": "Regulatory safety",
+      "how_money_reaches_owner": "Annual SLA retainers",
+      "startup_capital_band_inr": "\u20b925,000\u2013\u20b92L",
+      "gross_margin_band_pct": "55\u201370%",
+      "automation_potential_pct": 60,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-28",
+      "universe": "C_BUSINESSES_AND_ENTREPRENEURSHIP",
+      "name": "Niche E-Commerce Storefront",
+      "who_pays": "Targeted Online Consumers",
+      "what_is_sold": "Curated high-margin physical SKUs",
+      "value_created": "Convenience & curation",
+      "how_money_reaches_owner": "UPI / COD / Card settlement",
+      "startup_capital_band_inr": "\u20b950,000\u2013\u20b93L",
+      "gross_margin_band_pct": "35\u201355%",
+      "automation_potential_pct": 70,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-29",
+      "universe": "C_BUSINESSES_AND_ENTREPRENEURSHIP",
+      "name": "Consumer D2C Brand",
+      "who_pays": "Repeat Urban Buyers",
+      "what_is_sold": "Consumable / high-LTV branded goods",
+      "value_created": "Brand trust & repeat replenishment",
+      "how_money_reaches_owner": "Razorpay / Shopify / Marketplace",
+      "startup_capital_band_inr": "\u20b92L\u2013\u20b915L",
+      "gross_margin_band_pct": "45\u201365%",
+      "automation_potential_pct": 65,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-30",
+      "universe": "C_BUSINESSES_AND_ENTREPRENEURSHIP",
+      "name": "Contract / Niche Manufacturing",
+      "who_pays": "B2B Buyers & Distributors",
+      "what_is_sold": "Custom physical components / packaging",
+      "value_created": "Supply chain reliability",
+      "how_money_reaches_owner": "B2B PO + bank RTGS/NEFT",
+      "startup_capital_band_inr": "\u20b95L\u2013\u20b950L",
+      "gross_margin_band_pct": "20\u201338%",
+      "automation_potential_pct": 40,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-31",
+      "universe": "C_BUSINESSES_AND_ENTREPRENEURSHIP",
+      "name": "B2B Distribution & Wholesale Trade",
+      "who_pays": "Retailers & Kiranas",
+      "what_is_sold": "Fast-moving bulk inventory",
+      "value_created": "Working capital & delivery speed",
+      "how_money_reaches_owner": "Invoice RTGS / credit terms",
+      "startup_capital_band_inr": "\u20b93L\u2013\u20b925L",
+      "gross_margin_band_pct": "8\u201318%",
+      "automation_potential_pct": 45,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-32",
+      "universe": "C_BUSINESSES_AND_ENTREPRENEURSHIP",
+      "name": "Specialty Retail & Cloud Kitchen / Cafe",
+      "who_pays": "Urban Footfall & Delivery Apps",
+      "what_is_sold": "High-frequency F&B / convenience",
+      "value_created": "Taste, speed & location density",
+      "how_money_reaches_owner": "UPI QR / POS / Swiggy/Zomato",
+      "startup_capital_band_inr": "\u20b95L\u2013\u20b925L",
+      "gross_margin_band_pct": "45\u201365%",
+      "automation_potential_pct": 35,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-33",
+      "universe": "C_BUSINESSES_AND_ENTREPRENEURSHIP",
+      "name": "Vocational & Corporate Upskilling Academy",
+      "who_pays": "Professionals & Enterprises",
+      "what_is_sold": "Cohort & certification programs",
+      "value_created": "Measurable skill & salary uplift",
+      "how_money_reaches_owner": "UPI / EMI / Corporate PO",
+      "startup_capital_band_inr": "\u20b915,000\u2013\u20b91L",
+      "gross_margin_band_pct": "70\u201385%",
+      "automation_potential_pct": 65,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-34",
+      "universe": "C_BUSINESSES_AND_ENTREPRENEURSHIP",
+      "name": "Diagnostic / Specialty Healthcare Clinic",
+      "who_pays": "Urban Patients",
+      "what_is_sold": "High-trust medical / dental / skin care",
+      "value_created": "Clinical outcomes & convenience",
+      "how_money_reaches_owner": "UPI / Card / Insurance TPA",
+      "startup_capital_band_inr": "\u20b910L\u2013\u20b950L",
+      "gross_margin_band_pct": "45\u201365%",
+      "automation_potential_pct": 30,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-35",
+      "universe": "C_BUSINESSES_AND_ENTREPRENEURSHIP",
+      "name": "Hyperlocal B2B Logistics & Fleet Ops",
+      "who_pays": "E-commerce & Cloud Kitchens",
+      "what_is_sold": "Last-mile scheduled delivery SLA",
+      "value_created": "On-time fulfillment",
+      "how_money_reaches_owner": "Per-parcel / monthly contract",
+      "startup_capital_band_inr": "\u20b93L\u2013\u20b920L",
+      "gross_margin_band_pct": "15\u201330%",
+      "automation_potential_pct": 55,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-36",
+      "universe": "C_BUSINESSES_AND_ENTREPRENEURSHIP",
+      "name": "Boutique Accounting / Legal / Advisory Practice",
+      "who_pays": "Founders & MSMEs",
+      "what_is_sold": "Tax, FEMA, GST & corporate structuring",
+      "value_created": "Compliance peace of mind",
+      "how_money_reaches_owner": "Annual retainer + filing fees",
+      "startup_capital_band_inr": "\u20b925,000\u2013\u20b92L",
+      "gross_margin_band_pct": "60\u201380%",
+      "automation_potential_pct": 55,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-37",
+      "universe": "C_BUSINESSES_AND_ENTREPRENEURSHIP",
+      "name": "Two-Sided Niche B2B Marketplace",
+      "who_pays": "Buyers & Verified Vendors",
+      "what_is_sold": "Matched transaction liquidity",
+      "value_created": "Lower search & trust friction",
+      "how_money_reaches_owner": "1%\u201312% transaction take-rate",
+      "startup_capital_band_inr": "\u20b950,000\u2013\u20b95L",
+      "gross_margin_band_pct": "65\u201385%",
+      "automation_potential_pct": 80,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-38",
+      "universe": "C_BUSINESSES_AND_ENTREPRENEURSHIP",
+      "name": "Hyperlocal Digital Utility & Radar Passes",
+      "who_pays": "Urban Relocators & Job Seekers",
+      "what_is_sold": "Verified zero-brokerage alerts / passes",
+      "value_created": "Saves \u20b930k\u2013\u20b980k brokerage",
+      "how_money_reaches_owner": "Instant UPI QR micro-passes",
+      "startup_capital_band_inr": "\u20b95,000\u2013\u20b925,000",
+      "gross_margin_band_pct": "85\u201395%",
+      "automation_potential_pct": 92,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-39",
+      "universe": "C_BUSINESSES_AND_ENTREPRENEURSHIP",
+      "name": "Subscription Box / Consumable Replenishment",
+      "who_pays": "Urban Households & Pet/Coffee Owners",
+      "what_is_sold": "Monthly curated auto-ship boxes",
+      "value_created": "Habitual predictability",
+      "how_money_reaches_owner": "AutoPay / Card subscriptions",
+      "startup_capital_band_inr": "\u20b950,000\u2013\u20b93L",
+      "gross_margin_band_pct": "40\u201360%",
+      "automation_potential_pct": 70,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-40",
+      "universe": "C_BUSINESSES_AND_ENTREPRENEURSHIP",
+      "name": "Software IP & Commercial Dataset Licensing",
+      "who_pays": "Enterprises & AI Labs",
+      "what_is_sold": "Licensed datasets, SDKs & models",
+      "value_created": "Proprietary accuracy edge",
+      "how_money_reaches_owner": "Annual enterprise license wire",
+      "startup_capital_band_inr": "\u20b925,000\u2013\u20b93L",
+      "gross_margin_band_pct": "85\u201395%",
+      "automation_potential_pct": 90,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-41",
+      "universe": "D_INTERNET_AND_DIGITAL",
+      "name": "High-Intent B2B YouTube & Media Channel",
+      "who_pays": "Brands & Direct SaaS Buyers",
+      "what_is_sold": "Tutorials, teardowns & product demos",
+      "value_created": "Trust at infinite zero-marginal scale",
+      "how_money_reaches_owner": "AdSense + sponsors + product funnel",
+      "startup_capital_band_inr": "\u20b90\u2013\u20b925,000",
+      "gross_margin_band_pct": "80\u201395%",
+      "automation_potential_pct": 65,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-42",
+      "universe": "D_INTERNET_AND_DIGITAL",
+      "name": "Programmatic SEO & SaaS Affiliate Hubs",
+      "who_pays": "SaaS Vendors & Search Users",
+      "what_is_sold": "Comparison pages & interactive tools",
+      "value_created": "Qualified high-intent referrals",
+      "how_money_reaches_owner": "20%\u201340% recurring affiliate payouts",
+      "startup_capital_band_inr": "\u20b92,000\u2013\u20b915,000",
+      "gross_margin_band_pct": "85\u201395%",
+      "automation_potential_pct": 92,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-43",
+      "universe": "D_INTERNET_AND_DIGITAL",
+      "name": "B2B Newsletter & Sponsored Intelligence",
+      "who_pays": "Tech/Finance Vendors",
+      "what_is_sold": "Targeted weekly executive briefings",
+      "value_created": "Curated high-LTV reader attention",
+      "how_money_reaches_owner": "Sponsorship bookings + paid tier",
+      "startup_capital_band_inr": "\u20b90\u2013\u20b910,000",
+      "gross_margin_band_pct": "85\u201395%",
+      "automation_potential_pct": 75,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-44",
+      "universe": "D_INTERNET_AND_DIGITAL",
+      "name": "Paid Niche Operator Community",
+      "who_pays": "Founders, Engineers & Analysts",
+      "what_is_sold": "Peer network, playbooks & job boards",
+      "value_created": "Compounded career/deal access",
+      "how_money_reaches_owner": "Monthly/annual membership",
+      "startup_capital_band_inr": "\u20b95,000\u2013\u20b920,000",
+      "gross_margin_band_pct": "80\u201392%",
+      "automation_potential_pct": 75,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-45",
+      "universe": "D_INTERNET_AND_DIGITAL",
+      "name": "Self-Paced Cohort & Technical Courses",
+      "who_pays": "Students & Mid-Career Pros",
+      "what_is_sold": "Structured video + project labs",
+      "value_created": "Faster skill mastery",
+      "how_money_reaches_owner": "Stripe / Razorpay / Gumroad",
+      "startup_capital_band_inr": "\u20b95,000\u2013\u20b930,000",
+      "gross_margin_band_pct": "85\u201395%",
+      "automation_potential_pct": 85,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-46",
+      "universe": "D_INTERNET_AND_DIGITAL",
+      "name": "Developer Boilerplates, n8n Packs & Notion Systems",
+      "who_pays": "Indie Hackers & Agencies",
+      "what_is_sold": "Ready-to-deploy code & workflow kits",
+      "value_created": "Saves 40\u2013100 engineering hours",
+      "how_money_reaches_owner": "Lemon Squeezy / Gumroad / Stripe",
+      "startup_capital_band_inr": "\u20b90\u2013\u20b95,000",
+      "gross_margin_band_pct": "92\u201398%",
+      "automation_potential_pct": 95,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-47",
+      "universe": "D_INTERNET_AND_DIGITAL",
+      "name": "API-as-a-Service & Metered Micro-Endpoints",
+      "who_pays": "Developers & Apps",
+      "what_is_sold": "PDF/OCR/Enrichment/Tax API calls",
+      "value_created": "Drop-in reliability",
+      "how_money_reaches_owner": "Stripe metered billing / credits",
+      "startup_capital_band_inr": "\u20b95,000\u2013\u20b930,000",
+      "gross_margin_band_pct": "70\u201385%",
+      "automation_potential_pct": 95,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-48",
+      "universe": "D_INTERNET_AND_DIGITAL",
+      "name": "Sponsorship & Creator Partnership Agency",
+      "who_pays": "B2B DevTools & Fintechs",
+      "what_is_sold": "Matched creator campaigns",
+      "value_created": "Authentic customer acquisition",
+      "how_money_reaches_owner": "15%\u201325% campaign fee",
+      "startup_capital_band_inr": "\u20b90\u2013\u20b910,000",
+      "gross_margin_band_pct": "75\u201390%",
+      "automation_potential_pct": 60,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-49",
+      "universe": "D_INTERNET_AND_DIGITAL",
+      "name": "High-RPM Niche Content & Calculator Sites",
+      "who_pays": "Ad Networks & Lead Buyers",
+      "what_is_sold": "Financial/tax/career web calculators",
+      "value_created": "Instant utility answers",
+      "how_money_reaches_owner": "Display ads + lead referrals",
+      "startup_capital_band_inr": "\u20b92,000\u2013\u20b915,000",
+      "gross_margin_band_pct": "85\u201395%",
+      "automation_potential_pct": 90,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-50",
+      "universe": "D_INTERNET_AND_DIGITAL",
+      "name": "Digital Plugin & Marketplace Extensions",
+      "who_pays": "Platform Ecosystems",
+      "what_is_sold": "Native paid workflow plugins",
+      "value_created": "Built-in marketplace discovery",
+      "how_money_reaches_owner": "Platform app-store payouts",
+      "startup_capital_band_inr": "\u20b95,000\u2013\u20b925,000",
+      "gross_margin_band_pct": "75\u201385%",
+      "automation_potential_pct": 90,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-51",
+      "universe": "D_INTERNET_AND_DIGITAL",
+      "name": "B2B Lead Magnet -> Paid Audit Funnel",
+      "who_pays": "Global SMBs",
+      "what_is_sold": "Free diagnostic grading -> paid fix",
+      "value_created": "Zero-friction proof of value",
+      "how_money_reaches_owner": "Automated checkout conversion",
+      "startup_capital_band_inr": "\u20b92,000\u2013\u20b915,000",
+      "gross_margin_band_pct": "80\u201390%",
+      "automation_potential_pct": 88,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-52",
+      "universe": "D_INTERNET_AND_DIGITAL",
+      "name": "Paid Research Dossiers & Industry Benchmarks",
+      "who_pays": "Executives & Investors",
+      "what_is_sold": "Deep structured market reports",
+      "value_created": "Boardroom-grade intelligence",
+      "how_money_reaches_owner": "Direct invoice / checkout",
+      "startup_capital_band_inr": "\u20b90\u2013\u20b910,000",
+      "gross_margin_band_pct": "90\u201395%",
+      "automation_potential_pct": 80,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-53",
+      "universe": "E_ASSET_AND_INVESTMENT",
+      "name": "Sovereign T-Bills, G-Secs & Liquid Mutual Funds",
+      "who_pays": "RBI / Sovereign Issuers",
+      "what_is_sold": "Short-term risk-free liquidity",
+      "value_created": "Capital preservation + ~6.5\u20137.2% yield",
+      "how_money_reaches_owner": "Quarterly/maturity bank credit",
+      "startup_capital_band_inr": "\u20b91L\u2013\u20b950 Cr+",
+      "gross_margin_band_pct": "95%+",
+      "automation_potential_pct": 98,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-54",
+      "universe": "E_ASSET_AND_INVESTMENT",
+      "name": "Investment-Grade Corporate Bonds & Debt Funds",
+      "who_pays": "AAA/AA Corporate Borrowers",
+      "what_is_sold": "Fixed coupon debt capital",
+      "value_created": "Predictable 7.5%\u20139.5% coupon",
+      "how_money_reaches_owner": "Coupon credit to bank",
+      "startup_capital_band_inr": "\u20b91L\u2013\u20b925 Cr+",
+      "gross_margin_band_pct": "95%+",
+      "automation_potential_pct": 95,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-55",
+      "universe": "E_ASSET_AND_INVESTMENT",
+      "name": "High-Yield Bank FDs & Treasury Sweeps",
+      "who_pays": "Scheduled Commercial Banks",
+      "what_is_sold": "Term cash deposits",
+      "value_created": "Safety + ~6.5%\u20138.0% interest",
+      "how_money_reaches_owner": "Monthly/quarterly bank payout",
+      "startup_capital_band_inr": "\u20b950,000\u2013\u20b950 Cr+",
+      "gross_margin_band_pct": "98%+",
+      "automation_potential_pct": 99,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-56",
+      "universe": "E_ASSET_AND_INVESTMENT",
+      "name": "Dividend-Paying Blue-Chip Equity Portfolio",
+      "who_pays": "Cash-Rich Public Corporates",
+      "what_is_sold": "Long-term equity capital",
+      "value_created": "1.5%\u20134% dividend + appreciation",
+      "how_money_reaches_owner": "Direct bank dividend credit",
+      "startup_capital_band_inr": "\u20b95L\u2013\u20b950 Cr+",
+      "gross_margin_band_pct": "98%+",
+      "automation_potential_pct": 95,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-57",
+      "universe": "E_ASSET_AND_INVESTMENT",
+      "name": "Residential Rental Property (Bengaluru Clusters)",
+      "who_pays": "Urban Tech Tenants",
+      "what_is_sold": "Furnished 1/2/3 BHK housing",
+      "value_created": "3%\u20134.5% rental yield + appreciation",
+      "how_money_reaches_owner": "Monthly UPI/NEFT rent",
+      "startup_capital_band_inr": "\u20b950L\u2013\u20b93 Cr+",
+      "gross_margin_band_pct": "70\u201380%",
+      "automation_potential_pct": 75,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-58",
+      "universe": "E_ASSET_AND_INVESTMENT",
+      "name": "Commercial Grade-A Office / Warehouse Leasing",
+      "who_pays": "GCCs, Logistics & Retail",
+      "what_is_sold": "Long-lease commercial carpet area",
+      "value_created": "7%\u20139.5% gross yield + escalations",
+      "how_money_reaches_owner": "Monthly commercial lease wire",
+      "startup_capital_band_inr": "\u20b91 Cr\u2013\u20b925 Cr+",
+      "gross_margin_band_pct": "75\u201385%",
+      "automation_potential_pct": 80,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-59",
+      "universe": "E_ASSET_AND_INVESTMENT",
+      "name": "Listed REITs & InvITs (Fractional Commercial)",
+      "who_pays": "SEBI-Regulated Trust Portfolios",
+      "what_is_sold": "Liquid fractional real-estate units",
+      "value_created": "6%\u20138.5% quarterly distributions",
+      "how_money_reaches_owner": "Demat linked bank credit",
+      "startup_capital_band_inr": "\u20b910,000\u2013\u20b910 Cr+",
+      "gross_margin_band_pct": "95%+",
+      "automation_potential_pct": 98,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-60",
+      "universe": "E_ASSET_AND_INVESTMENT",
+      "name": "Broad-Market Index Funds & ETFs (Nifty 50 / S&P 500)",
+      "who_pays": "Global Equity Markets",
+      "what_is_sold": "Diversified long-horizon capital",
+      "value_created": "Historical 10%\u201313% nominal CAGR",
+      "how_money_reaches_owner": "Long-term compounding / SWP",
+      "startup_capital_band_inr": "\u20b95,000\u2013\u20b950 Cr+",
+      "gross_margin_band_pct": "98%+",
+      "automation_potential_pct": 98,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-61",
+      "universe": "E_ASSET_AND_INVESTMENT",
+      "name": "Intellectual Property, Patent & Book Royalties",
+      "who_pays": "Publishers & Commercial Licensees",
+      "what_is_sold": "Reusable creative/technical IP",
+      "value_created": "Long-tail passive licensing",
+      "how_money_reaches_owner": "Quarterly royalty wire",
+      "startup_capital_band_inr": "\u20b90\u2013\u20b950,000",
+      "gross_margin_band_pct": "95%+",
+      "automation_potential_pct": 95,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-62",
+      "universe": "E_ASSET_AND_INVESTMENT",
+      "name": "Minority Cash-Flow Equity Stakes in Private Businesses",
+      "who_pays": "Profitable Operating Founders",
+      "what_is_sold": "Capital + growth advisory",
+      "value_created": "Profit-share distributions",
+      "how_money_reaches_owner": "Quarterly dividend distributions",
+      "startup_capital_band_inr": "\u20b95L\u2013\u20b95 Cr+",
+      "gross_margin_band_pct": "90%+",
+      "automation_potential_pct": 85,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-63",
+      "universe": "F_ADVANCED_MODELS",
+      "name": "SaaS / IP Revenue-Sharing Partnerships",
+      "who_pays": "Distribution Partners & Platforms",
+      "what_is_sold": "Joint software + audience distribution",
+      "value_created": "Zero upfront CAC expansion",
+      "how_money_reaches_owner": "Automated split settlement",
+      "startup_capital_band_inr": "\u20b910,000\u2013\u20b950,000",
+      "gross_margin_band_pct": "70\u201385%",
+      "automation_potential_pct": 85,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-64",
+      "universe": "F_ADVANCED_MODELS",
+      "name": "Enterprise Software & Brand Licensing",
+      "who_pays": "Regional Operators & Corporates",
+      "what_is_sold": "Turnkey tech stack rights",
+      "value_created": "Rapid scaling without ops headcount",
+      "how_money_reaches_owner": "Annual license + royalty",
+      "startup_capital_band_inr": "\u20b925,000\u2013\u20b92L",
+      "gross_margin_band_pct": "85\u201395%",
+      "automation_potential_pct": 85,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-65",
+      "universe": "F_ADVANCED_MODELS",
+      "name": "Standardized SOP Business Franchising",
+      "who_pays": "Local Franchise Owners",
+      "what_is_sold": "Proven brand, supply & playbook",
+      "value_created": "Capital-light footprint growth",
+      "how_money_reaches_owner": "Franchise fee + % royalty",
+      "startup_capital_band_inr": "\u20b92L\u2013\u20b910L",
+      "gross_margin_band_pct": "60\u201380%",
+      "automation_potential_pct": 70,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-66",
+      "universe": "F_ADVANCED_MODELS",
+      "name": "White-Label AI & SaaS Agencies",
+      "who_pays": "Marketing & Dev Agencies",
+      "what_is_sold": "Invisible fulfillment engine",
+      "value_created": "Sell once to 1 agency = 20 end clients",
+      "how_money_reaches_owner": "Wholesale monthly billing",
+      "startup_capital_band_inr": "\u20b915,000\u2013\u20b950,000",
+      "gross_margin_band_pct": "65\u201380%",
+      "automation_potential_pct": 82,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-67",
+      "universe": "F_ADVANCED_MODELS",
+      "name": "Private-Label High-Repeat B2B/D2C Goods",
+      "who_pays": "Contract Manufacturers -> Market",
+      "what_is_sold": "Branded vetted physical formulas",
+      "value_created": "Higher margin than generic retail",
+      "how_money_reaches_owner": "Marketplace & direct D2C",
+      "startup_capital_band_inr": "\u20b91L\u2013\u20b910L",
+      "gross_margin_band_pct": "45\u201365%",
+      "automation_potential_pct": 65,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-68",
+      "universe": "F_ADVANCED_MODELS",
+      "name": "Exclusive Regional Distribution Agreements",
+      "who_pays": "Global SaaS/Hardware Vendors",
+      "what_is_sold": "India/APAC sales & localized support",
+      "value_created": "Guaranteed territory margin",
+      "how_money_reaches_owner": "Margin spread / channel commission",
+      "startup_capital_band_inr": "\u20b950,000\u2013\u20b95L",
+      "gross_margin_band_pct": "25\u201345%",
+      "automation_potential_pct": 55,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-69",
+      "universe": "F_ADVANCED_MODELS",
+      "name": "Strategic Channel & Embedded Fintech Partnerships",
+      "who_pays": "Banks, ERPs & POS Networks",
+      "what_is_sold": "Embedded workflow add-ons",
+      "value_created": "Instant access to 10k\u2013100k merchants",
+      "how_money_reaches_owner": "Per-active-merchant rev share",
+      "startup_capital_band_inr": "\u20b925,000\u2013\u20b92L",
+      "gross_margin_band_pct": "75\u201388%",
+      "automation_potential_pct": 85,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-70",
+      "universe": "F_ADVANCED_MODELS",
+      "name": "Multi-Year B2B Enterprise Procurement Contracts",
+      "who_pays": "Fortune-500 GCCs & Corporates",
+      "what_is_sold": "Mission-critical SLA software",
+      "value_created": "High NRR (>110%) & predictable cash",
+      "how_money_reaches_owner": "Quarterly/annual corporate PO",
+      "startup_capital_band_inr": "\u20b950,000\u2013\u20b95L",
+      "gross_margin_band_pct": "70\u201382%",
+      "automation_potential_pct": 65,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-71",
+      "universe": "F_ADVANCED_MODELS",
+      "name": "Developer Platform & Ecosystem App-Store Economics",
+      "who_pays": "Third-Party Builders & Merchants",
+      "what_is_sold": "Core APIs + extension marketplace",
+      "value_created": "Compounding network effects",
+      "how_money_reaches_owner": "15%\u201330% platform rev share",
+      "startup_capital_band_inr": "\u20b91L\u2013\u20b910L",
+      "gross_margin_band_pct": "75\u201385%",
+      "automation_potential_pct": 88,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-72",
+      "universe": "F_ADVANCED_MODELS",
+      "name": "Managed B2B Clearing & Escrow Take-Rate Network",
+      "who_pays": "Cross-Border Buyers & Suppliers",
+      "what_is_sold": "Verified milestone & compliance rail",
+      "value_created": "Trust + faster settlement",
+      "how_money_reaches_owner": "0.5%\u20132.5% transaction fee",
+      "startup_capital_band_inr": "\u20b91L\u2013\u20b910L",
+      "gross_margin_band_pct": "65\u201380%",
+      "automation_potential_pct": 85,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-73",
+      "universe": "F_ADVANCED_MODELS",
+      "name": "Portfolio Roll-Up of Micro-SaaS Assets",
+      "who_pays": "Acquiring Sub-Scale Founders",
+      "what_is_sold": "Fix distribution & churn on proven apps",
+      "value_created": "Immediate cashflow + multiple expansion",
+      "how_money_reaches_owner": "Existing Stripe/MoR MRR streams",
+      "startup_capital_band_inr": "\u20b95L\u2013\u20b91 Cr+",
+      "gross_margin_band_pct": "75\u201385%",
+      "automation_potential_pct": 85,
+      "is_speculative_guaranteed": false
+    },
+    {
+      "mechanism_id": "MECH-74",
+      "universe": "F_ADVANCED_MODELS",
+      "name": "Cash-Flow-Positive SMB Acquisition & AI Modernization",
+      "who_pays": "Retiring Traditional Owners",
+      "what_is_sold": "Inject AI ops & digital booking into steady SMBs",
+      "value_created": "20%\u201340% EBITDA expansion post-AI",
+      "how_money_reaches_owner": "Monthly operating cash distributions",
+      "startup_capital_band_inr": "\u20b910L\u2013\u20b92 Cr+",
+      "gross_margin_band_pct": "30\u201355%",
+      "automation_potential_pct": 65,
+      "is_speculative_guaranteed": false
+    }
+  ],
+  "profit_ladder_11": [
+    {
+      "level": 1,
+      "label": "Level 1: First Rupee Proof",
+      "daily_net_profit_inr": 1.0,
+      "monthly_30d_equivalent_inr": 30.0,
+      "annual_365d_equivalent_inr": 365.0,
+      "usd_per_day_ref": 0.01
+    },
+    {
+      "level": 2,
+      "label": "Level 2: Micro Signal",
+      "daily_net_profit_inr": 10.0,
+      "monthly_30d_equivalent_inr": 300.0,
+      "annual_365d_equivalent_inr": 3650.0,
+      "usd_per_day_ref": 0.11
+    },
+    {
+      "level": 3,
+      "label": "Level 3: Daily Pocket Cash",
+      "daily_net_profit_inr": 100.0,
+      "monthly_30d_equivalent_inr": 3000.0,
+      "annual_365d_equivalent_inr": 36500.0,
+      "usd_per_day_ref": 1.08
+    },
+    {
+      "level": 4,
+      "label": "Level 4: Lean Side Income",
+      "daily_net_profit_inr": 500.0,
+      "monthly_30d_equivalent_inr": 15000.0,
+      "annual_365d_equivalent_inr": 182500.0,
+      "usd_per_day_ref": 5.41
+    },
+    {
+      "level": 5,
+      "label": "Level 5: \u20b91,000/Day Milestone",
+      "daily_net_profit_inr": 1000.0,
+      "monthly_30d_equivalent_inr": 30000.0,
+      "annual_365d_equivalent_inr": 365000.0,
+      "usd_per_day_ref": 10.81
+    },
+    {
+      "level": 6,
+      "label": "Level 6: Bengaluru Living Floor",
+      "daily_net_profit_inr": 2500.0,
+      "monthly_30d_equivalent_inr": 75000.0,
+      "annual_365d_equivalent_inr": 912500.0,
+      "usd_per_day_ref": 27.03
+    },
+    {
+      "level": 7,
+      "label": "Level 7: \u20b91.5L/Month Run-Rate",
+      "daily_net_profit_inr": 5000.0,
+      "monthly_30d_equivalent_inr": 150000.0,
+      "annual_365d_equivalent_inr": 1825000.0,
+      "usd_per_day_ref": 54.05
+    },
+    {
+      "level": 8,
+      "label": "Level 8: \u20b93L/Month Breakout",
+      "daily_net_profit_inr": 10000.0,
+      "monthly_30d_equivalent_inr": 300000.0,
+      "annual_365d_equivalent_inr": 3650000.0,
+      "usd_per_day_ref": 108.11
+    },
+    {
+      "level": 9,
+      "label": "Level 9: High-Margin Operator",
+      "daily_net_profit_inr": 25000.0,
+      "monthly_30d_equivalent_inr": 750000.0,
+      "annual_365d_equivalent_inr": 9125000.0,
+      "usd_per_day_ref": 270.27
+    },
+    {
+      "level": 10,
+      "label": "Level 10: \u20b915L/Month Scale",
+      "daily_net_profit_inr": 50000.0,
+      "monthly_30d_equivalent_inr": 1500000.0,
+      "annual_365d_equivalent_inr": 18250000.0,
+      "usd_per_day_ref": 540.54
+    },
+    {
+      "level": 11,
+      "label": "Level 11: \u20b91,00,000/Day Target",
+      "daily_net_profit_inr": 100000.0,
+      "monthly_30d_equivalent_inr": 3000000.0,
+      "annual_365d_equivalent_inr": 36500000.0,
+      "usd_per_day_ref": 1081.08
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 import pytest
 from fastapi.testclient import TestClient
+
 from omniverse.api.app import create_app
 from omniverse.modules.agency.models import JobOrder, ServiceType
-from omniverse.modules.agency.fulfillment.code_factory import CodeFactory
 
 
 @pytest.fixture
@@ -89,7 +89,7 @@ def test_agency_phase2_daemon_cycle_endpoint(client):
 
 def test_agency_phase2_revise_endpoint(client, tmp_path):
     # Setup test order in api memory
-    from omniverse.api.routes.agency import _orders, portal_engine, code_factory
+    from omniverse.api.routes.agency import _orders, code_factory, portal_engine
     order = JobOrder(
         client_id="client_api_rev",
         service_type=ServiceType.FULLSTACK_DEV,

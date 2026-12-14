@@ -7,7 +7,7 @@ import hashlib
 import json
 import sqlite3
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any
 
 from omniverse.bba_portfolio.analytics_builder import (
     compute_all_project_analytics,
@@ -32,7 +32,7 @@ class BBAPortfolioEngine:
         *,
         output_dir: Path | str = Path("bba_portfolio_suite"),
         candidate_name: str = "Aditya Mehra",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Materialize all 12 projects, datasets, SQLite DB, SQL audits, XLSX, PPTX, PDFs, HTML & V2B prompt."""
         out = Path(output_dir)
         out.mkdir(parents=True, exist_ok=True)
@@ -67,13 +67,13 @@ class BBAPortfolioEngine:
         finally:
             con.close()
 
-        all_files: List[str] = sorted(
+        all_files: list[str] = sorted(
             [str(p.relative_to(out).as_posix()) for p in out.rglob("*") if p.is_file()]
         )
-        summary: Dict[str, Any] = {
+        summary: dict[str, Any] = {
             "status": "BBA_BUILD_EVERYTHING_COMPLETE",
             "candidate_name": candidate_name,
-            "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+            "generated_at_utc": dt.datetime.now(dt.UTC).isoformat(),
             "output_dir": str(out.resolve()),
             "projects_built": len(BBA_12_PROJECTS),
             "xlsx_count": len(xlsx_paths),

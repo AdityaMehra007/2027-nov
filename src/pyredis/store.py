@@ -1,33 +1,32 @@
 """In-memory DataStore for Redis clone with passive & active TTL expiration."""
 
 from __future__ import annotations
+
 import asyncio
-from collections import deque
 import fnmatch
 import math
 import random
 import time
-from typing import Any, Optional
+from collections import deque
+from typing import Any
 
 
 class WrongTypeError(Exception):
     """Raised when an operation is attempted against a key holding the wrong kind of value."""
-    pass
 
 
 class DataStore:
     def __init__(self) -> None:
         self._data: dict[str, Any] = {}
         self._expires: dict[str, float] = {}
-        self._sweep_task: Optional[asyncio.Task] = None
+        self._sweep_task: asyncio.Task | None = None
         self._running_sweep = False
 
     def _is_expired(self, key: str) -> bool:
         """Passive expiration check: evicts key if its expiration timestamp has passed."""
-        if key in self._expires:
-            if time.time() >= self._expires[key]:
-                self._evict(key)
-                return True
+        if key in self._expires and time.time() >= self._expires[key]:
+            self._evict(key)
+            return True
         return False
 
     def _evict(self, key: str) -> None:
@@ -109,8 +108,8 @@ class DataStore:
         self,
         key: str,
         value: str,
-        ex_sec: Optional[float] = None,
-        px_ms: Optional[float] = None,
+        ex_sec: float | None = None,
+        px_ms: float | None = None,
         nx: bool = False,
         xx: bool = False,
     ) -> bool:
@@ -132,7 +131,7 @@ class DataStore:
 
         return True
 
-    def get(self, key: str) -> Optional[str]:
+    def get(self, key: str) -> str | None:
         if self._is_expired(key):
             return None
         val = self._data.get(key)
@@ -179,7 +178,7 @@ class DataStore:
             val[f] = str(v)
         return added_count
 
-    def hget(self, key: str, field: str) -> Optional[str]:
+    def hget(self, key: str, field: str) -> str | None:
         if self._is_expired(key):
             return None
         val = self._data.get(key)
@@ -367,7 +366,7 @@ class DataStore:
         except asyncio.CancelledError:
             pass
 
-    def start_active_expiration(self, interval_sec: float = 0.1) -> Optional[asyncio.Task]:
+    def start_active_expiration(self, interval_sec: float = 0.1) -> asyncio.Task | None:
         if self._sweep_task and not self._sweep_task.done():
             return self._sweep_task
         self._running_sweep = True

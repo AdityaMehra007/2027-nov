@@ -7,6 +7,7 @@ import logging
 import secrets
 import uuid
 from typing import Any, TypeVar
+
 from omniverse.core.security import ActionType, ApprovalStatus, SecurityGovernor
 from omniverse.core.telemetry import EventBus, global_event_bus
 from omniverse.swarm.actor import ActorSupervisor, SwarmActor
@@ -127,7 +128,7 @@ class SwarmKernel:
 
         # 2. Build envelope
         msg_id = f"msg_{uuid.uuid4()}"
-        timestamp_str = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        timestamp_str = datetime.datetime.now(datetime.UTC).isoformat()
         nonce = secrets.token_hex(8)
 
         envelope_dict: dict[str, Any] = {

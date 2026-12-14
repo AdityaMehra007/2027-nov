@@ -1,11 +1,10 @@
 import hashlib
-import json
-import time
-from dataclasses import dataclass, field
-from typing import List
+from dataclasses import dataclass
+
 from .transaction import Transaction
 
-def calculate_merkle_root(transactions: List[Transaction]) -> str:
+
+def calculate_merkle_root(transactions: list[Transaction]) -> str:
     """Computes the SHA-256 Merkle root of a list of transactions."""
     if not transactions:
         return hashlib.sha256(b"").hexdigest()
@@ -28,7 +27,7 @@ def calculate_merkle_root(transactions: List[Transaction]) -> str:
 class Block:
     index: int
     timestamp: float
-    transactions: List[Transaction]
+    transactions: list[Transaction]
     previous_hash: str
     difficulty: int = 1
     nonce: int = 0

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Dict, Optional
+from typing import Any
 
 
 class MasteryLevel(str, Enum):
@@ -69,10 +69,10 @@ class ProjectExecutionResult:
     invariant_held: bool
     sha256_seal: str
     execution_ms: float
-    approval_request_id: Optional[str] = None
-    details: Dict[str, Any] = field(default_factory=dict)
+    approval_request_id: str | None = None
+    details: dict[str, Any] = field(default_factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Serialize execution result to plain JSON-compatible dictionary."""
         return {
             "project_id": self.project_id,

@@ -3,8 +3,6 @@
 
 """Test suite for Deliverables Builder generating all 30 canonical Project One deliverables."""
 
-import pytest
-from pathlib import Path
 from omniverse.modules.opportunities.deliverables_builder import DeliverablesBuilder
 
 

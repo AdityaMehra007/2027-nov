@@ -1,6 +1,7 @@
 import os
 import tempfile
 import unittest
+
 from pygit.commands import (
     cmd_add,
     cmd_branch,
@@ -8,12 +9,12 @@ from pygit.commands import (
     cmd_checkout,
     cmd_commit,
     cmd_diff,
-    cmd_hash_object,
     cmd_init,
     cmd_log,
     cmd_status,
 )
 from pygit.repository import find_repo
+
 
 class TestPyGitEndToEnd(unittest.TestCase):
     def setUp(self):

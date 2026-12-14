@@ -9,14 +9,16 @@ import re
 import uuid
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 from omniverse.core.security import ActionType
 from omniverse.modules.saas.template_store import TemplateStoreEngine
-from omniverse.omega_atlas.operations_workbench import _FDE_STAGES, OperationsWorkforceEngine
+from omniverse.omega_atlas.operations_workbench import (
+    _FDE_STAGES,
+    OperationsWorkforceEngine,
+)
 from omniverse.omega_atlas.security import OmegaSecurityPlane, Permission, TenantContext
 from omniverse.omega_atlas.venture_talent_math import VentureStudioEngine
-
 
 _CRON_TOKEN_RE = re.compile(r"^(\*|\*/[1-9]\d*|\d+(-\d+)?)(,(\*|\*/[1-9]\d*|\d+(-\d+)?))*$")
 
@@ -99,15 +101,15 @@ class AutomationBlueprint:
     category: str
     trigger_type: str  # CRON | WEBHOOK | EVENT
     cron_schedule: str
-    steps: Tuple[str, ...]
-    ops_template_id: Optional[str]
-    saas_template_id: Optional[str]
+    steps: tuple[str, ...]
+    ops_template_id: str | None
+    saas_template_id: str | None
     api_action_path: str
     projected_hours_per_run: float
     requires_governor_gate: bool
     safety_gate: str
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -119,20 +121,20 @@ class DLQEntry:
     tenant_id: str
     automation_id: str
     reason: str
-    payload: Dict[str, Any] = field(default_factory=dict)
-    created_at_utc: str = field(default_factory=lambda: dt.datetime.now(dt.timezone.utc).isoformat())
+    payload: dict[str, Any] = field(default_factory=dict)
+    created_at_utc: str = field(default_factory=lambda: dt.datetime.now(dt.UTC).isoformat())
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
-def _assemble_30_blueprints() -> Tuple[AutomationBlueprint, ...]:
+def _assemble_30_blueprints() -> tuple[AutomationBlueprint, ...]:
     ops = OperationsWorkforceEngine()
     saas = TemplateStoreEngine()
-    items: List[AutomationBlueprint] = []
+    items: list[AutomationBlueprint] = []
     idx = 0
 
-    ops_crons: Tuple[str, ...] = (
+    ops_crons: tuple[str, ...] = (
         "0 7 * * 1-5", "0 8 * * 1", "*/15 * * * *", "*/5 * * * *", "*/10 * * * *",
         "0 */2 * * *", "0 18 * * *", "0 9 * * 1,4", "0 10 * * 1-5", "0 11 * * 1-5",
         "*/30 * * * *", "0 19 * * *", "0 * * * *", "0 16 * * 5", "0 20 * * 0",
@@ -159,7 +161,7 @@ def _assemble_30_blueprints() -> Tuple[AutomationBlueprint, ...]:
             )
         )
 
-    saas_crons: Tuple[str, ...] = (
+    saas_crons: tuple[str, ...] = (
         "*/15 * * * *", "*/5 * * * *", "0 6 * * *", "0 */4 * * *", "*/10 * * * *",
         "0 14 * * 1-5", "0 12 * * *", "0 2 * * 1", "*/30 * * * *", "0 15 * * 1-5",
     )
@@ -186,7 +188,7 @@ def _assemble_30_blueprints() -> Tuple[AutomationBlueprint, ...]:
             )
         )
 
-    sovereign_specs: Tuple[Tuple[str, str, str, str, Tuple[str, ...], str, bool], ...] = (
+    sovereign_specs: tuple[tuple[str, str, str, str, tuple[str, ...], str, bool], ...] = (
         ("sovereign_daily_brief", "Sovereign Morning Macro & Atlas Brief", "SOVEREIGN_CORE", "0 6 * * *", ("Collect Telemetry", "Grade Epistemic Evidence", "Compile Daily Brief"), "/api/v1/atlas/command/status", False),
         ("sovereign_agency_cycle", "Autonomous Agency Hunt-Audit-Fulfill Pipeline", "SOVEREIGN_CORE", "0 9 * * 1-5", ("Discover Leads", "Audit Gaps", "Build Deliverables", "Stage Pitch Approval"), "/api/v1/agency/status", True),
         ("sovereign_bengaluru_switch", "Bengaluru UPI + ISO 20022 pacs.008 + RBI Check", "SOVEREIGN_BENGALURU", "*/15 * * * *", ("Burst UPI Mesh", "Compile pacs.008", "Verify LCR >= 100%", "Stage Treasury Gate"), "/api/v1/atlas/bangalore/do-everything", True),
@@ -262,7 +264,7 @@ def _assemble_30_blueprints() -> Tuple[AutomationBlueprint, ...]:
         )
 
     # 5 Capital, Career, Research, Knowledge & CI/CD Governance Workflows (AUTO-056..AUTO-060)
-    gov_specs: Tuple[Tuple[str, str, str, str, Tuple[str, ...], str, bool], ...] = (
+    gov_specs: tuple[tuple[str, str, str, str, tuple[str, ...], str, bool], ...] = (
         ("quant_lookahead_backtest", "Quant Look-Ahead-Bias-Free Backtest Gate", "QUANT_GOVERNANCE", "0 */6 * * *", ("Assert Causal Feature Ts", "Run Walk-Forward Eval", "Stage Trade Gate"), "/api/v1/atlas/quant/backtest", True),
         ("career_truth_integrity", "CareerHub Candidate Truth SHA-256 Audit", "TALENT_TRUTH", "0 8 * * 0", ("Load Verified Achievements", "Compute SHA-256 Digest", "Flag Unverified Claims"), "/api/v1/atlas/career/truth", False),
         ("world_research_epistemic", "5-Tier Epistemic Research & Injection Guard", "WORLD_RESEARCH", "0 7 * * *", ("Neutralize Untrusted Injections", "Grade Facts vs Forecasts", "Cite Primary Methodologies"), "/api/v1/atlas/research/synthesize", False),
@@ -293,9 +295,9 @@ def _assemble_30_blueprints() -> Tuple[AutomationBlueprint, ...]:
     return tuple(items)
 
 
-AUTOMATION_BLUEPRINTS_60: Tuple[AutomationBlueprint, ...] = _assemble_30_blueprints()
-AUTOMATION_BLUEPRINTS_30: Tuple[AutomationBlueprint, ...] = AUTOMATION_BLUEPRINTS_60[:30]
-_AUTO_BY_ID: Dict[str, AutomationBlueprint] = {b.automation_id: b for b in AUTOMATION_BLUEPRINTS_60}
+AUTOMATION_BLUEPRINTS_60: tuple[AutomationBlueprint, ...] = _assemble_30_blueprints()
+AUTOMATION_BLUEPRINTS_30: tuple[AutomationBlueprint, ...] = AUTOMATION_BLUEPRINTS_60[:30]
+_AUTO_BY_ID: dict[str, AutomationBlueprint] = {b.automation_id: b for b in AUTOMATION_BLUEPRINTS_60}
 
 
 class SovereignAutomationEngine:
@@ -304,18 +306,18 @@ class SovereignAutomationEngine:
     def __init__(
         self,
         *,
-        ops_engine: Optional[OperationsWorkforceEngine] = None,
-        security: Optional[OmegaSecurityPlane] = None,
-        template_store: Optional[TemplateStoreEngine] = None,
+        ops_engine: OperationsWorkforceEngine | None = None,
+        security: OmegaSecurityPlane | None = None,
+        template_store: TemplateStoreEngine | None = None,
     ) -> None:
         self.security = security or OmegaSecurityPlane()
         self.ops = ops_engine or OperationsWorkforceEngine(security=self.security)
         self.template_store = template_store or TemplateStoreEngine()
-        self._dlq: Dict[str, DLQEntry] = {}
-        self._failure_counts: Dict[str, int] = {}
-        self._execution_history: List[Dict[str, Any]] = []
+        self._dlq: dict[str, DLQEntry] = {}
+        self._failure_counts: dict[str, int] = {}
+        self._execution_history: list[dict[str, Any]] = []
 
-    def list_automations(self) -> List[AutomationBlueprint]:
+    def list_automations(self) -> list[AutomationBlueprint]:
         return list(AUTOMATION_BLUEPRINTS_60)
 
     def get_automation(self, automation_id: str) -> AutomationBlueprint:
@@ -330,7 +332,7 @@ class SovereignAutomationEngine:
         parts = expr.strip().split()
         return len(parts) == 5 and all(bool(_CRON_TOKEN_RE.match(p)) for p in parts)
 
-    def compile_n8n_workflow(self, automation_id: str) -> Dict[str, Any]:
+    def compile_n8n_workflow(self, automation_id: str) -> dict[str, Any]:
         """Compile an import-ready, secret-free, Governor-guarded n8n JSON workflow."""
         bp = self.get_automation(automation_id)
         trigger_node = (
@@ -348,7 +350,7 @@ class SovereignAutomationEngine:
             }
         )
         trigger_name = trigger_node["name"]
-        wf: Dict[str, Any] = {
+        wf: dict[str, Any] = {
             "name": f"{bp.automation_id} — {bp.name}",
             "active": False,  # Requires explicit operator activation post-review
             "nodes": [
@@ -412,7 +414,7 @@ class SovereignAutomationEngine:
         }
         return wf
 
-    def list_dlq(self, tenant_id: str) -> List[Dict[str, Any]]:
+    def list_dlq(self, tenant_id: str) -> list[dict[str, Any]]:
         return [e.to_dict() for e in self._dlq.values() if e.tenant_id == tenant_id]
 
     def run_automation(
@@ -423,7 +425,7 @@ class SovereignAutomationEngine:
         measured_hours: float = 0.5,
         stage_external_dispatch: bool = False,
         simulate_terminal_failure: bool = False,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Execute a workflow DAG with RBAC, retry tracking, DLQ capture & SecurityGovernor gate."""
         self.security.consume_rate_limit(ctx)
         self.security.authorize(ctx, Permission.EXECUTE_SANDBOX)
@@ -456,7 +458,7 @@ class SovereignAutomationEngine:
             self._execution_history.append(rec)
             return rec
 
-        metrics: Dict[str, Any] = {
+        metrics: dict[str, Any] = {
             "projected_hours_saved": bp.projected_hours_per_run,
             "measured_hours_saved": round(max(0.0, measured_hours), 2),
             "realized_vs_projected_segregated": True,
@@ -488,12 +490,12 @@ class SovereignAutomationEngine:
             "steps_executed": len(bp.steps),
             "execution_gate": gate,
             "metrics": metrics,
-            "executed_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+            "executed_at_utc": dt.datetime.now(dt.UTC).isoformat(),
         }
         self._execution_history.append(rec)
         return rec
 
-    def replay_dlq(self, *, ctx: TenantContext, dlq_id: str) -> Dict[str, Any]:
+    def replay_dlq(self, *, ctx: TenantContext, dlq_id: str) -> dict[str, Any]:
         """Replay a dead-lettered execution cleanly under tenant isolation."""
         entry = self._dlq.get(dlq_id)
         if entry is None:
@@ -512,14 +514,14 @@ class SovereignAutomationEngine:
         self,
         *,
         ctx: TenantContext,
-        output_dir: Optional[Path] = None,
-    ) -> Dict[str, Any]:
+        output_dir: Path | None = None,
+    ) -> dict[str, Any]:
         """Compile & validate all 60 n8n workflows, run live smoke workflows & optionally materialize suite."""
         self.security.consume_rate_limit(ctx)
         self.security.authorize(ctx, Permission.EXECUTE_SANDBOX)
 
-        validated: List[Dict[str, Any]] = []
-        workflows_map: Dict[str, Dict[str, Any]] = {}
+        validated: list[dict[str, Any]] = []
+        workflows_map: dict[str, dict[str, Any]] = {}
         for bp in AUTOMATION_BLUEPRINTS_60:
             wf = self.compile_n8n_workflow(bp.automation_id)
             check = self.ops.validate_n8n_workflow(wf)
@@ -540,10 +542,10 @@ class SovereignAutomationEngine:
         smoke_sov = self.run_automation(ctx=ctx, automation_id="AUTO-026", measured_hours=1.0)
         smoke_ci = self.run_automation(ctx=ctx, automation_id="AUTO-060", measured_hours=0.5)
 
-        payload: Dict[str, Any] = {
+        payload: dict[str, Any] = {
             "status": "AUTOMATIONS_BUILD_EVERYTHING_COMPLETE",
             "tenant_id": ctx.tenant_id,
-            "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+            "generated_at_utc": dt.datetime.now(dt.UTC).isoformat(),
             "total_workflows_compiled": len(workflows_map),
             "n8n_validated_count": len(validated),
             "ops_templates_count": 15,

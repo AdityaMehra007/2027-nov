@@ -3,8 +3,8 @@
 import hashlib
 import json
 from pathlib import Path
-from typing import List
-from omniverse.modules.agency.models import JobOrder, Deliverable
+
+from omniverse.modules.agency.models import Deliverable, JobOrder
 
 
 class AutomationFactory:
@@ -14,12 +14,12 @@ class AutomationFactory:
         self.output_root = Path(output_root)
         self.output_root.mkdir(parents=True, exist_ok=True)
 
-    def build_agent_bundle(self, order: JobOrder) -> List[Deliverable]:
+    def build_agent_bundle(self, order: JobOrder) -> list[Deliverable]:
         """Generate complete autonomous agent runtime, MCP schemas, and webhook bot."""
         build_dir = self.output_root / order.order_id
         build_dir.mkdir(parents=True, exist_ok=True)
 
-        deliverables: List[Deliverable] = []
+        deliverables: list[Deliverable] = []
 
         # 1. Autonomous Agent Runtime (agent_runtime.py)
         agent_content = self._render_agent_runtime(order)

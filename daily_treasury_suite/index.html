@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OMEGA V14B — Global Incomes, Outcomes &amp; Daily Treasury OS</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #101727;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+    }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); padding: 24px; line-height: 1.5;
+    }
+    .wrap { max-width: 1360px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #0f172a, #172554);
+      border: 1px solid #334155; border-radius: 14px; padding: 24px; margin-bottom: 20px;
+    }
+    h1 { margin: 0 0 8px 0; font-size: 1.7rem; color: #f8fafc; }
+    .sub { color: var(--muted); font-size: 0.95rem; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .kpi-val { font-size: 1.45rem; font-weight: 700; color: var(--accent); }
+    .kpi-val.zero { color: var(--green); }
+    .kpi-val.warn { color: var(--amber); }
+    .kpi-lbl { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 18px; overflow-x: auto; }
+    h2 { margin: 0 0 12px 0; font-size: 1.15rem; color: #f1f5f9; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    code { background: #0b1220; padding: 2px 6px; border-radius: 5px; color: #7dd3fc; font-size: 0.82rem; }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .era-past { background: #334155; color: #e2e8f0; }
+    .era-present { background: #065f46; color: #6ee7b7; }
+    .era-future { background: #1e3a8a; color: #93c5fd; }
+    .planner-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    input, button {
+      background: #0b1220; color: var(--text); border: 1px solid #334155;
+      border-radius: 8px; padding: 9px 14px; font-size: 0.92rem;
+    }
+    button { background: #0284c7; border-color: #0ea5e9; font-weight: 600; cursor: pointer; }
+    pre { background: #050811; border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>PROJECT OMEGA V14B — Global Incomes, Outcomes (Past/Present/Future) &amp; Daily Treasury OS</h1>
+    <div class="sub">
+      <code>V14,000,000,000.0-GLOBAL-INCOMES-OUTCOMES-DAILY-TREASURY-OMNIVERSE</code> | Strict Cash Isolation: <strong>Reconciled Collected Revenue = INR 0.00</strong> until verified bank settlement |
+      <strong>SecurityGovernor + PendingActionsQueue HITL Gated</strong> | Zero Speculative Guarantees
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="card"><div class="kpi-lbl">Income Era Archetypes</div><div class="kpi-val">18 (6 Past / 6 Present / 6 Future)</div></div>
+    <div class="card"><div class="kpi-lbl">Outcome &amp; Leakage Matrix</div><div class="kpi-val">18 (Cost Cuts + Client ROI)</div></div>
+    <div class="card"><div class="kpi-lbl">Global Money Mechanisms</div><div class="kpi-val">74 Verified Non-Speculative</div></div>
+    <div class="card"><div class="kpi-lbl">Reconciled Collected Cash</div><div class="kpi-val zero">INR 0.00 (Isolated)</div></div>
+    <div class="card"><div class="kpi-lbl">SecurityGovernor Status</div><div class="kpi-val warn">GATED_PENDING_APPROVAL</div></div>
+  </div>
+
+  <div class="panel">
+    <h2>Interactive Daily Money Execution Simulator (Pipeline Target vs Cash Discipline)</h2>
+    <div class="planner-row">
+      <label for="targetDaily">Daily Net Target (INR):</label>
+      <input id="targetDaily" type="number" value="5000" min="1" step="500" />
+      <button onclick="computeDailyPlan()">Simulate Daily Playbook</button>
+      <a href="/api/v1/daily-treasury/overview" style="color:#38bdf8">JSON Overview</a>
+      <a href="/nexus" style="color:#38bdf8">Sovereign Nexus</a>
+    </div>
+    <pre id="planOut">Click "Simulate Daily Playbook" or call GET /api/v1/daily-treasury/daily-plan?target_daily_inr=5000</pre>
+  </div>
+
+  <div class="panel">
+    <h2>11-Level Profit Ladder (INR 1/day to INR 1,00,000/day)</h2>
+    <table><thead><tr><th>Level</th><th>Label</th><th>Daily Target</th><th>30-Day Eq</th><th>365-Day Eq</th><th>USD/Day Ref</th></tr></thead>
+    <tbody><tr><td>L1</td><td><strong>Level 1: First Rupee Proof</strong></td><td>INR 1/day</td><td>INR 30/mo</td><td>INR 365/yr</td><td>$0.01/day</td></tr>
+<tr><td>L2</td><td><strong>Level 2: Micro Signal</strong></td><td>INR 10/day</td><td>INR 300/mo</td><td>INR 3,650/yr</td><td>$0.11/day</td></tr>
+<tr><td>L3</td><td><strong>Level 3: Daily Pocket Cash</strong></td><td>INR 100/day</td><td>INR 3,000/mo</td><td>INR 36,500/yr</td><td>$1.08/day</td></tr>
+<tr><td>L4</td><td><strong>Level 4: Lean Side Income</strong></td><td>INR 500/day</td><td>INR 15,000/mo</td><td>INR 182,500/yr</td><td>$5.41/day</td></tr>
+<tr><td>L5</td><td><strong>Level 5: ₹1,000/Day Milestone</strong></td><td>INR 1,000/day</td><td>INR 30,000/mo</td><td>INR 365,000/yr</td><td>$10.81/day</td></tr>
+<tr><td>L6</td><td><strong>Level 6: Bengaluru Living Floor</strong></td><td>INR 2,500/day</td><td>INR 75,000/mo</td><td>INR 912,500/yr</td><td>$27.03/day</td></tr>
+<tr><td>L7</td><td><strong>Level 7: ₹1.5L/Month Run-Rate</strong></td><td>INR 5,000/day</td><td>INR 150,000/mo</td><td>INR 1,825,000/yr</td><td>$54.05/day</td></tr>
+<tr><td>L8</td><td><strong>Level 8: ₹3L/Month Breakout</strong></td><td>INR 10,000/day</td><td>INR 300,000/mo</td><td>INR 3,650,000/yr</td><td>$108.11/day</td></tr>
+<tr><td>L9</td><td><strong>Level 9: High-Margin Operator</strong></td><td>INR 25,000/day</td><td>INR 750,000/mo</td><td>INR 9,125,000/yr</td><td>$270.27/day</td></tr>
+<tr><td>L10</td><td><strong>Level 10: ₹15L/Month Scale</strong></td><td>INR 50,000/day</td><td>INR 1,500,000/mo</td><td>INR 18,250,000/yr</td><td>$540.54/day</td></tr>
+<tr><td>L11</td><td><strong>Level 11: ₹1,00,000/Day Target</strong></td><td>INR 100,000/day</td><td>INR 3,000,000/mo</td><td>INR 36,500,000/yr</td><td>$1,081.08/day</td></tr></tbody></table>
+  </div>
+
+  <div class="panel">
+    <h2>18 Past / Present / Future Income Archetypes</h2>
+    <table><thead><tr><th>ID</th><th>Era</th><th>Window</th><th>Title</th><th>Settlement Rail</th><th>Gross Margin</th><th>Cycle</th><th>Automation</th></tr></thead>
+    <tbody><tr><td><code>IN-01</code></td><td><span class='badge era-past'>PAST</span></td><td>3000 BCE - 600 BCE</td><td><strong>Agrarian Surplus &amp; Granary Commodity Settlement</strong></td><td>Physical grain tallies, clay tablets, silver hacksilver weight</td><td>15% - 30%</td><td>180d</td><td>5%</td></tr>
+<tr><td><code>IN-02</code></td><td><span class='badge era-past'>PAST</span></td><td>500 CE - 1600 CE</td><td><strong>Guild Apprenticeship &amp; Artisanal Craft Fee-for-Work</strong></td><td>Minted gold/silver specie &amp; town guild tokens</td><td>35% - 55%</td><td>30d</td><td>10%</td></tr>
+<tr><td><code>IN-03</code></td><td><span class='badge era-past'>PAST</span></td><td>1100 CE - 1750 CE</td><td><strong>Hundi &amp; Venetian Bills of Exchange Trade Finance</strong></td><td>Cross-border promissory bills, banker-house clearing</td><td>20% - 40%</td><td>75d</td><td>20%</td></tr>
+<tr><td><code>IN-04</code></td><td><span class='badge era-past'>PAST</span></td><td>1602 CE - 1900 CE</td><td><strong>Joint-Stock Equity &amp; Industrial Dividend Pooling</strong></td><td>Ledger share transfers &amp; bank clearing drafts</td><td>12% - 28%</td><td>90d</td><td>35%</td></tr>
+<tr><td><code>IN-05</code></td><td><span class='badge era-past'>PAST</span></td><td>1780 CE - 1950 CE</td><td><strong>Standardized Factory Throughput &amp; Assembly Margin</strong></td><td>Central-bank fiat checks &amp; double-entry commercial ledgers</td><td>25% - 45%</td><td>45d</td><td>45%</td></tr>
+<tr><td><code>IN-06</code></td><td><span class='badge era-past'>PAST</span></td><td>1900 CE - 1975 CE</td><td><strong>Metered Utilities &amp; Branded Franchise Royalty Systems</strong></td><td>Monthly paper invoicing, clearinghouse ACH precursors</td><td>40% - 65%</td><td>30d</td><td>55%</td></tr>
+<tr><td><code>IN-07</code></td><td><span class='badge era-present'>PRESENT</span></td><td>2010 - 2026+</td><td><strong>Cross-Border B2B SaaS &amp; Enterprise Annual Retainers</strong></td><td>Stripe, Wise, RazorpayX FX, 0% GST Export LUT wires</td><td>78% - 92%</td><td>7d</td><td>88%</td></tr>
+<tr><td><code>IN-08</code></td><td><span class='badge era-present'>PRESENT</span></td><td>2020 - 2026+</td><td><strong>Productized AI Engineering &amp; Cloud Cost-Audit Sprints</strong></td><td>USD/EUR milestone invoices, Section 44ADA digital receipts</td><td>70% - 88%</td><td>14d</td><td>75%</td></tr>
+<tr><td><code>IN-09</code></td><td><span class='badge era-present'>PRESENT</span></td><td>2020 - 2026+</td><td><strong>Remote Dollarized Principal Engineering &amp; Fractional Leadership</strong></td><td>Deel, Remote.com, direct SWIFT/LRS compliant retainers</td><td>85% - 96%</td><td>15d</td><td>40%</td></tr>
+<tr><td><code>IN-10</code></td><td><span class='badge era-present'>PRESENT</span></td><td>2018 - 2026+</td><td><strong>India DPI Micro-Commerce &amp; Recurring Mandate Rail</strong></td><td>UPI 2.0 AutoPay, ONDC open protocol, Account Aggregator</td><td>60% - 85%</td><td>1d</td><td>90%</td></tr>
+<tr><td><code>IN-11</code></td><td><span class='badge era-present'>PRESENT</span></td><td>2015 - 2026+</td><td><strong>Programmatic Developer APIs, SDKs &amp; Usage-Metered Tooling</strong></td><td>Prepaid API credits, usage-metered webhook billing</td><td>75% - 90%</td><td>2d</td><td>94%</td></tr>
+<tr><td><code>IN-12</code></td><td><span class='badge era-present'>PRESENT</span></td><td>2015 - 2026+</td><td><strong>Idle Treasury Yield Sweep (Bank Auto-Sweep &amp; T-Bill Reserves)</strong></td><td>Regulated scheduled bank sweep, RBI Retail Direct T-Bills</td><td>95% - 99% of yield</td><td>1d</td><td>85%</td></tr>
+<tr><td><code>IN-13</code></td><td><span class='badge era-future'>FUTURE</span></td><td>2026 - 2032+</td><td><strong>Verifiable Agentic Workflow-as-a-Service (Signed SLA Outputs)</strong></td><td>Automated enterprise API billing with SHA-256 execution receipts</td><td>72% - 88%</td><td>7d</td><td>92%</td></tr>
+<tr><td><code>IN-14</code></td><td><span class='badge era-future'>FUTURE</span></td><td>2026 - 2035+</td><td><strong>Machine-to-Machine Compute, Model Routing &amp; Latency Clearing</strong></td><td>Sub-cent metered HTTP/L402/enterprise credit escrow</td><td>55% - 80%</td><td>3d</td><td>96%</td></tr>
+<tr><td><code>IN-15</code></td><td><span class='badge era-future'>FUTURE</span></td><td>2026 - 2035+</td><td><strong>Outcome-Indexed B2B Contracts (Verified Savings Share)</strong></td><td>Milestone escrow released upon SQL/telemetry outcome proof</td><td>80% - 92%</td><td>14d</td><td>78%</td></tr>
+<tr><td><code>IN-16</code></td><td><span class='badge era-future'>FUTURE</span></td><td>2026 - 2033+</td><td><strong>Real-Time e-Invoice Verification &amp; Instant Working-Capital Clearing</strong></td><td>OCEN / TReDS / Account Aggregator verified B2B settlement</td><td>70% - 86%</td><td>2d</td><td>88%</td></tr>
+<tr><td><code>IN-17</code></td><td><span class='badge era-future'>FUTURE</span></td><td>2026 - 2035+</td><td><strong>Autonomous Zero-Trust SBOM &amp; Supply-Chain Patch Subscriptions</strong></td><td>Annual enterprise security licensing + continuous CI attestation</td><td>82% - 94%</td><td>10d</td><td>91%</td></tr>
+<tr><td><code>IN-18</code></td><td><span class='badge era-future'>FUTURE</span></td><td>2027 - 2035+</td><td><strong>Sovereign Microgrid, Clean-Compute &amp; Carbon Telemetry Settlement</strong></td><td>Regulated grid dispatch settlement &amp; audited carbon registries</td><td>35% - 60%</td><td>15d</td><td>86%</td></tr></tbody></table>
+  </div>
+
+  <div class="panel">
+    <h2>18 Past / Present / Future Outcomes &amp; Leakage Controls</h2>
+    <table><thead><tr><th>ID</th><th>Era</th><th>Direction</th><th>Title</th><th>Quantified Formula</th><th>Benchmark</th></tr></thead>
+    <tbody><tr><td><code>OUT-01</code></td><td><span class='badge era-past'>PAST</span></td><td><code>COST_LEAKAGE</code></td><td><strong>Debased Coinage &amp; Transit Spoilage Haircut</strong></td><td><code>real_value = face_value * (1 - purity_haircut - transit_loss_pct)</code></td><td>&gt;= 0.995 settled bullion parity</td></tr>
+<tr><td><code>OUT-02</code></td><td><span class='badge era-past'>PAST</span></td><td><code>COST_LEAKAGE</code></td><td><strong>Monopoly Guild Tolls &amp; Sovereign Charter Extraction</strong></td><td><code>margin_drag = guild_levy + customs_tariff + monopoly_licensing_fee</code></td><td>&gt;= 70% retained net contribution</td></tr>
+<tr><td><code>OUT-03</code></td><td><span class='badge era-past'>PAST</span></td><td><code>COST_LEAKAGE</code></td><td><strong>Harvest-Cycle Working Capital Gap &amp; Predatory Debt Drag</strong></td><td><code>interest_leak = borrowed_bridge_capital * annualized_usury_rate * (cycle_days / 365)</code></td><td>Zero predatory short-term debt</td></tr>
+<tr><td><code>OUT-04</code></td><td><span class='badge era-past'>PAST</span></td><td><code>VALUE_OUTCOME</code></td><td><strong>Verified Granary &amp; Cargo Arrival Proof</strong></td><td><code>settled_outcome = delivered_units_passing_weight_assay / contracted_units</code></td><td>&gt;= 99% contracted delivery</td></tr>
+<tr><td><code>OUT-05</code></td><td><span class='badge era-past'>PAST</span></td><td><code>VALUE_OUTCOME</code></td><td><strong>Interchangeable Part Yield &amp; Industrial Scrap Reduction</strong></td><td><code>unit_savings = (legacy_scrap_rate - gauge_controlled_scrap_rate) * unit_cost</code></td><td>&gt;= 98% batch acceptance</td></tr>
+<tr><td><code>OUT-06</code></td><td><span class='badge era-past'>PAST</span></td><td><code>VALUE_OUTCOME</code></td><td><strong>Actuarial Marine &amp; Property Risk Mutualization</strong></td><td><code>expected_solvency = reserve_pool - (loss_frequency * severity)</code></td><td>&gt;= 1.5x catastrophic loss buffer</td></tr>
+<tr><td><code>OUT-07</code></td><td><span class='badge era-present'>PRESENT</span></td><td><code>COST_LEAKAGE</code></td><td><strong>India FY26-27 Income Tax, 87A 12L Rebate &amp; 44ADA Shield Optimization</strong></td><td><code>tax_saved = regular_slab_tax(gross) - section_44ada_new_regime_tax(gross * 0.50)</code></td><td>100% advance tax funded in separate escrow</td></tr>
+<tr><td><code>OUT-08</code></td><td><span class='badge era-present'>PRESENT</span></td><td><code>COST_LEAKAGE</code></td><td><strong>Cross-Border FX Spread &amp; Payment Gateway MDR Bleed</strong></td><td><code>fx_bleed_inr = monthly_usd_volume * rate_inr * (retail_bank_spread_pct - wisefx_spread_pct)</code></td><td>&lt;= 1.2% total collection + FX friction</td></tr>
+<tr><td><code>OUT-09</code></td><td><span class='badge era-present'>PRESENT</span></td><td><code>COST_LEAKAGE</code></td><td><strong>Export Services 0% GST LUT vs 18% Working-Capital Lockup</strong></td><td><code>working_capital_freed = export_turnover * 0.18 * (refund_lag_days / 365)</code></td><td>0% GST charged on valid export LUT invoices</td></tr>
+<tr><td><code>OUT-10</code></td><td><span class='badge era-present'>PRESENT</span></td><td><code>COST_LEAKAGE</code></td><td><strong>Accounts Receivable DSO Delay &amp; Cash-Conversion Freeze</strong></td><td><code>trapped_cash_inr = (monthly_revenue_inr / 30) * max(0, receivable_days - payable_days)</code></td><td>DSO &lt;= 14 days on B2B retainers</td></tr>
+<tr><td><code>OUT-11</code></td><td><span class='badge era-present'>PRESENT</span></td><td><code>COST_LEAKAGE</code></td><td><strong>Unmonitored LLM Token Burn &amp; Idle Cloud Instance Leakage</strong></td><td><code>gross_margin_saved = (unrouted_frontier_spend - tier_routed_spend) / revenue</code></td><td>&lt;= 8% SaaS revenue spent on inference/cloud</td></tr>
+<tr><td><code>OUT-12</code></td><td><span class='badge era-present'>PRESENT</span></td><td><code>VALUE_OUTCOME</code></td><td><strong>Measurable B2B Client Payback &amp; Pipeline Conversion Outcome</strong></td><td><code>client_net_gain = (hours_saved * loaded_rate + cost_cut + net_rev) - vendor_fee</code></td><td>&lt;= 60 days verified client payback</td></tr>
+<tr><td><code>OUT-13</code></td><td><span class='badge era-future'>FUTURE</span></td><td><code>COST_LEAKAGE</code></td><td><strong>Speculative Leverage &amp; &#x27;Guaranteed Return&#x27; Counterparty Wipeout</strong></td><td><code>geometric_growth = arithmetic_mean - 0.5 * variance^2 (kelly ruin when leverage &gt; threshold)</code></td><td>0.0% unapproved speculative exposure</td></tr>
+<tr><td><code>OUT-14</code></td><td><span class='badge era-future'>FUTURE</span></td><td><code>COST_LEAKAGE</code></td><td><strong>Autonomous Agent Loop Runaway &amp; Indirect Prompt-Injection Drain</strong></td><td><code>prevented_loss = blocked_unbounded_loops + halted_unauthorized_transfers</code></td><td>Zero bypassed HITL financial approvals</td></tr>
+<tr><td><code>OUT-15</code></td><td><span class='badge era-future'>FUTURE</span></td><td><code>VALUE_OUTCOME</code></td><td><strong>Cryptographically Proven Agentic Task Outcome &amp; Replay Audit</strong></td><td><code>sla_settlement = eligible_runs * verified_golden_eval_pass_rate</code></td><td>&gt;= 99% deterministic workflow pass</td></tr>
+<tr><td><code>OUT-16</code></td><td><span class='badge era-future'>FUTURE</span></td><td><code>VALUE_OUTCOME</code></td><td><strong>Real-Time Cash-vs-Pipeline Separation &amp; Instant Tax Escrow</strong></td><td><code>spendable_cash = reconciled_collected_bank_inr - tax_reserve - 6m_runway_floor</code></td><td>Zero confusion between pipeline and settled cash</td></tr>
+<tr><td><code>OUT-17</code></td><td><span class='badge era-future'>FUTURE</span></td><td><code>VALUE_OUTCOME</code></td><td><strong>Zero-Trust Artifact Merkle Provenance &amp; Uptime Warranty</strong></td><td><code>enterprise_trust_premium = retention_uplift_pct * acv_inr</code></td><td>100% artifact hash-chain verification</td></tr>
+<tr><td><code>OUT-18</code></td><td><span class='badge era-future'>FUTURE</span></td><td><code>VALUE_OUTCOME</code></td><td><strong>Continuous Daily Treasury Margin &amp; Cash-Cycle Compression</strong></td><td><code>daily_free_cash = (settled_rev - cogs - opex - tax_reserve) / 30</code></td><td>&gt;= 65% contribution margin converting to settled cash</td></tr></tbody></table>
+  </div>
+
+  <div class="panel">
+    <h2>Sample of 74 Non-Speculative Global Money Mechanisms (Top 18 Shown)</h2>
+    <table><thead><tr><th>ID</th><th>Universe</th><th>Mechanism</th><th>Gross Margin</th><th>Automation Potential</th></tr></thead>
+    <tbody><tr><td><code>MECH-01</code></td><td>A_EMPLOYMENT_AND_PROFESSIONAL</td><td>Entry-Level Corporate Analyst (BBA/Ops)</td><td>100% salary</td><td>15%</td></tr>
+<tr><td><code>MECH-02</code></td><td>A_EMPLOYMENT_AND_PROFESSIONAL</td><td>MNC &amp; Global Capability Center (GCC) Role</td><td>100% salary</td><td>20%</td></tr>
+<tr><td><code>MECH-03</code></td><td>A_EMPLOYMENT_AND_PROFESSIONAL</td><td>Investment Banking / Corporate Finance / FP&amp;A</td><td>100% salary</td><td>25%</td></tr>
+<tr><td><code>MECH-04</code></td><td>A_EMPLOYMENT_AND_PROFESSIONAL</td><td>Software, Data &amp; Applied AI Engineering</td><td>100% salary</td><td>35%</td></tr>
+<tr><td><code>MECH-05</code></td><td>A_EMPLOYMENT_AND_PROFESSIONAL</td><td>Business Operations &amp; Revenue Ops Management</td><td>100% salary</td><td>30%</td></tr>
+<tr><td><code>MECH-06</code></td><td>A_EMPLOYMENT_AND_PROFESSIONAL</td><td>B2B Enterprise Sales / Business Development</td><td>100% comp</td><td>20%</td></tr>
+<tr><td><code>MECH-07</code></td><td>A_EMPLOYMENT_AND_PROFESSIONAL</td><td>Remote International Full-Time Employment</td><td>95% net</td><td>30%</td></tr>
+<tr><td><code>MECH-08</code></td><td>A_EMPLOYMENT_AND_PROFESSIONAL</td><td>Management Consulting &amp; Strategy Specialist</td><td>100% salary</td><td>20%</td></tr>
+<tr><td><code>MECH-09</code></td><td>A_EMPLOYMENT_AND_PROFESSIONAL</td><td>Executive &amp; VP Leadership Roles</td><td>100% comp</td><td>10%</td></tr>
+<tr><td><code>MECH-10</code></td><td>A_EMPLOYMENT_AND_PROFESSIONAL</td><td>Independent Fixed-Term Contractor</td><td>90–95%</td><td>35%</td></tr>
+<tr><td><code>MECH-11</code></td><td>B_FREELANCING_AND_SERVICES</td><td>Fractional Business &amp; Operations Consulting</td><td>85–95%</td><td>45%</td></tr>
+<tr><td><code>MECH-12</code></td><td>B_FREELANCING_AND_SERVICES</td><td>AI Workflow &amp; Agent Automation Services</td><td>75–90%</td><td>80%</td></tr>
+<tr><td><code>MECH-13</code></td><td>B_FREELANCING_AND_SERVICES</td><td>Full-Stack Software &amp; Web App Development</td><td>75–90%</td><td>55%</td></tr>
+<tr><td><code>MECH-14</code></td><td>B_FREELANCING_AND_SERVICES</td><td>Performance Digital Marketing &amp; CRO</td><td>70–85%</td><td>50%</td></tr>
+<tr><td><code>MECH-15</code></td><td>B_FREELANCING_AND_SERVICES</td><td>Short-Form Video Editing &amp; Content Systems</td><td>65–85%</td><td>45%</td></tr>
+<tr><td><code>MECH-16</code></td><td>B_FREELANCING_AND_SERVICES</td><td>Brand Identity, UI/UX &amp; Conversion Design</td><td>80–90%</td><td>40%</td></tr>
+<tr><td><code>MECH-17</code></td><td>B_FREELANCING_AND_SERVICES</td><td>Market Research, Financial &amp; Data Analytics</td><td>85–95%</td><td>70%</td></tr>
+<tr><td><code>MECH-18</code></td><td>B_FREELANCING_AND_SERVICES</td><td>Bookkeeping, Reconciliation &amp; FinOps Support</td><td>75–90%</td><td>75%</td></tr></tbody></table>
+  </div>
+</div>
+<script>
+async function computeDailyPlan() {
+  const val = Number(document.getElementById('targetDaily').value || 5000);
+  const out = document.getElementById('planOut');
+  out.textContent = 'Querying /api/v1/daily-treasury/daily-plan...';
+  try {
+    const res = await fetch('/api/v1/daily-treasury/daily-plan?target_daily_inr=' + encodeURIComponent(val));
+    const data = await res.json();
+    out.textContent = JSON.stringify(data, null, 2);
+  } catch (err) {
+    out.textContent = 'Error: ' + err;
+  }
+}
+</script>
+</body>
+</html>

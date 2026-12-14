@@ -3,17 +3,12 @@
 
 """Automated tests for Bengaluru CIT logistics and RBI regulatory returns."""
 
-import pytest
 from omniverse.modules.bangalore.cash_logistics import (
     BangaloreCITLogisticsEngine,
     SecurityEscortTier,
-    BangaloreTrafficChokePoint,
 )
 from omniverse.modules.bangalore.regulatory_returns import (
     BangaloreRegulatoryReturnsEngine,
-    FormAFortnightlyReturn,
-    LiquidityCoverageRatioReturn,
-    KarnatakaPSLAllocationReturn,
 )
 
 

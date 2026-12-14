@@ -3,22 +3,22 @@
 
 """Prospect Pipeline & 30-Dossier Staging Engine (PROJECT ONE Phase 4)."""
 
-from enum import Enum
-from typing import List, Dict, Optional
-from pydantic import BaseModel, Field
-import uuid
-import hmac
 import hashlib
-from datetime import datetime, timezone
+import hmac
+import uuid
+from datetime import UTC, datetime
+from enum import Enum
 
+from pydantic import BaseModel, Field
+
+from omniverse.modules.opportunities.beachhead import (
+    AuditDeliverable,
+    BeachheadAuditGenerator,
+)
 from omniverse.modules.opportunities.company_intelligence import (
     CompanyIntelligenceRegistry,
     CompanyRecord,
     RegistrySource,
-)
-from omniverse.modules.opportunities.beachhead import (
-    BeachheadAuditGenerator,
-    AuditDeliverable,
 )
 
 
@@ -48,7 +48,7 @@ class ProspectDossier(BaseModel):
     prospect: ProspectCompany
     audit_deliverable: AuditDeliverable
     abm_hook: str
-    generated_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    generated_at: str = Field(default_factory=lambda: datetime.now(UTC).isoformat())
 
 
 class StagedAction(BaseModel):
@@ -58,18 +58,18 @@ class StagedAction(BaseModel):
     status: str = "PENDING_APPROVAL"
     payload: str
     hmac_signature: str
-    staged_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    staged_at: str = Field(default_factory=lambda: datetime.now(UTC).isoformat())
 
 
 class ProspectPipelineEngine:
     """Manages the 30-organization global prospect cohort, customized dossier generation, and gated staging."""
 
-    def __init__(self, registry: Optional[CompanyIntelligenceRegistry] = None, signing_key: str = "OMNIVERSE_FOUNDER_KEY_2026"):
+    def __init__(self, registry: CompanyIntelligenceRegistry | None = None, signing_key: str = "OMNIVERSE_FOUNDER_KEY_2026"):
         self.registry = registry or CompanyIntelligenceRegistry()
         self.signing_key = signing_key
         self._prospects = self._seed_canonical_prospects()
 
-    def _seed_canonical_prospects(self) -> List[ProspectCompany]:
+    def _seed_canonical_prospects(self) -> list[ProspectCompany]:
         raw = [
             # 1. BENGALURU TECH & GCCs (8)
             ("Target India", "https://target.com/india", "India", "Bengaluru", "Retail Supply Chain Tech", CorridorRegion.BENGALURU_TECH, 185000.0, "Manual multi-vendor purchase order vs invoice discrepancies across 3,000 weekly SKU shipments", 4000, 0.25, 18.0),
@@ -129,7 +129,7 @@ class ProspectPipelineEngine:
             )
         return prospects
 
-    def load_target_prospects(self) -> List[ProspectCompany]:
+    def load_target_prospects(self) -> list[ProspectCompany]:
         return self._prospects
 
     def build_dossier(self, prospect: ProspectCompany) -> ProspectDossier:

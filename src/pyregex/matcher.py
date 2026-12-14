@@ -1,8 +1,8 @@
-from typing import Set, List
-from .nfa import State
 from .compiler import compile_regex
+from .nfa import State
 
-def epsilon_closure(initial_states: Set[State]) -> Set[State]:
+
+def epsilon_closure(initial_states: set[State]) -> set[State]:
     """Computes the epsilon-closure (all states reachable via empty transitions)."""
     closure = set(initial_states)
     stack = list(initial_states)
@@ -19,9 +19,9 @@ def epsilon_closure(initial_states: Set[State]) -> Set[State]:
 
     return closure
 
-def step(current_states: Set[State], char: str) -> Set[State]:
+def step(current_states: set[State], char: str) -> set[State]:
     """Transitions from current states consuming a single character."""
-    next_states: Set[State] = set()
+    next_states: set[State] = set()
 
     for s in current_states:
         if s.c == char and s.out1:

@@ -1,6 +1,8 @@
 import unittest
-from pyredis.store import DataStore
+
 from pyredis.commands import CommandDispatcher
+from pyredis.store import DataStore
+
 
 class TestCommandDispatcher(unittest.TestCase):
     def setUp(self):

@@ -3,8 +3,7 @@
 
 """Tests for Autonomous Arbitrage Bot."""
 
-import pytest
-from omniverse.modules.finance.arbitrage_bot import AutonomousArbitrageBot, ArbitrageTradeRecord
+from omniverse.modules.finance.arbitrage_bot import AutonomousArbitrageBot
 
 
 def test_arbitrage_bot_initialization():

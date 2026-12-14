@@ -1,9 +1,10 @@
 import time
-from enum import Enum
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Any
+from enum import Enum
+from typing import Any
+
+from ..core.circuit_breaker import CircuitBreaker
 from .model_provider import ModelProvider
-from ..core.circuit_breaker import CircuitBreaker, CircuitBreakerOpenException
 
 
 class ModelTier(str, Enum):
@@ -19,7 +20,7 @@ class ModelEndpoint:
     provider: ModelProvider
     cost_per_1k: float = 0.001
     is_active: bool = True
-    breaker: Optional[CircuitBreaker] = None
+    breaker: CircuitBreaker | None = None
 
     def __post_init__(self):
         if self.breaker is None:
@@ -40,7 +41,7 @@ class SmartModelRouter:
     """Dynamic LLM router supporting latency/cost optimization and zero-downtime cascading fallback."""
 
     def __init__(self):
-        self.endpoints: Dict[str, ModelEndpoint] = {}
+        self.endpoints: dict[str, ModelEndpoint] = {}
         # Fallback hierarchy
         self.fallback_order = {
             ModelTier.LOCAL: [ModelTier.LOCAL, ModelTier.FAST, ModelTier.REASONING],
@@ -58,7 +59,7 @@ class SmartModelRouter:
         **kwargs: Any,
     ) -> RouteResult:
         candidate_tiers = self.fallback_order.get(preferred_tier, [preferred_tier])
-        last_error: Optional[Exception] = None
+        last_error: Exception | None = None
 
         for tier in candidate_tiers:
             matching_endpoints = [
@@ -90,7 +91,7 @@ class SmartModelRouter:
                         used_fallback=(ep.tier != preferred_tier),
                     )
 
-                except Exception as exc:
+                except (RuntimeError, ValueError, TypeError, OSError, LookupError, TimeoutError, ConnectionError) as exc:
                     if ep.breaker:
                         ep.breaker.record_failure()
                     last_error = exc

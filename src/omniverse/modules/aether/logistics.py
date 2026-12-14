@@ -1,8 +1,11 @@
-from pydantic import BaseModel
-from typing import List, Dict, Any, Optional
-import uuid
 import time
+import uuid
+from typing import Any
+
+from pydantic import BaseModel
+
 from omniverse.modules.aether.risk_engine import AetherRiskEngine
+
 
 class ReliefShelter(BaseModel):
     shelter_id: str
@@ -33,8 +36,8 @@ class CrisisLogisticsEngine:
         incident_lat: float,
         incident_lon: float,
         evacuee_count: int,
-        shelters: List[ReliefShelter]
-    ) -> Dict[str, Any]:
+        shelters: list[ReliefShelter]
+    ) -> dict[str, Any]:
         eligible = [s for s in shelters if s.available_capacity >= evacuee_count]
         if not eligible:
             # Fall back to shelter with maximum available capacity
@@ -57,7 +60,7 @@ class CrisisLogisticsEngine:
             "status": "ALLOCATED"
         }
 
-    def dispatch_emergency_resource(self, req: EmergencyResourceRequest) -> Dict[str, Any]:
+    def dispatch_emergency_resource(self, req: EmergencyResourceRequest) -> dict[str, Any]:
         dispatch_id = f"DISP-{uuid.uuid4().hex[:8].upper()}"
         return {
             "dispatch_code": dispatch_id,

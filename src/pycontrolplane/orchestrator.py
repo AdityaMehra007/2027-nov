@@ -1,23 +1,18 @@
 import time
-from dataclasses import dataclass, field
-from typing import Optional, List, Dict, Any
+from dataclasses import dataclass
 
-from .core.telemetry import Tracer, MetricsRegistry, Span
-from .core.circuit_breaker import CircuitBreaker
-from .core.rate_limiter import TokenBucketRateLimiter
-from .core.retry import RetryPolicy, ResilienceExecutor
-from .core.audit import MerkleAuditLedger
-
-from .ai_gateway.router import SmartModelRouter, ModelTier, ModelEndpoint, RouteResult
-from .ai_gateway.semantic_cache import SemanticCache
 from .ai_gateway.guardrails import GuardrailFirewall, SecurityViolationException
 from .ai_gateway.model_provider import MockModelProvider
-
+from .ai_gateway.router import ModelEndpoint, ModelTier, SmartModelRouter
+from .ai_gateway.semantic_cache import SemanticCache
 from .cognitive_mesh.anomaly_detector import AnomalyDetector
+from .cognitive_mesh.arbitrage import ComputeArbitrageEngine, WorkloadObjective
+from .cognitive_mesh.consensus import AgentConsensusGovernor
 from .cognitive_mesh.rca_engine import RootCauseAnalyzer
 from .cognitive_mesh.self_healer import SelfHealingSupervisor
-from .cognitive_mesh.consensus import AgentConsensusGovernor
-from .cognitive_mesh.arbitrage import ComputeArbitrageEngine, WorkloadObjective
+from .core.audit import MerkleAuditLedger
+from .core.rate_limiter import TokenBucketRateLimiter
+from .core.telemetry import MetricsRegistry, Tracer
 
 
 @dataclass
@@ -26,7 +21,7 @@ class ControlPlaneRequest:
     actor: str
     prompt: str
     preferred_tier: ModelTier = ModelTier.FAST
-    embedding: Optional[List[float]] = None
+    embedding: list[float] | None = None
     objective: WorkloadObjective = WorkloadObjective.LOW_LATENCY
 
 
@@ -40,7 +35,7 @@ class ControlPlaneResponse:
     cache_hit: bool = False
     is_semantic_cache: bool = False
     cost: float = 0.0
-    error: Optional[str] = None
+    error: str | None = None
 
 
 class ControlPlaneOrchestrator:
@@ -50,7 +45,7 @@ class ControlPlaneOrchestrator:
         # Epoch 1: Core Distributed Resilience & Telemetry
         self.tracer = Tracer(service_name=service_name)
         self.metrics = MetricsRegistry()
-        self.rate_limiters: Dict[str, TokenBucketRateLimiter] = {}
+        self.rate_limiters: dict[str, TokenBucketRateLimiter] = {}
         self.audit_ledger = MerkleAuditLedger()
 
         # Epoch 2: AI Gateway & Semantic Layer

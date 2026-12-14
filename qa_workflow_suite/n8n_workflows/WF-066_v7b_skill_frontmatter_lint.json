@@ -1,0 +1,99 @@
+{
+  "name": "WF-066: V7B 36 Workspace Skills Frontmatter Auditor",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node_trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        100,
+        200
+      ],
+      "parameters": {
+        "cronExpression": "0 */4 * * *"
+      }
+    },
+    {
+      "id": "node_1",
+      "name": "Step_1_scan_skills",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        320,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "scan_skills"
+      }
+    },
+    {
+      "id": "node_2",
+      "name": "Step_2_validate_yaml",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "validate_yaml"
+      }
+    },
+    {
+      "id": "node_3",
+      "name": "Step_3_verify_scripts",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "verify_scripts"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Step_1_scan_skills",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_1_scan_skills": {
+      "main": [
+        [
+          {
+            "node": "Step_2_validate_yaml",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_2_validate_yaml": {
+      "main": [
+        [
+          {
+            "node": "Step_3_verify_scripts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "safety_gate": "SANDBOX_SIMULATION",
+    "requires_governor_gate": false
+  }
+}

@@ -112,6 +112,7 @@ def test_api_supreme_prompt_and_cli_do_everything_step_11(tmp_path: Path):
         capture_output=True,
         text=True,
         encoding="utf-8",
+        check=False,
     )
     assert proc.returncode == 0, f"STDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
     assert "V10,000,000.0" in proc.stdout

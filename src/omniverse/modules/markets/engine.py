@@ -1,10 +1,10 @@
-from typing import List, Dict
-from omniverse.modules.markets.models import AssetClass, MarketQuote, MacroEnvironment
+from omniverse.modules.markets.models import AssetClass, MacroEnvironment, MarketQuote
+
 
 class MultiMarketEngine:
     """Multi-asset global market intelligence and macroeconomic regime evaluation."""
 
-    def get_global_overview(self) -> List[MarketQuote]:
+    def get_global_overview(self) -> list[MarketQuote]:
         return [
             MarketQuote(symbol="NIFTY50", name="Nifty 50 Index", asset_class=AssetClass.EQUITY, price=24500.0, currency="INR", change_24h_pct=0.65, volatility_30d=12.4),
             MarketQuote(symbol="IN10Y", name="India 10Y Benchmark Sovereign", asset_class=AssetClass.FIXED_INCOME, price=6.82, currency="Yield %", change_24h_pct=-0.04, volatility_30d=4.1),

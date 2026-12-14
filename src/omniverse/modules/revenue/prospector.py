@@ -1,13 +1,16 @@
-from typing import List, Tuple
+from typing import ClassVar
+
 from sqlmodel import Session
-from omniverse.modules.revenue.models import Lead, LeadStage, GrowthKit
+
 from omniverse.modules.revenue.agency import GrowthKitGenerator
+from omniverse.modules.revenue.models import GrowthKit, Lead
 from omniverse.modules.revenue.pipeline import LeadPipeline
+
 
 class LocalProspector:
     """Discovers and qualifies local SMBs in high-density commercial clusters."""
 
-    _NEIGHBORHOOD_PATTERNS = {
+    _NEIGHBORHOOD_PATTERNS: ClassVar[dict[str, list[str]]] = {
         "Indiranagar": ["100ft Road", "12th Main", "CMH Road", "HAL 2nd Stage"],
         "Koramangala": ["4th Block", "5th Block", "80ft Road", "Sony World Signal"],
         "Whitefield": ["ITPB Main Road", "ECC Road", "Hope Farm", "Varthur Road"],
@@ -25,9 +28,9 @@ class LocalProspector:
         cluster: str = "Indiranagar",
         niche: str = "Specialty Cafe",
         limit: int = 3
-    ) -> List[Lead]:
+    ) -> list[Lead]:
         landmarks = self._NEIGHBORHOOD_PATTERNS.get(cluster, ["Main Road", "Central Plaza", "Commercial Complex"])
-        created_leads: List[Lead] = []
+        created_leads: list[Lead] = []
 
         for i in range(min(limit, len(landmarks))):
             biz_name = f"{cluster} {niche} @ {landmarks[i]}"
@@ -49,7 +52,7 @@ class LocalProspector:
         business_name: str,
         niche: str,
         city: str = "Bengaluru"
-    ) -> Tuple[Lead, GrowthKit]:
+    ) -> tuple[Lead, GrowthKit]:
         lead = self.pipeline.create_lead(
             business_name=business_name,
             category=niche,

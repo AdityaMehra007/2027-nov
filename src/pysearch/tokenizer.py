@@ -1,7 +1,6 @@
 import re
-from typing import List, Set
 
-STOPWORDS: Set[str] = {
+STOPWORDS: set[str] = {
     "a", "about", "above", "after", "again", "against", "all", "am", "an", "and", "any", "are",
     "aren't", "as", "at", "be", "because", "been", "before", "being", "below", "between", "both",
     "but", "by", "can't", "cannot", "could", "couldn't", "did", "didn't", "do", "does", "doesn't",
@@ -26,9 +25,7 @@ def stem(word: str) -> str:
     if len(w) <= 3:
         return w
 
-    if w.endswith("sses"):
-        w = w[:-2]
-    elif w.endswith("ies"):
+    if w.endswith(("sses", "ies")):
         w = w[:-2]
     elif w.endswith("ss"):
         pass
@@ -41,22 +38,20 @@ def stem(word: str) -> str:
         w = w[:-2]
     elif w.endswith("ing") and len(w) > 4:
         w = w[:-3]
-        if w.endswith("nn") or w.endswith("mm") or w.endswith("tt") or w.endswith("pp"):
+        if w.endswith(("nn", "mm", "tt", "pp")):
             w = w[:-1]
     elif w.endswith("ed") and len(w) > 4:
         w = w[:-2]
-        if w.endswith("nn") or w.endswith("mm") or w.endswith("tt") or w.endswith("pp"):
+        if w.endswith(("nn", "mm", "tt", "pp")):
             w = w[:-1]
     elif w.endswith("ly") and len(w) > 4:
         w = w[:-2]
-    elif w.endswith("ment") and len(w) > 5:
-        w = w[:-4]
-    elif w.endswith("ness") and len(w) > 5:
+    elif w.endswith("ment") and len(w) > 5 or w.endswith("ness") and len(w) > 5:
         w = w[:-4]
 
     return w
 
-def tokenize(text: str, remove_stopwords: bool = True, apply_stem: bool = True) -> List[str]:
+def tokenize(text: str, remove_stopwords: bool = True, apply_stem: bool = True) -> list[str]:
     """Tokenizes text into cleaned, stemmed terms."""
     if not text:
         return []

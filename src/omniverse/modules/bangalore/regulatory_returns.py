@@ -9,9 +9,10 @@ Generates automated regulatory return packages under:
 - Karnataka Priority Sector Lending (PSL) Allocations
 """
 
-from pydantic import BaseModel, Field
-from typing import Dict, Any, List
 import time
+
+from pydantic import BaseModel, Field
+
 
 class FormAFortnightlyReturn(BaseModel):
     return_ref: str
@@ -60,7 +61,7 @@ class KarnatakaPSLAllocationReturn(BaseModel):
     total_psl_cr: float
     total_psl_pct: float
     total_psl_mandate_pct: float = Field(default=40.0)
-    karnataka_clusters_covered: List[str]
+    karnataka_clusters_covered: list[str]
     compliance_status: str
 
 class BangaloreRegulatoryReturnsEngine:

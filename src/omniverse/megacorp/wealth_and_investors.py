@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 from omniverse.core.security import ActionType, ApprovalStatus, SecurityGovernor
 from omniverse.megacorp.models import InvestorProfile, WealthArchetype
 from omniverse.modules.opportunities.taxonomy import RevenueModel, RevenueModelCatalogue
 
-GLOBAL_WEALTH_ARCHETYPES: Tuple[WealthArchetype, ...] = (
+GLOBAL_WEALTH_ARCHETYPES: tuple[WealthArchetype, ...] = (
     WealthArchetype(
         code="AI_SAAS_COMPOUNDER",
         name="Recurring Enterprise SaaS + Usage AI Compounding",
@@ -119,7 +119,7 @@ GLOBAL_WEALTH_ARCHETYPES: Tuple[WealthArchetype, ...] = (
     ),
 )
 
-_ARCHETYPE_BY_CODE: Dict[str, WealthArchetype] = {a.code: a for a in GLOBAL_WEALTH_ARCHETYPES}
+_ARCHETYPE_BY_CODE: dict[str, WealthArchetype] = {a.code: a for a in GLOBAL_WEALTH_ARCHETYPES}
 
 
 class WealthMonetizationEngine:
@@ -128,11 +128,11 @@ class WealthMonetizationEngine:
     def __init__(self) -> None:
         self._catalogue = RevenueModelCatalogue()
 
-    def list_global_wealth_archetypes(self) -> List[WealthArchetype]:
+    def list_global_wealth_archetypes(self) -> list[WealthArchetype]:
         """Return all 12 institutional wealth-compounding archetypes."""
         return list(GLOBAL_WEALTH_ARCHETYPES)
 
-    def catalog_50_models(self) -> List[RevenueModel]:
+    def catalog_50_models(self) -> list[RevenueModel]:
         """Return all 50 proven monetization models from core taxonomy."""
         return self._catalogue.list_models()
 
@@ -142,14 +142,14 @@ class WealthMonetizationEngine:
         archetype_code: str = "AI_SAAS_COMPOUNDER",
         monthly_customers: int = 100,
         arpu_usd: float = 299.0,
-        gross_margin_pct: Optional[float] = None,
+        gross_margin_pct: float | None = None,
         cac_usd: float = 500.0,
         monthly_churn_rate: float = 0.025,
         reconciled_cash_usd: float = 0.0,
         pipeline_value_usd: float = 0.0,
-        roic_pct: Optional[float] = None,
+        roic_pct: float | None = None,
         wacc_pct: float = 10.5,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Evaluate unit economics, EVA capital spread, and segregated financial totals."""
         code_norm = archetype_code.strip().upper()
         archetype = _ARCHETYPE_BY_CODE.get(code_norm)
@@ -195,7 +195,7 @@ class WealthMonetizationEngine:
         }
 
 
-INVESTOR_PANEL_PROFILES: Tuple[InvestorProfile, ...] = (
+INVESTOR_PANEL_PROFILES: tuple[InvestorProfile, ...] = (
     InvestorProfile(
         investor_id="SHARK_ROYALTY_OP",
         name="Mr. Wonderful (Cashflow & Royalty Shark)",
@@ -274,10 +274,10 @@ INVESTOR_PANEL_PROFILES: Tuple[InvestorProfile, ...] = (
 class SharkTankInvestorPanel:
     """Simulates Shark Tank deals, VC/PE term sheets & enforces SecurityGovernor gating."""
 
-    def __init__(self, governor: Optional[SecurityGovernor] = None) -> None:
+    def __init__(self, governor: SecurityGovernor | None = None) -> None:
         self.governor = governor or SecurityGovernor(strict_mode=True)
 
-    def list_investors(self) -> List[InvestorProfile]:
+    def list_investors(self) -> list[InvestorProfile]:
         """Return all 8 Shark Tank and institutional investor profiles."""
         return list(INVESTOR_PANEL_PROFILES)
 
@@ -294,10 +294,10 @@ class SharkTankInvestorPanel:
         proprietary_moat: bool = True,
         royalty_per_unit_pct: float = 0.0,
         participating_preferred_multiple: float = 1.0,
-        approval_request_id: Optional[str] = None,
-        approval_signature: Optional[str] = None,
+        approval_request_id: str | None = None,
+        approval_signature: str | None = None,
         governor_secret: str = "omniverse-governor-secret",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Score founder pitch across Shark Tank & Institutional VCs and detect deal traps."""
         if offered_equity_pct <= 0.0 or offered_equity_pct > 100.0:
             raise ValueError("offered_equity_pct must be in (0, 100]")
@@ -313,7 +313,7 @@ class SharkTankInvestorPanel:
         score += 10.0 if rev_multiple <= 12.0 else max(0.0, 10.0 - (rev_multiple - 12.0) * 0.5)
         readiness = round(min(100.0, max(0.0, score)), 2)
 
-        trap_warnings: List[str] = []
+        trap_warnings: list[str] = []
         if royalty_per_unit_pct > 0.0:
             trap_warnings.append(
                 f"ROYALTY_DRAG_TRAP: {royalty_per_unit_pct}% per-unit royalty drains operating cashflow; cap payback at <= 1.5x or decline."
@@ -327,7 +327,7 @@ class SharkTankInvestorPanel:
                 "DEAD_EQUITY_DILUTION_RISK: Giving >=25% early severely hurts Series A founder incentives."
             )
 
-        investor_verdicts: List[Dict[str, Any]] = []
+        investor_verdicts: list[dict[str, Any]] = []
         for inv in INVESTOR_PANEL_PROFILES:
             if inv.archetype == "SHARK_TANK_ROYALTY":
                 offer = f"${ask_usd:,.0f} for {max(3.0, offered_equity_pct * 0.5):.1f}% + {max(2.0, royalty_per_unit_pct or 3.0):.1f}% capped royalty"
@@ -359,7 +359,7 @@ class SharkTankInvestorPanel:
         # Air-Gapped Security Governor Gate for Capital Raises > $10,000 USD
         requires_gate = self.governor.strict_mode and ask_usd > SecurityGovernor.CAPITAL_THRESHOLD_USD
         status = "APPROVED_FOR_TERM_SHEET"
-        req_id_out: Optional[str] = approval_request_id
+        req_id_out: str | None = approval_request_id
 
         if requires_gate:
             verified = False

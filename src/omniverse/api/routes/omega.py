@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import html
-from typing import Any, Dict, Optional
+from typing import Any
 
 from fastapi import APIRouter
 from fastapi.responses import HTMLResponse
@@ -77,11 +77,11 @@ def get_omega_router() -> APIRouter:
 
     @router.get("/universities")
     def get_universities(
-        region: Optional[str] = None,
-        discipline: Optional[str] = None,
-        query: Optional[str] = None,
+        region: str | None = None,
+        discipline: str | None = None,
+        query: str | None = None,
         limit: int = 25,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         matches = list_universities(region=region, discipline=discipline, query=query, limit=limit)
         return {
             "version": "V100,000,000.0-OMNI-SINGULARITY-OMEGA",
@@ -92,10 +92,10 @@ def get_omega_router() -> APIRouter:
 
     @router.get("/problems")
     def get_problems(
-        domain: Optional[str] = None,
-        query: Optional[str] = None,
+        domain: str | None = None,
+        query: str | None = None,
         limit: int = 25,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         matches = search_problems_solutions(domain=domain, query=query, limit=limit)
         return {
             "version": "V100,000,000.0-OMNI-SINGULARITY-OMEGA",
@@ -105,23 +105,23 @@ def get_omega_router() -> APIRouter:
         }
 
     @router.post("/markets/money")
-    def evaluate_money_market(req: MoneyMarketRequest) -> Dict[str, Any]:
+    def evaluate_money_market(req: MoneyMarketRequest) -> dict[str, Any]:
         return _macro_engine.analyze_money_market(**req.model_dump())
 
     @router.post("/markets/bond")
-    def evaluate_bond_market(req: BondValuationRequest) -> Dict[str, Any]:
+    def evaluate_bond_market(req: BondValuationRequest) -> dict[str, Any]:
         return _macro_engine.price_fixed_income_bond(**req.model_dump())
 
     @router.post("/markets/crypto")
-    def evaluate_crypto_market(req: CryptoMarketRequest) -> Dict[str, Any]:
+    def evaluate_crypto_market(req: CryptoMarketRequest) -> dict[str, Any]:
         return _macro_engine.analyze_crypto_market(**req.model_dump())
 
     @router.post("/markets/macro")
-    def evaluate_macro_portfolio(req: MacroPortfolioRequest) -> Dict[str, Any]:
+    def evaluate_macro_portfolio(req: MacroPortfolioRequest) -> dict[str, Any]:
         return _macro_engine.simulate_global_macro_portfolio(**req.model_dump())
 
     @router.get("/projects")
-    def list_omega_projects(limit: int = 25) -> Dict[str, Any]:
+    def list_omega_projects(limit: int = 25) -> dict[str, Any]:
         sliced = OMEGA_100_CATALOG[: max(1, limit)]
         return {
             "version": "V100,000,000.0-OMNI-SINGULARITY-OMEGA",
@@ -131,7 +131,7 @@ def get_omega_router() -> APIRouter:
         }
 
     @router.post("/projects/execute-all")
-    def execute_all_omega_projects(req: OmegaExecuteRequest) -> Dict[str, Any]:
+    def execute_all_omega_projects(req: OmegaExecuteRequest) -> dict[str, Any]:
         return _omega_engine.execute_all(alpha=req.alpha, beta=req.beta)
 
     @router.get("/prompt/omega")
@@ -139,7 +139,7 @@ def get_omega_router() -> APIRouter:
         fmt: str = "markdown",
         company: str = "Aditya Sovereign Megacorp",
         include_body: bool = False,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         res = compile_omega_codex_prompt(fmt=fmt, founder_company=company)
         if not include_body:
             res = {k: v for k, v in res.items() if k != "content"}

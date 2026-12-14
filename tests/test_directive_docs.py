@@ -1,5 +1,7 @@
 from pathlib import Path
+
 from omniverse.core.directive import MasterDirectiveRegistry
+
 
 def test_universal_master_directive_file_exists():
     path = Path("UNIVERSAL_MASTER_DIRECTIVE_2027.md")

@@ -1,11 +1,11 @@
 """RFC 6455 WebSocket Handshake and Framing Engine."""
 
 from __future__ import annotations
+
 import base64
-from dataclasses import dataclass
 import hashlib
 import struct
-from typing import Optional
+from dataclasses import dataclass
 
 WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
 
@@ -62,7 +62,7 @@ def build_websocket_frame(payload: str | bytes, opcode: int = OPCODE_TEXT, mask:
     return bytes(out)
 
 
-def parse_websocket_frame(data: bytes) -> Optional[WebSocketFrame]:
+def parse_websocket_frame(data: bytes) -> WebSocketFrame | None:
     if len(data) < 2:
         return None
 

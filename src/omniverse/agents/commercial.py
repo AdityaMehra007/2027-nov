@@ -1,6 +1,8 @@
-from typing import Dict, Any
-from omniverse.agents.base import BaseAgent, AgentTask
+from typing import Any
+
+from omniverse.agents.base import AgentTask, BaseAgent
 from omniverse.core.telemetry import global_event_bus
+
 
 class SalesDirector(BaseAgent):
     """Directs lead prospecting, high-conversion proposals, and customer closing."""
@@ -13,7 +15,7 @@ class SalesDirector(BaseAgent):
     def division(self) -> str:
         return "Commercial"
 
-    def execute_task(self, task: AgentTask) -> Dict[str, Any]:
+    def execute_task(self, task: AgentTask) -> dict[str, Any]:
         payload = task.payload
         biz_name = payload.get("business_name", "Target Prospect")
         est_val = payload.get("estimated_value_inr", 15000.0)

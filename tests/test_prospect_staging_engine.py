@@ -5,10 +5,10 @@
 
 import json
 from pathlib import Path
-import pytest
+
 from omniverse.modules.opportunity.prospect_staging import (
-    ProspectStagingEngine,
     CandidateOrganization,
+    ProspectStagingEngine,
 )
 from pycontrolplane.cognitive_mesh.consensus import AgentConsensusGovernor
 

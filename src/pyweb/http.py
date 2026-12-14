@@ -1,10 +1,11 @@
 """HTTP/1.1 Request and Response models and streaming parser."""
 
 from __future__ import annotations
-from dataclasses import dataclass, field
+
 import json
-from typing import Any, Dict, Optional
 import urllib.parse
+from dataclasses import dataclass, field
+from typing import Any
 
 STATUS_TEXTS = {
     200: "OK",
@@ -22,8 +23,8 @@ STATUS_TEXTS = {
 class HTTPRequest:
     method: str
     path: str
-    query_params: Dict[str, str] = field(default_factory=dict)
-    headers: Dict[str, str] = field(default_factory=dict)
+    query_params: dict[str, str] = field(default_factory=dict)
+    headers: dict[str, str] = field(default_factory=dict)
     body: bytes = b""
 
 
@@ -31,7 +32,7 @@ class HTTPRequest:
 class HTTPResponse:
     status_code: int = 200
     status_text: str = "OK"
-    headers: Dict[str, str] = field(default_factory=dict)
+    headers: dict[str, str] = field(default_factory=dict)
     body: bytes = b""
 
     def serialize(self) -> bytes:
@@ -77,7 +78,7 @@ class HTTPResponse:
         )
 
 
-def parse_http_request(raw: bytes) -> Optional[HTTPRequest]:
+def parse_http_request(raw: bytes) -> HTTPRequest | None:
     header_end = raw.find(b"\r\n\r\n")
     if header_end == -1:
         return None
@@ -103,7 +104,7 @@ def parse_http_request(raw: bytes) -> Optional[HTTPRequest]:
     query_params = dict(urllib.parse.parse_qsl(url_parts.query))
 
     # Headers
-    headers: Dict[str, str] = {}
+    headers: dict[str, str] = {}
     for line in lines[1:]:
         if ":" in line:
             k, v = line.split(":", 1)

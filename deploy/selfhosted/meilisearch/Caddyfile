@@ -1,0 +1,3 @@
+meilisearch.local {
+    reverse_proxy localhost:7700
+}

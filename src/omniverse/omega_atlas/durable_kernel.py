@@ -166,6 +166,15 @@ class DurableAgentKernel:
         simulate_crash_after_step: int | None = None,
         payload: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
+        reexecuted = 0
+        root_span = f"sp-{run_id[:8]}-root"
+        start_ms = 0
+        sup_prompt = (
+            self.prompt_registry.get_prompt("supervisor", "1.1.0").version
+            if any(p.version == "1.1.0" for p in self.prompt_registry.list_prompts())
+            else "1.0.0"
+        )
+
         with self._connect() as conn:
             run_row = conn.execute("SELECT * FROM agent_runs WHERE run_id = ?", (run_id,)).fetchone()
             if run_row is None or run_row["tenant_id"] != ctx.tenant_id:
@@ -185,45 +194,34 @@ class DurableAgentKernel:
                 ).fetchall()
             }
 
-        reexecuted = 0
-        root_span = f"sp-{run_id[:8]}-root"
-        start_ms = 0
-        sup_prompt = (
-            self.prompt_registry.get_prompt("supervisor", "1.1.0").version
-            if any(p.version == "1.1.0" for p in self.prompt_registry.list_prompts())
-            else "1.0.0"
-        )
-
-        for idx, (node_name, role_tag, cost_usd, tokens) in enumerate(_PIPELINE_NODES, start=1):
-            if idx < start_step:
-                continue
-            if idx in existing_steps:
-                continue
-            if idx > max_steps or (step_cost_sum + cost_usd) > max_cost:
-                now = dt.datetime.now(dt.UTC).isoformat()
-                with self._connect() as conn:
+            for idx, (node_name, role_tag, cost_usd, tokens) in enumerate(_PIPELINE_NODES, start=1):
+                if idx < start_step:
+                    continue
+                if idx in existing_steps:
+                    continue
+                if idx > max_steps or (step_cost_sum + cost_usd) > max_cost:
+                    now = dt.datetime.now(dt.UTC).isoformat()
                     conn.execute(
                         "UPDATE agent_runs SET status = 'BUDGET_EXCEEDED', updated_at = ? WHERE run_id = ?",
                         (now, run_id),
                     )
                     conn.commit()
-                raise KernelBudgetExceededError(
-                    f"Circuit breaker tripped before step {idx} (projected ${step_cost_sum + cost_usd:.4f} > max ${max_cost:.4f})"
-                )
+                    raise KernelBudgetExceededError(
+                        f"Circuit breaker tripped before step {idx} (projected ${step_cost_sum + cost_usd:.4f} > max ${max_cost:.4f})"
+                    )
 
-            now = dt.datetime.now(dt.UTC).isoformat()
-            step_cost_sum = round(step_cost_sum + cost_usd, 6)
-            token_sum += tokens
-            state[node_name] = {
-                "step_index": idx,
-                "status": "SUCCEEDED",
-                "summary": f"{node_name} completed for {run_row['mission_type']}",
-                "payload_keys": sorted((payload or {}).keys()),
-            }
-            step_id = f"stp-{uuid.uuid4().hex[:10]}"
-            idem = f"{run_id}:{idx}"
-            latency_ms = 8 + idx * 3
-            with self._connect() as conn:
+                now = dt.datetime.now(dt.UTC).isoformat()
+                step_cost_sum = round(step_cost_sum + cost_usd, 6)
+                token_sum += tokens
+                state[node_name] = {
+                    "step_index": idx,
+                    "status": "SUCCEEDED",
+                    "summary": f"{node_name} completed for {run_row['mission_type']}",
+                    "payload_keys": sorted((payload or {}).keys()),
+                }
+                step_id = f"stp-{uuid.uuid4().hex[:10]}"
+                idem = f"{run_id}:{idx}"
+                latency_ms = 8 + idx * 3
                 conn.execute(
                     """
                     INSERT INTO agent_steps (
@@ -263,27 +261,25 @@ class DurableAgentKernel:
                     (node_name, idx, token_sum, step_cost_sum, json.dumps(state), now, run_id),
                 )
                 conn.commit()
-            start_ms += latency_ms
-            if simulate_crash_after_step is not None and idx == simulate_crash_after_step:
-                with self._connect() as conn:
+                start_ms += latency_ms
+                if simulate_crash_after_step is not None and idx == simulate_crash_after_step:
                     conn.execute(
                         "UPDATE agent_runs SET status = 'FAILED', updated_at = ? WHERE run_id = ?",
                         (now, run_id),
                     )
                     conn.commit()
-                return {
-                    "run_id": run_id,
-                    "trace_id": trace_id,
-                    "status": "CRASHED_CHECKPOINT_SAVED",
-                    "completed_steps": idx,
-                    "reexecuted_steps": reexecuted,
-                    "total_cost_usd": step_cost_sum,
-                }
+                    return {
+                        "run_id": run_id,
+                        "trace_id": trace_id,
+                        "status": "CRASHED_CHECKPOINT_SAVED",
+                        "completed_steps": idx,
+                        "reexecuted_steps": reexecuted,
+                        "total_cost_usd": step_cost_sum,
+                    }
 
-        now = dt.datetime.now(dt.UTC).isoformat()
-        approval_id: str | None = None
-        final_status = "WAITING_APPROVAL" if req_approval else "COMPLETED"
-        with self._connect() as conn:
+            now = dt.datetime.now(dt.UTC).isoformat()
+            approval_id: str | None = None
+            final_status = "WAITING_APPROVAL" if req_approval else "COMPLETED"
             conn.execute(
                 "UPDATE agent_runs SET status = ?, updated_at = ? WHERE run_id = ?",
                 (final_status, now, run_id),

@@ -1,5 +1,3 @@
-import os
-import pytest
 from omniverse.modules.agency.models import Deliverable
 from omniverse.modules.agency.qa_governor import QAGovernor, QAVerificationResult
 

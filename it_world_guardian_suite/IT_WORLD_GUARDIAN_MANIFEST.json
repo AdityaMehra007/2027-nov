@@ -1,0 +1,12 @@
+{
+  "version": "V11,000,000,000.0-HACKER-IT-WORLD-GUARDIAN-OMNIVERSE",
+  "status": "IT_WORLD_GUARDIAN_V11B_COMPLETE",
+  "tracks_materialized_count": 20,
+  "missions_materialized_count": 10,
+  "merkle_root_sha256": "180e0aa0115ca0bc9a609f7be90c6f1537370cfd5943a4833c9566392ff6b187",
+  "db_path": "E:\\2027 nov\\it_world_guardian_suite\\it_world_guardian.db",
+  "blueprint_path": "E:\\2027 nov\\it_world_guardian_suite\\IT_WORLD_GUARDIAN_BLUEPRINT.json",
+  "dossier_path": "E:\\2027 nov\\it_world_guardian_suite\\IT_WORLD_GUARDIAN_DOSSIER.md",
+  "index_html": "E:\\2027 nov\\it_world_guardian_suite\\index.html",
+  "manifest_sha256": "450642a715a36c80c43ed72c0c22de23862f28688578bdea187497c1c5fde483"
+}

@@ -1,10 +1,11 @@
 """Cyberpunk & Modern UI Renderers for the Autonomous Agency Cockpit and Client Portal."""
 
-from typing import List, Dict, Any
-from omniverse.modules.agency.models import ClientAccount, JobOrder, Lead
+from typing import Any
+
+from omniverse.modules.agency.models import ClientAccount
 
 
-def render_agency_cockpit_html(overview: Dict[str, Any], leads: List[Dict[str, Any]], orders: List[Dict[str, Any]]) -> str:
+def render_agency_cockpit_html(overview: dict[str, Any], leads: list[dict[str, Any]], orders: list[dict[str, Any]]) -> str:
     """Render the executive agency command center HTML."""
     metrics = overview.get("metrics", {})
     pipeline_val = metrics.get("pipeline_value_usd", 0.0)
@@ -182,7 +183,7 @@ def render_agency_cockpit_html(overview: Dict[str, Any], leads: List[Dict[str, A
 </html>"""
 
 
-def render_client_portal_html(client: ClientAccount, orders: List[Dict[str, Any]]) -> str:
+def render_client_portal_html(client: ClientAccount, orders: list[dict[str, Any]]) -> str:
     """Render the client-facing self-serve dashboard HTML."""
     orders_html = ""
     for o in orders:

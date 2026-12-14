@@ -8,19 +8,17 @@ Provides tooling to:
   4. `audit-company`: Check if a target company is listed in the 996 Blacklist or 955 WLB Whitelist.
 """
 
-import os
-import sys
 import argparse
+import contextlib
 import json
+import sys
 from pathlib import Path
 
 # Ensure UTF-8 output on Windows
 if sys.platform.startswith("win"):
-    try:
+    with contextlib.suppress(OSError, AttributeError, ValueError):
         sys.stdout.reconfigure(encoding="utf-8")
         sys.stderr.reconfigure(encoding="utf-8")
-    except Exception:
-        pass
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATASET_PATH = BASE_DIR / "data" / "996_icu_dataset.json"

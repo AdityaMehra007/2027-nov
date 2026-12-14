@@ -8,7 +8,8 @@ Zero-dependency implementation conforming to Redis RESP2 specifications:
 - Arrays: *<count>\r\n<element 1>...<element N> (or *-1\r\n for null)
 """
 
-from typing import Any, Iterable, Optional, Union
+from collections.abc import Iterable
+from typing import Any
 
 _BYTE_PLUS = 43    # ord('+')
 _BYTE_MINUS = 45   # ord('-')
@@ -42,25 +43,24 @@ class RESPError(Exception):
 
 class SimpleString(str):
     """Marker class to serialize a Python string as a RESP Simple String."""
-    pass
 
 
 def serialize_simple_string(val: str) -> bytes:
     """Serialize a string as a RESP Simple String (+<val>\\r\\n)."""
-    return f"+{val}\r\n".encode("utf-8")
+    return f"+{val}\r\n".encode()
 
 
 def serialize_error(msg: str) -> bytes:
     """Serialize an error message as a RESP Error (-<msg>\\r\\n)."""
-    return f"-{msg}\r\n".encode("utf-8")
+    return f"-{msg}\r\n".encode()
 
 
 def serialize_integer(num: int) -> bytes:
     """Serialize an integer as a RESP Integer (:<num>\\r\\n)."""
-    return f":{int(num)}\r\n".encode("utf-8")
+    return f":{int(num)}\r\n".encode()
 
 
-def serialize_bulk_string(data: Optional[Union[bytes, bytearray, memoryview, str]]) -> bytes:
+def serialize_bulk_string(data: bytes | bytearray | memoryview | str | None) -> bytes:
     """Serialize data as a RESP Bulk String ($<len>\\r\\n<data>\\r\\n or $-1\\r\\n)."""
     if data is None:
         return b"$-1\r\n"
@@ -70,15 +70,15 @@ def serialize_bulk_string(data: Optional[Union[bytes, bytearray, memoryview, str
         payload = bytes(data)
     else:
         payload = str(data).encode("utf-8")
-    return f"${len(payload)}\r\n".encode("utf-8") + payload + b"\r\n"
+    return f"${len(payload)}\r\n".encode() + payload + b"\r\n"
 
 
-def serialize_array(items: Optional[Iterable[Any]]) -> bytes:
+def serialize_array(items: Iterable[Any] | None) -> bytes:
     """Serialize an iterable of items as a RESP Array (*<count>\\r\\n... or *-1\\r\\n)."""
     if items is None:
         return b"*-1\r\n"
     items_list = list(items)
-    parts = [f"*{len(items_list)}\r\n".encode("utf-8")]
+    parts = [f"*{len(items_list)}\r\n".encode()]
     for item in items_list:
         parts.append(serialize_resp(item))
     return b"".join(parts)
@@ -146,7 +146,7 @@ class RESPParser:
             del self._buffer[:self._pos]
             self._pos = 0
 
-    def get_next_object(self) -> Optional[Any]:
+    def get_next_object(self) -> Any | None:
         """Parse and return the next complete RESP object from the buffer.
 
         Returns None if buffer has insufficient data to form a complete object

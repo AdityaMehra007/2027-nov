@@ -4,10 +4,10 @@ Unifies Core Alpha (Commercial Agency & RevOps, Micro-SaaS Factory, Quant Tradin
 and Operations into a single self-running enterprise loop under the air-gapped Security Governor.
 """
 
-from typing import Optional
-from pathlib import Path
-from pydantic import BaseModel, Field
 import time
+from pathlib import Path
+
+from pydantic import BaseModel, Field
 from sqlmodel import Session, select
 
 from omniverse.core.security import SecurityGovernor
@@ -37,7 +37,7 @@ class ConglomerateCycleReport(BaseModel):
     niche: str
     leads_discovered: int
     growth_kits_generated: int
-    saas_scaffolded: Optional[str] = None
+    saas_scaffolded: str | None = None
     quant_arbitrage_opportunities: int = 0
     bangalore_alerts_dispatched: int = 0
     health_status: str = "HEALTHY"
@@ -50,14 +50,14 @@ class AutonomousConglomerateKernel:
     def __init__(
         self,
         session: Session,
-        saas_output_dir: Optional[str] = None,
-        governor: Optional[SecurityGovernor] = None
+        saas_output_dir: str | None = None,
+        governor: SecurityGovernor | None = None
     ):
+        from omniverse.modules.intelligence.quant_engine import Backtester
+        from omniverse.modules.revenue.payments import PaymentWorkflow
         from omniverse.modules.revenue.pipeline import LeadPipeline
         from omniverse.modules.revenue.prospector import LocalProspector
-        from omniverse.modules.revenue.payments import PaymentWorkflow
         from omniverse.modules.saas_factory.scaffolder import SaaSFactoryScaffolder
-        from omniverse.modules.intelligence.quant_engine import Backtester
         from omniverse.operations.health import HealthDiagnostics
 
         self.session = session

@@ -1,9 +1,15 @@
-from sqlmodel import SQLModel, create_engine, Session
+import contextlib
+import importlib
+import logging
+from collections.abc import Generator
 from contextlib import contextmanager
-import os
 from pathlib import Path
-from typing import Generator
+
+from sqlmodel import Session, SQLModel, create_engine
+
 from omniverse.core.config import get_settings
+
+logger = logging.getLogger(__name__)
 
 class DatabaseEngine:
     def __init__(self, db_url: str | None = None):
@@ -23,20 +29,21 @@ class DatabaseEngine:
 
     def init_db(self) -> None:
         """Create all registered SQLModel tables."""
-        try:
-            import omniverse.modules.revenue.models
-            import omniverse.modules.commerce.models
-            import omniverse.modules.markets.models
-            import omniverse.modules.opportunities.models
-            import omniverse.modules.aether.models
-            import omniverse.modules.planetary_mesh.models
-            import omniverse.modules.intelligence.models
-            import omniverse.modules.bangalore.models
-            import omniverse.modules.bangalore.banking
-            import omniverse.modules.agency.models
-            import omniverse.core.security
-        except Exception:
-            pass
+        for mod_name in (
+            "omniverse.modules.revenue.models",
+            "omniverse.modules.commerce.models",
+            "omniverse.modules.markets.models",
+            "omniverse.modules.opportunities.models",
+            "omniverse.modules.aether.models",
+            "omniverse.modules.planetary_mesh.models",
+            "omniverse.modules.intelligence.models",
+            "omniverse.modules.bangalore.models",
+            "omniverse.modules.bangalore.banking",
+            "omniverse.modules.agency.models",
+            "omniverse.core.security",
+        ):
+            with contextlib.suppress(ImportError):
+                importlib.import_module(mod_name)
         SQLModel.metadata.create_all(self.engine)
 
         # Reconcile schema: automatically add missing columns for existing tables (e.g. SQLite migrations)
@@ -60,8 +67,8 @@ class DatabaseEngine:
                 if "leads" in existing_tables:
                     conn.execute(text("UPDATE leads SET uuid = lower(hex(randomblob(16))) WHERE uuid IS NULL OR uuid = ''"))
                     conn.commit()
-        except Exception:
-            pass
+        except (ImportError, OSError, RuntimeError, ValueError) as exc:
+            logger.debug("Skipping SQLite schema reconciliation step: %s", exc)
 
     @contextmanager
     def get_session(self) -> Generator[Session, None, None]:
@@ -85,9 +92,4 @@ def get_session() -> Generator[Session, None, None]:
 
 def init_db() -> None:
     get_engine().init_db()
-
-try:
-    from omniverse.modules.agency.models import ClientAuditRecord
-except Exception:
-    pass
 

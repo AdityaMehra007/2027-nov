@@ -1,9 +1,11 @@
 import os
 import tempfile
 import unittest
+
 from pyredis.commands import CommandDispatcher
 from pyredis.persistence import AOFEngine
 from pyredis.store import DataStore
+
 
 class TestAOFPersistence(unittest.TestCase):
     def setUp(self):

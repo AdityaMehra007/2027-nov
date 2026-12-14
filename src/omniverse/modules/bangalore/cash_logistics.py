@@ -6,10 +6,11 @@ Simulates armored vehicle fleet dispatch, currency chest balancing,
 and traffic choke-point avoidance across Bengaluru (Silk Board, Marathahalli, Tin Factory, Hebbal).
 """
 
-from pydantic import BaseModel, Field
-from typing import List, Dict, Optional
-from enum import Enum
 import time
+from enum import Enum
+
+from pydantic import BaseModel
+
 
 class BangaloreTrafficChokePoint(str, Enum):
     SILK_BOARD_JUNCTION = "SILK_BOARD_JUNCTION"
@@ -36,12 +37,12 @@ class ArmoredDispatchRoute(BaseModel):
     route_id: str
     van_id: str
     origin_chest: str
-    destinations: List[str]
+    destinations: list[str]
     cash_payload_inr_cr: float
     escort_tier: SecurityEscortTier
     departure_time_window: str
     estimated_transit_minutes: int
-    chokepoints_mitigated: List[BangaloreTrafficChokePoint]
+    chokepoints_mitigated: list[BangaloreTrafficChokePoint]
     risk_index: float  # 0.0 (Safe) to 1.0 (High Risk)
     geofence_status: str
 
@@ -79,13 +80,13 @@ class BangaloreCITLogisticsEngine:
             ),
         ]
 
-    def get_chests(self) -> List[CurrencyChestHub]:
+    def get_chests(self) -> list[CurrencyChestHub]:
         return self.chests
 
     def plan_armored_dispatch(
         self,
         origin_chest_id: str = "CHEST-BLR-01",
-        target_branches: Optional[List[str]] = None,
+        target_branches: list[str] | None = None,
         cash_needed_inr_cr: float = 24.50,
         departure_hour: int = 6  # 6 AM off-peak window recommended
     ) -> ArmoredDispatchRoute:

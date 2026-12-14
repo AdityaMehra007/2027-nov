@@ -9,9 +9,10 @@ from __future__ import annotations
 
 import random
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 from pydantic import BaseModel, Field
 
 
@@ -42,7 +43,7 @@ class VPARouteInfo(BaseModel):
 
 
 # Pre-mapped VPA suffixes to banking switches in Bangalore
-VPA_HANDLE_DIRECTORY: Dict[str, Dict[str, Any]] = {
+VPA_HANDLE_DIRECTORY: dict[str, dict[str, Any]] = {
     "oksbi": {"bank": "State Bank of India", "ifsc": "SBIN0000813", "latency_ms": 42.0, "cbs": "TCS BaNCS"},
     "okhdfcbank": {"bank": "HDFC Bank", "ifsc": "HDFC0000001", "latency_ms": 35.0, "cbs": "Finacle / Murex"},
     "okaxis": {"bank": "Axis Bank", "ifsc": "UTIB0000001", "latency_ms": 38.0, "cbs": "Finacle 11"},
@@ -65,8 +66,8 @@ class UPISimulatedTransaction(BaseModel):
     network_latency_ms: float
     switch_response_time_ms: float
     total_time_ms: float
-    timestamp: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
-    decline_reason: Optional[str] = None
+    timestamp: str = Field(default_factory=lambda: datetime.now(UTC).isoformat())
+    decline_reason: str | None = None
 
 
 class UPIMeshClusterTelemetry(BaseModel):
@@ -77,17 +78,17 @@ class UPIMeshClusterTelemetry(BaseModel):
     avg_latency_ms: float
     success_rate_pct: float
     total_volume_inr_last_hour: float
-    top_merchant_categories: List[str]
+    top_merchant_categories: list[str]
 
 
 class BangaloreNPCIUPIMesh:
     """Enterprise high-throughput UPI switch simulation and telemetry mesh."""
 
     def __init__(self) -> None:
-        self.transactions: List[UPISimulatedTransaction] = []
+        self.transactions: list[UPISimulatedTransaction] = []
 
     @staticmethod
-    def resolve_vpa(vpa: str) -> Optional[VPARouteInfo]:
+    def resolve_vpa(vpa: str) -> VPARouteInfo | None:
         """Resolves VPA to its destination bank routing switch and IFSC code."""
         if "@" not in vpa:
             return None
@@ -163,14 +164,14 @@ class BangaloreNPCIUPIMesh:
     def simulate_traffic_burst(
         self,
         transaction_count: int = 100,
-        corridor: Optional[UPICorridorCluster] = None,
-    ) -> Dict[str, Any]:
+        corridor: UPICorridorCluster | None = None,
+    ) -> dict[str, Any]:
         """Simulates a rapid burst of UPI payments across Bengaluru corridors."""
         corridors = [corridor] if corridor else list(UPICorridorCluster)
         vpa_remitters = ["techie.blr@oksbi", "rahul.startup@okhdfcbank", "priya.gcc@okaxis", "kiran.ecity@cnrb"]
         vpa_merchants = ["swiggy.blr@okicici", "starbucks.indiranagar@okhdfcbank", "thirdwave.koramangala@ybl", "metro.bmrc@paytm"]
 
-        results: List[UPISimulatedTransaction] = []
+        results: list[UPISimulatedTransaction] = []
         for _ in range(transaction_count):
             rem = random.choice(vpa_remitters)
             ben = random.choice(vpa_merchants)
@@ -191,9 +192,9 @@ class BangaloreNPCIUPIMesh:
             "sample_transactions": [t.model_dump() for t in results[:10]],
         }
 
-    def get_mesh_telemetry(self) -> List[UPIMeshClusterTelemetry]:
+    def get_mesh_telemetry(self) -> list[UPIMeshClusterTelemetry]:
         """Provides real-time health telemetry across all major Bengaluru UPI clusters."""
-        telemetry: List[UPIMeshClusterTelemetry] = []
+        telemetry: list[UPIMeshClusterTelemetry] = []
         cluster_configs = [
             (UPICorridorCluster.INDIRANAGAR_100FT, 850, 1500, 68.2, 98.4, 4200000.0, ["Fine Dining", "Apparel", "Pubs & Breweries"]),
             (UPICorridorCluster.KORAMANGALA_SONY, 1420, 2200, 78.5, 99.1, 8900000.0, ["Quick Commerce", "Food Tech", "Coworking"]),

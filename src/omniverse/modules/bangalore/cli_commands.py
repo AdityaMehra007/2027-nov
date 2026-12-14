@@ -1,24 +1,22 @@
-from typing import Optional
-from omniverse.modules.bangalore.models import (
-    CompanyTier,
-    TechRole,
-    BangaloreCluster,
-)
-from omniverse.modules.bangalore.salary_benchmarking import (
-    get_salary_benchmark,
-    compare_tiers,
-)
+
 from omniverse.modules.bangalore.cost_of_living import (
     analyze_cluster_living,
-    get_cluster_col,
+)
+from omniverse.modules.bangalore.models import (
+    BangaloreCluster,
+    CompanyTier,
+    TechRole,
 )
 from omniverse.modules.bangalore.money_flow import simulate_capital_flow
 from omniverse.modules.bangalore.projects import (
     get_project_archetypes,
-    get_project_by_id,
+)
+from omniverse.modules.bangalore.salary_benchmarking import (
+    get_salary_benchmark,
 )
 
-def format_salary_benchmark(tier_str: str, role_str: str, exp: Optional[float] = None) -> str:
+
+def format_salary_benchmark(tier_str: str, role_str: str, exp: float | None = None) -> str:
     try:
         tier = CompanyTier(tier_str)
     except ValueError:

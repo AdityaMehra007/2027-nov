@@ -5,7 +5,6 @@
 
 import math
 from dataclasses import dataclass
-from typing import List, Dict, Optional
 
 
 @dataclass
@@ -13,7 +12,7 @@ class CustomerCategory:
     name: str
     tier: str  # INDIVIDUAL, MICRO, SMB, MID_MARKET, ENTERPRISE, SPECIALIZED
     avg_budget_monthly_usd: float
-    core_pain_points: List[str]
+    core_pain_points: list[str]
     description: str = ""
     willingness_to_pay_score: float = 7.0
 
@@ -22,7 +21,7 @@ class CustomerTaxonomy:
     """Canonical registry of 60+ customer categories across commerce, tech, and services."""
 
     def __init__(self):
-        self._categories: Dict[str, CustomerCategory] = {}
+        self._categories: dict[str, CustomerCategory] = {}
         self._init_taxonomy()
 
     def _init_taxonomy(self):
@@ -102,10 +101,10 @@ class CustomerTaxonomy:
                 description=f"Standardized profile for {name} ({tier}) with primary pains in {', '.join(pains[:2])}."
             )
 
-    def list_categories(self) -> List[CustomerCategory]:
+    def list_categories(self) -> list[CustomerCategory]:
         return list(self._categories.values())
 
-    def get_category(self, name: str) -> Optional[CustomerCategory]:
+    def get_category(self, name: str) -> CustomerCategory | None:
         return self._categories.get(name)
 
 
@@ -123,7 +122,7 @@ class RevenueModelCatalogue:
     """Catalogue of 50+ proven monetization models with daily revenue targets."""
 
     def __init__(self):
-        self._models: Dict[str, RevenueModel] = {}
+        self._models: dict[str, RevenueModel] = {}
         self._init_models()
 
     def _init_models(self):
@@ -196,8 +195,8 @@ class RevenueModelCatalogue:
                 description=f"Model {name} at ${monthly}/mo with {margin}% gross margin."
             )
 
-    def list_models(self) -> List[RevenueModel]:
+    def list_models(self) -> list[RevenueModel]:
         return list(self._models.values())
 
-    def get_model(self, name: str) -> Optional[RevenueModel]:
+    def get_model(self, name: str) -> RevenueModel | None:
         return self._models.get(name)

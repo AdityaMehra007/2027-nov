@@ -2,7 +2,7 @@
 
 import asyncio
 import socket
-import pytest
+
 from omniverse.swarm.models import MessagePriority, SwarmMessage
 from omniverse.swarm.transport import MeshTransport
 

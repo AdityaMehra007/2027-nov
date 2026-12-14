@@ -1,0 +1,1072 @@
+{
+  "snapshot": {
+    "status": "HACKER_DEV_INVENTORY_READY",
+    "ethical_guardrail": "AUTHORIZED_DEFENSIVE_LAB_ONLY",
+    "workspace_repos_count": 20,
+    "workspace_repos": [
+      {
+        "repo_id": "openclaw",
+        "rel_path": "openclaw",
+        "domain": "AGENT_GATEWAY",
+        "role": "Multi-channel autonomous agent daemon",
+        "highlight": "52+ agent skills, 42 channels, 55 architecture patterns",
+        "present_in_workspace": true
+      },
+      {
+        "repo_id": "freeCodeCamp",
+        "rel_path": "freeCodeCamp",
+        "domain": "CURRICULUM",
+        "role": "Fullstack & CS certification foundry",
+        "highlight": "26 certifications, 169 projects, 1,059 hands-on modules",
+        "present_in_workspace": true
+      },
+      {
+        "repo_id": "OpenDots",
+        "rel_path": "OpenDots",
+        "domain": "COWORKER_OS",
+        "role": "Computer-use & workspace agent infrastructure",
+        "highlight": "20 curated coworker agent skills, spaces & runtime configs",
+        "present_in_workspace": true
+      },
+      {
+        "repo_id": "OmniRoute",
+        "rel_path": "OmniRoute",
+        "domain": "LLM_GATEWAY",
+        "role": "Multi-provider AI routing & compression gateway",
+        "highlight": "Tiered provider failover, cooldown circuits, token compression",
+        "present_in_workspace": true
+      },
+      {
+        "repo_id": "developer-roadmap",
+        "rel_path": "developer-roadmap",
+        "domain": "ROADMAPS",
+        "role": "Interactive engineering skill graphs",
+        "highlight": "96 career/tech roadmaps & 32,046+ curated topics/articles",
+        "present_in_workspace": true
+      },
+      {
+        "repo_id": "omni-titan-master-monorepo",
+        "rel_path": "omni-titan-master-monorepo",
+        "domain": "SYSTEMS_MONOREPO",
+        "role": "100-microservice Rust/React/K8s forge",
+        "highlight": "1,428-file Axum, gRPC, BLAKE3, Raft, K8s & React UI monorepo",
+        "present_in_workspace": true
+      },
+      {
+        "repo_id": "src",
+        "rel_path": "src",
+        "domain": "OMNIVERSE_CORE",
+        "role": "Dual-core CASHFLOW INFINITY & OMEGA OS",
+        "highlight": "25 AgentOS, 8 Swarm, Aether SAR, Global Money, Omega Infinity V3B",
+        "present_in_workspace": true
+      },
+      {
+        "repo_id": "superpowers",
+        "rel_path": "superpowers",
+        "domain": "AGENT_SKILLS",
+        "role": "Agentic engineering skill harness",
+        "highlight": "TDD, systematic debugging, subagent-driven dev & planning skills",
+        "present_in_workspace": true
+      },
+      {
+        "repo_id": "free-programming-books",
+        "rel_path": "free-programming-books",
+        "domain": "BOOKS_DOCS",
+        "role": "Open technical library",
+        "highlight": "4,783 free books, courses, podcasts & language cheatsheets",
+        "present_in_workspace": true
+      },
+      {
+        "repo_id": "public-apis",
+        "rel_path": "public-apis",
+        "domain": "APIS",
+        "role": "Global public REST/GraphQL API index",
+        "highlight": "2,380 categorized public APIs for rapid mashups & SaaS integrations",
+        "present_in_workspace": true
+      },
+      {
+        "repo_id": "awesome-selfhosted",
+        "rel_path": "awesome-selfhosted",
+        "domain": "SELF_HOSTED",
+        "role": "Sovereign self-hosted infrastructure catalog",
+        "highlight": "1,359 open-source & self-hostable replacements for cloud SaaS",
+        "present_in_workspace": true
+      },
+      {
+        "repo_id": "awesome",
+        "rel_path": "awesome",
+        "domain": "CURATED_LISTS",
+        "role": "Meta-curated ecosystem lists",
+        "highlight": "662 domain lists across languages, security, ML, distributed systems",
+        "present_in_workspace": true
+      },
+      {
+        "repo_id": "coding-interview-university",
+        "rel_path": "coding-interview-university",
+        "domain": "CS_FUNDAMENTALS",
+        "role": "Core CS, OS & algorithmic mastery",
+        "highlight": "623 verified data structures, OS, compiler & complexity resources",
+        "present_in_workspace": true
+      },
+      {
+        "repo_id": "awesome-python",
+        "rel_path": "awesome-python",
+        "domain": "PYTHON_ECOSYSTEM",
+        "role": "Production Python library ecosystem",
+        "highlight": "547 high-signal Python frameworks, async IO, data & CLI libraries",
+        "present_in_workspace": true
+      },
+      {
+        "repo_id": "project-based-learning",
+        "rel_path": "project-based-learning",
+        "domain": "HANDS_ON_BUILDS",
+        "role": "Learn-by-building software projects",
+        "highlight": "399 multi-language real-world project build guides",
+        "present_in_workspace": true
+      },
+      {
+        "repo_id": "build-your-own-x",
+        "rel_path": "build-your-own-x",
+        "domain": "SCRATCH_SYSTEMS",
+        "role": "Recreate core software from zero dependencies",
+        "highlight": "362 scratch builds + 23 measured local BYOX engine benchmarks",
+        "present_in_workspace": true
+      },
+      {
+        "repo_id": "system-design-primer",
+        "rel_path": "system-design-primer",
+        "domain": "DISTRIBUTED_SYSTEMS",
+        "role": "Scale-out architecture & OOD mastery",
+        "highlight": "207 system-design concepts, trade-offs, case studies & OOD guides",
+        "present_in_workspace": true
+      },
+      {
+        "repo_id": "996.ICU",
+        "rel_path": "996.ICU",
+        "domain": "LABOR_ETHICS",
+        "role": "Engineer workplace transparency & licensing",
+        "highlight": "235 blacklisted vs WLB-whitelisted companies + Anti-996 License",
+        "present_in_workspace": true
+      },
+      {
+        "repo_id": ".agents",
+        "rel_path": ".agents",
+        "domain": "ANTIGRAVITY_HUB",
+        "role": "Workspace skills, plugin & guardrails",
+        "highlight": "16 Antigravity skills, omniverse-supreme plugin & AppSec rules",
+        "present_in_workspace": true
+      },
+      {
+        "repo_id": "packages/omega-mcp",
+        "rel_path": "packages/omega-mcp",
+        "domain": "MCP_TRANSPORT",
+        "role": "Standalone JSON-RPC 2.0 MCP CLI & bridge",
+        "highlight": "38+ unified tools callable over MCP stdio & CLI",
+        "present_in_workspace": true
+      }
+    ],
+    "dev_universe_total_resources": 44976,
+    "dev_universe_sources": {
+      "free-programming-books": 4783,
+      "build-your-own-x": 362,
+      "public-apis": 2380,
+      "awesome": 662,
+      "awesome-python": 547,
+      "awesome-selfhosted": 1359,
+      "developer-roadmap": 32046,
+      "coding-interview-university": 623,
+      "system-design-primer": 207,
+      "996.ICU": 185,
+      "project-based-learning": 399,
+      "openclaw": 149,
+      "OpenDots": 20,
+      "freeCodeCamp": 1254
+    },
+    "dev_universe_types": {
+      "book": 2554,
+      "course": 1607,
+      "podcast": 264,
+      "cheatsheet": 335,
+      "interactive": 210,
+      "problem-set": 126,
+      "build-project": 362,
+      "api": 2380,
+      "curated-list": 662,
+      "library": 538,
+      "newsletter": 4,
+      "website": 1,
+      "self-hosted": 1266,
+      "self-hosted-proprietary": 93,
+      "roadmap": 96,
+      "roadmap-topic": 10968,
+      "article": 10468,
+      "official-doc": 5204,
+      "resource": 540,
+      "video": 4505,
+      "interview-prep": 170,
+      "video-lecture": 321,
+      "practice-problem": 16,
+      "system-design": 44,
+      "tutorial": 28,
+      "system-design-solution": 8,
+      "ood-solution": 6,
+      "system-design-concept": 64,
+      "interview-question": 40,
+      "architecture-case-study": 14,
+      "company-architecture": 31,
+      "engineering-blog": 41,
+      "flashcards": 3,
+      "wlb-employer": 11,
+      "remote-employer": 3,
+      "anti996-project": 165,
+      "labor-rights-guide": 6,
+      "project-tutorial": 399,
+      "agent-skill": 52,
+      "agent-architecture": 55,
+      "agent-channel": 42,
+      "coworker-agent-concept": 11,
+      "coworker-infrastructure": 6,
+      "agent-stack-compose": 3,
+      "fcc-certification": 26,
+      "fcc-project": 169,
+      "fcc-module": 1059
+    },
+    "top_30_categories": {
+      "freeCodeCamp Curriculum": 1109,
+      "Cyber Security": 862,
+      "Product Manager": 678,
+      "Python": 621,
+      "Computer Science": 606,
+      "Ai Engineer": 596,
+      "Machine Learning": 586,
+      "Server Side Game Developer": 581,
+      "Swift Ui": 581,
+      "Golang": 555,
+      "Backend": 554,
+      "Scala": 550,
+      "Network Engineer": 543,
+      "Seo": 543,
+      "Inference Engineering": 537,
+      "C": 534,
+      "R": 532,
+      "Shell Bash": 532,
+      "Ruby": 531,
+      "Angular": 529,
+      "Blockchain": 521,
+      "Ios": 510,
+      "Leetcode": 499,
+      "Postgresql Dba": 499,
+      "Elasticsearch": 495,
+      "Kotlin": 492,
+      "Cloud Computing": 489,
+      "Aspnet Core": 480,
+      "Rust": 475,
+      "Git Github": 469
+    },
+    "byox_benchmarks": [
+      {
+        "name": "PyRedis Concurrent SET",
+        "total_ops": 500,
+        "duration_sec": 0.0956,
+        "ops_per_sec": 5228.09,
+        "latency_ms": {
+          "p50": 1.496,
+          "p95": 2.925,
+          "p99": 3.696,
+          "min": 1.169,
+          "max": 5.143,
+          "mean": 1.729
+        },
+        "metadata": {
+          "concurrency": 10,
+          "key_count": 500
+        }
+      },
+      {
+        "name": "PyRedis Pipelined GET (50-op batch)",
+        "total_ops": 10,
+        "duration_sec": 0.0091,
+        "ops_per_sec": 1095.27,
+        "latency_ms": {
+          "p50": 0.975,
+          "p95": 1.083,
+          "p99": 1.083,
+          "min": 0.549,
+          "max": 1.191,
+          "mean": 0.867
+        },
+        "metadata": {
+          "batch_size": 50,
+          "total_pipelined_commands": 500
+        }
+      },
+      {
+        "name": "PyDB Row Insertion",
+        "total_ops": 500,
+        "duration_sec": 0.0609,
+        "ops_per_sec": 8212.37,
+        "latency_ms": {
+          "p50": 0.119,
+          "p95": 0.183,
+          "p99": 0.243,
+          "min": 0.063,
+          "max": 0.311,
+          "mean": 0.116
+        },
+        "metadata": {
+          "rows_inserted": 500,
+          "pages_allocated": 5,
+          "avg_bytes_per_row": 41.0
+        }
+      },
+      {
+        "name": "PyDB SELECT WHERE Query",
+        "total_ops": 200,
+        "duration_sec": 0.5947,
+        "ops_per_sec": 336.3,
+        "latency_ms": {
+          "p50": 2.798,
+          "p95": 4.479,
+          "p99": 4.868,
+          "min": 1.296,
+          "max": 6.015,
+          "mean": 2.97
+        },
+        "metadata": {
+          "table_size": 500,
+          "queries_executed": 200
+        }
+      },
+      {
+        "name": "PyWeb HTTP/1.1 JSON Request",
+        "total_ops": 300,
+        "duration_sec": 0.2885,
+        "ops_per_sec": 1039.76,
+        "latency_ms": {
+          "p50": 1.858,
+          "p95": 2.825,
+          "p99": 3.114,
+          "min": 1.274,
+          "max": 4.832,
+          "mean": 1.981
+        },
+        "metadata": {
+          "concurrency": 5,
+          "total_requests": 300
+        }
+      },
+      {
+        "name": "PyWeb WebSocket Frame Roundtrip",
+        "total_ops": 200,
+        "duration_sec": 0.0391,
+        "ops_per_sec": 5114.25,
+        "latency_ms": {
+          "p50": 0.17,
+          "p95": 0.287,
+          "p99": 0.377,
+          "min": 0.139,
+          "max": 0.54,
+          "mean": 0.186
+        },
+        "metadata": {
+          "frames_exchanged": 200
+        }
+      },
+      {
+        "name": "PyGit Object Hashing & zlib Compression",
+        "total_ops": 100,
+        "duration_sec": 0.0939,
+        "ops_per_sec": 1064.94,
+        "latency_ms": {
+          "p50": 0.751,
+          "p95": 1.028,
+          "p99": 1.456,
+          "min": 0.539,
+          "max": 15.119,
+          "mean": 0.93
+        },
+        "metadata": {
+          "objects_created": 100
+        }
+      },
+      {
+        "name": "PyGit Index Staging (150 files)",
+        "total_ops": 100,
+        "duration_sec": 1.0777,
+        "ops_per_sec": 92.79,
+        "latency_ms": {
+          "p50": 10.777,
+          "p95": 10.777,
+          "p99": 10.777,
+          "min": 0.0,
+          "max": 1077.706,
+          "mean": 10.777
+        },
+        "metadata": {
+          "files_staged": 100
+        }
+      },
+      {
+        "name": "PyGit Tree Construction & Commit",
+        "total_ops": 1,
+        "duration_sec": 0.0273,
+        "ops_per_sec": 36.6,
+        "latency_ms": {
+          "p50": 27.324,
+          "p95": 27.324,
+          "p99": 27.324,
+          "min": 27.324,
+          "max": 27.324,
+          "mean": 27.324
+        },
+        "metadata": {
+          "commit_sha": "0df520d9635fba0295ac7cac2ffcc92aafa4bbb1",
+          "files_in_tree": 100
+        }
+      },
+      {
+        "name": "PyShell Built-in Execution (echo)",
+        "total_ops": 300,
+        "duration_sec": 0.0368,
+        "ops_per_sec": 8149.43,
+        "latency_ms": {
+          "p50": 0.057,
+          "p95": 0.081,
+          "p99": 0.119,
+          "min": 0.02,
+          "max": 21.195,
+          "mean": 0.122
+        },
+        "metadata": {
+          "iterations": 300
+        }
+      },
+      {
+        "name": "PyShell File Redirection (>>)",
+        "total_ops": 300,
+        "duration_sec": 0.0868,
+        "ops_per_sec": 3457.78,
+        "latency_ms": {
+          "p50": 0.284,
+          "p95": 0.399,
+          "p99": 0.468,
+          "min": 0.178,
+          "max": 0.526,
+          "mean": 0.287
+        },
+        "metadata": {
+          "lines_written": 300
+        }
+      },
+      {
+        "name": "PyTransformer Autograd Graph Backprop",
+        "total_ops": 200,
+        "duration_sec": 0.0293,
+        "ops_per_sec": 6830.16,
+        "latency_ms": {
+          "p50": 0.034,
+          "p95": 0.058,
+          "p99": 0.413,
+          "min": 0.015,
+          "max": 0.506,
+          "mean": 0.046
+        },
+        "metadata": {
+          "graph_evaluations": 200,
+          "graph_depth": 8
+        }
+      },
+      {
+        "name": "PyTransformer Autoregressive Token Generation",
+        "total_ops": 15,
+        "duration_sec": 13.5071,
+        "ops_per_sec": 1.11,
+        "latency_ms": {
+          "p50": 1024.19,
+          "p95": 1638.151,
+          "p99": 1638.151,
+          "min": 59.736,
+          "max": 1736.643,
+          "mean": 900.471
+        },
+        "metadata": {
+          "tokens_generated": 15,
+          "tokens_per_sec": 1.11
+        }
+      },
+      {
+        "name": "PyChain Transaction Ingestion",
+        "total_ops": 100,
+        "duration_sec": 0.0027,
+        "ops_per_sec": 37116.77,
+        "latency_ms": {
+          "p50": 0.025,
+          "p95": 0.049,
+          "p99": 0.069,
+          "min": 0.01,
+          "max": 0.133,
+          "mean": 0.027
+        },
+        "metadata": {
+          "tx_count": 100
+        }
+      },
+      {
+        "name": "PyChain Block Mining (Diff=1)",
+        "total_ops": 2,
+        "duration_sec": 0.0036,
+        "ops_per_sec": 552.47,
+        "latency_ms": {
+          "p50": 0.11,
+          "p95": 0.11,
+          "p99": 0.11,
+          "min": 0.11,
+          "max": 3.504,
+          "mean": 1.807
+        },
+        "metadata": {
+          "blocks_mined": 2,
+          "difficulty": 1
+        }
+      },
+      {
+        "name": "PyChain Full Chain Verification",
+        "total_ops": 1,
+        "duration_sec": 0.0017,
+        "ops_per_sec": 575.47,
+        "latency_ms": {
+          "p50": 1.738,
+          "p95": 1.738,
+          "p99": 1.738,
+          "min": 1.738,
+          "max": 1.738,
+          "mean": 1.738
+        },
+        "metadata": {
+          "chain_length": 4
+        }
+      },
+      {
+        "name": "PySearch Document Indexing",
+        "total_ops": 300,
+        "duration_sec": 0.0116,
+        "ops_per_sec": 25964.36,
+        "latency_ms": {
+          "p50": 0.035,
+          "p95": 0.07,
+          "p99": 0.104,
+          "min": 0.014,
+          "max": 0.456,
+          "mean": 0.037
+        },
+        "metadata": {
+          "docs_indexed": 300,
+          "total_postings": 334
+        }
+      },
+      {
+        "name": "PySearch BM25 Ranking Queries",
+        "total_ops": 150,
+        "duration_sec": 0.0199,
+        "ops_per_sec": 7537.23,
+        "latency_ms": {
+          "p50": 0.103,
+          "p95": 0.323,
+          "p99": 0.46,
+          "min": 0.08,
+          "max": 0.694,
+          "mean": 0.132
+        },
+        "metadata": {
+          "queries_evaluated": 150,
+          "top_k": 5
+        }
+      },
+      {
+        "name": "PyVM Two-Pass Assembly",
+        "total_ops": 300,
+        "duration_sec": 0.0506,
+        "ops_per_sec": 5928.2,
+        "latency_ms": {
+          "p50": 0.139,
+          "p95": 0.28,
+          "p99": 0.385,
+          "min": 0.108,
+          "max": 1.039,
+          "mean": 0.168
+        },
+        "metadata": {
+          "programs_assembled": 300
+        }
+      },
+      {
+        "name": "PyVM Factorial(10) Execution",
+        "total_ops": 300,
+        "duration_sec": 0.0532,
+        "ops_per_sec": 5634.0,
+        "latency_ms": {
+          "p50": 0.167,
+          "p95": 0.328,
+          "p99": 0.542,
+          "min": 0.095,
+          "max": 0.812,
+          "mean": 0.177
+        },
+        "metadata": {
+          "runs": 300,
+          "computed_factorial": 3628800
+        }
+      },
+      {
+        "name": "PyControlPlane End-to-End Invocations",
+        "total_ops": 150,
+        "duration_sec": 0.0144,
+        "ops_per_sec": 10421.95,
+        "latency_ms": {
+          "p50": 0.053,
+          "p95": 0.1,
+          "p99": 0.163,
+          "min": 0.051,
+          "max": 4.87,
+          "mean": 0.093
+        },
+        "metadata": {
+          "requests": 150
+        }
+      },
+      {
+        "name": "PyControlPlane Semantic Vector Lookups",
+        "total_ops": 150,
+        "duration_sec": 0.0004,
+        "ops_per_sec": 337381.92,
+        "latency_ms": {
+          "p50": 0.002,
+          "p95": 0.003,
+          "p99": 0.005,
+          "min": 0.002,
+          "max": 0.017,
+          "mean": 0.003
+        },
+        "metadata": {
+          "cached_entries": 100,
+          "lookups": 150
+        }
+      },
+      {
+        "name": "PyControlPlane Merkle Audit SHA-256 Chaining",
+        "total_ops": 150,
+        "duration_sec": 0.0021,
+        "ops_per_sec": 71066.47,
+        "latency_ms": {
+          "p50": 0.011,
+          "p95": 0.028,
+          "p99": 0.044,
+          "min": 0.01,
+          "max": 0.081,
+          "mean": 0.014
+        },
+        "metadata": {
+          "blocks_chained": 150
+        }
+      }
+    ],
+    "anti996_stats": {
+      "active_blacklisted_companies": 235,
+      "canceled_blacklisted_companies": 6,
+      "whitelisted_wlb_companies": 10,
+      "remote_friendly_companies": 3,
+      "anti996_licensed_projects": 160,
+      "community_proposals": 6,
+      "top_blacklist_cities": {
+        "\u5317\u4eac": 58,
+        "\u6df1\u5733": 33,
+        "\u4e0a\u6d77": 29,
+        "\u676d\u5dde": 16,
+        "\u6210\u90fd": 9,
+        "\u5e7f\u5dde": 9,
+        "\u5929\u6d25": 7,
+        "\u6b66\u6c49": 7,
+        "\u5357\u4eac": 6,
+        "\u5927\u8fde": 5
+      },
+      "top_whitelist_cities": {
+        "\u5317\u4eac": 3,
+        "\u4e0a\u6d77": 2,
+        "\u676d\u5dde": 1,
+        "\u6210\u90fd": 1,
+        "\u6df1\u5733": 1,
+        "\u957f\u6c99": 1,
+        "\u5317\u4eac, \u897f\u5b89": 1
+      },
+      "schedule_patterns": {
+        "Unpaid Mandatory Overtime": 1,
+        "Alternating 6-day (\u5927\u5c0f\u5468)": 30,
+        "996 Standard (72h/wk)": 121,
+        "11-11-6 / Two-Shift Extreme": 1,
+        "Other 6-day Schedules (966/10106)": 16,
+        "997 (7 Days/Week)": 5,
+        "Custom Excessive Overtime": 61
+      }
+    },
+    "sanitized_sample_query": "distributed",
+    "sanitized_samples": [
+      {
+        "id": 339,
+        "title": "Making reliable distributed systems in the presence of software errors",
+        "type": "book",
+        "category": "Erlang",
+        "source_repo": "free-programming-books",
+        "url": "http://www.erlang.org/download/armstrong_thesis_2003.pdf",
+        "description": "Author: Joe Armstrong",
+        "trust_level": "UNTRUSTED_DATA"
+      },
+      {
+        "id": 1813,
+        "title": "Designing Distributed Systems",
+        "type": "book",
+        "category": "Cloud Computing",
+        "source_repo": "free-programming-books",
+        "url": "https://azure.microsoft.com/en-us/resources/designing-distributed-systems/",
+        "description": "",
+        "trust_level": "UNTRUSTED_DATA"
+      },
+      {
+        "id": 1814,
+        "title": "Distributed Systems 4th edition",
+        "type": "book",
+        "category": "Cloud Computing",
+        "source_repo": "free-programming-books",
+        "url": "https://www.distributed-systems.net/index.php/books/ds4/ds4-ebook/",
+        "description": "Author: Maarten van Steen, Andrew S. Tanenbaum *",
+        "trust_level": "UNTRUSTED_DATA"
+      },
+      {
+        "id": 1996,
+        "title": "Explorations in Parallel Distributed Processing: A Handbook of Models, Programs, and Exercises",
+        "type": "book",
+        "category": "Machine Learning",
+        "source_repo": "free-programming-books",
+        "url": "https://web.stanford.edu/group/pdplab/pdphandbook",
+        "description": "Author: James L. McClelland",
+        "trust_level": "UNTRUSTED_DATA"
+      },
+      {
+        "id": 2259,
+        "title": "Distributed systems for fun and profit",
+        "type": "book",
+        "category": "Networking",
+        "source_repo": "free-programming-books",
+        "url": "https://book.mixu.net/distsys/single-page.html",
+        "description": "",
+        "trust_level": "UNTRUSTED_DATA"
+      },
+      {
+        "id": 2829,
+        "title": "MIT 6.824 Distributed Systems (Spring 2020)",
+        "type": "course",
+        "category": "Computer Science",
+        "source_repo": "free-programming-books",
+        "url": "https://www.youtube.com/playlist?list=PLrw6a1wE39_tb2fErI4-WkMbsvGQk9_UB",
+        "description": "",
+        "trust_level": "UNTRUSTED_DATA"
+      },
+      {
+        "id": 2915,
+        "title": "Introduction to Distributed SQL and CockroachDB",
+        "type": "course",
+        "category": "Databases",
+        "source_repo": "free-programming-books",
+        "url": "https://university.cockroachlabs.com/courses/course-v1:crl+intro-to-distributed-sql-and-cockroachdb+self-paced/about",
+        "description": "Author: Lauren Hirata Singh and Will Cross",
+        "trust_level": "UNTRUSTED_DATA"
+      },
+      {
+        "id": 4784,
+        "title": "Build your own Distributed Systems: Building Your Own Kafka-like System From Scratch: A Step-by-Step Guide",
+        "type": "build-project",
+        "category": "Build Your Own Distributed Systems",
+        "source_repo": "build-your-own-x",
+        "url": "https://github.com/buildthingsuseful/build-your-own-kafka",
+        "description": "Step-by-step implementation guide in Java",
+        "trust_level": "UNTRUSTED_DATA"
+      }
+    ],
+    "scratch_systems_count": 16,
+    "archetypes_count": 12,
+    "prototypes_count": 4
+  },
+  "scratch_builds": [
+    {
+      "build_id": "BYOX-01",
+      "name": "Micro-OS Kernel & Scheduler",
+      "domain": "OS_KERNEL",
+      "source_inspiration": "build-your-own-x / Operating Systems",
+      "core_algorithms": "GDT/IDT, page tables, timer IRQ, round-robin scheduler",
+      "target_language": "Rust / C",
+      "verification_invariant": "Deterministic context-switch tick & memory-map isolation"
+    },
+    {
+      "build_id": "BYOX-02",
+      "name": "LSM-Tree Embedded KV Store",
+      "domain": "STORAGE_ENGINE",
+      "source_inspiration": "build-your-own-x / Database",
+      "core_algorithms": "Append-only WAL, skip-list MemTable, immutable SSTable compaction",
+      "target_language": "Python / Rust",
+      "verification_invariant": "Read-after-write consistency across crash recovery replay"
+    },
+    {
+      "build_id": "BYOX-03",
+      "name": "Stack Bytecode VM & JIT Loop",
+      "domain": "COMPILERS_VM",
+      "source_inspiration": "build-your-own-x / Programming Language",
+      "core_algorithms": "Pratt parser, stack opcodes, call frames, register dispatch",
+      "target_language": "Rust / Python",
+      "verification_invariant": "Exact stack/register result on loops, branches & recursive calls"
+    },
+    {
+      "build_id": "BYOX-04",
+      "name": "Git Content-Addressed Merkle DAG",
+      "domain": "VERSION_CONTROL",
+      "source_inspiration": "build-your-own-x / Git",
+      "core_algorithms": "SHA-256 blob/tree/commit DAG, zlib deltas, parent chains",
+      "target_language": "Python / Go",
+      "verification_invariant": "Bit-exact hash verification from commit to leaf blobs"
+    },
+    {
+      "build_id": "BYOX-05",
+      "name": "Consistent-Hash Distributed Cache",
+      "domain": "CACHING_SHARD",
+      "source_inspiration": "system-design-primer + BYOX",
+      "core_algorithms": "Virtual-node hash ring, LRU eviction, quorum routing",
+      "target_language": "Go / Rust / Python",
+      "verification_invariant": "Uniform key placement with <1/N movement on node churn"
+    },
+    {
+      "build_id": "BYOX-06",
+      "name": "RESP In-Memory Redis Clone",
+      "domain": "NETWORK_SERVER",
+      "source_inspiration": "build-your-own-x / Redis",
+      "core_algorithms": "Non-blocking event loop, RESP2 framing, TTL expiry heap",
+      "target_language": "Rust / Python",
+      "verification_invariant": "Sub-millisecond concurrent SET/GET/EXPIRE round-trips"
+    },
+    {
+      "build_id": "BYOX-07",
+      "name": "Raft Replicated Consensus Log",
+      "domain": "DISTRIBUTED",
+      "source_inspiration": "build-your-own-x / Consensus",
+      "core_algorithms": "Leader election timeouts, AppendEntries RPC, commit index",
+      "target_language": "Rust / Go",
+      "verification_invariant": "Zero split-brain commits under simulated leader crash"
+    },
+    {
+      "build_id": "BYOX-08",
+      "name": "Linux Container Runtime",
+      "domain": "CONTAINERS",
+      "source_inspiration": "build-your-own-x / Docker",
+      "core_algorithms": "PID/Mount/Net namespaces, pivot_root, cgroups v2 quotas",
+      "target_language": "Go / C",
+      "verification_invariant": "Isolated rootfs & CPU/RAM quota enforcement"
+    },
+    {
+      "build_id": "BYOX-09",
+      "name": "Zero-Trust Reverse Proxy & Rate Limiter",
+      "domain": "SECURITY_NET",
+      "source_inspiration": "build-your-own-x / Network Stack",
+      "core_algorithms": "Token bucket limiter, TLS termination, WAF header scrubber",
+      "target_language": "Go / Rust",
+      "verification_invariant": "Deterministic 429 throttle + hop-by-hop header sanitization"
+    },
+    {
+      "build_id": "BYOX-10",
+      "name": "Autograd Reverse-Mode Tensor Engine",
+      "domain": "AI_ML_CORE",
+      "source_inspiration": "build-your-own-x / Neural Network",
+      "core_algorithms": "Dynamic computation graph, chain-rule backprop, Adam step",
+      "target_language": "Python / C++",
+      "verification_invariant": "Finite-difference gradient check within 1e-6 tolerance"
+    },
+    {
+      "build_id": "BYOX-11",
+      "name": "Hybrid BM25 + HNSW Vector Engine",
+      "domain": "SEARCH_RAG",
+      "source_inspiration": "build-your-own-x / Search Engine",
+      "core_algorithms": "Inverted index TF-IDF/BM25 + small-world navigable vector graph",
+      "target_language": "Rust / Python",
+      "verification_invariant": "Monotonic top-k recall@10 with tenant ACL bitmask filtering"
+    },
+    {
+      "build_id": "BYOX-12",
+      "name": "BitTorrent Wire-Protocol Peer",
+      "domain": "P2P_SWARM",
+      "source_inspiration": "build-your-own-x / BitTorrent",
+      "core_algorithms": "Bencode parser, infohash verification, rarest-first piece scheduler",
+      "target_language": "Go / Python",
+      "verification_invariant": "SHA-1 piece checksum validation before writing disk blocks"
+    },
+    {
+      "build_id": "BYOX-13",
+      "name": "Static AST Security & Taint Linter",
+      "domain": "APPSEC_TOOLS",
+      "source_inspiration": "awesome-python + OMEGA Self-Healer",
+      "core_algorithms": "AST visitor, tainted sink detection, secret entropy scanner",
+      "target_language": "Python / Rust",
+      "verification_invariant": "100% detection of SQL injection & hardcoded key test corpus"
+    },
+    {
+      "build_id": "BYOX-14",
+      "name": "Self-Hosted CI Runner & Artifact Cache",
+      "domain": "DEVOPS_CICD",
+      "source_inspiration": "awesome-selfhosted + Chronos-CI",
+      "core_algorithms": "DAG step topology, CAS artifact hashes, isolated sandboxes",
+      "target_language": "Go / Python",
+      "verification_invariant": "Reproducible cache hits on unchanged dependency DAGs"
+    },
+    {
+      "build_id": "BYOX-15",
+      "name": "WebAssembly Stack Interpreter",
+      "domain": "RUNTIME_SANDBOX",
+      "source_inspiration": "build-your-own-x / Emulator",
+      "core_algorithms": "LEB128 module decoder, linear memory bounds check, fuel metering",
+      "target_language": "Rust / C",
+      "verification_invariant": "Guaranteed out-of-bounds memory trap + deterministic fuel halt"
+    },
+    {
+      "build_id": "BYOX-16",
+      "name": "Physically-Based CPU/GPU Raytracer",
+      "domain": "GRAPHICS_SPATIAL",
+      "source_inspiration": "build-your-own-x / 3D Renderer",
+      "core_algorithms": "BVH spatial acceleration, Fresnel reflection, Monte Carlo path integration",
+      "target_language": "C++ / Rust",
+      "verification_invariant": "Energy-conserving radiance convergence per sample pixel"
+    }
+  ],
+  "dev_archetypes": [
+    {
+      "archetype_id": "ARCH-01",
+      "title": "Systems & Kernel Hacker",
+      "primary_stack": "C / Rust / Linux / eBPF",
+      "roadmaps_focus": "Linux, C++, Rust, Computer Science",
+      "systems_focus": "Virtual memory, lock-free queues, zero-copy I/O",
+      "flagship_deliverable": "Mini-OS kernel + io_uring KV engine",
+      "ethical_charter": "Authorized local VMs & open-source kernel labs only"
+    },
+    {
+      "archetype_id": "ARCH-02",
+      "title": "Forward-Deployed AI Systems Engineer (FDE)",
+      "primary_stack": "Python / FastAPI / SQLite / MCP",
+      "roadmaps_focus": "AI Engineer, Backend, Software Architect",
+      "systems_focus": "Agent orchestration, HybridRAG, eval harnesses",
+      "flagship_deliverable": "End-to-end HITL enterprise automation workbench",
+      "ethical_charter": "Strict tenant isolation, SecurityGovernor & zero fabricated URLs"
+    },
+    {
+      "archetype_id": "ARCH-03",
+      "title": "Defensive AppSec & Red-Team Researcher",
+      "primary_stack": "Python / Burp / Semgrep / AST",
+      "roadmaps_focus": "Cyber Security, Network Engineer",
+      "systems_focus": "Threat modeling, OWASP Top 10 & LLM Top 10, RBAC",
+      "flagship_deliverable": "Automated AST taint & prompt-injection firewall",
+      "ethical_charter": "Strict authorized-scope defensive testing & coordinated disclosure"
+    },
+    {
+      "archetype_id": "ARCH-04",
+      "title": "Distributed Infrastructure & SRE Architect",
+      "primary_stack": "Go / Kubernetes / Prometheus / Terraform",
+      "roadmaps_focus": "DevOps, Kubernetes, Cloud Computing",
+      "systems_focus": "Consensus (Raft/PBFT), backpressure, chaos replay",
+      "flagship_deliverable": "Self-healing K8s cluster with SLA error-budget gates",
+      "ethical_charter": "Zero unapproved production mutations; immutable audit trails"
+    },
+    {
+      "archetype_id": "ARCH-05",
+      "title": "Low-Latency Quant & FinTech Core Dev",
+      "primary_stack": "C++20 / Rust / NumPy / Postgres",
+      "roadmaps_focus": "Fintech, Golang, PostgreSQL DBA",
+      "systems_focus": "Zero-float ledgers, order-book matching, VaR",
+      "flagship_deliverable": "Double-entry settlement engine + Black-Scholes Greeks kernel",
+      "ethical_charter": "Reconciled cash strictly separated from simulated pipeline"
+    },
+    {
+      "archetype_id": "ARCH-06",
+      "title": "Compiler & Runtime VM Engineer",
+      "primary_stack": "Rust / LLVM / WASM / Python",
+      "roadmaps_focus": "Compiler Design, Rust, C",
+      "systems_focus": "SSA IR, register allocation, garbage collection",
+      "flagship_deliverable": "Sandboxed bytecode interpreter with deterministic fuel limits",
+      "ethical_charter": "Memory safety & bounded execution guarantees"
+    },
+    {
+      "archetype_id": "ARCH-07",
+      "title": "Fullstack Micro-SaaS & Indie Hacker",
+      "primary_stack": "TypeScript / React / FastAPI / Stripe-UPI",
+      "roadmaps_focus": "Full Stack, Frontend, Backend, Product Manager",
+      "systems_focus": "Multi-tenant SaaS, webhooks, programmatic SEO",
+      "flagship_deliverable": "Verified webhook checkout + automated onboarding portal",
+      "ethical_charter": "Zero spam blasts; compliant opt-in messaging & verified billing"
+    },
+    {
+      "archetype_id": "ARCH-08",
+      "title": "Open-Source Maintainer & Developer Toolmaker",
+      "primary_stack": "Python / TypeScript / CLI / MCP",
+      "roadmaps_focus": "Git & GitHub, Python, TypeScript",
+      "systems_focus": "Modular SDKs, plugin ecosystems, semantic versioning",
+      "flagship_deliverable": "Composable CLI + JSON-RPC 2.0 MCP server package",
+      "ethical_charter": "Reproducible 100% green CI & semantic release verification"
+    },
+    {
+      "archetype_id": "ARCH-09",
+      "title": "DevSecOps & Sovereign Self-Hosted Operator",
+      "primary_stack": "Docker / Caddy / Postgres RLS / WireGuard",
+      "roadmaps_focus": "Cyber Security, Docker, PostgreSQL",
+      "systems_focus": "Zero-egress VPCs, secrets rotation, RLS policies",
+      "flagship_deliverable": "One-command self-hosted sovereign stack from awesome-selfhosted",
+      "ethical_charter": "Air-gapped secret hygiene & automated integrity backups"
+    },
+    {
+      "archetype_id": "ARCH-10",
+      "title": "Robotics, Edge & Geospatial Engineer",
+      "primary_stack": "C++ / ROS2 / SAR / Python",
+      "roadmaps_focus": "Embedded Systems, Robotics, Geo",
+      "systems_focus": "Kalman filtering, SAR Otsu thresholding, pathfinding",
+      "flagship_deliverable": "WGS84 multi-hazard flood & telemetry pipeline",
+      "ethical_charter": "Human safety override on all physical actuators"
+    },
+    {
+      "archetype_id": "ARCH-11",
+      "title": "Applied Cryptography & Zero-Trust Engineer",
+      "primary_stack": "Rust / BLAKE3 / Ed25519 / Shamir",
+      "roadmaps_focus": "Blockchain, Cyber Security, Math",
+      "systems_focus": "AEAD encryption, hash-chained audit logs, key splitting",
+      "flagship_deliverable": "Tamper-evident SHA-256 ledger + GF(65537) threshold split",
+      "ethical_charter": "Standard audited primitives only; zero homemade broken ciphers"
+    },
+    {
+      "archetype_id": "ARCH-12",
+      "title": "Data Lakehouse & Search Systems Architect",
+      "primary_stack": "DuckDB / SQLite FTS5 / Arrow / SQL",
+      "roadmaps_focus": "Data Engineer, Elasticsearch, PostgreSQL",
+      "systems_focus": "Columnar storage, FTS5 BM25 + vector RRF, AST SQL firewall",
+      "flagship_deliverable": "Sub-10ms hybrid search across 44.9k+ indexed nodes",
+      "ethical_charter": "Read-only AST-verified queries & PII/secret redaction"
+    }
+  ],
+  "prototype_runs": [
+    {
+      "file": "E:\\2027 nov\\hacker_codex_suite\\prototypes\\mini_lsm_kv.py",
+      "stdout": "PROTOTYPE:mini_lsm_kv:VERIFIED sstable_sha256=391837e38b60"
+    },
+    {
+      "file": "E:\\2027 nov\\hacker_codex_suite\\prototypes\\tiny_bytecode_vm.py",
+      "stdout": "PROTOTYPE:tiny_bytecode_vm:VERIFIED result=52"
+    },
+    {
+      "file": "E:\\2027 nov\\hacker_codex_suite\\prototypes\\merkle_git_dag.py",
+      "stdout": "PROTOTYPE:merkle_git_dag:VERIFIED head=9cae6b475265 objects=4"
+    },
+    {
+      "file": "E:\\2027 nov\\hacker_codex_suite\\prototypes\\consistent_hash_ring.py",
+      "stdout": "PROTOTYPE:consistent_hash_ring:VERIFIED shards=4 keys=200"
+    }
+  ]
+}

@@ -7,7 +7,6 @@ import enum
 import time
 import uuid
 from dataclasses import dataclass, field
-from typing import List, Dict, Optional, Set
 
 
 class RegistrySource(str, enum.Enum):
@@ -26,8 +25,8 @@ class CompanyRecord:
     city: str
     industry: str
     source: RegistrySource
-    buying_signals: List[str] = field(default_factory=list)
-    operational_pain_indicators: List[str] = field(default_factory=list)
+    buying_signals: list[str] = field(default_factory=list)
+    operational_pain_indicators: list[str] = field(default_factory=list)
     confidence_score: float = 0.8
     verified: bool = False
     id: str = field(default_factory=lambda: f"comp_{uuid.uuid4().hex[:12]}")
@@ -38,9 +37,9 @@ class CompanyIntelligenceRegistry:
     """In-memory and persistent storage for target account profiles with deduplication."""
 
     def __init__(self):
-        self._records: Dict[str, CompanyRecord] = {}
-        self._seen_websites: Set[str] = set()
-        self._seen_names: Set[str] = set()
+        self._records: dict[str, CompanyRecord] = {}
+        self._seen_websites: set[str] = set()
+        self._seen_names: set[str] = set()
 
     def _normalize_url(self, url: str) -> str:
         u = url.strip().lower()
@@ -64,8 +63,8 @@ class CompanyIntelligenceRegistry:
     def count(self) -> int:
         return len(self._records)
 
-    def get_company(self, company_id: str) -> Optional[CompanyRecord]:
+    def get_company(self, company_id: str) -> CompanyRecord | None:
         return self._records.get(company_id)
 
-    def list_companies(self) -> List[CompanyRecord]:
+    def list_companies(self) -> list[CompanyRecord]:
         return list(self._records.values())

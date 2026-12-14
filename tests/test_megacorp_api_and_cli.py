@@ -75,6 +75,7 @@ def test_megacorp_cli_and_v1000000_master_prompts(tmp_path: Path):
         capture_output=True,
         text=True,
         encoding="utf-8",
+        check=False,
     )
     assert proc.returncode == 0, f"STDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
     assert "1000 / 1000" in proc.stdout

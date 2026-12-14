@@ -1,6 +1,6 @@
 # 20. Security Documentation & Air-Gapped Governor
 **Project:** PROJECT ONE // Cryptographic Defense Layer  
-**Date:** 2026-11-26  
+**Date:** 2026-12-07  
 
 ## Security Invariants
 - **Air-Gapped Governor:** Financial actions > $10k USD and external outreach emails require manual HMAC-SHA256 founder approval.

@@ -1,7 +1,8 @@
-import pytest
 from fastapi.testclient import TestClient
-from omniverse.modules.saas.fleet import VerticalSaaSFleetEngine, SaaSVertical, SaaSPlan
+
 from omniverse.api.app import create_app
+from omniverse.modules.saas.fleet import SaaSPlan, SaaSVertical, VerticalSaaSFleetEngine
+
 
 def test_saas_fleet_engine_operations():
     engine = VerticalSaaSFleetEngine()

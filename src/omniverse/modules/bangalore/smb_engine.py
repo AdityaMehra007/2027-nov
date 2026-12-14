@@ -1,12 +1,15 @@
 import urllib.parse
-from typing import List, Dict, Any
+from typing import Any, ClassVar
+
 from sqlmodel import Session, select
+
+from omniverse.core.telemetry import global_event_bus
 from omniverse.modules.bangalore.models import (
-    SMBGrowthClient,
     BangaloreCluster,
+    SMBGrowthClient,
     SMBTier,
 )
-from omniverse.core.telemetry import global_event_bus
+
 
 class NammaBizEngine:
     """Bangalore Autonomous SMB 24/7 Growth & WhatsApp Conversion Engine.
@@ -16,7 +19,7 @@ class NammaBizEngine:
     retaining high-value tech workers.
     """
 
-    CLUSTER_PRESETS = {
+    CLUSTER_PRESETS: ClassVar[dict[BangaloreCluster, list]] = {
         BangaloreCluster.KORAMANGALA: [
             ("Specialty Coffee Lab", "4th Block, 80ft Road", "Store Director", 3999.0),
             ("Boutique Fitness & Pilates", "5th Block, near Jyoti Nivas", "Head Coach", 7999.0),
@@ -45,7 +48,7 @@ class NammaBizEngine:
     def scan_and_seed_cluster(
         self,
         cluster: BangaloreCluster = BangaloreCluster.HSR_LAYOUT
-    ) -> List[SMBGrowthClient]:
+    ) -> list[SMBGrowthClient]:
         """Discovers and logs SMB prospects for a given Bangalore cluster."""
         presets = self.CLUSTER_PRESETS.get(cluster, self.CLUSTER_PRESETS[BangaloreCluster.HSR_LAYOUT])
         created_clients = []
@@ -87,7 +90,7 @@ class NammaBizEngine:
 
         return created_clients
 
-    def generate_growth_kit(self, client: SMBGrowthClient) -> Dict[str, Any]:
+    def generate_growth_kit(self, client: SMBGrowthClient) -> dict[str, Any]:
         """Creates a complete Bangalore-tailored Growth Kit for the SMB."""
         niche = client.niche
         name = client.business_name

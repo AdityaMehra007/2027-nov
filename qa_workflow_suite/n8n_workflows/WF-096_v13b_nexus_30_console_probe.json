@@ -1,0 +1,99 @@
+{
+  "name": "WF-096: V13B Sovereign Nexus 30-Console Health Probe",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node_trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        100,
+        200
+      ],
+      "parameters": {
+        "cronExpression": "*/15 * * * *"
+      }
+    },
+    {
+      "id": "node_1",
+      "name": "Step_1_probe_consoles",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        320,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "probe_consoles"
+      }
+    },
+    {
+      "id": "node_2",
+      "name": "Step_2_assert_200",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "assert_200"
+      }
+    },
+    {
+      "id": "node_3",
+      "name": "Step_3_log_latency",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "log_latency"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Step_1_probe_consoles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_1_probe_consoles": {
+      "main": [
+        [
+          {
+            "node": "Step_2_assert_200",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_2_assert_200": {
+      "main": [
+        [
+          {
+            "node": "Step_3_log_latency",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "safety_gate": "SANDBOX_SIMULATION",
+    "requires_governor_gate": false
+  }
+}

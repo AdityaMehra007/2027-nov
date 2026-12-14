@@ -1,7 +1,9 @@
-from typing import Dict, Any
-from omniverse.agents.base import BaseAgent, AgentTask
+from typing import Any
+
+from omniverse.agents.base import AgentTask, BaseAgent
+from omniverse.core.security import ActionType, SecurityGovernor
 from omniverse.core.telemetry import global_event_bus
-from omniverse.core.security import SecurityGovernor, ActionType
+
 
 class GovernanceOfficer(BaseAgent):
     """Chief Risk & Compliance Officer enforcing safety budgets and regulatory boundaries."""
@@ -14,7 +16,7 @@ class GovernanceOfficer(BaseAgent):
     def division(self) -> str:
         return "Governance & Risk"
 
-    def execute_task(self, task: AgentTask) -> Dict[str, Any]:
+    def execute_task(self, task: AgentTask) -> dict[str, Any]:
         payload = task.payload
         action_name = payload.get("action_type", "financial_transfer")
         governor = SecurityGovernor(strict_mode=True)

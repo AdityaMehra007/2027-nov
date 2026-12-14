@@ -1,6 +1,5 @@
-import pytest
-from omniverse.modules.opportunities.models import OpportunityType, StartupDeal, CareerMatch, TenderViability
 from omniverse.modules.opportunities.engine import GlobalOpportunityEngine
+
 
 def test_startup_deal_analysis():
     engine = GlobalOpportunityEngine()

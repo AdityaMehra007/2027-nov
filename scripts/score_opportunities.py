@@ -7,20 +7,15 @@ Evaluates, scores, ranks, and discovers global commercial opportunities.
 """
 
 import argparse
+import contextlib
 import sys
-from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):
-    try:
+    with contextlib.suppress(OSError, AttributeError, ValueError):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
 
 from omniverse.modules.opportunity.engine import (
     OpportunityScoringEngine,
-    EvidenceLevel,
-    OpportunityFactorScores,
-    OpportunityRubric,
 )
 
 

@@ -6,11 +6,9 @@ for prospective clients, quantifying operational drag, cost savings, and ROI.
 ==============================================================================
 """
 
-import json
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Optional, Any
 
 
 @dataclass
@@ -34,13 +32,13 @@ class ClientAuditProfile:
     team_size: int
     annual_revenue_usd: float
     blended_hourly_cost_usd: float = 75.0
-    bottlenecks: List[WorkflowBottleneck] = field(default_factory=list)
+    bottlenecks: list[WorkflowBottleneck] = field(default_factory=list)
 
 
 class BeachheadDeliverableGenerator:
     """Generates customized, quantified B2B Workflow & Revenue Intelligence Audit reports."""
 
-    def __init__(self, output_dir: Optional[Path] = None):
+    def __init__(self, output_dir: Path | None = None):
         base_dir = Path(__file__).resolve().parent.parent.parent.parent.parent
         self.output_dir = output_dir or (base_dir / "artifacts" / "deliverables")
         self.output_dir.mkdir(parents=True, exist_ok=True)
@@ -144,7 +142,7 @@ This workflow intelligence audit evaluates operational drag, manual friction poi
 
 """
 
-        md += f"""---
+        md += """---
 
 ## 3. Autonomous Remediation Architecture Blueprint
 
@@ -186,7 +184,7 @@ This workflow intelligence audit evaluates operational drag, manual friction poi
 """
         return md
 
-    def save_deliverable(self, profile: Optional[ClientAuditProfile] = None, filename: str = "b2b_workflow_audit_sample.md") -> Path:
+    def save_deliverable(self, profile: ClientAuditProfile | None = None, filename: str = "b2b_workflow_audit_sample.md") -> Path:
         p = profile or self.build_sample_profile()
         content = self.generate_audit_markdown(p)
         out_path = self.output_dir / filename

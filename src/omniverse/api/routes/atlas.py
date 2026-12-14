@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import datetime as dt
+from collections.abc import Callable
 from dataclasses import asdict
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import HTMLResponse
@@ -24,7 +25,10 @@ from omniverse.omega_atlas.bangalore_sovereign import (
 )
 from omniverse.omega_atlas.brandops_engine import BrandOpsEngine
 from omniverse.omega_atlas.command_center import OmegaCommandCenter
-from omniverse.omega_atlas.daily_life_300 import DAILY_LIFE_300_CATALOG, DailyLifePlaybookEngine
+from omniverse.omega_atlas.daily_life_300 import (
+    DAILY_LIFE_300_CATALOG,
+    DailyLifePlaybookEngine,
+)
 from omniverse.omega_atlas.durable_kernel import (
     DurableAgentKernel,
     KernelBudgetExceededError,
@@ -44,7 +48,6 @@ from omniverse.omega_atlas.security import (
 from omniverse.omega_atlas.universe_fabric import UniverseHyperFabric
 from omniverse.omega_atlas.verified_sql import SQLSecurityError, VerifiedSQLEngine
 
-
 # ---------------------------------------------------------------------------
 # Request Schemas (Strict Pydantic Validation)
 # ---------------------------------------------------------------------------
@@ -58,8 +61,8 @@ class AskRequest(BaseModel):
 class AgentExecuteRequest(BaseModel):
     role_name: str
     prompt: str = Field(..., min_length=1, max_length=4000)
-    requested_tool: Optional[str] = None
-    tool_payload: Dict[str, Any] = Field(default_factory=dict)
+    requested_tool: str | None = None
+    tool_payload: dict[str, Any] = Field(default_factory=dict)
     tenant_id: str = "default"
     actor_id: str = "api_actor"
     role: str = "ANALYST"
@@ -67,7 +70,7 @@ class AgentExecuteRequest(BaseModel):
 
 class ResearchSynthesizeRequest(BaseModel):
     query: str = Field(..., min_length=1, max_length=500)
-    documents: List[Dict[str, Any]] = Field(default_factory=list)
+    documents: list[dict[str, Any]] = Field(default_factory=list)
     tenant_id: str = "default"
     role: str = "ANALYST"
 
@@ -78,8 +81,8 @@ class KnowledgeNodeRequest(BaseModel):
     label: str
     source_provenance: str
     confidence_score: float = 0.85
-    valid_from_iso: Optional[str] = None
-    valid_to_iso: Optional[str] = None
+    valid_from_iso: str | None = None
+    valid_to_iso: str | None = None
     tenant_id: str = "default"
     role: str = "ENGINEER"
 
@@ -116,14 +119,14 @@ class CommodityAnalysisRequest(BaseModel):
 
 class QuantBacktestRequest(BaseModel):
     strategy_id: str
-    bars: List[Dict[str, Any]]
+    bars: list[dict[str, Any]]
     propose_live_trade_usd: float = 0.0
     tenant_id: str = "default"
     role: str = "ANALYST"
 
 
 class N8nValidateRequest(BaseModel):
-    workflow: Dict[str, Any]
+    workflow: dict[str, Any]
 
 
 class FDEWorkspaceCreateRequest(BaseModel):
@@ -170,7 +173,7 @@ class FabricBuildRequest(BaseModel):
 class LifeWayExecuteRequest(BaseModel):
     tenant_id: str = "default"
     role: str = "ANALYST"
-    custom_prompt: Optional[str] = None
+    custom_prompt: str | None = None
 
 
 class BangaloreDoEverythingRequest(BaseModel):
@@ -234,7 +237,7 @@ class KernelDispatchRequest(BaseModel):
     goal: str
     requires_approval: bool = True
     max_cost_usd: float = 0.25
-    simulate_crash_after_step: Optional[int] = None
+    simulate_crash_after_step: int | None = None
 
 
 class ApprovalDecisionRequest(BaseModel):
@@ -247,7 +250,7 @@ class ApprovalDecisionRequest(BaseModel):
 class BrandOpsAuditRequest(BaseModel):
     tenant_id: str = "default"
     role: str = "OPERATOR"
-    campaign_id: Optional[str] = None
+    campaign_id: str | None = None
     department: str = "ops"
 
 
@@ -275,7 +278,7 @@ class GoalsDebriefRequest(BaseModel):
     role: str = "ADMIN"
     company: str
     round_type: str
-    questions_asked: List[str] = Field(default_factory=list)
+    questions_asked: list[str] = Field(default_factory=list)
     self_score: int = 7
     weakness_exposed: str = ""
     remediation_task: str = ""
@@ -344,23 +347,23 @@ def get_atlas_router() -> APIRouter:
     def atlas_status(
         tenant_id: str = Query(default="default"),
         role: str = Query(default="ANALYST"),
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         ctx = _build_ctx(tenant_id, role)
         return _guarded(lambda: cmd.get_status_snapshot(ctx))
 
     @router.post("/command/ask")
-    def atlas_ask(body: AskRequest) -> Dict[str, Any]:
+    def atlas_ask(body: AskRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(lambda: cmd.ask(ctx=ctx, question=body.question))
 
     # 2. Agent OS & Tool Registry
     @router.get("/agents")
-    def list_agents() -> Dict[str, Any]:
+    def list_agents() -> dict[str, Any]:
         agents = [a.to_dict() for a in cmd.agent_os.list_agents()]
         return {"total_agents": len(agents), "agents": agents}
 
     @router.get("/tools")
-    def list_tools() -> Dict[str, Any]:
+    def list_tools() -> dict[str, Any]:
         tools = []
         for t in cmd.tools.list_tools():
             d = asdict(t)
@@ -369,7 +372,7 @@ def get_atlas_router() -> APIRouter:
         return {"total_tools": len(tools), "tools": tools}
 
     @router.post("/agents/execute")
-    def execute_agent(body: AgentExecuteRequest) -> Dict[str, Any]:
+    def execute_agent(body: AgentExecuteRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role, actor_id=body.actor_id)
         return _guarded(
             lambda: cmd.agent_os.execute_agent_task(
@@ -384,14 +387,14 @@ def get_atlas_router() -> APIRouter:
     # 3. World Research & Temporal Knowledge Graph
     @router.get("/research/sources")
     def research_sources(
-        discipline: Optional[str] = Query(default=None),
+        discipline: str | None = Query(default=None),
         limit: int = Query(default=50, ge=1, le=200),
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         sources = [asdict(s) for s in cmd.academic_registry.list_sources(discipline=discipline, limit=limit)]
         return {"returned": len(sources), "sources": sources}
 
     @router.post("/research/synthesize")
-    def synthesize_research(body: ResearchSynthesizeRequest) -> Dict[str, Any]:
+    def synthesize_research(body: ResearchSynthesizeRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(
             lambda: (
@@ -401,10 +404,10 @@ def get_atlas_router() -> APIRouter:
         )
 
     @router.post("/knowledge/node")
-    def upsert_knowledge_node(body: KnowledgeNodeRequest) -> Dict[str, Any]:
+    def upsert_knowledge_node(body: KnowledgeNodeRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
 
-        def _op() -> Dict[str, Any]:
+        def _op() -> dict[str, Any]:
             cmd.security.authorize(ctx, Permission.WRITE_WORKSPACE)
             etype = EntityType(body.entity_type.strip().upper())
             vf = dt.datetime.fromisoformat(body.valid_from_iso) if body.valid_from_iso else None
@@ -425,11 +428,11 @@ def get_atlas_router() -> APIRouter:
 
     @router.get("/knowledge/as-of")
     def query_knowledge_as_of(
-        as_of_iso: Optional[str] = Query(default=None),
-        entity_type: Optional[str] = Query(default=None),
-    ) -> Dict[str, Any]:
-        def _op() -> Dict[str, Any]:
-            ts = dt.datetime.fromisoformat(as_of_iso) if as_of_iso else dt.datetime.now(dt.timezone.utc)
+        as_of_iso: str | None = Query(default=None),
+        entity_type: str | None = Query(default=None),
+    ) -> dict[str, Any]:
+        def _op() -> dict[str, Any]:
+            ts = dt.datetime.fromisoformat(as_of_iso) if as_of_iso else dt.datetime.now(dt.UTC)
             etype = EntityType(entity_type.strip().upper()) if entity_type else None
             nodes = [n.to_dict() for n in cmd.knowledge_graph.query_as_of(as_of=ts, entity_type=etype)]
             return {"as_of": ts.isoformat(), "count": len(nodes), "nodes": nodes}
@@ -438,26 +441,26 @@ def get_atlas_router() -> APIRouter:
 
     # 4. Financial Engine & Bias-Free Quant Lab
     @router.get("/finance/snapshot")
-    def finance_snapshot() -> Dict[str, Any]:
+    def finance_snapshot() -> dict[str, Any]:
         return cmd.finance.multi_asset_snapshot()
 
     @router.post("/finance/equity")
-    def analyze_equity(body: EquityAnalysisRequest) -> Dict[str, Any]:
+    def analyze_equity(body: EquityAnalysisRequest) -> dict[str, Any]:
         return _guarded(lambda: cmd.finance.analyze_equity(**body.model_dump()))
 
     @router.post("/finance/fx")
-    def analyze_fx(body: FXAnalysisRequest) -> Dict[str, Any]:
+    def analyze_fx(body: FXAnalysisRequest) -> dict[str, Any]:
         return _guarded(lambda: cmd.finance.analyze_fx(**body.model_dump()))
 
     @router.post("/finance/commodity")
-    def analyze_commodity(body: CommodityAnalysisRequest) -> Dict[str, Any]:
+    def analyze_commodity(body: CommodityAnalysisRequest) -> dict[str, Any]:
         return _guarded(lambda: cmd.finance.analyze_commodity(**body.model_dump()))
 
     @router.post("/quant/backtest")
-    def quant_backtest(body: QuantBacktestRequest) -> Dict[str, Any]:
+    def quant_backtest(body: QuantBacktestRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
 
-        def _op() -> Dict[str, Any]:
+        def _op() -> dict[str, Any]:
             cmd.security.authorize(ctx, Permission.EXECUTE_SANDBOX)
             return cmd.quant_lab.run_walkforward_backtest(
                 strategy_id=body.strategy_id,
@@ -470,19 +473,19 @@ def get_atlas_router() -> APIRouter:
 
     # 5. AI Operations Workforce & 12-Stage FDE Workbench
     @router.get("/ops/templates")
-    def list_ops_templates() -> Dict[str, Any]:
+    def list_ops_templates() -> dict[str, Any]:
         tpls = [asdict(t) for t in cmd.ops.list_templates()]
         return {"total_templates": len(tpls), "templates": tpls}
 
     @router.post("/ops/validate-n8n")
-    def validate_n8n(body: N8nValidateRequest) -> Dict[str, Any]:
+    def validate_n8n(body: N8nValidateRequest) -> dict[str, Any]:
         return cmd.ops.validate_n8n_workflow(body.workflow)
 
     @router.get("/fde/workspaces")
     def list_fde_workspaces(
         tenant_id: str = Query(default="default"),
         role: str = Query(default="ANALYST"),
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         ctx = _build_ctx(tenant_id, role)
         return _guarded(
             lambda: (
@@ -492,10 +495,10 @@ def get_atlas_router() -> APIRouter:
         )
 
     @router.post("/fde/workspaces")
-    def create_fde_workspace(body: FDEWorkspaceCreateRequest) -> Dict[str, Any]:
+    def create_fde_workspace(body: FDEWorkspaceCreateRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
 
-        def _op() -> Dict[str, Any]:
+        def _op() -> dict[str, Any]:
             cmd.security.authorize(ctx, Permission.WRITE_WORKSPACE)
             return cmd.fde.create_workspace(tenant_id=body.tenant_id, customer_name=body.customer_name).to_dict()
 
@@ -503,37 +506,37 @@ def get_atlas_router() -> APIRouter:
 
     # 6. Venture Studio, Company Intel, CareerHub Truth & Math Lab
     @router.get("/venture/categories")
-    def venture_categories() -> Dict[str, Any]:
+    def venture_categories() -> dict[str, Any]:
         cats = list(cmd.venture.list_categories())
         return {"total_categories": len(cats), "categories": cats}
 
     @router.post("/venture/blueprint")
-    def create_venture_blueprint(body: VentureBlueprintRequest) -> Dict[str, Any]:
+    def create_venture_blueprint(body: VentureBlueprintRequest) -> dict[str, Any]:
         return _guarded(lambda: cmd.venture.create_blueprint(**body.model_dump()))
 
     @router.get("/companies/search")
     def search_companies(
-        query: Optional[str] = Query(default=None),
-        sector: Optional[str] = Query(default=None),
+        query: str | None = Query(default=None),
+        sector: str | None = Query(default=None),
         limit: int = Query(default=15, ge=1, le=100),
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         items = cmd.companies.search_companies(query=query, sector=sector, limit=limit)
         return {"total_indexed": cmd.companies.total_indexed(), "returned": len(items), "companies": items}
 
     @router.get("/career/truth")
-    def career_truth_profile() -> Dict[str, Any]:
+    def career_truth_profile() -> dict[str, Any]:
         return cmd.career_hub.get_verified_candidate_summary()
 
     @router.post("/career/verify-claim")
-    def verify_career_claim(body: CareerVerifyClaimRequest) -> Dict[str, Any]:
+    def verify_career_claim(body: CareerVerifyClaimRequest) -> dict[str, Any]:
         return cmd.career_hub.verify_claim_against_truth_layer(claim=body.claim)
 
     @router.post("/math/monte-carlo")
-    def math_monte_carlo(body: MonteCarloRequest) -> Dict[str, Any]:
+    def math_monte_carlo(body: MonteCarloRequest) -> dict[str, Any]:
         return _guarded(lambda: cmd.math_lab.run_monte_carlo_gbm(**body.model_dump()))
 
     @router.post("/math/mm1-queue")
-    def math_mm1_queue(body: MM1QueueRequest) -> Dict[str, Any]:
+    def math_mm1_queue(body: MM1QueueRequest) -> dict[str, Any]:
         return _guarded(lambda: cmd.math_lab.analyze_mm1_queue(**body.model_dump()))
 
     # 7. Security Audit Log
@@ -542,7 +545,7 @@ def get_atlas_router() -> APIRouter:
         tenant_id: str = Query(default="default"),
         role: str = Query(default="ADMIN"),
         limit: int = Query(default=50, ge=1, le=200),
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         ctx = _build_ctx(tenant_id, role)
         return _guarded(
             lambda: (
@@ -554,17 +557,17 @@ def get_atlas_router() -> APIRouter:
     # 8. Universe Hyper-Fabric ("Build Everything, Use Everything")
     @router.get("/fabric/dev-universe")
     def fabric_dev_universe(
-        q: Optional[str] = Query(default="python"),
+        q: str | None = Query(default="python"),
         limit: int = Query(default=10, ge=1, le=100),
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         return fabric.search_dev_universe(query=q, limit=limit)
 
     @router.get("/fabric/ledger")
-    def fabric_ledger() -> Dict[str, Any]:
+    def fabric_ledger() -> dict[str, Any]:
         return fabric.read_ledger_telemetry()
 
     @router.post("/fabric/build-everything")
-    def fabric_build_everything(body: FabricBuildRequest) -> Dict[str, Any]:
+    def fabric_build_everything(body: FabricBuildRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(
             lambda: fabric.build_and_use_everything(
@@ -577,11 +580,11 @@ def get_atlas_router() -> APIRouter:
     # 9. 300 Ways to Use Everything in Day-to-Day Life
     @router.get("/life300")
     def list_life300(
-        query: Optional[str] = Query(default=None),
-        domain: Optional[str] = Query(default=None),
-        cadence: Optional[str] = Query(default=None),
+        query: str | None = Query(default=None),
+        domain: str | None = Query(default=None),
+        cadence: str | None = Query(default=None),
         limit: int = Query(default=50, ge=1, le=300),
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         ways = life300.search(query=query, domain_code=domain, cadence=cadence, limit=limit)
         return {
             "total_ways": len(DAILY_LIFE_300_CATALOG),
@@ -594,12 +597,12 @@ def get_atlas_router() -> APIRouter:
     def life300_routine(
         tenant_id: str = Query(default="default"),
         role: str = Query(default="ANALYST"),
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         ctx = _build_ctx(tenant_id, role)
         return _guarded(lambda: life300.build_daily_routine(ctx=ctx))
 
     @router.post("/life300/{way_id}/execute")
-    def execute_life300_way(way_id: str, body: LifeWayExecuteRequest) -> Dict[str, Any]:
+    def execute_life300_way(way_id: str, body: LifeWayExecuteRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(lambda: life300.execute_way(ctx=ctx, way_id=way_id, custom_prompt=body.custom_prompt))
 
@@ -609,8 +612,8 @@ def get_atlas_router() -> APIRouter:
         fmt: str = Query(default="markdown"),
         founder_company: str = Query(default="Bengaluru Sovereign Megacorp"),
         include_body: bool = Query(default=False),
-    ) -> Dict[str, Any]:
-        def _op() -> Dict[str, Any]:
+    ) -> dict[str, Any]:
+        def _op() -> dict[str, Any]:
             res = compile_bangalore_sovereign_prompt(fmt=fmt, founder_company=founder_company)
             if not include_body:
                 res = {k: v for k, v in res.items() if k != "content"}
@@ -619,7 +622,7 @@ def get_atlas_router() -> APIRouter:
         return _guarded(_op)
 
     @router.post("/bangalore/do-everything")
-    def bangalore_do_everything(body: BangaloreDoEverythingRequest) -> Dict[str, Any]:
+    def bangalore_do_everything(body: BangaloreDoEverythingRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(
             lambda: blr_sovereign.execute_all(
@@ -631,7 +634,7 @@ def get_atlas_router() -> APIRouter:
 
     # 11. Sovereign Automations Suite (60 n8n Workflows, CI YAML, DAG Runner & DLQ)
     @router.get("/automations")
-    def list_automations(tenant_id: str = Query(default="default")) -> Dict[str, Any]:
+    def list_automations(tenant_id: str = Query(default="default")) -> dict[str, Any]:
         items = [b.to_dict() for b in AUTOMATION_BLUEPRINTS_60]
         return {
             "total_automations": len(items),
@@ -640,7 +643,7 @@ def get_atlas_router() -> APIRouter:
         }
 
     @router.post("/automations/{automation_id}/run")
-    def run_automation(automation_id: str, body: AutomationRunRequest) -> Dict[str, Any]:
+    def run_automation(automation_id: str, body: AutomationRunRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(
             lambda: automations.run_automation(
@@ -653,12 +656,12 @@ def get_atlas_router() -> APIRouter:
         )
 
     @router.post("/automations/dlq/{dlq_id}/replay")
-    def replay_automation_dlq(dlq_id: str, body: AutomationBuildRequest) -> Dict[str, Any]:
+    def replay_automation_dlq(dlq_id: str, body: AutomationBuildRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(lambda: automations.replay_dlq(ctx=ctx, dlq_id=dlq_id))
 
     @router.post("/automations/build-everything")
-    def build_everything_automations(body: AutomationBuildRequest) -> Dict[str, Any]:
+    def build_everything_automations(body: AutomationBuildRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(lambda: automations.build_everything(ctx=ctx))
 
@@ -668,8 +671,8 @@ def get_atlas_router() -> APIRouter:
         fmt: str = Query(default="markdown"),
         founder_company: str = Query(default="Aditya Sovereign Apex Empire"),
         include_body: bool = Query(default=False),
-    ) -> Dict[str, Any]:
-        def _op() -> Dict[str, Any]:
+    ) -> dict[str, Any]:
+        def _op() -> dict[str, Any]:
             res = compile_apex_billion_prompt(fmt=fmt, founder_company=founder_company)
             if not include_body:
                 res = {k: v for k, v in res.items() if k != "content"}
@@ -678,7 +681,7 @@ def get_atlas_router() -> APIRouter:
         return _guarded(_op)
 
     @router.post("/apex/make-everything")
-    def apex_make_everything(body: ApexMakeEverythingRequest) -> Dict[str, Any]:
+    def apex_make_everything(body: ApexMakeEverythingRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(
             lambda: make_everything_apex(
@@ -689,12 +692,12 @@ def get_atlas_router() -> APIRouter:
 
     # 13. Engine 1 Level-10 Verified Text-to-SQL & RRF Company Graph
     @router.post("/sql/query")
-    def atlas_sql_query(body: SQLQueryRequest) -> Dict[str, Any]:
+    def atlas_sql_query(body: SQLQueryRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(lambda: sql_eng.execute_readonly_sql(ctx=ctx, sql=body.sql))
 
     @router.post("/sql/nl")
-    def atlas_sql_nl(body: NLSQLRequest) -> Dict[str, Any]:
+    def atlas_sql_nl(body: NLSQLRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(lambda: sql_eng.nl_to_sql_query(ctx=ctx, question=body.question))
 
@@ -704,13 +707,13 @@ def get_atlas_router() -> APIRouter:
         tenant_id: str = Query(default="default"),
         role: str = Query(default="ANALYST"),
         limit: int = Query(default=10, ge=1, le=100),
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         ctx = _build_ctx(tenant_id, role)
         return _guarded(lambda: sql_eng.hybrid_company_search(ctx=ctx, query=q, limit=limit))
 
     # 14. Engine 4 Hybrid Citation-Grounded RAG
     @router.post("/rag/ingest")
-    def atlas_rag_ingest(body: RAGIngestRequest) -> Dict[str, Any]:
+    def atlas_rag_ingest(body: RAGIngestRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(
             lambda: rag_eng.ingest_document(
@@ -722,7 +725,7 @@ def get_atlas_router() -> APIRouter:
         )
 
     @router.post("/rag/query")
-    def atlas_rag_query(body: RAGQueryRequest) -> Dict[str, Any]:
+    def atlas_rag_query(body: RAGQueryRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(
             lambda: rag_eng.query(
@@ -735,7 +738,7 @@ def get_atlas_router() -> APIRouter:
 
     # 15. Engine 2 Durable Kernel, HITL Approval & Tamper-Evident Chain
     @router.post("/runs/launch")
-    def atlas_kernel_launch(body: KernelDispatchRequest) -> Dict[str, Any]:
+    def atlas_kernel_launch(body: KernelDispatchRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(
             lambda: kernel.dispatch_run(
@@ -749,7 +752,7 @@ def get_atlas_router() -> APIRouter:
         )
 
     @router.post("/runs/{run_id}/resume")
-    def atlas_kernel_resume(run_id: str, body: AutomationBuildRequest) -> Dict[str, Any]:
+    def atlas_kernel_resume(run_id: str, body: AutomationBuildRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(lambda: kernel.resume_run(ctx=ctx, run_id=run_id))
 
@@ -758,7 +761,7 @@ def get_atlas_router() -> APIRouter:
         run_id: str,
         tenant_id: str = Query(default="default"),
         role: str = Query(default="ANALYST"),
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         ctx = _build_ctx(tenant_id, role)
         return _guarded(lambda: kernel.get_replay_timeline(ctx=ctx, run_id=run_id))
 
@@ -767,12 +770,12 @@ def get_atlas_router() -> APIRouter:
         run_id: str,
         tenant_id: str = Query(default="default"),
         role: str = Query(default="ANALYST"),
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         ctx = _build_ctx(tenant_id, role)
         return _guarded(lambda: kernel.export_replay_bundle(ctx=ctx, run_id=run_id))
 
     @router.post("/approvals/{approval_id}/decide")
-    def atlas_decide_approval(approval_id: str, body: ApprovalDecisionRequest) -> Dict[str, Any]:
+    def atlas_decide_approval(approval_id: str, body: ApprovalDecisionRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(
             lambda: kernel.decide_approval(
@@ -784,17 +787,17 @@ def get_atlas_router() -> APIRouter:
         )
 
     @router.get("/audit/verify-chain")
-    def atlas_verify_chain() -> Dict[str, Any]:
+    def atlas_verify_chain() -> dict[str, Any]:
         return kernel.verify_audit_chain()
 
     # 16. Engine 5 BrandOps & Engine 6 100-Case Eval / OWASP Red-Team
     @router.post("/brandops/audit")
-    def atlas_brandops_audit(body: BrandOpsAuditRequest) -> Dict[str, Any]:
+    def atlas_brandops_audit(body: BrandOpsAuditRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(lambda: brandops.run_campaign_risk_audit(ctx=ctx, campaign_id=body.campaign_id))
 
     @router.post("/brandops/rfq")
-    def atlas_brandops_rfq(body: BrandOpsAuditRequest) -> Dict[str, Any]:
+    def atlas_brandops_rfq(body: BrandOpsAuditRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(lambda: brandops.run_vendor_rfq_comparison(ctx=ctx, department=body.department))
 
@@ -803,12 +806,12 @@ def get_atlas_router() -> APIRouter:
         q: str = Query(default="FinTech Bengaluru"),
         tenant_id: str = Query(default="default"),
         role: str = Query(default="ANALYST"),
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         ctx = _build_ctx(tenant_id, role)
         return _guarded(lambda: brandops.run_target_account_gtm_dossier(ctx=ctx, query=q))
 
     @router.get("/evals/run")
-    def atlas_evals_run() -> Dict[str, Any]:
+    def atlas_evals_run() -> dict[str, Any]:
         return eval_suite.run_full_suite()
 
     # 17. Engine 7 OMEGA-GOALS Personal Goal, Job Scout & Coach OS
@@ -816,17 +819,17 @@ def get_atlas_router() -> APIRouter:
     def atlas_goals_overview(
         tenant_id: str = Query(default="default"),
         role: str = Query(default="ANALYST"),
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         ctx = _build_ctx(tenant_id, role)
         return _guarded(lambda: goals.get_overview(ctx=ctx))
 
     @router.post("/goals/scout")
-    def atlas_goals_scout(body: GoalsActionRequest) -> Dict[str, Any]:
+    def atlas_goals_scout(body: GoalsActionRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(lambda: goals.scout_jobs(ctx=ctx, mode=body.mode))
 
     @router.post("/goals/kpi")
-    def atlas_goals_kpi(body: GoalsKPIRequest) -> Dict[str, Any]:
+    def atlas_goals_kpi(body: GoalsKPIRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(
             lambda: goals.log_weekly_kpi(
@@ -843,7 +846,7 @@ def get_atlas_router() -> APIRouter:
         )
 
     @router.post("/goals/debrief")
-    def atlas_goals_debrief(body: GoalsDebriefRequest) -> Dict[str, Any]:
+    def atlas_goals_debrief(body: GoalsDebriefRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(
             lambda: goals.record_interview_debrief(
@@ -858,7 +861,7 @@ def get_atlas_router() -> APIRouter:
         )
 
     @router.post("/goals/networth")
-    def atlas_goals_networth(body: GoalsNetWorthRequest) -> Dict[str, Any]:
+    def atlas_goals_networth(body: GoalsNetWorthRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(
             lambda: goals.record_net_worth(
@@ -873,7 +876,7 @@ def get_atlas_router() -> APIRouter:
         )
 
     @router.post("/goals/weekly-review")
-    def atlas_goals_weekly_review(body: GoalsActionRequest) -> Dict[str, Any]:
+    def atlas_goals_weekly_review(body: GoalsActionRequest) -> dict[str, Any]:
         ctx = _build_ctx(body.tenant_id, body.role)
         return _guarded(lambda: goals.run_weekly_coach_review(ctx=ctx))
 

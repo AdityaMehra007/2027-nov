@@ -1,8 +1,11 @@
-from pathlib import Path
-from pydantic import BaseModel, Field
-from typing import List, Dict, Any
 import ast
+import logging
 import time
+from pathlib import Path
+
+from pydantic import BaseModel
+
+logger = logging.getLogger(__name__)
 
 class CodeHealthAudit(BaseModel):
     files_analyzed: int
@@ -55,7 +58,8 @@ class SelfHealingEngine:
                         classes_count += 1
                         if ast.get_docstring(node):
                             docstring_count += 1
-            except Exception:
+            except (OSError, SyntaxError, UnicodeDecodeError, ValueError) as exc:
+                logger.debug("Skipping unparseable file %s: %s", py_file, exc)
                 continue
 
         type_pct = round((annotated_functions / max(1, functions_count)) * 100.0, 1)
@@ -73,7 +77,7 @@ class SelfHealingEngine:
             health_grade=grade
         )
 
-    def generate_optimization_proposals(self) -> List[OptimizationProposal]:
+    def generate_optimization_proposals(self) -> list[OptimizationProposal]:
         """Synthesizes targeted algorithmic optimizations based on architecture profiling."""
         return [
             OptimizationProposal(

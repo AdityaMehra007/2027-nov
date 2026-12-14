@@ -10,25 +10,24 @@ Settles UPI transactions, matches radar alerts, and exports client growth kits.
 ==============================================================================
 """
 
+import contextlib
 import sys
 from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):
-    try:
+    with contextlib.suppress(OSError, AttributeError, ValueError):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
 
 from omniverse.core.database import DatabaseEngine
+from omniverse.modules.bangalore.daemon import Bangalore247CashDaemon
 from omniverse.modules.bangalore.models import (
     BangaloreCluster,
     RadarSubscriptionTier,
-    SMBTier,
 )
-from omniverse.modules.bangalore.daemon import Bangalore247CashDaemon
+from omniverse.modules.bangalore.payment_engine import BangaloreUPIEngine
 from omniverse.modules.bangalore.radar import BangaloreFlatRadar
 from omniverse.modules.bangalore.smb_engine import NammaBizEngine
-from omniverse.modules.bangalore.payment_engine import BangaloreUPIEngine
+
 
 def run_all_clusters():
     print("=" * 70)
@@ -44,7 +43,7 @@ def run_all_clusters():
     with db.get_session() as session:
         daemon = Bangalore247CashDaemon(session)
         smb_engine = NammaBizEngine(session)
-        radar = BangaloreFlatRadar(session)
+        _radar = BangaloreFlatRadar(session)
         upi = BangaloreUPIEngine(session)
 
         clusters = [

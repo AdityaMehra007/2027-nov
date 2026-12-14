@@ -1,8 +1,9 @@
 import hashlib
-import pytest
-from src.pybittorrent.bencode import bencode, bdecode
+
+from src.pybittorrent.bencode import bdecode, bencode
 from src.pybittorrent.metainfo import Torrent
-from src.pybittorrent.peer import PeerHandshake, PeerMessage, MessageType
+from src.pybittorrent.peer import MessageType, PeerHandshake, PeerMessage
+
 
 def test_bencode_and_bdecode_integers():
     assert bencode(42) == b"i42e"

@@ -1,5 +1,6 @@
 from pathlib import Path
 
+
 def test_prompt_no1_sync():
     path = Path("PROMPT_NO1_2027.md")
     assert path.is_file()

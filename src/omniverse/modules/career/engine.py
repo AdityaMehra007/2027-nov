@@ -9,22 +9,22 @@ STAR interview preparation, and Human-in-the-Loop action approvals.
 
 from __future__ import annotations
 
-import re
 import time
-from typing import Dict, Any, List, Optional
+from typing import Any
+
 from omniverse.modules.career.models import (
-    CandidateProfile,
-    VerifiedAchievement,
-    JobOpportunity,
-    OpportunityStatus,
-    JobDescriptionAnalysis,
-    TailoredResume,
-    TailoredResumeBullet,
-    OutreachDraft,
-    InterviewPrepPack,
-    STARQuestionResponse,
     ActionApproval,
     ApprovalStatus,
+    CandidateProfile,
+    InterviewPrepPack,
+    JobDescriptionAnalysis,
+    JobOpportunity,
+    OpportunityStatus,
+    OutreachDraft,
+    STARQuestionResponse,
+    TailoredResume,
+    TailoredResumeBullet,
+    VerifiedAchievement,
 )
 
 
@@ -32,13 +32,13 @@ class CareerOSEngine:
     """Manages the full lifecycle of the candidate's career execution pipeline."""
 
     def __init__(self):
-        self._profile: Optional[CandidateProfile] = None
-        self._opportunities: Dict[str, JobOpportunity] = {}
-        self._analyses: Dict[str, JobDescriptionAnalysis] = {}
-        self._tailored_resumes: Dict[str, TailoredResume] = {}
-        self._outreach_drafts: Dict[str, OutreachDraft] = {}
-        self._interview_packs: Dict[str, InterviewPrepPack] = {}
-        self._approvals: Dict[str, ActionApproval] = {}
+        self._profile: CandidateProfile | None = None
+        self._opportunities: dict[str, JobOpportunity] = {}
+        self._analyses: dict[str, JobDescriptionAnalysis] = {}
+        self._tailored_resumes: dict[str, TailoredResume] = {}
+        self._outreach_drafts: dict[str, OutreachDraft] = {}
+        self._interview_packs: dict[str, InterviewPrepPack] = {}
+        self._approvals: dict[str, ActionApproval] = {}
         self._seed_default_profile()
 
     def _seed_default_profile(self) -> None:
@@ -121,13 +121,13 @@ Key Requirements:
         self._opportunities[opp.id] = opp
         return opp
 
-    def list_opportunities(self, status: Optional[OpportunityStatus] = None) -> List[JobOpportunity]:
+    def list_opportunities(self, status: OpportunityStatus | None = None) -> list[JobOpportunity]:
         opps = list(self._opportunities.values())
         if status:
             opps = [o for o in opps if o.status == status]
         return sorted(opps, key=lambda x: x.created_at, reverse=True)
 
-    def get_opportunity(self, opp_id: str) -> Optional[JobOpportunity]:
+    def get_opportunity(self, opp_id: str) -> JobOpportunity | None:
         return self._opportunities.get(opp_id)
 
     def update_opportunity_status(self, opp_id: str, new_status: OpportunityStatus) -> JobOpportunity:
@@ -139,7 +139,7 @@ Key Requirements:
         return opp
 
     # JD Requirement Analysis
-    def analyze_job_description(self, opp_id: str, jd_text: Optional[str] = None) -> JobDescriptionAnalysis:
+    def analyze_job_description(self, opp_id: str, jd_text: str | None = None) -> JobDescriptionAnalysis:
         opp = self._opportunities.get(opp_id)
         if not opp:
             raise KeyError(f"Opportunity {opp_id} not found")
@@ -215,7 +215,7 @@ Key Requirements:
         profile = self.get_profile()
 
         # Map each extracted requirement strictly to candidate's verified achievements
-        aligned_bullets: List[TailoredResumeBullet] = []
+        aligned_bullets: list[TailoredResumeBullet] = []
         for i, req in enumerate(analysis.extracted_requirements[:3]):
             ach = profile.achievements[i % len(profile.achievements)]
             aligned_bullets.append(
@@ -232,7 +232,7 @@ Key Requirements:
             target_role=opp.role_title,
             company=opp.company,
             tailored_headline=f"{profile.full_name} | {opp.role_title} candidate with proven distributed systems track record",
-            tailored_summary=f"Hands-on Systems Architect with demonstrated mastery building verified multi-tier production software. Proven impact delivering 440+ verified test suites, multi-rail settlement engines, and high-concurrency FastAPI/Python backends.",
+            tailored_summary="Hands-on Systems Architect with demonstrated mastery building verified multi-tier production software. Proven impact delivering 440+ verified test suites, multi-rail settlement engines, and high-concurrency FastAPI/Python backends.",
             aligned_bullets=aligned_bullets,
             skills_highlighted=analysis.matched_skills or profile.skills[:6]
         )
@@ -335,7 +335,7 @@ Best regards,
         return pack
 
     # Human-In-The-Loop Approval Gateway
-    def request_approval(self, action_type: str, description: str, target_entity_id: str, payload: Dict[str, Any]) -> ActionApproval:
+    def request_approval(self, action_type: str, description: str, target_entity_id: str, payload: dict[str, Any]) -> ActionApproval:
         approval = ActionApproval(
             action_type=action_type,
             description=description,
@@ -346,7 +346,7 @@ Best regards,
         self._approvals[approval.id] = approval
         return approval
 
-    def list_approvals(self, status: Optional[ApprovalStatus] = None) -> List[ActionApproval]:
+    def list_approvals(self, status: ApprovalStatus | None = None) -> list[ActionApproval]:
         apps = list(self._approvals.values())
         if status:
             apps = [a for a in apps if a.status == status]
@@ -366,7 +366,7 @@ Best regards,
         return app
 
     # Full Dossier Export
-    def export_career_dossier(self) -> Dict[str, Any]:
+    def export_career_dossier(self) -> dict[str, Any]:
         """Export the complete structured career dossier and activity history."""
         profile = self.get_profile()
         return {

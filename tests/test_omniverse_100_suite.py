@@ -1,8 +1,8 @@
-import json
-import os
 import pytest
-from omniverse_100_engines import CATALOG_DATA, run_engine, EngineSpec
-from b2b_revenue_engine import calculate_roi, generate_sow, VERTICAL_SPECS, TIER_PRICING
+
+from b2b_revenue_engine import calculate_roi, generate_sow
+from omniverse_100_engines import CATALOG_DATA, run_engine
+
 
 def test_catalog_contains_100_engines():
     assert len(CATALOG_DATA) == 100

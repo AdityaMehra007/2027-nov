@@ -1,6 +1,5 @@
 """Tests for OmniSwarm CLI subcommands and benchmark suite integration."""
 
-import pytest
 from omniverse.operations.benchmark import OmniverseBenchmarkingSuite
 from omniverse.swarm.cli import handle_swarm_command, render_swarm_status_table
 

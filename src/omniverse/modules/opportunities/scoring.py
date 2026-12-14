@@ -4,7 +4,6 @@
 """Opportunity Ranking & Scoring Engine (PROJECT ONE)."""
 
 from dataclasses import dataclass, field
-from typing import List, Optional
 
 
 @dataclass
@@ -21,7 +20,7 @@ class ScoredOpportunity:
     normalized_score: float
     priority_tier: str  # BEACHHEAD, HIGH, MEDIUM, LOW, DEPRIORITIZE
     estimated_daily_revenue_usd: float
-    evidence_sources: List[str] = field(default_factory=list)
+    evidence_sources: list[str] = field(default_factory=list)
 
 
 class OpportunityScorer:
@@ -37,7 +36,7 @@ class OpportunityScorer:
         reachability: float,
         automation_feasibility: float,
         competition: float,
-        evidence_sources: Optional[List[str]] = None,
+        evidence_sources: list[str] | None = None,
     ) -> ScoredOpportunity:
         comp = max(competition, 0.5)
         raw_score = (pain * frequency * budget * reachability * automation_feasibility) / comp

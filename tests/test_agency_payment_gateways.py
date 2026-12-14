@@ -1,6 +1,9 @@
-import pytest
+from omniverse.modules.agency.crypto_gateway import (
+    CryptoChain,
+    CryptoDepositIntent,
+    Web3CryptoEscrow,
+)
 from omniverse.modules.agency.upi_gateway import InstantUPIEngine, UPIPaymentIntent
-from omniverse.modules.agency.crypto_gateway import Web3CryptoEscrow, CryptoDepositIntent, CryptoChain
 
 
 def test_instant_upi_engine_intent_generation():
@@ -20,7 +23,7 @@ def test_instant_upi_engine_intent_generation():
 
 def test_instant_upi_engine_payment_confirmation():
     engine = InstantUPIEngine(vpa="agency@icici", payee_name="Omniverse Agency")
-    intent = engine.generate_upi_intent(order_id="ord_upi_102", amount_usd=50.0)
+    _intent = engine.generate_upi_intent(order_id="ord_upi_102", amount_usd=50.0)
 
     # First settlement
     result = engine.confirm_upi_payment(order_id="ord_upi_102", utr_number="UTR123456789012")

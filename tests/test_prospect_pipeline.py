@@ -3,13 +3,14 @@
 
 """Test suite for Phase 4 Prospect Pipeline & 30-Dossier Staging (PROJECT ONE)."""
 
-import pytest
-from omniverse.modules.opportunities.prospect_pipeline import (
-    ProspectPipelineEngine,
-    ProspectDossier,
-    CorridorRegion,
+from omniverse.modules.opportunities.company_intelligence import (
+    CompanyIntelligenceRegistry,
 )
-from omniverse.modules.opportunities.company_intelligence import CompanyIntelligenceRegistry
+from omniverse.modules.opportunities.prospect_pipeline import (
+    CorridorRegion,
+    ProspectDossier,
+    ProspectPipelineEngine,
+)
 
 
 def test_generate_30_prospects():

@@ -1,8 +1,10 @@
-from enum import Enum
-from pydantic import BaseModel, Field
-from typing import List, Dict, Any, Set
 import hashlib
 import time
+from enum import Enum
+from typing import Any
+
+from pydantic import BaseModel, Field
+
 
 class ConsensusPhase(str, Enum):
     PRE_PREPARE = "PRE_PREPARE"
@@ -35,11 +37,11 @@ class ByzantineFaultTolerantEngine:
         self.quorum_threshold = 2 * self.f + 1
         self.view_number = 0
         self.sequence_counter = 0
-        self._state_logs: Dict[int, PBFTStateLog] = {}
+        self._state_logs: dict[int, PBFTStateLog] = {}
 
     def initiate_pbft_consensus(
         self,
-        proposal: Dict[str, Any],
+        proposal: dict[str, Any],
         adversarial_nodes: int = 0
     ) -> PBFTStateLog:
         """Executes full PBFT 4-phase consensus across all federated edge nodes."""

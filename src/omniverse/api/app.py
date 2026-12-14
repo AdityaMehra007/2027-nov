@@ -1,41 +1,133 @@
 from fastapi import FastAPI, Request
-from fastapi.responses import RedirectResponse, HTMLResponse
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
-from omniverse.core.config import OmniverseSettings, get_settings
-from omniverse.core.database import DatabaseEngine, get_engine
-from omniverse.api.routes.dashboard import get_dashboard_router
-from omniverse.api.routes.revenue import get_revenue_router
-from omniverse.api.routes.intel import get_intel_router
-from omniverse.api.routes.ops import get_ops_router
+from fastapi.responses import HTMLResponse, RedirectResponse
+
 from omniverse.api.routes.aether import get_aether_router
-from omniverse.api.routes.saas import get_saas_router
-from omniverse.api.routes.ws import get_ws_router
-from omniverse.api.routes.planetary import get_planetary_router
-from omniverse.api.routes.bangalore import get_bangalore_router
 from omniverse.api.routes.agency import get_agency_router
-from omniverse.api.routes.webhooks import get_webhooks_router
-from omniverse.api.routes.portal import get_portal_router
-from omniverse.api.routes.clearing import get_clearing_router
-from omniverse.api.routes.finance import get_finance_router
+from omniverse.api.routes.agi_asi import (
+    get_agi_asi_router,
+    render_agi_asi_html_response,
+)
 from omniverse.api.routes.apex import get_apex_router, render_apex_dashboard_html
-from omniverse.api.routes.career import get_career_router
-from omniverse.api.routes.cosmos300 import get_cosmos300_router, render_cosmos300_html_response
-from omniverse.api.routes.megacorp import get_megacorp_router, render_megacorp_html_response
-from omniverse.api.routes.omega import get_omega_router, render_omega_html_response
 from omniverse.api.routes.atlas import (
     get_atlas_router,
     render_atlas_html_response,
     render_evals_html_response,
     render_goals_html_response,
 )
-from omniverse.api.routes.bba_portfolio import get_bba_portfolio_router, render_bba_portfolio_html_response
+from omniverse.api.routes.bangalore import get_bangalore_router
+from omniverse.api.routes.bba_portfolio import (
+    get_bba_portfolio_router,
+    render_bba_portfolio_html_response,
+)
+from omniverse.api.routes.career import get_career_router
+from omniverse.api.routes.clearing import get_clearing_router
+from omniverse.api.routes.cosmos300 import (
+    get_cosmos300_router,
+    render_cosmos300_html_response,
+)
+from omniverse.api.routes.daily_treasury import (
+    get_daily_treasury_router,
+    render_daily_treasury_html_response,
+)
+from omniverse.api.routes.dashboard import get_dashboard_router
+from omniverse.api.routes.finance import get_finance_router
+from omniverse.api.routes.hacker_codex import (
+    get_hacker_codex_router,
+    render_hacker_codex_html_response,
+)
+from omniverse.api.routes.hacker_dev_ultimate import (
+    get_hacker_dev_ultimate_router,
+    render_hacker_dev_v17b_html_response,
+)
+from omniverse.api.routes.infisical import (
+    get_infisical_router,
+    render_infisical_html_response,
+)
+from omniverse.api.routes.intel import get_intel_router
+from omniverse.api.routes.investments_v18b import (
+    get_investments_v18b_router,
+    render_investments_v18b_html_response,
+)
+from omniverse.api.routes.it_world_guardian import (
+    get_it_world_guardian_router,
+    render_it_world_guardian_html_response,
+)
+from omniverse.api.routes.market_influence import (
+    get_market_influence_router,
+    render_market_influence_html_response,
+)
+from omniverse.api.routes.megacorp import (
+    get_megacorp_router,
+    render_megacorp_html_response,
+)
+from omniverse.api.routes.money_engine import (
+    get_money_engine_router,
+    render_money_engine_html_response,
+)
+from omniverse.api.routes.nexus import get_nexus_router, render_nexus_html_response
+from omniverse.api.routes.omega import get_omega_router, render_omega_html_response
+from omniverse.api.routes.omega_infinity import (
+    get_omega_infinity_router,
+    render_omega_infinity_html_response,
+)
+from omniverse.api.routes.omni_stack import (
+    get_omni_stack_router,
+    render_omni_stack_html_response,
+)
 from omniverse.api.routes.omnia import get_omnia_router
 from omniverse.api.routes.opportunities import get_opportunities_router
-from omniverse.ui.career_os_template import render_career_os_html
+from omniverse.api.routes.ops import get_ops_router
+from omniverse.api.routes.perpetual_365 import (
+    get_perpetual_365_router,
+    render_perpetual_365_html_response,
+)
+from omniverse.api.routes.planetary import get_planetary_router
+from omniverse.api.routes.polyglot import (
+    get_polyglot_router,
+    render_polyglot_html_response,
+)
+from omniverse.api.routes.portal import get_portal_router
+from omniverse.api.routes.qa_workflow import (
+    get_qa_workflow_router,
+    render_qa_workflow_html_response,
+)
+from omniverse.api.routes.revenue import get_revenue_router
+from omniverse.api.routes.saas import get_saas_router
+from omniverse.api.routes.singularity_v5b import (
+    get_singularity_v5b_router,
+    render_singularity_v5b_html_response,
+)
+from omniverse.api.routes.supreme_meta import (
+    get_supreme_meta_router,
+    render_supreme_meta_html_response,
+)
+from omniverse.api.routes.trillion_conglomerate import (
+    get_trillion_conglomerate_router,
+    render_trillion_conglomerate_html_response,
+)
+from omniverse.api.routes.tycoon_world import (
+    get_tycoon_world_router,
+    render_tycoon_world_html_response,
+)
+from omniverse.api.routes.university_business import (
+    get_university_business_router,
+    render_university_business_html_response,
+)
+from omniverse.api.routes.vibe_coding import (
+    get_vibe_coding_router,
+    render_vibe_coding_html_response,
+)
+from omniverse.api.routes.webhooks import get_webhooks_router
+from omniverse.api.routes.ws import get_ws_router
+from omniverse.core.config import OmniverseSettings, get_settings
+from omniverse.core.database import DatabaseEngine, get_engine
 from omniverse.ui.aether_map import render_aether_map_html
+from omniverse.ui.career_os_template import render_career_os_html
 from omniverse.ui.cockpit_template import render_conglomerate_cockpit_html
-from omniverse.ui.saas_portal_template import render_saas_portal_html
 from omniverse.ui.mesh_monitor_template import render_mesh_monitor_html
+from omniverse.ui.saas_portal_template import render_saas_portal_html
+
 
 def create_app(
     db_engine: DatabaseEngine | None = None,
@@ -114,12 +206,35 @@ def create_app(
     app.include_router(get_omega_router(), prefix="/api/v1")
     app.include_router(get_atlas_router(), prefix="/api/v1")
     app.include_router(get_bba_portfolio_router(), prefix="/api/v1")
+    app.include_router(get_money_engine_router(), prefix="/api/v1")
+    app.include_router(get_omega_infinity_router(), prefix="/api/v1")
+    app.include_router(get_omni_stack_router(), prefix="/api/v1")
+    app.include_router(get_hacker_codex_router(), prefix="/api/v1")
+    app.include_router(get_singularity_v5b_router(), prefix="/api/v1")
+    app.include_router(get_nexus_router(), prefix="/api/v1")
+    app.include_router(get_tycoon_world_router(), prefix="/api/v1")
+    app.include_router(get_polyglot_router(), prefix="/api/v1")
+    app.include_router(get_agi_asi_router(), prefix="/api/v1")
+    app.include_router(get_market_influence_router(), prefix="/api/v1")
+    app.include_router(get_university_business_router(), prefix="/api/v1")
+    app.include_router(get_vibe_coding_router(), prefix="/api/v1")
+    app.include_router(get_it_world_guardian_router(), prefix="/api/v1")
+    app.include_router(get_trillion_conglomerate_router(), prefix="/api/v1")
+    app.include_router(get_qa_workflow_router(), prefix="/api/v1")
+    app.include_router(get_daily_treasury_router(), prefix="/api/v1")
+    app.include_router(get_supreme_meta_router(), prefix="/api/v1")
+    app.include_router(get_perpetual_365_router(), prefix="/api/v1")
+    app.include_router(get_hacker_dev_ultimate_router(), prefix="/api/v1")
+    app.include_router(get_infisical_router(), prefix="/api/v1")
+    app.include_router(get_investments_v18b_router(), prefix="/api/v1")
     app.include_router(get_portal_router(get_session))
 
     @app.get("/omnia", response_class=HTMLResponse, tags=["Project Omnia Nexus"])
     def omnia_dashboard():
-        from omniverse.api.routes.omnia import NEXUS_DIR
         import sys
+
+        from omniverse.api.routes.omnia import NEXUS_DIR
+
         src_path = str(NEXUS_DIR / "src")
         if src_path not in sys.path:
             sys.path.insert(0, src_path)
@@ -135,11 +250,13 @@ def create_app(
     def readyz():
         """Kubernetes readiness probe: Verifies database connectivity and storage readiness."""
         from sqlalchemy import text
+        from sqlalchemy.exc import SQLAlchemyError
+
         try:
             with engine.get_session() as session:
                 session.exec(text("SELECT 1"))
             return {"status": "ready", "database": "connected", "storage": "writable"}
-        except Exception as e:
+        except (OSError, RuntimeError, ValueError, SQLAlchemyError) as e:
             return {"status": "degraded", "database": str(e)}
 
     @app.get("/")
@@ -207,6 +324,90 @@ def create_app(
     @app.get("/bba-portfolio", include_in_schema=False, response_class=HTMLResponse)
     def bba_portfolio_console_root():
         return render_bba_portfolio_html_response()
+
+    @app.get("/money-engine", include_in_schema=False, response_class=HTMLResponse)
+    def money_engine_console_root():
+        return render_money_engine_html_response()
+
+    @app.get("/omega-infinity", include_in_schema=False, response_class=HTMLResponse)
+    def omega_infinity_console_root():
+        return render_omega_infinity_html_response()
+
+    @app.get("/omni-stack", include_in_schema=False, response_class=HTMLResponse)
+    def omni_stack_console_root():
+        return render_omni_stack_html_response()
+
+    @app.get("/hacker-codex", include_in_schema=False, response_class=HTMLResponse)
+    def hacker_codex_console_root():
+        return render_hacker_codex_html_response()
+
+    @app.get("/singularity-v5b", include_in_schema=False, response_class=HTMLResponse)
+    def singularity_v5b_console_root():
+        return render_singularity_v5b_html_response()
+
+    @app.get("/nexus", include_in_schema=False, response_class=HTMLResponse)
+    def nexus_console_root():
+        return render_nexus_html_response()
+
+    @app.get("/tycoon-world", include_in_schema=False, response_class=HTMLResponse)
+    def tycoon_world_console_root():
+        return render_tycoon_world_html_response()
+
+    @app.get("/polyglot", include_in_schema=False, response_class=HTMLResponse)
+    def polyglot_console_root():
+        return render_polyglot_html_response()
+
+    @app.get("/agi-asi", include_in_schema=False, response_class=HTMLResponse)
+    def agi_asi_console_root():
+        return render_agi_asi_html_response()
+
+    @app.get("/market-influence", include_in_schema=False, response_class=HTMLResponse)
+    def market_influence_console_root():
+        return render_market_influence_html_response()
+
+    @app.get("/university-projects", include_in_schema=False, response_class=HTMLResponse)
+    def university_projects_console_root():
+        return render_university_business_html_response()
+
+    @app.get("/vibe-coding", include_in_schema=False, response_class=HTMLResponse)
+    def vibe_coding_console_root():
+        return render_vibe_coding_html_response()
+
+    @app.get("/it-guardian", include_in_schema=False, response_class=HTMLResponse)
+    def it_guardian_console_root():
+        return render_it_world_guardian_html_response()
+
+    @app.get("/trillion-conglomerate", include_in_schema=False, response_class=HTMLResponse)
+    def trillion_conglomerate_console_root():
+        return render_trillion_conglomerate_html_response()
+
+    @app.get("/qa-workflows", include_in_schema=False, response_class=HTMLResponse)
+    def qa_workflows_console_root():
+        return render_qa_workflow_html_response()
+
+    @app.get("/daily-treasury", include_in_schema=False, response_class=HTMLResponse)
+    def daily_treasury_console_root():
+        return render_daily_treasury_html_response()
+
+    @app.get("/supreme-meta", include_in_schema=False, response_class=HTMLResponse)
+    def supreme_meta_console_root():
+        return render_supreme_meta_html_response()
+
+    @app.get("/perpetual-ops", include_in_schema=False, response_class=HTMLResponse)
+    def perpetual_ops_console_root():
+        return render_perpetual_365_html_response()
+
+    @app.get("/hacker-dev", include_in_schema=False, response_class=HTMLResponse)
+    def hacker_dev_v17b_console_root():
+        return render_hacker_dev_v17b_html_response()
+
+    @app.get("/infisical", include_in_schema=False, response_class=HTMLResponse)
+    def infisical_console_root():
+        return render_infisical_html_response()
+
+    @app.get("/investments", include_in_schema=False, response_class=HTMLResponse)
+    def investments_v18b_console_root():
+        return render_investments_v18b_html_response()
 
     return app
 

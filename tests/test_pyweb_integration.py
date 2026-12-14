@@ -1,8 +1,10 @@
 import asyncio
 import unittest
+
 from pyweb.http import HTTPResponse
 from pyweb.server import WebServer
 from pyweb.websocket import build_websocket_frame, parse_websocket_frame
+
 
 class TestPyWebIntegration(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
@@ -37,7 +39,7 @@ class TestPyWebIntegration(unittest.IsolatedAsyncioTestCase):
             f"GET /api/ping HTTP/1.1\r\n"
             f"Host: 127.0.0.1:{self.port}\r\n"
             f"\r\n"
-        ).encode("utf-8")
+        ).encode()
         writer.write(http_raw)
         await writer.drain()
 
@@ -58,7 +60,7 @@ class TestPyWebIntegration(unittest.IsolatedAsyncioTestCase):
             f"Connection: Upgrade\r\n"
             f"Sec-WebSocket-Key: {key}\r\n"
             f"Sec-WebSocket-Version: 13\r\n\r\n"
-        ).encode("utf-8")
+        ).encode()
         writer.write(ws_req)
         await writer.drain()
 

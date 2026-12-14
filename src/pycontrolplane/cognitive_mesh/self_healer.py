@@ -1,7 +1,8 @@
 import time
-from enum import Enum
 from dataclasses import dataclass, field
-from typing import Dict, Any, Optional
+from enum import Enum
+from typing import Any
+
 from .anomaly_detector import AnomalyEvent
 
 
@@ -17,7 +18,7 @@ class RemediationAction(str, Enum):
 class RemediationPlan:
     action: RemediationAction
     target_component: str
-    parameters: Dict[str, Any] = field(default_factory=dict)
+    parameters: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass

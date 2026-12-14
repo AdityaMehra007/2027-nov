@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any
 from xml.sax.saxutils import escape as xml_escape
 
 from omniverse.bba_portfolio.analytics_builder import compute_all_project_analytics
@@ -27,11 +27,11 @@ BBA_PROMPT_VERSION_TAG = "V2,000,000,000.0-BBA-SOVEREIGN-PAST-PRESENT-FUTURE-OMN
 BBA_PROMPT_XML_VERSION = "2000000000.0-BBA-SOVEREIGN-PAST-PRESENT-FUTURE-OMNIVERSE"
 
 
-def _build_bba_markdown(candidate_name: str, analytics: Dict[str, Any] | None = None) -> str:
+def _build_bba_markdown(candidate_name: str, analytics: dict[str, Any] | None = None) -> str:
     snap = analytics or compute_all_project_analytics()
     companies = list_target_companies(limit=600)
 
-    lines: List[str] = [
+    lines: list[str] = [
         f"# OMNIVERSE {BBA_PROMPT_VERSION_TAG}: THE SUPREME PAST-PRESENT-FUTURE BBA INTERVIEW, FORTUNE 500 MNC & STARTUP DOMINATION CODEX",
         "",
         f"**Candidate Entity:** `{candidate_name}`  ",
@@ -213,12 +213,12 @@ def _build_bba_markdown(candidate_name: str, analytics: Dict[str, Any] | None = 
     return "\n".join(lines) + "\n"
 
 
-def _build_bba_xml(candidate_name: str, analytics: Dict[str, Any] | None = None) -> str:
+def _build_bba_xml(candidate_name: str, analytics: dict[str, Any] | None = None) -> str:
     snap = analytics or compute_all_project_analytics()
     companies = list_target_companies(limit=600)
     q_map = {'"': "&quot;"}
 
-    parts: List[str] = [
+    parts: list[str] = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         f'<bba_sovereign_past_present_future_master_prompt version="{BBA_PROMPT_XML_VERSION}">',
         "  <constitutional_directive>",
@@ -289,8 +289,8 @@ def compile_bba_master_prompt(
     *,
     fmt: str = "markdown",
     candidate_name: str = "Aditya Mehra",
-    analytics: Dict[str, Any] | None = None,
-) -> Dict[str, Any]:
+    analytics: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     """Compile V2,000,000,000.0 BBA Past-Present-Future Master Prompt in Markdown or ElementTree XML."""
     norm = fmt.strip().lower()
     snap = analytics or compute_all_project_analytics()
@@ -326,8 +326,8 @@ def export_bba_master_prompt_pack(
     prompts_dir: Path | str = Path("prompts"),
     root_dir: Path | str = Path("."),
     candidate_name: str = "Aditya Mehra",
-    analytics: Dict[str, Any] | None = None,
-) -> Dict[str, Any]:
+    analytics: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     """Export ElementTree-validated XML and Markdown Past-Present-Future Master Prompts."""
     p_dir = Path(prompts_dir)
     r_dir = Path(root_dir)

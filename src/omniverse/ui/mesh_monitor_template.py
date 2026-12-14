@@ -8,7 +8,7 @@ Ed25519 cryptographic validator signatures, and sub-millisecond node latency tel
 """
 
 def render_mesh_monitor_html() -> str:
-    return f"""<!DOCTYPE html>
+    return """<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -16,7 +16,7 @@ def render_mesh_monitor_html() -> str:
     <title>OMNIVERSE // OmniSwarm Planetary Mesh & BFT Consensus</title>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;800&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        :root {{
+        :root {
             --bg: #020617;
             --surface: #0b1329;
             --surface-border: #1e293b;
@@ -26,17 +26,17 @@ def render_mesh_monitor_html() -> str:
             --accent-purple: #8b5cf6;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
-        }}
-        * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-        body {{
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
             background: var(--bg);
             color: var(--text-main);
             font-family: 'Inter', -apple-system, sans-serif;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-        }}
-        .navbar {{
+        }
+        .navbar {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -47,8 +47,8 @@ def render_mesh_monitor_html() -> str:
             position: sticky;
             top: 0;
             z-index: 50;
-        }}
-        .brand {{
+        }
+        .brand {
             font-family: 'JetBrains Mono', monospace;
             font-size: 16px;
             font-weight: 800;
@@ -57,17 +57,17 @@ def render_mesh_monitor_html() -> str:
             display: flex;
             align-items: center;
             gap: 10px;
-        }}
-        .brand-badge {{
+        }
+        .brand-badge {
             background: rgba(139, 92, 246, 0.15);
             color: var(--accent-purple);
             border: 1px solid rgba(139, 92, 246, 0.4);
             padding: 2px 8px;
             border-radius: 4px;
             font-size: 11px;
-        }}
-        .nav-links {{ display: flex; gap: 8px; }}
-        .nav-link {{
+        }
+        .nav-links { display: flex; gap: 8px; }
+        .nav-link {
             color: var(--text-muted);
             text-decoration: none;
             padding: 6px 14px;
@@ -75,92 +75,92 @@ def render_mesh_monitor_html() -> str:
             font-size: 13px;
             font-weight: 600;
             transition: all 0.2s;
-        }}
-        .nav-link:hover, .nav-link.active {{
+        }
+        .nav-link:hover, .nav-link.active {
             color: #fff;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid var(--surface-border);
-        }}
-        .main-container {{
+        }
+        .main-container {
             max-width: 1400px;
             margin: 0 auto;
             padding: 32px 24px;
             width: 100%;
             flex: 1;
-        }}
-        .hero {{ margin-bottom: 28px; }}
-        .hero h1 {{
+        }
+        .hero { margin-bottom: 28px; }
+        .hero h1 {
             font-size: 32px;
             font-weight: 800;
             background: linear-gradient(135deg, #fff 40%, var(--accent-purple));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 8px;
-        }}
-        .hero p {{ color: var(--text-muted); font-size: 15px; }}
-        .kpi-grid {{
+        }
+        .hero p { color: var(--text-muted); font-size: 15px; }
+        .kpi-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 16px;
             margin-bottom: 28px;
-        }}
-        .kpi-card {{
+        }
+        .kpi-card {
             background: var(--surface);
             border: 1px solid var(--surface-border);
             border-radius: 12px;
             padding: 20px;
-        }}
-        .kpi-title {{
+        }
+        .kpi-title {
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 1.5px;
             color: var(--text-muted);
             font-family: 'JetBrains Mono', monospace;
             margin-bottom: 8px;
-        }}
-        .kpi-val {{
+        }
+        .kpi-val {
             font-size: 24px;
             font-weight: 800;
             font-family: 'JetBrains Mono', monospace;
             color: var(--text-main);
-        }}
-        .grid-2col {{
+        }
+        .grid-2col {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 24px;
             margin-bottom: 28px;
-        }}
-        @media (max-width: 900px) {{
-            .grid-2col {{ grid-template-columns: 1fr; }}
-        }}
-        .card {{
+        }
+        @media (max-width: 900px) {
+            .grid-2col { grid-template-columns: 1fr; }
+        }
+        .card {
             background: var(--surface);
             border: 1px solid var(--surface-border);
             border-radius: 14px;
             padding: 24px;
-        }}
-        .card-header {{
+        }
+        .card-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 16px;
             border-bottom: 1px solid var(--surface-border);
             padding-bottom: 12px;
-        }}
-        .card-title {{
+        }
+        .card-title {
             font-size: 16px;
             font-weight: 700;
             color: var(--text-main);
             display: flex;
             align-items: center;
             gap: 8px;
-        }}
-        .node-list {{
+        }
+        .node-list {
             display: flex;
             flex-direction: column;
             gap: 12px;
-        }}
-        .node-row {{
+        }
+        .node-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -170,29 +170,29 @@ def render_mesh_monitor_html() -> str:
             padding: 12px 16px;
             font-family: 'JetBrains Mono', monospace;
             font-size: 13px;
-        }}
-        .node-info {{ display: flex; align-items: center; gap: 12px; }}
-        .status-dot {{
+        }
+        .node-info { display: flex; align-items: center; gap: 12px; }
+        .status-dot {
             width: 8px;
             height: 8px;
             border-radius: 50%;
             background: var(--accent-green);
             box-shadow: 0 0 8px var(--accent-green);
-        }}
-        .pbft-steps {{
+        }
+        .pbft-steps {
             display: flex;
             justify-content: space-between;
             position: relative;
             margin: 28px 0;
-        }}
-        .pbft-step {{
+        }
+        .pbft-step {
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 8px;
             z-index: 2;
-        }}
-        .step-circle {{
+        }
+        .step-circle {
             width: 36px;
             height: 36px;
             border-radius: 50%;
@@ -205,14 +205,14 @@ def render_mesh_monitor_html() -> str:
             font-weight: 800;
             font-family: 'JetBrains Mono', monospace;
             font-size: 13px;
-        }}
-        .step-label {{
+        }
+        .step-label {
             font-size: 11px;
             font-family: 'JetBrains Mono', monospace;
             color: var(--text-muted);
             text-transform: uppercase;
-        }}
-        .log-box {{
+        }
+        .log-box {
             background: rgba(3, 7, 18, 0.9);
             border: 1px solid var(--surface-border);
             border-radius: 10px;
@@ -222,8 +222,8 @@ def render_mesh_monitor_html() -> str:
             color: var(--text-muted);
             max-height: 240px;
             overflow-y: auto;
-        }}
-        .btn {{
+        }
+        .btn {
             background: var(--accent-purple);
             color: #fff;
             font-weight: 700;
@@ -234,11 +234,11 @@ def render_mesh_monitor_html() -> str:
             font-size: 13px;
             cursor: pointer;
             transition: all 0.2s;
-        }}
-        .btn:hover {{
+        }
+        .btn:hover {
             box-shadow: 0 0 16px rgba(139, 92, 246, 0.4);
             transform: translateY(-1px);
-        }}
+        }
     </style>
 </head>
 <body>
@@ -370,15 +370,15 @@ def render_mesh_monitor_html() -> str:
     </main>
 
     <script>
-        function simulateConsensus() {{
+        function simulateConsensus() {
             const log = document.getElementById('consensus-log');
             const now = new Date().toTimeString().split(' ')[0];
             const roundId = Math.floor(100000 + Math.random() * 900000);
             const entry = document.createElement('div');
             entry.style.color = '#06b6d4';
-            entry.innerHTML = `[${{now}}] [PBFT-ROUND] Block #${{roundId}} initiated &bull; 7 validators signed in 1.2ms &bull; Status: COMMITTED`;
+            entry.innerHTML = `[${now}] [PBFT-ROUND] Block #${roundId} initiated &bull; 7 validators signed in 1.2ms &bull; Status: COMMITTED`;
             log.prepend(entry);
-        }}
+        }
     </script>
 </body>
 </html>

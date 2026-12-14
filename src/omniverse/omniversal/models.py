@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from typing import Any, Dict, Tuple
+from typing import Any
 
 
 @dataclass(frozen=True)
@@ -24,9 +24,9 @@ class UniversityProfile:
     signature_paper_year: int
     top_faculty_archetype: str
     scholarship_track: str
-    linked_cosmos_ids: Tuple[int, ...]
+    linked_cosmos_ids: tuple[int, ...]
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Serialize to JSON-compatible dictionary."""
         return asdict(self)
 
@@ -47,7 +47,7 @@ class ProblemSolutionSpec:
     linked_cosmos_id: int
     linked_omega_id: str
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Serialize to JSON-compatible dictionary."""
         return asdict(self)
 
@@ -70,6 +70,6 @@ class OmegaProjectSpec:
     problem_id: str
     sla_ms: float
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Serialize to JSON-compatible dictionary."""
         return asdict(self)

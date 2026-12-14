@@ -157,9 +157,9 @@ def test_world_research_epistemic_grading_and_temporal_knowledge_graph():
     # Knowledge Graph: all 19 EntityType values supported + temporal queries distinguish past vs present
     assert len(list(EntityType)) == 19
     kg = OmegaKnowledgeGraph()
-    t_2022 = dt.datetime(2022, 6, 1, tzinfo=dt.timezone.utc)
-    t_2026 = dt.datetime(2026, 6, 1, tzinfo=dt.timezone.utc)
-    t_end_2024 = dt.datetime(2024, 1, 1, tzinfo=dt.timezone.utc)
+    t_2022 = dt.datetime(2022, 6, 1, tzinfo=dt.UTC)
+    t_2026 = dt.datetime(2026, 6, 1, tzinfo=dt.UTC)
+    t_end_2024 = dt.datetime(2024, 1, 1, tzinfo=dt.UTC)
 
     kg.upsert_node(
         node_id="inst_mit",
@@ -196,7 +196,7 @@ def test_world_research_epistemic_grading_and_temporal_knowledge_graph():
         confidence_score=0.95,
     )
 
-    past_nodes = kg.query_as_of(as_of=dt.datetime(2023, 1, 1, tzinfo=dt.timezone.utc))
+    past_nodes = kg.query_as_of(as_of=dt.datetime(2023, 1, 1, tzinfo=dt.UTC))
     present_nodes = kg.query_as_of(as_of=t_2026)
     assert any(n.node_id == "tech_legacy_bus" for n in past_nodes)
     assert not any(n.node_id == "tech_legacy_bus" for n in present_nodes)

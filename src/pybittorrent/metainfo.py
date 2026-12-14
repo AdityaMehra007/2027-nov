@@ -1,7 +1,8 @@
 import hashlib
 from dataclasses import dataclass
-from typing import List, Optional
-from .bencode import bencode, bdecode
+
+from .bencode import bdecode, bencode
+
 
 @dataclass
 class Torrent:
@@ -9,22 +10,22 @@ class Torrent:
     name: str
     length: int
     piece_length: int
-    pieces: List[bytes]
+    pieces: list[bytes]
     info_hash: bytes
-    raw_dict: Optional[dict] = None
+    raw_dict: dict | None = None
 
     @classmethod
     def from_bytes(cls, data: bytes) -> "Torrent":
         decoded, _ = bdecode(data)
         if not isinstance(decoded, dict):
-            raise ValueError("Torrent payload must be a bencoded dictionary")
+            raise TypeError("Torrent payload must be a bencoded dictionary")
 
         announce_raw = decoded.get(b"announce", b"")
         announce = announce_raw.decode("utf-8") if isinstance(announce_raw, bytes) else str(announce_raw)
 
         info = decoded.get(b"info")
         if not isinstance(info, dict):
-            raise ValueError("Missing 'info' dictionary in torrent file")
+            raise TypeError("Missing 'info' dictionary in torrent file")
 
         # Info hash is the SHA-1 of the raw bencoded 'info' dictionary
         info_hash = hashlib.sha1(bencode(info)).digest()

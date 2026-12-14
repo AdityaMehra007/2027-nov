@@ -1,8 +1,10 @@
-from enum import Enum
-from pydantic import BaseModel, Field
-from typing import Dict, Any, List
 import time
 import uuid
+from enum import Enum
+from typing import Any
+
+from pydantic import BaseModel, Field
+
 
 class MeshRegion(str, Enum):
     ASIA_SOUTH = "ASIA_SOUTH_BLR"
@@ -30,5 +32,5 @@ class TelemetryPacket(BaseModel):
     packet_id: str = Field(default_factory=lambda: f"PKT-{uuid.uuid4().hex[:8].upper()}")
     source_node_id: str
     event_type: str
-    payload: Dict[str, Any]
+    payload: dict[str, Any]
     timestamp: float = Field(default_factory=time.time)

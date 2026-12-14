@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import urllib.parse
-from typing import Dict, Any
-from omniverse.agents.base import BaseAgent, AgentTask
+from typing import Any
+
+from omniverse.agents.base import AgentTask, BaseAgent
 from omniverse.core.telemetry import global_event_bus
 
 
@@ -19,7 +20,7 @@ class CommercialDealCloserAgent(BaseAgent):
     def division(self) -> str:
         return "Commercial"
 
-    def execute_task(self, task: AgentTask) -> Dict[str, Any]:
+    def execute_task(self, task: AgentTask) -> dict[str, Any]:
         payload = task.payload
         client_name = payload.get("client_name", "Target Client")
         client_hub = payload.get("hub", "GLOBAL")
@@ -42,8 +43,8 @@ class CommercialDealCloserAgent(BaseAgent):
             "checkout_payment_url": checkout_url,
             "whatsapp_direct_outreach": whatsapp_link,
             "closing_pitch": (
-                f"We have solved your primary operational bottlenecks by manufacturing a custom "
-                f"full-stack platform and autonomous AI agent. Estimated 12-month ROI: 450%."
+                "We have solved your primary operational bottlenecks by manufacturing a custom "
+                "full-stack platform and autonomous AI agent. Estimated 12-month ROI: 450%."
             ),
         }
 

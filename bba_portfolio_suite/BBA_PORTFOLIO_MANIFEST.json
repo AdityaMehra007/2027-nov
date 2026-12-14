@@ -1,7 +1,7 @@
 {
   "status": "BBA_BUILD_EVERYTHING_COMPLETE",
   "candidate_name": "Aditya Mehra",
-  "generated_at_utc": "2026-11-28T03:58:37.095321+00:00",
+  "generated_at_utc": "2026-12-07T19:37:40.526941+00:00",
   "output_dir": "E:\\2027 nov\\bba_portfolio_suite",
   "projects_built": 12,
   "xlsx_count": 12,
@@ -74,5 +74,5 @@
     "bba_analytics.db",
     "index.html"
   ],
-  "manifest_sha256": "a3c23e3fe7ceaaf5ead24d22367eddb7ac4ca5fc4ecfae0a1aa4388eedc7bcd1"
+  "manifest_sha256": "0a60ae89fce9ca50834c1199900d4e531471b0ab230dd3e656c7adacbc2b0d43"
 }

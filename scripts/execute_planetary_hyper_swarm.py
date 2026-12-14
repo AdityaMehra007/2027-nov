@@ -26,27 +26,28 @@ hybrid LLM intelligent routing, and empirical institutional benchmarks.
 ==============================================================================
 """
 
+import contextlib
 import sys
 import time
-import json
-from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):
-    try:
+    with contextlib.suppress(OSError, AttributeError, ValueError):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
 
 from omniverse.agents.swarm_orchestrator import SupremeSwarmOrchestrator
+from omniverse.core.database import DatabaseEngine
+from omniverse.core.llm_arbitrator import (
+    ArbitrationRequest,
+    HybridLLMArbitrator,
+    TaskCategory,
+)
 from omniverse.modules.agency.world_clients import GlobalHub, WorldClientDirectory
-from omniverse.operations.benchmark import OmniverseBenchmarkingSuite
+from omniverse.modules.evolution.self_healer import SelfHealingEngine
 from omniverse.modules.intelligence.derivatives import DerivativesEngine
 from omniverse.modules.planetary_mesh.bft_consensus import ByzantineFaultTolerantEngine
-from omniverse.core.llm_arbitrator import HybridLLMArbitrator, ArbitrationRequest, TaskCategory
-from omniverse.modules.evolution.self_healer import SelfHealingEngine
-from omniverse.core.database import DatabaseEngine
-from omniverse.operations.health import HealthDiagnostics
+from omniverse.operations.benchmark import OmniverseBenchmarkingSuite
 from omniverse.operations.reporter import ExecutiveReportGenerator
+
 
 def run_planetary_hyper_swarm():
     print("=" * 90)
@@ -74,7 +75,7 @@ def run_planetary_hyper_swarm():
     ]
 
     print("\n[PHASE 1] PLANETARY 8-HUB CLIENT ROSTER INGESTION")
-    tam_analysis = orchestrator.prospector.execute_task(
+    _tam_analysis = orchestrator.prospector.execute_task(
         orchestrator.prospector.build_task if hasattr(orchestrator.prospector, "build_task") else
         type("Task", (), {"task_type": "ANALYZE_MARKET_TAM", "payload": {}})()
     ) if hasattr(orchestrator.prospector, "execute_task") else {}
@@ -82,7 +83,7 @@ def run_planetary_hyper_swarm():
     total_companies = len(directory.SEED_CLIENTS)
     print(f"  • Global Hubs Activated   : {len(hubs)} International Financial Corridors")
     print(f"  • Total Tracked Companies : {total_companies} Enterprise Targets")
-    print(f"  • Active Agent Fleet      : 8 Autonomous Division Leaders")
+    print("  • Active Agent Fleet      : 8 Autonomous Division Leaders")
 
     # 2. Run Autonomous 8-Agent Workforce Across Hubs
     print("\n[PHASE 2] EXECUTING AUTONOMOUS 8-AGENT SWARM & UNIVERSAL FORGE")
@@ -157,8 +158,8 @@ def run_planetary_hyper_swarm():
         proposal={"action": "PLANETARY_RESERVE_SETTLEMENT", "total_usd": total_revenue_usd},
         adversarial_nodes=2
     )
-    print(f"  • Nodes Participating : 7 Continental Edge Nodes (BLR, TYO, IAD, FRA, GRU, CPT, SYD)")
-    print(f"  • Byzantine Faults    : 2 Adversarial Nodes Tolerated")
+    print("  • Nodes Participating : 7 Continental Edge Nodes (BLR, TYO, IAD, FRA, GRU, CPT, SYD)")
+    print("  • Byzantine Faults    : 2 Adversarial Nodes Tolerated")
     print(f"  • Quorum Status       : {consensus.phase.value} (Prepare: {consensus.prepare_votes}/7, Commit: {consensus.commit_votes}/7)")
 
     # 6. Empirical Benchmarking
@@ -190,7 +191,7 @@ def run_planetary_hyper_swarm():
     print("  🏆 PLANETARY HYPER-SWARM EXECUTION COMPLETE")
     print("=" * 90)
     print(f"  ⏱️  Execution Duration       : {duration:.2f} seconds")
-    print(f"  🌍 International Hubs Covered: 8 Major World Technology Capitals")
+    print("  🌍 International Hubs Covered: 8 Major World Technology Capitals")
     print(f"  📁 New Production Artifacts  : {total_artifacts_count} files forged in artifacts/world_builds")
     print(f"  💰 New Global Cash Settled   : ${total_revenue_usd:,.2f} USD (₹{total_inr_equivalent:,.2f} INR equivalent)")
     print(f"  📜 Executive Dossier         : {brief_file}")

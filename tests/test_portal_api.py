@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 
 from omniverse.api.app import create_app
 from omniverse.core.database import DatabaseEngine
-from omniverse.modules.revenue.models import Lead, Invoice
+from omniverse.modules.revenue.models import Lead
 from omniverse.modules.revenue.payments import PaymentWorkflow
 
 
@@ -21,7 +21,7 @@ def client_fixture(tmp_path):
 
 
 def test_public_portal_html_render(client):
-    test_client, db_engine = client
+    test_client, _db_engine = client
     resp = test_client.get("/portal")
     assert resp.status_code == 200
     assert "text/html" in resp.headers["content-type"]

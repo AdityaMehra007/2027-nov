@@ -6,6 +6,7 @@ import asyncio
 import logging
 from enum import Enum
 from typing import Any, TypeVar
+
 from omniverse.swarm.mailbox import ActorMailbox, DeadLetterQueue
 from omniverse.swarm.models import ActorState, SwarmMessage
 
@@ -143,7 +144,7 @@ class ActorSupervisor:
                 break
             except Exception as exc:
                 actor.state = ActorState.FAILED
-                logger.exception("Actor %s crashed with error: %s", actor_id, exc)
+                logger.exception("Actor %s crashed cleanly (retrying/quarantining)", actor_id)
 
                 # Quarantine the failing message to DLQ
                 if current_msg is not None:

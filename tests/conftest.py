@@ -1,7 +1,7 @@
+
 import pytest
 from sqlmodel import Session, SQLModel, create_engine
-import os
-import tempfile
+
 
 @pytest.fixture(name="test_db")
 def test_db_fixture():

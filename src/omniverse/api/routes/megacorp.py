@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import html
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from fastapi import APIRouter
 from fastapi.responses import HTMLResponse
@@ -26,7 +26,7 @@ _megacorp_os = SovereignMegacorpOS()
 class ComplianceCheckRequest(BaseModel):
     """Jurisdictional compliance and macro market evaluation request."""
 
-    jurisdictions: List[str] = Field(default_factory=lambda: ["US", "INDIA", "EU"])
+    jurisdictions: list[str] = Field(default_factory=lambda: ["US", "INDIA", "EU"])
     handles_personal_data: bool = True
     deploys_autonomous_ai: bool = True
     cross_border_transfer_usd: float = 0.0
@@ -65,7 +65,7 @@ class SynthesizeMegacorpRequest(BaseModel):
 
     founder_company_name: str = "Aditya Omniverse Megacorp"
     primary_sector: str = "AI_COMPUTE"
-    jurisdictions: List[str] = Field(default_factory=lambda: ["US", "INDIA", "EU", "SINGAPORE"])
+    jurisdictions: list[str] = Field(default_factory=lambda: ["US", "INDIA", "EU", "SINGAPORE"])
     target_ask_usd: float = 2_000_000.0
     offered_equity_pct: float = 8.0
 
@@ -76,11 +76,11 @@ def get_megacorp_router() -> APIRouter:
 
     @router.get("/top1000")
     def get_top1000(
-        query: Optional[str] = None,
-        sector: Optional[str] = None,
-        region: Optional[str] = None,
+        query: str | None = None,
+        sector: str | None = None,
+        region: str | None = None,
         limit: int = 50,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         matches = search_top1000(query=query, sector=sector, region=region, limit=limit)
         return {
             "version": "V1,000,000.0-MEGACORP-OS",
@@ -90,7 +90,7 @@ def get_megacorp_router() -> APIRouter:
         }
 
     @router.post("/compliance/check")
-    def check_compliance(req: ComplianceCheckRequest) -> Dict[str, Any]:
+    def check_compliance(req: ComplianceCheckRequest) -> dict[str, Any]:
         return _megacorp_os.regulatory_markets.evaluate_compliance(
             jurisdictions=req.jurisdictions,
             handles_personal_data=req.handles_personal_data,
@@ -99,7 +99,7 @@ def get_megacorp_router() -> APIRouter:
         )
 
     @router.post("/money-engine/simulate")
-    def simulate_money_engine(req: WealthSimRequest) -> Dict[str, Any]:
+    def simulate_money_engine(req: WealthSimRequest) -> dict[str, Any]:
         return _megacorp_os.wealth_engine.simulate_wealth_engine(
             archetype_code=req.archetype_code,
             monthly_customers=req.monthly_customers,
@@ -112,7 +112,7 @@ def get_megacorp_router() -> APIRouter:
         )
 
     @router.post("/shark-tank/pitch")
-    def evaluate_shark_pitch(req: SharkTankPitchRequest) -> Dict[str, Any]:
+    def evaluate_shark_pitch(req: SharkTankPitchRequest) -> dict[str, Any]:
         return _megacorp_os.investor_panel.evaluate_pitch(
             company_name=req.company_name,
             ask_usd=req.ask_usd,
@@ -127,7 +127,7 @@ def get_megacorp_router() -> APIRouter:
         )
 
     @router.post("/company/synthesize")
-    def synthesize_company(req: SynthesizeMegacorpRequest) -> Dict[str, Any]:
+    def synthesize_company(req: SynthesizeMegacorpRequest) -> dict[str, Any]:
         return _megacorp_os.synthesize_megacorp(
             founder_company_name=req.founder_company_name,
             primary_sector=req.primary_sector,
@@ -141,7 +141,7 @@ def get_megacorp_router() -> APIRouter:
         fmt: str = "markdown",
         company: str = "Aditya Sovereign Megacorp",
         include_body: bool = False,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         res = compile_infinity_prompt(fmt=fmt, founder_company=company)
         if not include_body:
             res = {k: v for k, v in res.items() if k != "content"}

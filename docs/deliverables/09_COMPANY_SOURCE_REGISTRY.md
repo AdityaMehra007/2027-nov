@@ -1,6 +1,6 @@
 # 09. Company Source Registry
 **Project:** PROJECT ONE // Permitted Public Intelligence Sources  
-**Date:** 2026-11-26  
+**Date:** 2026-12-07  
 
 ## Verified Registries
 - **India:** Ministry of Corporate Affairs (MCA), Zauba Corp public filings.

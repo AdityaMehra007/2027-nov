@@ -58,8 +58,8 @@ BENGALURU & PLANETARY MANDATE:
 - **RBI/DPDP/CERT-In Audit Score:** `100.0/100` (`COMPLIANT`)
 - **Basel III / RBI LCR Return:** `136.22%` (`COMPLIANT`)
 - **Karnataka PSL Allocation:** `44.6%` across `Bengaluru Urban (Peenya, Bommasandra), Bengaluru Rural (Doddaballapur, Hoskote), Mysuru Industrial Cluster, Hubballi-Dharwad Corridor`
-- **ISO 20022 `pacs.008` Sample MsgId:** `IN-BLR-PACS008-EB4AC4934825` (`currency=INR`, XML validated)
-- **NPCI UPI Burst Simulation:** `95.0%` success @ `102.22 ms` avg latency
+- **ISO 20022 `pacs.008` Sample MsgId:** `IN-BLR-PACS008-C936847B04C9` (`currency=INR`, XML validated)
+- **NPCI UPI Burst Simulation:** `100.0%` success @ `104.59 ms` avg latency
 - **Armored CIT Dispatch (`CHEST-BLR-01` @ 06:00 HRS IST (OFF-PEAK)):** Escort `HIGH_THREAT_ARMORED`, Eta `105 mins`, Risk Index `0.15`, Geofence `ACTIVE_SECURE_GEOFENCE`
 - **Core Beta Aether Bengaluru Risk (`12.9716, 77.5946`, Flood):** Index `54.67/100` (`MEDIUM`)
 

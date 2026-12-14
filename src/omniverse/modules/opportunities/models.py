@@ -1,7 +1,7 @@
 from enum import Enum
-from pydantic import BaseModel, Field
-from typing import List, Optional
-import time
+
+from pydantic import BaseModel
+
 
 class OpportunityType(str, Enum):
     STARTUP_INVESTMENT = "STARTUP_INVESTMENT"
@@ -17,14 +17,14 @@ class StartupDeal(BaseModel):
     growth_rate_pct: float
     opportunity_score: float
     investment_verdict: str
-    key_moats: List[str]
+    key_moats: list[str]
 
 class CareerMatch(BaseModel):
     target_role: str
     fit_percentage: float
-    matching_skills: List[str]
-    missing_skills: List[str]
-    recommended_upskilling: List[str]
+    matching_skills: list[str]
+    missing_skills: list[str]
+    recommended_upskilling: list[str]
     market_compensation_est_inr: float
 
 class TenderViability(BaseModel):

@@ -1,8 +1,10 @@
-from enum import Enum
-from pydantic import BaseModel, Field
-from typing import Dict, Any, Optional
-import time
 import hashlib
+import time
+from enum import Enum
+from typing import ClassVar
+
+from pydantic import BaseModel, Field
+
 
 class CurrencyCode(str, Enum):
     INR = "INR"
@@ -32,7 +34,7 @@ class GlobalClearingHouse:
     and automated foreign exchange risk hedging.
     """
 
-    _FX_BASE_RATES_INR = {
+    _FX_BASE_RATES_INR: ClassVar[dict[CurrencyCode, float]] = {
         CurrencyCode.USD: 84.15,
         CurrencyCode.EUR: 91.20,
         CurrencyCode.GBP: 109.50,
@@ -43,14 +45,14 @@ class GlobalClearingHouse:
     }
 
     def __init__(self):
-        self._reserves: Dict[CurrencyCode, float] = {
+        self._reserves: dict[CurrencyCode, float] = {
             CurrencyCode.INR: 25000000.0,
             CurrencyCode.USD: 500000.0,
             CurrencyCode.EUR: 300000.0,
             CurrencyCode.DIGITAL_RUPEE: 5000000.0
         }
 
-    def get_liquidity_reserves(self) -> Dict[CurrencyCode, float]:
+    def get_liquidity_reserves(self) -> dict[CurrencyCode, float]:
         return self._reserves.copy()
 
     def execute_atomic_settlement(

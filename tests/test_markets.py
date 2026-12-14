@@ -1,6 +1,6 @@
-import pytest
-from omniverse.modules.markets.models import AssetClass, MarketQuote, MacroEnvironment
 from omniverse.modules.markets.engine import MultiMarketEngine
+from omniverse.modules.markets.models import AssetClass, MacroEnvironment
+
 
 def test_multi_market_feed_aggregation():
     engine = MultiMarketEngine()

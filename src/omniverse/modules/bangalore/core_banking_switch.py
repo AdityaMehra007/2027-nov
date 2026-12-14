@@ -14,9 +14,10 @@ from __future__ import annotations
 
 import math
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
+
 from pydantic import BaseModel, Field
 
 
@@ -60,8 +61,8 @@ class CBSAccount(BaseModel):
     lien_amount_inr: float = 0.0
     status: AccountStatus = AccountStatus.ACTIVE
     kyc_verified: bool = True
-    last_known_corridor: Optional[str] = None
-    last_transaction_timestamp: Optional[datetime] = None
+    last_known_corridor: str | None = None
+    last_transaction_timestamp: datetime | None = None
 
     @property
     def available_balance_inr(self) -> float:
@@ -71,16 +72,16 @@ class CBSAccount(BaseModel):
 class CBSTransactionRecord(BaseModel):
     transaction_id: str = Field(default_factory=lambda: f"CBS-{uuid.uuid4().hex[:12].upper()}")
     source_account: str
-    destination_account: Optional[str] = None
+    destination_account: str | None = None
     amount_inr: float
     txn_type: TransactionType
     cbs_platform: CBSPlatform
     corridor: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(UTC))
     status: str = "COMPLETED"  # COMPLETED, ROLLED_BACK, REJECTED
     risk_score: float = 0.0
     risk_level: RiskAlertLevel = RiskAlertLevel.NORMAL
-    risk_notes: List[str] = Field(default_factory=list)
+    risk_notes: list[str] = Field(default_factory=list)
     idempotency_key: str = Field(default_factory=lambda: uuid.uuid4().hex)
 
 
@@ -91,11 +92,11 @@ class GeoVelocityAudit(BaseModel):
     distance_km: float
     time_elapsed_minutes: float
     implied_speed_kmh: float
-    flags: List[str]
+    flags: list[str]
 
 
 # Approximate centroid coordinates for key Bengaluru banking and IT corridors
-CORRIDOR_COORDINATES: Dict[str, Tuple[float, float]] = {
+CORRIDOR_COORDINATES: dict[str, tuple[float, float]] = {
     "CBD MG Road": (12.9738, 77.6119),
     "Koramangala": (12.9352, 77.6245),
     "Indiranagar": (12.9784, 77.6408),
@@ -112,8 +113,8 @@ class BangaloreCoreBankingSwitch:
     """Enterprise multi-CBS router and transaction ledger for Bengaluru banking nodes."""
 
     def __init__(self) -> None:
-        self.accounts: Dict[str, CBSAccount] = {}
-        self.ledger: List[CBSTransactionRecord] = []
+        self.accounts: dict[str, CBSAccount] = {}
+        self.ledger: list[CBSTransactionRecord] = []
         self._seed_default_accounts()
 
     def _seed_default_accounts(self) -> None:
@@ -174,7 +175,7 @@ class BangaloreCoreBankingSwitch:
             self.accounts[acc.account_number] = acc
 
     @staticmethod
-    def haversine_distance_km(coord1: Tuple[float, float], coord2: Tuple[float, float]) -> float:
+    def haversine_distance_km(coord1: tuple[float, float], coord2: tuple[float, float]) -> float:
         """Computes great-circle distance between two GPS coordinates in kilometers."""
         lat1, lon1 = coord1
         lat2, lon2 = coord2
@@ -215,7 +216,7 @@ class BangaloreCoreBankingSwitch:
         time_elapsed_min = max(0.1, time_delta_sec / 60.0)
         speed_kmh = (dist_km / (time_elapsed_min / 60.0)) if time_elapsed_min > 0 else 999.0
 
-        flags: List[str] = []
+        flags: list[str] = []
         risk_score = 10.0
 
         # In Bengaluru traffic, moving > 70 km/h across urban corridors is physically impossible
@@ -249,9 +250,9 @@ class BangaloreCoreBankingSwitch:
             flags=flags,
         )
 
-    def screen_pmla_aml(self, amount_inr: float, recent_txns: List[CBSTransactionRecord]) -> Tuple[float, List[str]]:
+    def screen_pmla_aml(self, amount_inr: float, recent_txns: list[CBSTransactionRecord]) -> tuple[float, list[str]]:
         """Screen transaction against Prevention of Money Laundering Act (PMLA) and RBI norms."""
-        flags: List[str] = []
+        flags: list[str] = []
         score = 0.0
 
         # PMLA Cash/Wire threshold: INR 10 Lakhs (1,000,000 INR)
@@ -273,7 +274,7 @@ class BangaloreCoreBankingSwitch:
     def process_transaction(
         self,
         source_acc_num: str,
-        dest_acc_num: Optional[str],
+        dest_acc_num: str | None,
         amount_inr: float,
         txn_type: TransactionType,
         corridor: str = "CBD MG Road",
@@ -283,7 +284,7 @@ class BangaloreCoreBankingSwitch:
             raise ValueError(f"Source account {source_acc_num} not found in CBS registry.")
 
         src = self.accounts[source_acc_num]
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
 
         # 1. Status Check
         if src.status != AccountStatus.ACTIVE:
@@ -317,11 +318,10 @@ class BangaloreCoreBankingSwitch:
             return rec
 
         # 4. Solvency / Balance Check for debit
-        if txn_type in (TransactionType.WITHDRAWAL, TransactionType.TRANSFER, TransactionType.FEE_CHARGE):
-            if src.available_balance_inr < amount_inr:
-                raise ValueError(
-                    f"Insufficient funds: Available INR {src.available_balance_inr:,.2f} < Requested INR {amount_inr:,.2f}"
-                )
+        if txn_type in (TransactionType.WITHDRAWAL, TransactionType.TRANSFER, TransactionType.FEE_CHARGE) and src.available_balance_inr < amount_inr:
+            raise ValueError(
+                f"Insufficient funds: Available INR {src.available_balance_inr:,.2f} < Requested INR {amount_inr:,.2f}"
+            )
 
         # 5. Two-Phase Execution
         # Debit Source
@@ -366,7 +366,7 @@ class BangaloreCoreBankingSwitch:
         self.ledger.append(record)
         return record
 
-    def get_account_summary(self, account_number: str) -> Optional[Dict[str, Any]]:
+    def get_account_summary(self, account_number: str) -> dict[str, Any] | None:
         acc = self.accounts.get(account_number)
         if not acc:
             return None

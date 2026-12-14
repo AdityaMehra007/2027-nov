@@ -3,13 +3,11 @@
 
 """Test suite for Phase 6 & 7 Agent Workforce & Orchestration Governor (PROJECT ONE)."""
 
-import pytest
 from omniverse.modules.opportunities.workforce import (
-    WorkforceOrchestrator,
     AgentRole,
     TaskPriority,
+    WorkforceOrchestrator,
     WorkforceTask,
-    MerkleAuditBlock,
 )
 
 

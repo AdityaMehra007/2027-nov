@@ -11,9 +11,10 @@ from __future__ import annotations
 
 import uuid
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 from pydantic import BaseModel, Field
 
 
@@ -46,7 +47,7 @@ class PartyIdentification(BaseModel):
     ifsc_code: str
     city: str = "Bengaluru"
     country: str = "IN"
-    lei: Optional[str] = None  # Legal Entity Identifier (20 chars)
+    lei: str | None = None  # Legal Entity Identifier (20 chars)
 
 
 class CreditTransferInstruction(BaseModel):
@@ -59,17 +60,17 @@ class CreditTransferInstruction(BaseModel):
     clearing_channel: ClearingChannel = ClearingChannel.RTGS
     purpose_code: str = "TREA"  # TREA (Treasury), SALA (Salary), CASH, GDDS (Goods), etc.
     remittance_info: str = "Bangalore Intra-Bank Settlement"
-    execution_date: str = Field(default_factory=lambda: datetime.now(timezone.utc).strftime("%Y-%m-%d"))
+    execution_date: str = Field(default_factory=lambda: datetime.now(UTC).strftime("%Y-%m-%d"))
 
 
 class Pacs008Message(BaseModel):
     message_id: str = Field(default_factory=lambda: f"IN-BLR-PACS008-{uuid.uuid4().hex[:12].upper()}")
-    created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    created_at: str = Field(default_factory=lambda: datetime.now(UTC).isoformat())
     settlement_method: str = "CLRG"  # Clearing
     clearing_system: str = "IN-RBI-RTGS"
     total_amount_inr: float
     number_of_transactions: int
-    instructions: List[CreditTransferInstruction]
+    instructions: list[CreditTransferInstruction]
 
 
 class Pacs002StatusReport(BaseModel):
@@ -78,10 +79,10 @@ class Pacs002StatusReport(BaseModel):
     original_instruction_id: str
     original_end_to_end_id: str
     status: TransactionStatusCode
-    reason_code: Optional[str] = None  # e.g., AM04 (Insufficient Funds), AC01 (Incorrect Acct)
-    reason_description: Optional[str] = None
+    reason_code: str | None = None  # e.g., AM04 (Insufficient Funds), AC01 (Incorrect Acct)
+    reason_description: str | None = None
     clearing_system_ref: str = Field(default_factory=lambda: f"RBI-UTR-{uuid.uuid4().hex[:16].upper()}")
-    settlement_timestamp: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    settlement_timestamp: str = Field(default_factory=lambda: datetime.now(UTC).isoformat())
 
 
 class StatementEntry(BaseModel):
@@ -106,8 +107,8 @@ class Camt053Statement(BaseModel):
     total_debits_inr: float
     total_credits_inr: float
     entry_count: int
-    entries: List[StatementEntry]
-    statement_date: str = Field(default_factory=lambda: datetime.now(timezone.utc).strftime("%Y-%m-%d"))
+    entries: list[StatementEntry]
+    statement_date: str = Field(default_factory=lambda: datetime.now(UTC).strftime("%Y-%m-%d"))
 
 
 class BangaloreISO20022Engine:
@@ -213,7 +214,7 @@ class BangaloreISO20022Engine:
 
         grp_hdr = ET.SubElement(stmt_root, "GrpHdr")
         ET.SubElement(grp_hdr, "MsgId").text = f"CAMT-{statement.statement_id}"
-        ET.SubElement(grp_hdr, "CreDtTm").text = datetime.now(timezone.utc).isoformat()
+        ET.SubElement(grp_hdr, "CreDtTm").text = datetime.now(UTC).isoformat()
 
         stmt_node = ET.SubElement(stmt_root, "Stmt")
         ET.SubElement(stmt_node, "Id").text = statement.statement_id
@@ -254,7 +255,7 @@ class BangaloreISO20022Engine:
         return ET.tostring(root, encoding="utf-8", xml_declaration=True).decode("utf-8")
 
     @staticmethod
-    def parse_iso20022_xml(xml_content: str) -> Dict[str, Any]:
+    def parse_iso20022_xml(xml_content: str) -> dict[str, Any]:
         """Parses any incoming ISO 20022 XML document and extracts header and payload."""
         root = ET.fromstring(xml_content)
         tag = root.tag
@@ -262,7 +263,7 @@ class BangaloreISO20022Engine:
         if "}" in tag:
             tag = tag.split("}", 1)[1]
 
-        parsed: Dict[str, Any] = {
+        parsed: dict[str, Any] = {
             "root_element": tag,
             "namespace": root.tag.split("}")[0].strip("{") if "}" in root.tag else "",
             "elements": {},
@@ -285,9 +286,7 @@ class BangaloreISO20022Engine:
             return False
         if ifsc[4] != "0":
             return False
-        if not ifsc[5:].isalnum():
-            return False
-        return True
+        return ifsc[5:].isalnum()
 
     @staticmethod
     def create_sample_pacs008(

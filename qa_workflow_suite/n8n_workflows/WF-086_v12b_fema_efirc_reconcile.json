@@ -1,0 +1,99 @@
+{
+  "name": "WF-086: V12B Export e-FIRC / LUT Remittance Matcher",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node_trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        100,
+        200
+      ],
+      "parameters": {
+        "path": "/webhook/v12b_fema_efirc_reconcile"
+      }
+    },
+    {
+      "id": "node_1",
+      "name": "Step_1_match_inward_fx",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        320,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "match_inward_fx"
+      }
+    },
+    {
+      "id": "node_2",
+      "name": "Step_2_check_edpms",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "check_edpms"
+      }
+    },
+    {
+      "id": "node_3",
+      "name": "Step_3_stage_settlement",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "stage_settlement"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Step_1_match_inward_fx",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_1_match_inward_fx": {
+      "main": [
+        [
+          {
+            "node": "Step_2_check_edpms",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_2_check_edpms": {
+      "main": [
+        [
+          {
+            "node": "Step_3_stage_settlement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "safety_gate": "GOVERNOR_HUMAN_APPROVAL",
+    "requires_governor_gate": true
+  }
+}

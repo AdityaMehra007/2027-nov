@@ -1,10 +1,11 @@
 """High-level porcelain and plumbing commands for PyGit."""
 
 from __future__ import annotations
+
+import logging
 import os
-import sys
 import time
-from typing import Dict, List, Optional, Tuple, Union
+
 from pygit.diff import compute_diff
 from pygit.index import GitIndex, IndexEntry
 from pygit.objects import Blob, Commit, Tree, hash_object, read_object
@@ -12,7 +13,7 @@ from pygit.repository import GitRepository, find_repo, init_repo
 from pygit.status import GitStatus, get_status
 
 
-def _require_repo(repo: Optional[GitRepository] = None) -> GitRepository:
+def _require_repo(repo: GitRepository | None = None) -> GitRepository:
     if repo is not None and isinstance(repo, GitRepository):
         return repo
     found = find_repo()
@@ -28,7 +29,7 @@ def cmd_init(path: str = ".", default_branch: str = "main") -> GitRepository:
 
 def cmd_hash_object(
     git_dir_or_path: str,
-    file_path_or_write: Union[str, bool] = False,
+    file_path_or_write: str | bool = False,
     write: bool = False,
 ) -> str:
     """Compute SHA-1 hash for a file, optionally writing it to object database."""
@@ -50,7 +51,7 @@ def cmd_hash_object(
     return hash_object(git_dir, blob, write=do_write)
 
 
-def cmd_cat_file(repo_or_sha: Union[GitRepository, str], sha: Optional[str] = None) -> str:
+def cmd_cat_file(repo_or_sha: GitRepository | str, sha: str | None = None) -> str:
     """Pretty-print object contents by SHA-1 hash."""
     if isinstance(repo_or_sha, GitRepository):
         git_dir = repo_or_sha.git_dir
@@ -77,7 +78,7 @@ def cmd_cat_file(repo_or_sha: Union[GitRepository, str], sha: Optional[str] = No
     return ""
 
 
-def cmd_add(repo_or_paths: Union[GitRepository, List[str]], paths: Optional[List[str]] = None) -> List[str]:
+def cmd_add(repo_or_paths: GitRepository | list[str], paths: list[str] | None = None) -> list[str]:
     """Add file contents to the index/staging area."""
     if isinstance(repo_or_paths, GitRepository):
         repo = repo_or_paths
@@ -89,8 +90,8 @@ def cmd_add(repo_or_paths: Union[GitRepository, List[str]], paths: Optional[List
     index = GitIndex(repo.index_path)
     index.read()
 
-    added: List[str] = []
-    files_to_add: List[str] = []
+    added: list[str] = []
+    files_to_add: list[str] = []
 
     for p in target_paths:
         full = os.path.abspath(p) if os.path.isabs(p) else os.path.join(repo.worktree, p)
@@ -137,7 +138,7 @@ def cmd_add(repo_or_paths: Union[GitRepository, List[str]], paths: Optional[List
     return added
 
 
-def cmd_write_tree(repo: Optional[GitRepository] = None) -> str:
+def cmd_write_tree(repo: GitRepository | None = None) -> str:
     """Create a tree object from the current index."""
     r = _require_repo(repo)
     index = GitIndex(r.index_path)
@@ -146,9 +147,9 @@ def cmd_write_tree(repo: Optional[GitRepository] = None) -> str:
 
 
 def cmd_commit(
-    repo_or_msg: Union[GitRepository, str],
-    message: Optional[str] = None,
-    author: Optional[str] = None,
+    repo_or_msg: GitRepository | str,
+    message: str | None = None,
+    author: str | None = None,
 ) -> str:
     """Record changes to the repository."""
     if isinstance(repo_or_msg, GitRepository):
@@ -194,7 +195,7 @@ def cmd_commit(
     return commit_sha
 
 
-def cmd_status(repo: Optional[GitRepository] = None) -> GitStatus:
+def cmd_status(repo: GitRepository | None = None) -> GitStatus:
     """Show the working tree status."""
     r = _require_repo(repo)
     return get_status(r)
@@ -218,17 +219,17 @@ class LogEntry(dict):
 
 
 def cmd_log(
-    repo_or_oneline: Union[GitRepository, bool] = False,
+    repo_or_oneline: GitRepository | bool = False,
     oneline: bool = False,
     max_count: int = 50,
-) -> List[Dict[str, Union[str, List[str]]]]:
+) -> list[dict[str, str | list[str]]]:
     """Show commit logs."""
     if isinstance(repo_or_oneline, GitRepository):
         repo = repo_or_oneline
     else:
         repo = _require_repo()
 
-    commits: List[Dict[str, Union[str, List[str]]]] = []
+    commits: list[dict[str, str | list[str]]] = []
     curr_sha = repo.get_head_commit()
 
     visited = set()
@@ -248,7 +249,8 @@ def cmd_log(
                 "message": obj.message.strip(),
             }))
             curr_sha = obj.parent_shas[0] if obj.parent_shas else None
-        except Exception:
+        except (OSError, ValueError, KeyError, IndexError) as exc:
+            logging.getLogger(__name__).debug("Stopping commit history traversal: %s", exc)
             break
 
     return commits
@@ -257,7 +259,7 @@ def cmd_log(
 class BranchResult(tuple):
     """Branch query result (branches_list, current_branch) supporting direct membership testing."""
 
-    def __new__(cls, branches: List[str], current: Optional[str] = None):
+    def __new__(cls, branches: list[str], current: str | None = None):
         return super().__new__(cls, (branches, current))
 
     def __contains__(self, item: object) -> bool:
@@ -266,9 +268,9 @@ class BranchResult(tuple):
 
 
 def cmd_branch(
-    repo_or_name: Union[GitRepository, Optional[str]] = None,
-    name: Optional[str] = None,
-) -> Tuple[List[str], Optional[str]]:
+    repo_or_name: GitRepository | str | None = None,
+    name: str | None = None,
+) -> tuple[list[str], str | None]:
     """List or create branches. Returns (branch_list, current_branch)."""
     if isinstance(repo_or_name, GitRepository):
         repo = repo_or_name
@@ -288,9 +290,9 @@ def cmd_branch(
     return BranchResult(branches, curr)
 
 
-def _extract_tree_files(git_dir: str, tree_sha: str, prefix: str = "") -> Dict[str, Tuple[str, str]]:
+def _extract_tree_files(git_dir: str, tree_sha: str, prefix: str = "") -> dict[str, tuple[str, str]]:
     """Recursively returns {rel_path: (mode, sha)} for all files in a tree."""
-    result: Dict[str, Tuple[str, str]] = {}
+    result: dict[str, tuple[str, str]] = {}
     try:
         obj = read_object(git_dir, tree_sha)
         if not isinstance(obj, Tree):
@@ -303,12 +305,12 @@ def _extract_tree_files(git_dir: str, tree_sha: str, prefix: str = "") -> Dict[s
                 result.update(sub)
             else:
                 result[path] = (entry.mode, entry.sha)
-    except Exception:
-        pass
+    except (OSError, ValueError, KeyError) as exc:
+        logging.getLogger(__name__).debug("Skipping tree extraction for %s: %s", tree_sha, exc)
     return result
 
 
-def cmd_checkout(repo_or_target: Union[GitRepository, str], target: Optional[str] = None) -> None:
+def cmd_checkout(repo_or_target: GitRepository | str, target: str | None = None) -> None:
     """Switch branches or restore working tree files."""
     if isinstance(repo_or_target, GitRepository):
         repo = repo_or_target
@@ -318,7 +320,7 @@ def cmd_checkout(repo_or_target: Union[GitRepository, str], target: Optional[str
         dest = repo_or_target
 
     branch_ref_path = f"refs/heads/{dest}"
-    target_commit_sha: Optional[str] = None
+    target_commit_sha: str | None = None
     is_branch = False
 
     ref_val = repo.get_ref(branch_ref_path)
@@ -330,15 +332,15 @@ def cmd_checkout(repo_or_target: Union[GitRepository, str], target: Optional[str
             obj = read_object(repo.git_dir, dest)
             if isinstance(obj, Commit):
                 target_commit_sha = dest
-        except Exception:
-            raise ValueError(f"Pathspec or branch '{dest}' did not match any file(s) known to git")
+        except (OSError, ValueError, KeyError) as exc:
+            raise ValueError(f"Pathspec or branch '{dest}' did not match any file(s) known to git") from exc
 
     if not target_commit_sha:
         raise ValueError(f"Invalid checkout target: {dest}")
 
     commit_obj = read_object(repo.git_dir, target_commit_sha)
     if not isinstance(commit_obj, Commit):
-        raise ValueError(f"Target is not a commit: {target_commit_sha}")
+        raise TypeError(f"Target is not a commit: {target_commit_sha}")
 
     tree_files = _extract_tree_files(repo.git_dir, commit_obj.tree_sha)
 
@@ -389,14 +391,14 @@ def cmd_checkout(repo_or_target: Union[GitRepository, str], target: Optional[str
         repo.set_head_ref(target_commit_sha)
 
 
-def cmd_diff(path: Optional[str] = None, repo: Optional[GitRepository] = None) -> str:
+def cmd_diff(path: str | None = None, repo: GitRepository | None = None) -> str:
     """Generate unified diff for unstaged modified files in working tree."""
     r = _require_repo(repo)
     if path:
         return compute_diff(r, path)
 
     status = get_status(r)
-    diffs: List[str] = []
+    diffs: list[str] = []
     for p in status.unstaged_modified:
         d = compute_diff(r, p)
         if d:
@@ -404,6 +406,6 @@ def cmd_diff(path: Optional[str] = None, repo: Optional[GitRepository] = None) -
     return "".join(diffs)
 
 
-def cmd_diff_all(repo: Optional[GitRepository] = None) -> str:
+def cmd_diff_all(repo: GitRepository | None = None) -> str:
     """Alias for cmd_diff()."""
     return cmd_diff(repo=repo)

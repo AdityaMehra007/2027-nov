@@ -1,15 +1,23 @@
-import React, { useState } from 'react';
+import { useState, type FC } from 'react';
 
-export const App: React.FC = () => {
+export const App: FC = () => {
     const [status, setStatus] = useState<string>('ONLINE');
 
     return (
         <div style={{ padding: 32, maxWidth: 1200, margin: '0 auto' }}>
-            <header style={{ borderBottom: '1px solid #1e293b', paddingBottom: 16, marginBottom: 24 }}>
-                <h1 style={{ margin: 0, color: '#38bdf8' }}>OMNI-TITAN v100.0-OMEGA</h1>
-                <p style={{ margin: '4px 0 0 0', color: '#94a3b8' }}>
-                    Planetary Dual-Core Autonomous Operating System & 100 Flagship Systems Matrix
-                </p>
+            <header style={{ borderBottom: '1px solid #1e293b', paddingBottom: 16, marginBottom: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div>
+                    <h1 style={{ margin: 0, color: '#38bdf8' }}>OMNI-TITAN v100.0-OMEGA</h1>
+                    <p style={{ margin: '4px 0 0 0', color: '#94a3b8' }}>
+                        Planetary Dual-Core Autonomous Operating System & 100 Flagship Systems Matrix
+                    </p>
+                </div>
+                <button
+                    onClick={() => setStatus((prev) => (prev === 'ONLINE' ? 'VERIFIED' : 'ONLINE'))}
+                    style={{ background: '#0ea5e9', color: '#020617', border: 'none', borderRadius: 6, padding: '8px 14px', fontWeight: 'bold', cursor: 'pointer' }}
+                >
+                    Toggle Mesh Status
+                </button>
             </header>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16 }}>
                 <div style={{ background: '#0f172a', padding: 16, borderRadius: 8, border: '1px solid #1e293b' }}>

@@ -3,14 +3,14 @@ OMEGA-MCP Tool Definitions & Registry
 Standardized JSON-RPC 2.0 / Model Context Protocol (MCP) tool signatures.
 """
 
-from typing import Dict, Any, List, Callable
 import time
-import json
+from collections.abc import Callable
+from typing import Any
 
-_REGISTRY: Dict[str, Dict[str, Any]] = {}
-_HANDLERS: Dict[str, Callable] = {}
+_REGISTRY: dict[str, dict[str, Any]] = {}
+_HANDLERS: dict[str, Callable] = {}
 
-def register_tool(name: str, description: str, parameters: Dict[str, Any]):
+def register_tool(name: str, description: str, parameters: dict[str, Any]):
     def decorator(fn: Callable):
         _REGISTRY[name] = {
             "name": name,
@@ -21,10 +21,10 @@ def register_tool(name: str, description: str, parameters: Dict[str, Any]):
         return fn
     return decorator
 
-def get_registered_tools() -> List[Dict[str, Any]]:
+def get_registered_tools() -> list[dict[str, Any]]:
     return list(_REGISTRY.values())
 
-def execute_tool(name: str, arguments: Dict[str, Any]) -> Dict[str, Any]:
+def execute_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
     if name not in _HANDLERS:
         return {
             "error": f"Tool '{name}' not found",
@@ -38,7 +38,7 @@ def execute_tool(name: str, arguments: Dict[str, Any]) -> Dict[str, Any]:
             "timestamp": time.time(),
             "output": result
         }
-    except Exception as e:
+    except (RuntimeError, ValueError, TypeError, KeyError, OSError, LookupError, ArithmeticError, AttributeError) as e:
         return {
             "status": "error",
             "tool": name,
@@ -59,7 +59,7 @@ def execute_tool(name: str, arguments: Dict[str, Any]) -> Dict[str, Any]:
         "required": ["query"]
     }
 )
-def handle_startup_radar(query: str, min_funding_usd: float = 0.0) -> Dict[str, Any]:
+def handle_startup_radar(query: str, min_funding_usd: float = 0.0) -> dict[str, Any]:
     # Curated intelligence registry from BSIE-X
     ecosystem = [
         {"name": "Sarvam AI", "sector": "Sovereign GenAI", "funding_usd": 41000000, "stage": "Series A", "location": "Koramangala, Bengaluru"},
@@ -93,7 +93,7 @@ def handle_startup_radar(query: str, min_funding_usd: float = 0.0) -> Dict[str, 
         "required": ["business_name", "niche"]
     }
 )
-def handle_growth_kit(business_name: str, niche: str, city: str = "Bengaluru") -> Dict[str, Any]:
+def handle_growth_kit(business_name: str, niche: str, city: str = "Bengaluru") -> dict[str, Any]:
     return {
         "business_name": business_name,
         "target_niche": niche,
@@ -122,7 +122,7 @@ def handle_growth_kit(business_name: str, niche: str, city: str = "Bengaluru") -
         "required": ["lat", "lon"]
     }
 )
-def handle_resilience(lat: float, lon: float, hazard: str = "FLOOD") -> Dict[str, Any]:
+def handle_resilience(lat: float, lon: float, hazard: str = "FLOOD") -> dict[str, Any]:
     # Deterministic spatial risk scoring algorithm
     risk_factor = round(((abs(lat * 3.7) + abs(lon * 2.1)) % 100) / 100.0, 3)
     level = "CRITICAL" if risk_factor > 0.75 else ("ELEVATED" if risk_factor > 0.40 else "NOMINAL")
@@ -148,7 +148,7 @@ def handle_resilience(lat: float, lon: float, hazard: str = "FLOOD") -> Dict[str
         "required": ["debit_account", "credit_account", "amount"]
     }
 )
-def handle_ledger(debit_account: str, credit_account: str, amount: float, currency: str = "INR") -> Dict[str, Any]:
+def handle_ledger(debit_account: str, credit_account: str, amount: float, currency: str = "INR") -> dict[str, Any]:
     if amount <= 0:
         raise ValueError("Transaction amount must be strictly greater than zero.")
     return {
@@ -160,3 +160,33 @@ def handle_ledger(debit_account: str, credit_account: str, amount: float, curren
         "currency": currency,
         "zero_leak_verified": True
     }
+
+
+def _bridge_omniverse_mcp_tools() -> None:
+    """Dynamically mirror OmniverseMCPServer tools into omega-mcp when monorepo is importable."""
+    try:
+        from omniverse.mcp.server import OmniverseMCPServer
+    except ImportError:
+        return
+
+    server = OmniverseMCPServer()
+    for tool in server.list_tools():
+        name = tool["name"]
+        if name in _REGISTRY:
+            continue
+        _REGISTRY[name] = {
+            "name": name,
+            "description": tool["description"],
+            "parameters": tool.get("parameters", {"type": "object", "properties": {}}),
+        }
+
+        def _make_handler(t_name: str):
+            def _handler(**kwargs: Any) -> dict[str, Any]:
+                return server.call_tool(t_name, kwargs)
+
+            return _handler
+
+        _HANDLERS[name] = _make_handler(name)
+
+
+_bridge_omniverse_mcp_tools()

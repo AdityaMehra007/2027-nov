@@ -1,8 +1,8 @@
-import pytest
-from src.pysearch.tokenizer import tokenize
-from src.pysearch.index import InvertedIndex
 from src.pysearch.bm25 import BM25Ranker
+from src.pysearch.index import InvertedIndex
 from src.pysearch.query import BooleanQueryEngine
+from src.pysearch.tokenizer import tokenize
+
 
 def test_tokenizer_normalization_and_stemming():
     text = "The FAST runners are running rapidly in the race!"

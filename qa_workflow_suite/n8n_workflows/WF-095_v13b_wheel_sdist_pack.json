@@ -1,0 +1,99 @@
+{
+  "name": "WF-095: V13B Python Wheels & Sdist Reproducible Builder",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node_trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        100,
+        200
+      ],
+      "parameters": {
+        "cronExpression": "0 23 * * 5"
+      }
+    },
+    {
+      "id": "node_1",
+      "name": "Step_1_build_wheels",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        320,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "build_wheels"
+      }
+    },
+    {
+      "id": "node_2",
+      "name": "Step_2_checksum_artifacts",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "checksum_artifacts"
+      }
+    },
+    {
+      "id": "node_3",
+      "name": "Step_3_update_manifest",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "update_manifest"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Step_1_build_wheels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_1_build_wheels": {
+      "main": [
+        [
+          {
+            "node": "Step_2_checksum_artifacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_2_checksum_artifacts": {
+      "main": [
+        [
+          {
+            "node": "Step_3_update_manifest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "safety_gate": "SANDBOX_SIMULATION",
+    "requires_governor_gate": false
+  }
+}

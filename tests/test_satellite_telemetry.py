@@ -1,5 +1,9 @@
-import pytest
-from omniverse.modules.aether.telemetry_ingestion import SatelliteTelemetryHub, ConstellationType, SatelliteObservation
+from omniverse.modules.aether.telemetry_ingestion import (
+    ConstellationType,
+    SatelliteObservation,
+    SatelliteTelemetryHub,
+)
+
 
 def test_satellite_telemetry_stream():
     hub = SatelliteTelemetryHub()

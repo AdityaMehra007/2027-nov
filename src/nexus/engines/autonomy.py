@@ -4,9 +4,8 @@ State machine orchestration, approval gates, and fault resilience.
 """
 
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
-from typing import Dict, List, Optional
 
 
 class WorkflowStatus(str, Enum):
@@ -29,23 +28,23 @@ class WorkflowStep:
 class AutonomousWorkflow:
     workflow_id: str
     name: str
-    steps: List[WorkflowStep]
+    steps: list[WorkflowStep]
     current_step_idx: int = 0
     status: WorkflowStatus = WorkflowStatus.PENDING
-    approver: Optional[str] = None
+    approver: str | None = None
 
 
 class AutonomousWorkflowEngine:
     def __init__(self) -> None:
-        self._workflows: Dict[str, AutonomousWorkflow] = {}
+        self._workflows: dict[str, AutonomousWorkflow] = {}
 
-    def create_workflow(self, name: str, steps: List[WorkflowStep]) -> AutonomousWorkflow:
+    def create_workflow(self, name: str, steps: list[WorkflowStep]) -> AutonomousWorkflow:
         wf_id = f"WF-{uuid.uuid4().hex[:8].upper()}"
         wf = AutonomousWorkflow(workflow_id=wf_id, name=name, steps=steps)
         self._workflows[wf_id] = wf
         return wf
 
-    def get_workflow(self, workflow_id: str) -> Optional[AutonomousWorkflow]:
+    def get_workflow(self, workflow_id: str) -> AutonomousWorkflow | None:
         return self._workflows.get(workflow_id)
 
     def step_forward(self, workflow_id: str) -> AutonomousWorkflow:

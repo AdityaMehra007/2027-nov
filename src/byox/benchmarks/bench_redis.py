@@ -1,28 +1,29 @@
 """PyRedis Concurrency, Throughput, and Pipelining Benchmark."""
 
 from __future__ import annotations
+
 import asyncio
 import tempfile
 import time
-from typing import List
-from pyredis.server import RedisServer
+
 from byox.benchmarks.metrics import BenchmarkResult
+from pyredis.server import RedisServer
 
 
 async def benchmark_redis(
     num_requests: int = 2000,
     concurrency: int = 20,
-) -> List[BenchmarkResult]:
+) -> list[BenchmarkResult]:
     with tempfile.TemporaryDirectory():
         server = RedisServer(host="127.0.0.1", port=0)
         await server.start()
         port = server.actual_port
 
-        results: List[BenchmarkResult] = []
+        results: list[BenchmarkResult] = []
 
         try:
             # 1. Concurrent SET/GET benchmark
-            latencies_ms: List[float] = []
+            latencies_ms: list[float] = []
             reqs_per_worker = num_requests // concurrency
 
             async def worker(worker_id: int):
@@ -57,7 +58,7 @@ async def benchmark_redis(
             )
 
             # 2. Pipelined throughput benchmark
-            pipeline_latencies: List[float] = []
+            pipeline_latencies: list[float] = []
             pipe_batch_size = min(50, max(1, num_requests))
             num_batches = max(1, num_requests // pipe_batch_size)
 
@@ -108,5 +109,5 @@ async def benchmark_redis(
         return results
 
 
-def run_redis_benchmark_sync(num_requests: int = 1000, concurrency: int = 10) -> List[BenchmarkResult]:
+def run_redis_benchmark_sync(num_requests: int = 1000, concurrency: int = 10) -> list[BenchmarkResult]:
     return asyncio.run(benchmark_redis(num_requests=num_requests, concurrency=concurrency))

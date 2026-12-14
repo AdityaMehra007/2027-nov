@@ -1,8 +1,10 @@
 """CLI entrypoint for PyGit."""
 
 from __future__ import annotations
+
 import argparse
 import sys
+
 from pygit.commands import (
     cmd_add,
     cmd_branch,
@@ -131,7 +133,7 @@ def main(args: list[str] | None = None) -> None:
             if d:
                 print(d, end="")
 
-    except Exception as e:
+    except (OSError, ValueError, RuntimeError, LookupError) as e:
         print(f"pygit: {e}", file=sys.stderr)
         sys.exit(1)
 

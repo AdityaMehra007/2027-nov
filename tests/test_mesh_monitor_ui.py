@@ -3,8 +3,8 @@
 
 """Tests for OmniSwarm Mesh Monitor UI."""
 
-import pytest
 from fastapi.testclient import TestClient
+
 from omniverse.api.app import create_app
 from omniverse.ui.mesh_monitor_template import render_mesh_monitor_html
 

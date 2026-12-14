@@ -1,10 +1,9 @@
-import sys
 import json
-from pathlib import Path
-from unittest.mock import patch, MagicMock
-import pytest
+import sys
+from unittest.mock import MagicMock, patch
 
 from scripts import opendots_bridge
+
 
 def test_get_status_running():
     mock_response = MagicMock()
@@ -25,7 +24,7 @@ def test_get_status_running():
         assert status["setup"]["model"] is True
 
 def test_get_status_offline():
-    with patch("urllib.request.urlopen", side_effect=Exception("Connection refused")):
+    with patch("urllib.request.urlopen", side_effect=ConnectionRefusedError("Connection refused")):
         status = opendots_bridge.get_status()
         assert status["running"] is False
         assert "Connection refused" in status["error"]
@@ -76,12 +75,16 @@ def test_print_summary_offline(capsys):
         assert "Server unreachable" in out
 
 def test_main_cli_dispatch():
-    with patch.object(opendots_bridge, "print_summary") as mock_summary:
-        with patch.object(sys, "argv", ["opendots_bridge.py", "--status"]):
-            opendots_bridge.main()
-            assert mock_summary.called
+    with (
+        patch.object(opendots_bridge, "print_summary") as mock_summary,
+        patch.object(sys, "argv", ["opendots_bridge.py", "--status"]),
+    ):
+        opendots_bridge.main()
+        assert mock_summary.called
 
-    with patch.object(opendots_bridge, "start_server") as mock_start:
-        with patch.object(sys, "argv", ["opendots_bridge.py", "--start", "--dev"]):
-            opendots_bridge.main()
-            mock_start.assert_called_once_with(dev_mode=True)
+    with (
+        patch.object(opendots_bridge, "start_server") as mock_start,
+        patch.object(sys, "argv", ["opendots_bridge.py", "--start", "--dev"]),
+    ):
+        opendots_bridge.main()
+        mock_start.assert_called_once_with(dev_mode=True)

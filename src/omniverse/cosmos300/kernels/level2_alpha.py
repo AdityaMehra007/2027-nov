@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import math
 import random
-from typing import Any, Dict, Tuple
+from typing import Any
 
 from omniverse.cosmos300.models import Project300Spec
 
@@ -14,7 +14,7 @@ def _norm_cdf(x: float) -> float:
     return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))
 
 
-def execute_d06(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d06(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """Double-entry ACID ledgers, ASC-606 waterfall, FX arbitrage/netting & PSP routing."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))
@@ -41,7 +41,7 @@ def execute_d06(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     if spec.slug == "multilateral-fx-netting":
         gross_pairs = [("A", "B", p * 1000.0), ("B", "C", p * 1000.0), ("C", "A", (p - 2) * 1000.0)]
         gross_total = sum(amt for _, _, amt in gross_pairs)
-        net: Dict[str, float] = {"A": 0.0, "B": 0.0, "C": 0.0}
+        net: dict[str, float] = {"A": 0.0, "B": 0.0, "C": 0.0}
         for src, dst, amt in gross_pairs:
             net[src] -= amt
             net[dst] += amt
@@ -54,7 +54,7 @@ def execute_d06(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     return round(principal, 2), principal >= 0.0, {"settled_amount_usd": principal, "idempotency_token": hash_id}
 
 
-def execute_d07(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d07(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """Quant finance: Black-Scholes, Avellaneda-Stoikov, Half-Kelly, Markowitz & VaR."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))
@@ -105,7 +105,7 @@ def execute_d07(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     return matched, matched > 0, {"matched_volume": matched, "fill_ratio": 1.0}
 
 
-def execute_d08(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d08(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """SaaS unit economics: NDR, LTV/CAC, LinUCB, PVM bridge & VCG auction."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))
@@ -134,7 +134,7 @@ def execute_d08(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     return ratio, ratio > 0.0, {"ltv_usd": round(ltv, 2), "cac_usd": cac, "ltv_cac_ratio": ratio}
 
 
-def execute_d09(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d09(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """Commercial agency RevOps, Pipeline Value vs Reconciled Collected Revenue."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))
@@ -149,7 +149,7 @@ def execute_d09(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bo
     }
 
 
-def execute_d10(spec: Project300Spec, params: Dict[str, Any]) -> Tuple[float, bool, Dict[str, Any]]:
+def execute_d10(spec: Project300Spec, params: dict[str, Any]) -> tuple[float, bool, dict[str, Any]]:
     """Bengaluru GCC economics, New Tax Regime slabs, RBI LCR & GST reconciliation."""
     p = max(1, int(params.get("primary", 12)))
     s = max(1, int(params.get("secondary", 4)))

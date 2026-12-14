@@ -1,4 +1,5 @@
-from typing import Any, Tuple
+from typing import Any
+
 
 def bencode(obj: Any) -> bytes:
     """Encodes a Python object into canonical Bencoding format."""
@@ -26,7 +27,7 @@ def bencode(obj: Any) -> bytes:
     else:
         raise TypeError(f"Object of type {type(obj)} is not bencode serializable")
 
-def bdecode(data: bytes, offset: int = 0) -> Tuple[Any, int]:
+def bdecode(data: bytes, offset: int = 0) -> tuple[Any, int]:
     """Decodes bencoded bytes into a Python object and returns (obj, consumed_bytes)."""
     if offset >= len(data):
         raise ValueError("Unexpected EOF in bdecode")

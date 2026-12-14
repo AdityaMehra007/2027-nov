@@ -1,7 +1,9 @@
 import pytest
-from src.pyvm.opcodes import Opcode, Instruction
-from src.pyvm.vm import VirtualMachine
+
 from src.pyvm.assembler import assemble
+from src.pyvm.opcodes import Instruction, Opcode
+from src.pyvm.vm import VirtualMachine
+
 
 def test_arithmetic_and_stack_operations():
     # Program: (10 - 2) * 3

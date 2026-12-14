@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  ghost:
+    image: ghost:5-alpine
+    restart: always
+    ports:
+      - "${PORT:-2368}:2368"
+    environment:
+      database__client: mysql
+      database__connection__host: db
+      database__connection__user: ${DB_USER:-ghost}
+      database__connection__password: ${DB_PASSWORD}
+      database__connection__database: ${DB_NAME:-ghost}
+      url: ${URL:-http://localhost:2368}
+    volumes:
+      - ghost_content:/var/lib/ghost/content
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME:-ghost}
+      MYSQL_USER: ${DB_USER:-ghost}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ghost_mysql:/var/lib/mysql
+
+volumes:
+  ghost_content:
+  ghost_mysql:

@@ -1,6 +1,7 @@
 import math
-from typing import List
-from omniverse.modules.aether.models import HazardType, RiskLevel, ResilienceAssessment
+
+from omniverse.modules.aether.models import HazardType, ResilienceAssessment, RiskLevel
+
 
 class AetherRiskEngine:
     """Geospatial multi-hazard resilience analysis engine with WGS84 coordinate support."""

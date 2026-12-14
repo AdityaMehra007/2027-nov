@@ -6,13 +6,15 @@ liquidity reserve monitoring for OmniSwarm Treasury.
 ==============================================================================
 """
 
+from typing import Any
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Dict, Any, Optional
+
 from omniverse.modules.settlement.clearing import (
-    GlobalClearingHouse,
     CurrencyCode,
-    SettlementTransaction
+    GlobalClearingHouse,
+    SettlementTransaction,
 )
 
 _clearing_house = GlobalClearingHouse()
@@ -36,7 +38,7 @@ def get_clearing_router():
     router = APIRouter(prefix="/clearing", tags=["Treasury & Clearing"])
 
     @router.get("/reserves")
-    def get_reserves() -> Dict[str, Any]:
+    def get_reserves() -> dict[str, Any]:
         """Returns live multi-currency liquidity reserves held by the clearing house."""
         reserves = _clearing_house.get_liquidity_reserves()
         return {
@@ -45,7 +47,7 @@ def get_clearing_router():
         }
 
     @router.get("/rates")
-    def get_fx_rates() -> Dict[str, Any]:
+    def get_fx_rates() -> dict[str, Any]:
         """Returns base INR exchange rates and supported currency corridors."""
         return {
             "base_currency": "INR",
@@ -54,7 +56,7 @@ def get_clearing_router():
         }
 
     @router.post("/quote")
-    def get_settlement_quote(req: SettlementQuoteRequest) -> Dict[str, Any]:
+    def get_settlement_quote(req: SettlementQuoteRequest) -> dict[str, Any]:
         """Calculates effective exchange rate and target settlement amount."""
         rate_src = _clearing_house._FX_BASE_RATES_INR.get(req.source_currency, 1.0)
         rate_tgt = _clearing_house._FX_BASE_RATES_INR.get(req.target_currency, 1.0)
@@ -82,7 +84,7 @@ def get_clearing_router():
                 target_currency=req.target_currency,
                 source_amount=req.source_amount
             )
-        except Exception as e:
-            raise HTTPException(status_code=400, detail=f"Settlement failed: {str(e)}")
+        except (ValueError, RuntimeError, LookupError) as e:
+            raise HTTPException(status_code=400, detail=f"Settlement failed: {e!s}")
 
     return router

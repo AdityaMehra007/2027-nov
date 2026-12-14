@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, Iterable, List, Tuple
+from collections.abc import Iterable
+from typing import Any
 
 from omniverse.core.security import SecurityGovernor
 from omniverse.megacorp.models import JurisdictionSpec
 from omniverse.modules.markets.engine import MultiMarketEngine
 
-GLOBAL_JURISDICTIONS: Dict[str, JurisdictionSpec] = {
+GLOBAL_JURISDICTIONS: dict[str, JurisdictionSpec] = {
     "US": JurisdictionSpec(
         code="US",
         name="United States (Federal & Delaware)",
@@ -98,7 +99,7 @@ class RegulatoryMarketEngine:
     def __init__(self) -> None:
         self._markets = MultiMarketEngine()
 
-    def list_jurisdictions(self) -> List[JurisdictionSpec]:
+    def list_jurisdictions(self) -> list[JurisdictionSpec]:
         """Return all registered global sovereign jurisdictions."""
         return list(GLOBAL_JURISDICTIONS.values())
 
@@ -112,11 +113,11 @@ class RegulatoryMarketEngine:
         inflation_cpi_pct: float = 4.6,
         repo_rate_pct: float = 6.5,
         gdp_growth_pct: float = 7.1,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Compile mandatory legal controls, tax rates, Governor gates & macro allocation."""
-        normalized: List[str] = [j.strip().upper() for j in jurisdictions if j and j.strip()]
-        selected: List[JurisdictionSpec] = []
-        mandatory_controls: List[str] = []
+        normalized: list[str] = [j.strip().upper() for j in jurisdictions if j and j.strip()]
+        selected: list[JurisdictionSpec] = []
+        mandatory_controls: list[str] = []
 
         for code in normalized:
             spec = GLOBAL_JURISDICTIONS.get(code)
@@ -158,7 +159,7 @@ class RegulatoryMarketEngine:
         }
 
 
-GLOBAL_MARKET_TAXONOMY: Tuple[Tuple[str, str, str], ...] = (
+GLOBAL_MARKET_TAXONOMY: tuple[tuple[str, str, str], ...] = (
     ("EQUITIES_PUBLIC", "Global Equity Markets (NYSE, NASDAQ, NSE, LSE, TSE)", "Free cash flow multiples, ROIC vs WACC compounding & index liquidity"),
     ("SOVEREIGN_CREDIT", "Government Bonds & Corporate Fixed Income", "Yield curve carry, duration hedging & central-bank repo arbitrage"),
     ("FX_CROSS_BORDER", "Global Foreign Exchange & RTGS Liquidity", "Covered interest parity, triangular spread compression & multilateral netting"),

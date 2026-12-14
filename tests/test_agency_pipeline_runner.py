@@ -1,12 +1,10 @@
 # Copyright 2026 CASHFLOW INFINITY: OMNIVERSE
 # Apache License, Version 2.0
 
-import pytest
 from fastapi.testclient import TestClient
 
 from omniverse.api.app import create_app
 from omniverse.modules.agency.pipeline_runner import AutonomousAgencyPipelineRunner
-from omniverse.modules.agency.models import ProspectArchetype
 
 
 def test_agency_pipeline_runner_engine():

@@ -1,5 +1,7 @@
-from typing import List, Dict, Any
+from typing import Any
+
 from omniverse.modules.commerce.models import BusinessUnitID, BusinessUnitSpec
+
 
 class CommerceMatrix:
     """Manages specifications, unit economics, and operational configurations
@@ -8,7 +10,7 @@ class CommerceMatrix:
     """
 
     def __init__(self):
-        self._units: Dict[BusinessUnitID, BusinessUnitSpec] = {
+        self._units: dict[BusinessUnitID, BusinessUnitSpec] = {
             BusinessUnitID.AI_SERVICE_AGENCY: BusinessUnitSpec(
                 unit_id=BusinessUnitID.AI_SERVICE_AGENCY,
                 title="AI Growth & Social Agency",
@@ -111,13 +113,13 @@ class CommerceMatrix:
             ),
         }
 
-    def list_all_units(self) -> List[BusinessUnitSpec]:
+    def list_all_units(self) -> list[BusinessUnitSpec]:
         return list(self._units.values())
 
     def get_unit(self, unit_id: BusinessUnitID) -> BusinessUnitSpec:
         return self._units[unit_id]
 
-    def calculate_portfolio_economics(self) -> Dict[str, Any]:
+    def calculate_portfolio_economics(self) -> dict[str, Any]:
         units = list(self._units.values())
         avg_margin = sum(u.gross_margin_pct for u in units) / len(units)
         total_capacity = sum(u.typical_contract_value_inr * 12 for u in units)

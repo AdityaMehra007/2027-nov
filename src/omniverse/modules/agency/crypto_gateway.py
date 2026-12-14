@@ -10,10 +10,10 @@ and verifies on-chain transaction receipts with zero-trust replay attack prevent
 from __future__ import annotations
 
 import re
-import uuid
 from enum import Enum
-from typing import Dict, Any, Optional
-from pydantic import BaseModel, Field
+from typing import Any, ClassVar
+
+from pydantic import BaseModel
 
 
 class CryptoChain(str, Enum):
@@ -36,7 +36,7 @@ class Web3CryptoEscrow:
     """Manages multi-chain cryptocurrency deposit intents and cryptographic tx verification."""
 
     # Deterministic escrow master deposit accounts
-    CHAIN_VAULTS = {
+    CHAIN_VAULTS: ClassVar[dict[CryptoChain, str]] = {
         CryptoChain.SOLANA: "SolOmniVerseEscrowVaultDepositAddress111111111",  # 44 chars
         CryptoChain.BASE: "0x742d35Cc6634C0532925a3b844Bc454e4438f44e",    # 42 chars (0x + 40 hex)
         CryptoChain.ETHEREUM: "0x742d35Cc6634C0532925a3b844Bc454e4438f44e",
@@ -44,8 +44,8 @@ class Web3CryptoEscrow:
     }
 
     def __init__(self):
-        self._intents: Dict[str, CryptoDepositIntent] = {}
-        self._redeemed_tx_hashes: Dict[str, str] = {}  # tx_hash -> order_id
+        self._intents: dict[str, CryptoDepositIntent] = {}
+        self._redeemed_tx_hashes: dict[str, str] = {}  # tx_hash -> order_id
 
     def create_deposit_intent(
         self,
@@ -67,7 +67,7 @@ class Web3CryptoEscrow:
         self._intents[order_id] = intent
         return intent
 
-    def verify_transaction(self, order_id: str, tx_hash: str) -> Dict[str, Any]:
+    def verify_transaction(self, order_id: str, tx_hash: str) -> dict[str, Any]:
         """Validates transaction receipt format and asserts replay-safe settlement."""
         # 1. Format validation: EVM hash must be 0x followed by 64 hex characters (66 total chars)
         is_valid_evm = bool(re.match(r"^0x[a-fA-F0-9]{64}$", tx_hash))

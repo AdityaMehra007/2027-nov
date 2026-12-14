@@ -1,6 +1,5 @@
-from enum import Enum
 from dataclasses import dataclass
-from typing import Dict
+from enum import Enum
 
 
 class WorkloadObjective(str, Enum):
@@ -21,7 +20,7 @@ class ComputeArbitrageEngine:
     """Multi-dimensional dynamic compute dispatcher balancing cost, latency, and carbon intensity."""
 
     def __init__(self):
-        self.regions: Dict[str, RegionProfile] = {}
+        self.regions: dict[str, RegionProfile] = {}
 
     def register_region(
         self,

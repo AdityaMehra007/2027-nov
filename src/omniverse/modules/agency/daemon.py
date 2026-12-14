@@ -4,22 +4,20 @@ from __future__ import annotations
 
 import time
 import uuid
-from typing import Dict, Any, List, Optional
+from typing import Any
+
 from pydantic import BaseModel, Field
 
-from omniverse.modules.agency.models import (
-    Lead,
-    AuditReport,
-    PersonalizedPitch,
-    JobOrder,
-    ServiceType,
-    OrderStatus,
-    Deliverable,
-)
-from omniverse.modules.agency.acquisition import LeadHunter, TechAuditor, PitchGenerator
+from omniverse.modules.agency.acquisition import LeadHunter, PitchGenerator, TechAuditor
+from omniverse.modules.agency.fulfillment.automation_factory import AutomationFactory
 from omniverse.modules.agency.fulfillment.code_factory import CodeFactory
 from omniverse.modules.agency.fulfillment.marketing_factory import MarketingFactory
-from omniverse.modules.agency.fulfillment.automation_factory import AutomationFactory
+from omniverse.modules.agency.models import (
+    AuditReport,
+    JobOrder,
+    PersonalizedPitch,
+    ServiceType,
+)
 from omniverse.modules.agency.qa_governor import QAGovernor
 
 
@@ -33,13 +31,13 @@ class AgencyCycleReport(BaseModel):
     pipeline_value_generated_usd: float = 0.0
     duration_sec: float = 0.0
     timestamp: float = Field(default_factory=time.time)
-    details: Dict[str, Any] = Field(default_factory=dict)
+    details: dict[str, Any] = Field(default_factory=dict)
 
 
 class AutonomousAgencyDaemon:
     """Continuous 24/7 execution engine for prospecting, audits, pitches, and delivery."""
 
-    def __init__(self, db_path: Optional[str] = None):
+    def __init__(self, db_path: str | None = None):
         self.db_path = db_path
         self.cycle_count = 0
         self.hunter = LeadHunter()
@@ -49,15 +47,15 @@ class AutonomousAgencyDaemon:
         self.marketing_factory = MarketingFactory()
         self.automation_factory = AutomationFactory()
         self.qa_gov = QAGovernor()
-        self.history: List[AgencyCycleReport] = []
+        self.history: list[AgencyCycleReport] = []
 
     def run_cycle(self, limit: int = 2, budget_per_order: float = 3000.0) -> AgencyCycleReport:
         start_time = time.time()
         self.cycle_count += 1
 
         leads = self.hunter.discover_leads(limit=limit)
-        audits: List[AuditReport] = []
-        pitches: List[PersonalizedPitch] = []
+        audits: list[AuditReport] = []
+        pitches: list[PersonalizedPitch] = []
         total_deliverables = 0
 
         for idx, lead in enumerate(leads):
@@ -122,7 +120,7 @@ class AutonomousAgencyDaemon:
         self.history.append(report)
         return report
 
-    def get_aggregate_summary(self) -> Dict[str, Any]:
+    def get_aggregate_summary(self) -> dict[str, Any]:
         total_leads = sum(r.leads_hunted for r in self.history)
         total_pipeline = sum(r.pipeline_value_generated_usd for r in self.history)
         total_deliv = sum(r.deliverables_completed for r in self.history)

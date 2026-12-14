@@ -8,6 +8,6 @@ __author__ = "Aditya Mehra"
 __email__ = "ashishiash007@gmail.com"
 
 from .server import OmegaMCPServer
-from .tools import register_tool, get_registered_tools
+from .tools import get_registered_tools, register_tool
 
-__all__ = ["OmegaMCPServer", "register_tool", "get_registered_tools", "__version__"]
+__all__ = ["OmegaMCPServer", "__version__", "get_registered_tools", "register_tool"]

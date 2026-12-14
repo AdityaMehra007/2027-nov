@@ -1,0 +1,99 @@
+{
+  "name": "WF-077: V10B AST Vibe Security & Slop Pre-Commit Check",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node_trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        100,
+        200
+      ],
+      "parameters": {
+        "cronExpression": "*/10 * * * *"
+      }
+    },
+    {
+      "id": "node_1",
+      "name": "Step_1_parse_ast",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        320,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "parse_ast"
+      }
+    },
+    {
+      "id": "node_2",
+      "name": "Step_2_ban_eval_sql_pass",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "ban_eval_sql_pass"
+      }
+    },
+    {
+      "id": "node_3",
+      "name": "Step_3_score_100",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "score_100"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Step_1_parse_ast",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_1_parse_ast": {
+      "main": [
+        [
+          {
+            "node": "Step_2_ban_eval_sql_pass",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_2_ban_eval_sql_pass": {
+      "main": [
+        [
+          {
+            "node": "Step_3_score_100",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "safety_gate": "SANDBOX_SIMULATION",
+    "requires_governor_gate": false
+  }
+}

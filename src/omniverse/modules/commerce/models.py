@@ -1,6 +1,7 @@
 from enum import Enum
-from pydantic import BaseModel, Field
-from typing import List, Optional
+
+from pydantic import BaseModel
+
 
 class BusinessUnitID(str, Enum):
     AI_SERVICE_AGENCY = "UNIT_A_AI_SERVICE_AGENCY"

@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
-from typing import List, Optional
+from typing import ClassVar
+
 from omniverse.enterprise.models import Corridor, GCCAccount
 
 
 class GCCMatrix:
     """Institutional directory of Fortune 500 GCCs operating in Bengaluru corridors."""
 
-    ACCOUNTS: List[GCCAccount] = [
+    ACCOUNTS: ClassVar[list[GCCAccount]] = [
         # Outer Ring Road (Bellandur / Kadubeesanahalli / Marathahalli)
         GCCAccount(
             name="Wells Fargo India",
@@ -137,10 +138,10 @@ class GCCMatrix:
 
     def list_accounts(
         self,
-        corridor: Optional[Corridor] = None,
-        sector: Optional[str] = None,
-        min_score: Optional[int] = None,
-    ) -> List[GCCAccount]:
+        corridor: Corridor | None = None,
+        sector: str | None = None,
+        min_score: int | None = None,
+    ) -> list[GCCAccount]:
         """Filters GCC accounts by corridor, sector, and minimum AI readiness score."""
         results = self.ACCOUNTS
         if corridor is not None:
@@ -151,7 +152,7 @@ class GCCMatrix:
             results = [a for a in results if a.readiness_score >= min_score]
         return results
 
-    def get_account(self, name: str) -> Optional[GCCAccount]:
+    def get_account(self, name: str) -> GCCAccount | None:
         """Finds a GCC account by full or partial name."""
         name_lower = name.lower()
         for a in self.ACCOUNTS:

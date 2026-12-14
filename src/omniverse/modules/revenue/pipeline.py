@@ -1,8 +1,11 @@
-from sqlmodel import Session, select
-from typing import List, Dict, Any, Optional, Union
 import time
-from omniverse.modules.revenue.models import Lead, LeadStage
+from typing import Any
+
+from sqlmodel import Session, select
+
 from omniverse.core.telemetry import global_event_bus
+from omniverse.modules.revenue.models import Lead, LeadStage
+
 
 class LeadPipeline:
     """Manages SMB customer prospecting, qualification, and stage advancement."""
@@ -10,7 +13,7 @@ class LeadPipeline:
     def __init__(self, session: Session):
         self.session = session
 
-    def get_lead(self, identifier: Union[int, str]) -> Optional[Lead]:
+    def get_lead(self, identifier: int | str) -> Lead | None:
         if isinstance(identifier, int) or (isinstance(identifier, str) and identifier.isdigit()):
             lead = self.session.exec(select(Lead).where(Lead.id == int(identifier))).first()
             if lead:
@@ -26,9 +29,9 @@ class LeadPipeline:
         category: str,
         city: str = "Bengaluru",
         estimated_value_inr: float = 0.0,
-        contact_person: Optional[str] = None,
+        contact_person: str | None = None,
         contact_channel: str = "WhatsApp",
-        contact_info: Optional[str] = None
+        contact_info: str | None = None
     ) -> Lead:
         lead = Lead(
             business_name=business_name,
@@ -51,7 +54,7 @@ class LeadPipeline:
         })
         return lead
 
-    def advance_stage(self, lead_id: int, new_stage: LeadStage, notes: Optional[str] = None) -> Lead:
+    def advance_stage(self, lead_id: int, new_stage: LeadStage, notes: str | None = None) -> Lead:
         lead = self.session.get(Lead, lead_id)
         if not lead:
             raise ValueError(f"Lead {lead_id} not found")
@@ -73,13 +76,13 @@ class LeadPipeline:
         })
         return lead
 
-    def list_leads(self, status: Optional[LeadStage] = None) -> List[Lead]:
+    def list_leads(self, status: LeadStage | None = None) -> list[Lead]:
         query = select(Lead)
         if status:
             query = query.where(Lead.status == status)
         return list(self.session.exec(query).all())
 
-    def get_pipeline_summary(self) -> Dict[str, Any]:
+    def get_pipeline_summary(self) -> dict[str, Any]:
         leads = list(self.session.exec(select(Lead)).all())
         total = len(leads)
         won = sum(1 for l in leads if l.status == LeadStage.WON)

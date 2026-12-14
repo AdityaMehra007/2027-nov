@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import time
 import uuid
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import Any
 
 from omniverse.omega_atlas.security import (
     AtlasPermissionError,
@@ -24,8 +25,8 @@ class ToolSpec:
     tool_name: str
     provider: str
     description: str
-    input_schema: Dict[str, str]
-    output_schema: Dict[str, str]
+    input_schema: dict[str, str]
+    output_schema: dict[str, str]
     auth_method: str
     permission_level: Permission
     rate_limit_per_min: int
@@ -39,15 +40,15 @@ class ToolRegistry:
 
     def __init__(self) -> None:
         self._macro = GlobalMacroMarketsEngine()
-        self._tools: Dict[str, ToolSpec] = {}
-        self._handlers: Dict[str, Callable[[Dict[str, Any]], Dict[str, Any]]] = {}
+        self._tools: dict[str, ToolSpec] = {}
+        self._handlers: dict[str, Callable[[dict[str, Any]], dict[str, Any]]] = {}
         self._register_defaults()
 
-    def register_tool(self, spec: ToolSpec, handler: Callable[[Dict[str, Any]], Dict[str, Any]]) -> None:
+    def register_tool(self, spec: ToolSpec, handler: Callable[[dict[str, Any]], dict[str, Any]]) -> None:
         self._tools[spec.tool_name] = spec
         self._handlers[spec.tool_name] = handler
 
-    def list_tools(self) -> List[ToolSpec]:
+    def list_tools(self) -> list[ToolSpec]:
         return list(self._tools.values())
 
     def get_tool(self, tool_name: str) -> ToolSpec:
@@ -56,14 +57,14 @@ class ToolRegistry:
             raise KeyError(f"Unregistered tool={tool_name!r}")
         return spec
 
-    def execute(self, tool_name: str, payload: Dict[str, Any]) -> Dict[str, Any]:
+    def execute(self, tool_name: str, payload: dict[str, Any]) -> dict[str, Any]:
         spec = self.get_tool(tool_name)
         res = self._handlers[tool_name](payload)
         return {"tool_name": spec.tool_name, "provider": spec.provider, "result": res}
 
     def _register_defaults(self) -> None:
         now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-        defs: Tuple[Tuple[str, str, str, Permission, float, Callable[[Dict[str, Any]], Dict[str, Any]]], ...] = (
+        defs: tuple[tuple[str, str, str, Permission, float, Callable[[dict[str, Any]], dict[str, Any]]], ...] = (
             ("knowledge_search", "OmegaKG", "Query temporal knowledge graph across entities", Permission.READ, 0.0, lambda p: {"query": p.get("query", ""), "hits": 5, "verified": True}),
             ("paper_synthesize", "WorldResearch", "Synthesize citations into 5-tier epistemic brief", Permission.ANALYZE, 0.002, lambda p: {"topic": p.get("topic", "general"), "epistemic_tiers": 5}),
             ("company_lookup", "MegacorpTop1000", "Query verified global company dossiers & margins", Permission.READ, 0.0, lambda p: {"query": p.get("query", "AI"), "source": "TOP_1000_COMPANIES"}),
@@ -106,19 +107,19 @@ class ToolRegistry:
             )
 
     @staticmethod
-    def _exec_dev_universe_search(payload: Dict[str, Any]) -> Dict[str, Any]:
+    def _exec_dev_universe_search(payload: dict[str, Any]) -> dict[str, Any]:
         from omniverse.omega_atlas.universe_fabric import DevUniverseAdapter
 
         return DevUniverseAdapter().search(query=payload.get("query"), limit=int(payload.get("limit", 5)))
 
     @staticmethod
-    def _exec_ledger_read(_payload: Dict[str, Any]) -> Dict[str, Any]:
+    def _exec_ledger_read(_payload: dict[str, Any]) -> dict[str, Any]:
         from omniverse.omega_atlas.universe_fabric import OmniverseLedgerAdapter
 
         return OmniverseLedgerAdapter().read_summary()
 
     @staticmethod
-    def _exec_aether_risk(payload: Dict[str, Any]) -> Dict[str, Any]:
+    def _exec_aether_risk(payload: dict[str, Any]) -> dict[str, Any]:
         from omniverse.modules.aether.models import HazardType
         from omniverse.modules.aether.risk_engine import AetherRiskEngine
 
@@ -132,8 +133,10 @@ class ToolRegistry:
         ).model_dump()
 
     @staticmethod
-    def _exec_pbft_verify(payload: Dict[str, Any]) -> Dict[str, Any]:
-        from omniverse.modules.planetary_mesh.bft_consensus import ByzantineFaultTolerantEngine
+    def _exec_pbft_verify(payload: dict[str, Any]) -> dict[str, Any]:
+        from omniverse.modules.planetary_mesh.bft_consensus import (
+            ByzantineFaultTolerantEngine,
+        )
 
         return ByzantineFaultTolerantEngine(total_nodes=int(payload.get("nodes", 7))).initiate_pbft_consensus(
             {"proposal": payload.get("proposal", "ATLAS_VERIFY")},
@@ -141,7 +144,7 @@ class ToolRegistry:
         ).model_dump()
 
     @staticmethod
-    def _exec_derivatives_greeks(payload: Dict[str, Any]) -> Dict[str, Any]:
+    def _exec_derivatives_greeks(payload: dict[str, Any]) -> dict[str, Any]:
         from omniverse.modules.intelligence.derivatives import DerivativesEngine
 
         return DerivativesEngine().calculate_black_scholes_greeks(
@@ -153,7 +156,7 @@ class ToolRegistry:
         ).model_dump()
 
     @staticmethod
-    def _exec_cosmos_execute(payload: Dict[str, Any]) -> Dict[str, Any]:
+    def _exec_cosmos_execute(payload: dict[str, Any]) -> dict[str, Any]:
         from omniverse.cosmos300 import Cosmos300Engine
 
         res = Cosmos300Engine(strict_governance=True).execute_all(
@@ -175,20 +178,20 @@ class AgentDefinition:
     role_name: str
     purpose: str
     system_prompt: str
-    input_schema: Dict[str, str]
-    output_schema: Dict[str, str]
-    authorized_tools: Tuple[str, ...]
+    input_schema: dict[str, str]
+    output_schema: dict[str, str]
+    authorized_tools: tuple[str, ...]
     permission_tier: Permission
     version: str
     escalation_rule: str
     max_budget_usd: float = 2.0
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {**asdict(self), "permission_tier": self.permission_tier.value}
 
 
 # Exact 25 specialized agents from Section 3B with strict non-wildcard tool whitelists
-_AGENT_SPECS: Tuple[Tuple[str, str, Permission, Tuple[str, ...], str], ...] = (
+_AGENT_SPECS: tuple[tuple[str, str, Permission, tuple[str, ...], str], ...] = (
     ("Chief Intelligence Agent", "Coordinate cross-domain research, decisions & governance escalations", Permission.ANALYZE, ("knowledge_search", "paper_synthesize", "macro_analyze", "company_lookup", "dev_universe_search", "omniverse_ledger_read"), "Escalate high-impact recommendations or conflicting evidence to Human Executive + CRO"),
     ("Research Agent", "Execute scholarly multi-paper discovery, contradiction checks & gap analysis", Permission.ANALYZE, ("knowledge_search", "paper_synthesize", "dev_universe_search"), "Escalate unverified primary claims as UNKNOWNS"),
     ("Business Strategy Agent", "Design competitive positioning, moat analysis & conglomerate plays", Permission.ANALYZE, ("company_lookup", "knowledge_search", "venture_model"), "Escalate major M&A/capital moves to Security Governor"),
@@ -223,14 +226,14 @@ class OmegaAgentOS:
     def __init__(
         self,
         *,
-        security: Optional[OmegaSecurityPlane] = None,
-        tool_registry: Optional[ToolRegistry] = None,
-        router: Optional[OmniRouteEngine] = None,
+        security: OmegaSecurityPlane | None = None,
+        tool_registry: ToolRegistry | None = None,
+        router: OmniRouteEngine | None = None,
     ) -> None:
         self.security = security or OmegaSecurityPlane()
         self.tools = tool_registry or ToolRegistry()
         self.router = router or OmniRouteEngine()
-        self._agents: Dict[str, AgentDefinition] = {
+        self._agents: dict[str, AgentDefinition] = {
             name: AgentDefinition(
                 agent_id=idx,
                 role_name=name,
@@ -245,11 +248,11 @@ class OmegaAgentOS:
             )
             for idx, (name, purpose, perm, auth_tools, esc) in enumerate(_AGENT_SPECS, start=1)
         }
-        self._short_term_memory: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
-        self._long_term_memory: Dict[str, List[Dict[str, Any]]] = {}
-        self._execution_logs: List[Dict[str, Any]] = []
+        self._short_term_memory: dict[tuple[str, str], list[dict[str, Any]]] = {}
+        self._long_term_memory: dict[str, list[dict[str, Any]]] = {}
+        self._execution_logs: list[dict[str, Any]] = []
 
-    def list_agents(self) -> List[AgentDefinition]:
+    def list_agents(self) -> list[AgentDefinition]:
         return list(self._agents.values())
 
     def get_agent(self, role_name: str) -> AgentDefinition:
@@ -258,7 +261,7 @@ class OmegaAgentOS:
             raise KeyError(f"Unknown agent role_name={role_name!r}")
         return agent
 
-    def decompose_task(self, goal: str) -> List[Dict[str, Any]]:
+    def decompose_task(self, goal: str) -> list[dict[str, Any]]:
         """Decompose a complex directive into dependency-ordered multi-agent steps."""
         return [
             {"step": 1, "agent": "Research Agent", "depends_on": [], "action": f"Gather verified evidence for: {goal[:80]}"},
@@ -272,8 +275,8 @@ class OmegaAgentOS:
         ctx: TenantContext,
         role_name: str,
         tool_name: str,
-        payload: Dict[str, Any],
-    ) -> Dict[str, Any]:
+        payload: dict[str, Any],
+    ) -> dict[str, Any]:
         """Strictly enforce RBAC + per-agent tool whitelist before invoking any registered tool."""
         self.security.consume_rate_limit(ctx)
         agent = self.get_agent(role_name)
@@ -291,10 +294,10 @@ class OmegaAgentOS:
         ctx: TenantContext,
         role_name: str,
         prompt: str,
-        requested_tool: Optional[str] = None,
-        tool_payload: Optional[Dict[str, Any]] = None,
+        requested_tool: str | None = None,
+        tool_payload: dict[str, Any] | None = None,
         preferred_compression: CompressionMode = CompressionMode.CAVEMAN,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Execute an agent task through untrusted-input sanitization, OmniRoute & tool invocation."""
         agent = self.get_agent(role_name)
         self.security.authorize(ctx, agent.permission_tier)
@@ -308,7 +311,7 @@ class OmegaAgentOS:
             compression_mode=preferred_compression,
         )
 
-        tool_out: Optional[Dict[str, Any]] = None
+        tool_out: dict[str, Any] | None = None
         if requested_tool:
             tool_out = self.invoke_tool(ctx, role_name, requested_tool, tool_payload or {})
 
@@ -336,6 +339,6 @@ class OmegaAgentOS:
         self._execution_logs.append(record)
         return record
 
-    def list_execution_logs(self, tenant_id: str, limit: int = 25) -> List[Dict[str, Any]]:
+    def list_execution_logs(self, tenant_id: str, limit: int = 25) -> list[dict[str, Any]]:
         scoped = [e for e in self._execution_logs if e["tenant_id"] == tenant_id]
         return scoped[-limit:]

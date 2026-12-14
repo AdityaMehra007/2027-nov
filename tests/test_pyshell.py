@@ -1,10 +1,11 @@
-import io
 import os
 import tempfile
 import unittest
+
+from pyshell.executor import ShellExecutor
 from pyshell.lexer import ShellLexer
 from pyshell.parser import ShellParser
-from pyshell.executor import ShellExecutor
+
 
 class TestPyShell(unittest.TestCase):
     def setUp(self):

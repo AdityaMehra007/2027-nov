@@ -140,6 +140,7 @@ def test_omega_fastapi_routes_ui_and_cli_omega_codex(tmp_path: Path):
         capture_output=True,
         text=True,
         encoding="utf-8",
+        check=False,
     )
     assert proc.returncode == 0, f"STDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
     assert "V100,000,000.0" in proc.stdout

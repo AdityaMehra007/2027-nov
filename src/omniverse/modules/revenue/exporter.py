@@ -1,6 +1,8 @@
-from pathlib import Path
 import urllib.parse
+from pathlib import Path
+
 from omniverse.modules.revenue.models import GrowthKit
+
 
 class GrowthKitExporter:
     """Exports structured Growth Kits into client proposals, social calendars,

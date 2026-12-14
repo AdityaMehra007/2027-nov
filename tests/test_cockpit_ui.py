@@ -1,7 +1,8 @@
-import pytest
 from fastapi.testclient import TestClient
+
 from omniverse.api.app import create_app
 from omniverse.ui.cockpit_template import render_conglomerate_cockpit_html
+
 
 def test_cockpit_template_rendering():
     html = render_conglomerate_cockpit_html()

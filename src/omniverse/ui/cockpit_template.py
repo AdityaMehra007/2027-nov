@@ -6,11 +6,10 @@ Agency Fleet, Vertical SaaS Holdings, Aether Geospatial, and Treasury Clearing.
 ==============================================================================
 """
 
-from typing import Dict, Any, Optional
-import json
+from typing import Any
 
 
-def render_conglomerate_cockpit_html(state: Optional[Dict[str, Any]] = None) -> str:
+def render_conglomerate_cockpit_html(state: dict[str, Any] | None = None) -> str:
     state = state or {}
     total_leads = state.get("total_leads", 101)
     pipeline_inr = state.get("pipeline_inr", 1955500.0)

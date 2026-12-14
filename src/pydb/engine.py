@@ -1,25 +1,26 @@
 """Database Engine executing SQL queries over Paged storage for PyDB."""
 
 from __future__ import annotations
-from dataclasses import dataclass, field
+
 import json
-import os
-from typing import Any, Dict, List, Optional
+import logging
+from dataclasses import dataclass, field
+from typing import Any
+
 from pydb.parser import (
     CreateTableStatement,
     DropTableStatement,
     InsertStatement,
     SelectStatement,
     SQLParser,
-    WhereClause,
 )
 from pydb.storage import ColumnType, Pager, Row, TableSchema
 
 
 @dataclass
 class QueryResult:
-    columns: List[str] = field(default_factory=list)
-    rows: List[List[Any]] = field(default_factory=list)
+    columns: list[str] = field(default_factory=list)
+    rows: list[list[Any]] = field(default_factory=list)
     rows_affected: int = 0
     message: str = ""
 
@@ -29,8 +30,8 @@ class DatabaseEngine:
         self.filepath = filepath
         self.pager = Pager(filepath, page_size=4096)
         self.parser = SQLParser()
-        self.schemas: Dict[str, TableSchema] = {}
-        self.table_pages: Dict[str, List[int]] = {}
+        self.schemas: dict[str, TableSchema] = {}
+        self.table_pages: dict[str, list[int]] = {}
         self._load_catalog()
 
     def _load_catalog(self) -> None:
@@ -51,8 +52,8 @@ class DatabaseEngine:
                 cols = [(c[0], ColumnType.from_str(c[1])) for c in tbl_info["columns"]]
                 self.schemas[tbl_name] = TableSchema(name=tbl_name, columns=cols)
                 self.table_pages[tbl_name] = tbl_info.get("pages", [])
-        except Exception:
-            pass
+        except (OSError, UnicodeDecodeError, ValueError, KeyError, TypeError) as exc:
+            logging.getLogger(__name__).debug("PyDB catalog load fallback: %s", exc)
 
     def _save_catalog(self) -> None:
         """Saves table metadata catalog into Page 0."""
@@ -71,8 +72,8 @@ class DatabaseEngine:
         self.pager.write_page(0, p0)
         self.pager.flush()
 
-    def list_tables(self) -> List[str]:
-        return sorted(list(self.schemas.keys()))
+    def list_tables(self) -> list[str]:
+        return sorted(self.schemas.keys())
 
     def execute(self, sql: str) -> QueryResult:
         # Strip trailing semicolon
@@ -88,7 +89,7 @@ class DatabaseEngine:
         elif isinstance(stmt, DropTableStatement):
             return self._exec_drop(stmt)
         else:
-            raise ValueError(f"Unknown statement: {stmt}")
+            raise TypeError(f"Unknown statement: {stmt}")
 
     def _exec_create(self, stmt: CreateTableStatement) -> QueryResult:
         if stmt.table_name in self.schemas:
@@ -181,12 +182,12 @@ class DatabaseEngine:
 
         # Read rows from all table pages
         import struct
-        matched_rows: List[List[Any]] = []
+        matched_rows: list[list[Any]] = []
         pages = self.table_pages.get(stmt.table_name, [])
 
         for p_num in pages:
             page = self.pager.read_page(p_num)
-            row_count, free_offset = struct.unpack(">HH", page[:4])
+            row_count, _free_offset = struct.unpack(">HH", page[:4])
             if row_count == 0:
                 continue
 
@@ -206,17 +207,7 @@ class DatabaseEngine:
                     target_val = stmt.where.value
                     op = stmt.where.operator
 
-                    if op == "=" and not (col_val == target_val):
-                        continue
-                    elif op in ("!=", "<>") and not (col_val != target_val):
-                        continue
-                    elif op == ">" and not (col_val > target_val):
-                        continue
-                    elif op == "<" and not (col_val < target_val):
-                        continue
-                    elif op == ">=" and not (col_val >= target_val):
-                        continue
-                    elif op == "<=" and not (col_val <= target_val):
+                    if op == "=" and col_val != target_val or op in ("!=", "<>") and col_val == target_val or op == ">" and not (col_val > target_val) or op == "<" and not (col_val < target_val) or op == ">=" and not (col_val >= target_val) or op == "<=" and not (col_val <= target_val):
                         continue
                     elif op == "LIKE":
                         import fnmatch

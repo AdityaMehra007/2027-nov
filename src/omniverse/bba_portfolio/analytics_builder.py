@@ -7,8 +7,7 @@ import math
 import random
 import sqlite3
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
-
+from typing import Any
 
 # ---------------------------------------------------------------------------
 # Internal Mathematical Helpers (Pure Python — Zero Slow Cold-Start Imports)
@@ -22,13 +21,13 @@ def _sigmoid(z: float) -> float:
 
 
 def _fit_logistic_regression(
-    features: List[List[float]],
-    labels: List[int],
+    features: list[list[float]],
+    labels: list[int],
     *,
     lr: float = 0.25,
     epochs: int = 240,
     l2: float = 0.01,
-) -> Tuple[List[float], float, List[float], List[float], List[float]]:
+) -> tuple[list[float], float, list[float], list[float], list[float]]:
     """Train L2-regularized Logistic Regression via gradient descent and return weights + predicted PDs."""
     n = len(features)
     d = len(features[0])
@@ -59,7 +58,7 @@ def _fit_logistic_regression(
     return weights, bias, means, stds, preds
 
 
-def _compute_roc_auc(labels: List[int], scores: List[float]) -> float:
+def _compute_roc_auc(labels: list[int], scores: list[float]) -> float:
     """Exact Mann-Whitney U ROC-AUC without external C dependencies."""
     pairs = sorted(zip(scores, labels), key=lambda p: p[0])
     n_pos = sum(labels)
@@ -80,12 +79,12 @@ def _compute_roc_auc(labels: List[int], scores: List[float]) -> float:
     return (rank_sum_pos - (n_pos * (n_pos + 1) / 2.0)) / (n_pos * n_neg)
 
 
-def _compute_npv(rate: float, cash_flows: List[float]) -> float:
+def _compute_npv(rate: float, cash_flows: list[float]) -> float:
     """Compute Net Present Value where cash_flows[0] is Year 0 outlay."""
     return sum(cf / ((1.0 + rate) ** t) for t, cf in enumerate(cash_flows))
 
 
-def _compute_irr(cash_flows: List[float]) -> float:
+def _compute_irr(cash_flows: list[float]) -> float:
     """Compute Internal Rate of Return via bisection on [-0.5, 2.0]."""
     lo, hi = -0.49, 2.0
     for _ in range(60):
@@ -101,7 +100,7 @@ def _compute_irr(cash_flows: List[float]) -> float:
 # Project-Level Dataset Generators & Mathematical Models
 # ---------------------------------------------------------------------------
 
-def _build_prj01_fmcg_model() -> Dict[str, Any]:
+def _build_prj01_fmcg_model() -> dict[str, Any]:
     """PRJ-01: Integrated 8-year FMCG 3-statement model (FY24-FY31) & DCF Valuation."""
     years = ["FY24A", "FY25A", "FY26A", "FY27E", "FY28E", "FY29E", "FY30E", "FY31E"]
     rev_growth = [0.0, 0.082, 0.075, 0.095, 0.105, 0.110, 0.102, 0.095]
@@ -118,9 +117,9 @@ def _build_prj01_fmcg_model() -> Dict[str, Any]:
     tax_rate = 0.252
     interest_rate = 0.082
 
-    rows: List[Dict[str, Any]] = []
-    bs_checks: List[float] = []
-    ufcf_forecast: List[float] = []
+    rows: list[dict[str, Any]] = []
+    bs_checks: list[float] = []
+    ufcf_forecast: list[float] = []
 
     for idx, yr in enumerate(years):
         rev = rev_prev if idx == 0 else rev_prev * (1.0 + rev_growth[idx])
@@ -251,14 +250,14 @@ def _build_prj01_fmcg_model() -> Dict[str, Any]:
     }
 
 
-def _build_prj02_bva_model() -> Dict[str, Any]:
+def _build_prj02_bva_model() -> dict[str, Any]:
     """PRJ-02: SaaS 12-Month x 5-Department Budget vs Actual with Price/Volume Variance."""
     depts = ["Engineering", "Sales", "Marketing", "G&A", "Customer Success"]
     months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
     base_budget_units = {"Engineering": 120.0, "Sales": 90.0, "Marketing": 100.0, "G&A": 45.0, "Customer Success": 60.0}
     unit_price_budget = {"Engineering": 4500.0, "Sales": 3200.0, "Marketing": 2800.0, "G&A": 2500.0, "Customer Success": 2200.0}
 
-    records: List[Dict[str, Any]] = []
+    records: list[dict[str, Any]] = []
     q3_total_var = 0.0
     q3_eng_vol_var = 0.0
     for m_idx, mon in enumerate(months):
@@ -319,14 +318,14 @@ def _build_prj02_bva_model() -> Dict[str, Any]:
     }
 
 
-def _build_prj03_credit_risk() -> Dict[str, Any]:
+def _build_prj03_credit_risk() -> dict[str, Any]:
     """PRJ-03: 2,000 Retail Loan Records + Logistic Regression PD + Underwriting Simulation."""
     rng = random.Random(202603)
     emp_types = ("Salaried_MNC", "Salaried_SME", "Self_Employed", "Contract_Gig")
     purposes = ("Debt_Consolidation", "Home_Renovation", "Medical", "Small_Business", "Education")
-    rows: List[Dict[str, Any]] = []
-    features: List[List[float]] = []
-    labels: List[int] = []
+    rows: list[dict[str, Any]] = []
+    features: list[list[float]] = []
+    labels: list[int] = []
 
     for i in range(1, 2001):
         emp = rng.choices(emp_types, weights=[0.42, 0.28, 0.20, 0.10])[0]
@@ -396,18 +395,18 @@ def _build_prj03_credit_risk() -> Dict[str, Any]:
     }
 
 
-def _build_prj04_rfm_clv() -> Dict[str, Any]:
+def _build_prj04_rfm_clv() -> dict[str, Any]:
     """PRJ-04: 5,000 E-Commerce Transactions across 800 Customers + RFM Quintiles + CLV:CAC."""
     rng = random.Random(202604)
     categories = ("Skincare", "Electronics_Acc", "Apparel", "Home_Living", "Wellness")
     tiers = ("WHALE", "LOYAL", "GROWING", "AT_RISK", "ONE_TIME")
-    cust_profiles: Dict[str, Tuple[str, int]] = {}
+    cust_profiles: dict[str, tuple[str, int]] = {}
     for cid in range(1, 801):
         t = rng.choices(tiers, weights=[0.09, 0.19, 0.27, 0.20, 0.25])[0]
         cust_profiles[f"CUST-{cid:04d}"] = (t, cid)
 
-    txns: List[Dict[str, Any]] = []
-    cust_agg: Dict[str, Dict[str, Any]] = {
+    txns: list[dict[str, Any]] = []
+    cust_agg: dict[str, dict[str, Any]] = {
         c: {"min_recency": 365, "freq": 0, "monetary": 0.0, "tier": prof[0]}
         for c, prof in cust_profiles.items()
     }
@@ -462,7 +461,7 @@ def _build_prj04_rfm_clv() -> Dict[str, Any]:
     f_score = {c: min(5, 1 + (i * 5) // n) for i, c in enumerate(f_sorted)}
     m_score = {c: min(5, 1 + (i * 5) // n) for i, c in enumerate(m_sorted)}
 
-    seg_summary: Dict[str, Dict[str, Any]] = {}
+    seg_summary: dict[str, dict[str, Any]] = {}
     gross_margin = 0.44
     cac_inr = 650.0
 
@@ -506,14 +505,14 @@ def _build_prj04_rfm_clv() -> Dict[str, Any]:
     }
 
 
-def _build_prj05_attribution() -> Dict[str, Any]:
+def _build_prj05_attribution() -> dict[str, Any]:
     """PRJ-05: 3,000 Multi-Touch Journeys across 5 Channels & 5 Attribution Models."""
     rng = random.Random(202605)
     channels = ("Google_Search", "Instagram_Ads", "YouTube", "Email", "Influencer")
     spend = {"Google_Search": 420_000.0, "Instagram_Ads": 360_000.0, "YouTube": 240_000.0, "Email": 85_000.0, "Influencer": 195_000.0}
 
-    journeys: List[Dict[str, Any]] = []
-    models: Dict[str, Dict[str, float]] = {
+    journeys: list[dict[str, Any]] = []
+    models: dict[str, dict[str, float]] = {
         m: {ch: 0.0 for ch in channels}
         for m in ("last_click", "first_click", "linear", "time_decay", "position_based")
     }
@@ -522,7 +521,7 @@ def _build_prj05_attribution() -> Dict[str, Any]:
     for jid in range(1, 3001):
         path_len = rng.choices([1, 2, 3, 4], weights=[0.18, 0.34, 0.31, 0.17])[0]
         # Discovery leans Instagram/YouTube/Influencer; closing leans Google_Search/Email
-        path: List[str] = []
+        path: list[str] = []
         for pos in range(path_len):
             if pos == 0 and path_len > 1:
                 ch = rng.choices(channels, weights=[0.15, 0.36, 0.28, 0.05, 0.16])[0]
@@ -567,9 +566,9 @@ def _build_prj05_attribution() -> Dict[str, Any]:
                 for ch in path[1:-1]:
                     models["position_based"][ch] += mid_w * rev
 
-    for m in models:
+    for ch_map in models.values():
         for ch in channels:
-            models[m][ch] = round(models[m][ch], 2)
+            ch_map[ch] = round(ch_map[ch], 2)
 
     channel_roas = {
         ch: round(models["time_decay"][ch] / spend[ch], 2)
@@ -585,7 +584,7 @@ def _build_prj05_attribution() -> Dict[str, Any]:
     }
 
 
-def _build_prj06_voc_sentiment() -> Dict[str, Any]:
+def _build_prj06_voc_sentiment() -> dict[str, Any]:
     """PRJ-06: 1,500 Smartphone Reviews & Aspect Sentiment Matrix."""
     rng = random.Random(202606)
     aspects = ("Camera", "Battery", "Display", "Build_Quality", "After_Sales")
@@ -593,8 +592,8 @@ def _build_prj06_voc_sentiment() -> Dict[str, Any]:
     pos_probs = {"Camera": 0.78, "Display": 0.72, "Build_Quality": 0.65, "Battery": 0.30, "After_Sales": 0.34}
     neg_probs = {"Camera": 0.08, "Display": 0.12, "Build_Quality": 0.15, "Battery": 0.52, "After_Sales": 0.48}
 
-    reviews: List[Dict[str, Any]] = []
-    aspect_stats: Dict[str, Dict[str, int]] = {a: {"pos": 0, "neu": 0, "neg": 0, "total": 0} for a in aspects}
+    reviews: list[dict[str, Any]] = []
+    aspect_stats: dict[str, dict[str, int]] = {a: {"pos": 0, "neu": 0, "neg": 0, "total": 0} for a in aspects}
 
     for rid in range(1, 1501):
         asp = rng.choices(aspects, weights=[0.24, 0.28, 0.16, 0.14, 0.18])[0]
@@ -628,12 +627,12 @@ def _build_prj06_voc_sentiment() -> Dict[str, Any]:
     }
 
 
-def _build_prj07_fulfillment_ops() -> Dict[str, Any]:
+def _build_prj07_fulfillment_ops() -> dict[str, Any]:
     """PRJ-07: 3,000 Fulfillment Order Timestamps, Pareto Bottleneck & M/M/1 Queueing."""
     rng = random.Random(202607)
     carriers = ("Delhivery", "BlueDart", "EcomExpress", "Internal_Fleet")
     zones = ("North", "South", "West", "East")
-    orders: List[Dict[str, Any]] = []
+    orders: list[dict[str, Any]] = []
 
     stage_delay_totals = {"Pick": 0.0, "Pack": 0.0, "Linehaul": 0.0, "Last_Mile": 0.0}
     late_count = 0
@@ -690,10 +689,10 @@ def _build_prj07_fulfillment_ops() -> Dict[str, Any]:
     }
 
 
-def _build_prj08_inventory_eoq() -> Dict[str, Any]:
+def _build_prj08_inventory_eoq() -> dict[str, Any]:
     """PRJ-08: 200 SKUs ABC-XYZ Classification, EOQ, Safety Stock & Exponential Smoothing."""
     rng = random.Random(202608)
-    skus: List[Dict[str, Any]] = []
+    skus: list[dict[str, Any]] = []
     for i in range(1, 201):
         tier = "HERO" if i <= 40 else ("MID" if i <= 100 else "LONG_TAIL")
         unit_cost = round(rng.uniform(180.0, 950.0) if tier == "HERO" else rng.uniform(60.0, 320.0), 2)
@@ -717,7 +716,7 @@ def _build_prj08_inventory_eoq() -> Dict[str, Any]:
         # Simple Exponential Smoothing (alpha = 0.35) forecast & MAPE
         alpha = 0.35
         s = monthly[0]
-        errs: List[float] = []
+        errs: list[float] = []
         for actual in monthly[1:]:
             errs.append(abs(actual - s) / max(1.0, actual))
             s = alpha * actual + (1.0 - alpha) * s
@@ -761,7 +760,7 @@ def _build_prj08_inventory_eoq() -> Dict[str, Any]:
     }
 
 
-def _build_prj09_market_entry() -> Dict[str, Any]:
+def _build_prj09_market_entry() -> dict[str, Any]:
     """PRJ-09: Southeast Asia FinTech Market Entry Sizing, Weighted Mode Score & 36M IRR."""
     tam_usd_m = 4200.0
     sam_usd_m = 1350.0
@@ -790,7 +789,7 @@ def _build_prj09_market_entry() -> Dict[str, Any]:
     }
 
 
-def _build_prj10_erp_case() -> Dict[str, Any]:
+def _build_prj10_erp_case() -> dict[str, Any]:
     """PRJ-10: ERP Digital Transformation 4-Vendor Matrix, 20 BRD Reqs & 5Y NPV/Payback."""
     vendors = [
         {"vendor": "Zoho ERP", "total_score": 8.65, "cost_lakh": 95.0},
@@ -816,13 +815,13 @@ def _build_prj10_erp_case() -> Dict[str, Any]:
     }
 
 
-def _build_prj11_hr_attrition() -> Dict[str, Any]:
+def _build_prj11_hr_attrition() -> dict[str, Any]:
     """PRJ-11: 1,500 Employee HR Dataset + Attrition Risk Drivers + Retention ROI."""
     rng = random.Random(202611)
     depts = ("Engineering", "Consulting", "Finance_Ops", "Sales_BD", "HR_Support")
     reasons = ("Comp_Gap", "Promotion_Stagnation", "Manager_Friction", "Overtime_Burnout", "Relocation")
-    rows: List[Dict[str, Any]] = []
-    dept_stats: Dict[str, Dict[str, int]] = {d: {"total": 0, "exits": 0} for d in depts}
+    rows: list[dict[str, Any]] = []
+    dept_stats: dict[str, dict[str, int]] = {d: {"total": 0, "exits": 0} for d in depts}
 
     for eid in range(1, 1501):
         dept = rng.choices(depts, weights=[0.38, 0.24, 0.16, 0.14, 0.08])[0]
@@ -872,7 +871,7 @@ def _build_prj11_hr_attrition() -> Dict[str, Any]:
     }
 
 
-def _build_prj12_startup_pitch() -> Dict[str, Any]:
+def _build_prj12_startup_pitch() -> dict[str, Any]:
     """PRJ-12: 60 Discovery Surveys + 36M B2B SaaS Cohort Burn, Runway & SOM <= SAM <= TAM."""
     rng = random.Random(202612)
     survey = []
@@ -895,7 +894,7 @@ def _build_prj12_startup_pitch() -> Dict[str, Any]:
     # 36M cohort forecast starting with INR 1.5 Cr pre-seed raise
     cash = 15_000_000.0
     active_logos = 6.0
-    monthly_model: List[Dict[str, Any]] = []
+    monthly_model: list[dict[str, Any]] = []
     breakeven_month = None
     for m in range(1, 37):
         new_logos = 4.0 + m * 0.85
@@ -935,7 +934,7 @@ def _build_prj12_startup_pitch() -> Dict[str, Any]:
     }
 
 
-def compute_all_project_analytics() -> Dict[str, Any]:
+def compute_all_project_analytics() -> dict[str, Any]:
     """Compute complete quantitative snapshots for all 12 BBA portfolio projects."""
     return {
         "PRJ-01": _build_prj01_fmcg_model(),
@@ -957,7 +956,7 @@ def compute_all_project_analytics() -> Dict[str, Any]:
 # CSV, SQLite & SQL Audit Scripts Materialization
 # ---------------------------------------------------------------------------
 
-def _write_csv(path: Path, rows: List[Dict[str, Any]]) -> None:
+def _write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
     if not rows:
         return
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -967,7 +966,7 @@ def _write_csv(path: Path, rows: List[Dict[str, Any]]) -> None:
         writer.writerows(rows)
 
 
-def materialize_datasets_and_sqlite(output_dir: Path, analytics: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+def materialize_datasets_and_sqlite(output_dir: Path, analytics: dict[str, Any] | None = None) -> dict[str, Any]:
     """Write all CSV datasets, populate SQLite bba_analytics.db, and emit runnable .sql query packs."""
     snap = analytics or compute_all_project_analytics()
     out = Path(output_dir)

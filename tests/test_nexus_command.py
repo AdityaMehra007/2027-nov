@@ -1,6 +1,8 @@
 import pytest
+
 from src.nexus.command import NexusCommandCenter, ProjectDirective
 from src.nexus.departments import DepartmentEnum
+
 
 def test_command_center_intake_basic():
     center = NexusCommandCenter()

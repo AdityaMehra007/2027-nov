@@ -1,14 +1,16 @@
 import math
 from dataclasses import dataclass
-from typing import List, Dict, Any
+from typing import Any
+
 from .index import InvertedIndex
 from .tokenizer import tokenize
+
 
 @dataclass
 class SearchResult:
     doc_id: int
     score: float
-    metadata: Dict[str, Any]
+    metadata: dict[str, Any]
 
 class BM25Ranker:
     def __init__(self, index: InvertedIndex, k1: float = 1.5, b: float = 0.75):
@@ -24,14 +26,14 @@ class BM25Ranker:
             return 0.0
         return math.log(1.0 + (N - n + 0.5) / (n + 0.5))
 
-    def search(self, query: str, top_k: int = 10) -> List[SearchResult]:
+    def search(self, query: str, top_k: int = 10) -> list[SearchResult]:
         """Calculates BM25 scores for matching documents and returns ranked results."""
         query_terms = tokenize(query)
         if not query_terms or self.index.total_documents == 0:
             return []
 
         avgdl = self.index.avg_doc_length or 1.0
-        scores: Dict[int, float] = {}
+        scores: dict[int, float] = {}
 
         for term in query_terms:
             postings = self.index.get_postings(term)

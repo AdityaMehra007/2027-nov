@@ -1,14 +1,12 @@
 """Executive Account-Based Marketing (ABM) Campaign and Brief Generator."""
 
-from typing import Optional, List, Dict, Any
+from omniverse.enterprise.gcc_matrix import GCCMatrix
 from omniverse.enterprise.models import (
     Corridor,
     GCCAccount,
-    OutreachTouch,
     OutreachSequence,
-    TeardownReport,
+    OutreachTouch,
 )
-from omniverse.enterprise.gcc_matrix import GCCMatrix
 from omniverse.enterprise.proof_engine import ProofEngine
 
 
@@ -17,8 +15,8 @@ class ABMCampaign:
 
     def __init__(
         self,
-        matrix: Optional[GCCMatrix] = None,
-        proof_engine: Optional[ProofEngine] = None
+        matrix: GCCMatrix | None = None,
+        proof_engine: ProofEngine | None = None
     ):
         self.matrix = matrix or GCCMatrix()
         self.proof_engine = proof_engine or ProofEngine(self.matrix)
@@ -26,7 +24,7 @@ class ABMCampaign:
     def generate_cadence(
         self,
         company_name: str,
-        executive_title: Optional[str] = None
+        executive_title: str | None = None
     ) -> OutreachSequence:
         """Create a bespoke 4-touch outreach cadence for a Bangalore GCC leader."""
         account = self.matrix.get_account(company_name)
@@ -101,7 +99,7 @@ class ABMCampaign:
             OutreachTouch(
                 touch_number=4,
                 channel="Executive Briefing / Bengaluru Meeting Invite",
-                subject=f"Coffee in Bengaluru / 20-min architectural briefing next week?",
+                subject="Coffee in Bengaluru / 20-min architectural briefing next week?",
                 body=(
                     f"Hi {title},\n\n"
                     f"I will be near {account.location_details} next Thursday meeting with GCC technology leaders along the Outer Ring Road.\n\n"

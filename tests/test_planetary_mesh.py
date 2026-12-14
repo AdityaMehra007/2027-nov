@@ -1,6 +1,6 @@
-import pytest
-from omniverse.modules.planetary_mesh.models import MeshRegion, NodeStatus, TelemetryPacket
 from omniverse.modules.planetary_mesh.federation import GlobalPlanetaryMesh
+from omniverse.modules.planetary_mesh.models import MeshRegion, TelemetryPacket
+
 
 def test_planetary_mesh_federation_initialization():
     mesh = GlobalPlanetaryMesh()

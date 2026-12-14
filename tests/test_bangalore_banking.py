@@ -1,18 +1,17 @@
 import pytest
-from sqlmodel import Session, SQLModel, create_engine
 from fastapi.testclient import TestClient
+from sqlmodel import Session, SQLModel, create_engine
+
+from omniverse.api.app import create_app
+from omniverse.core.database import DatabaseEngine
 from omniverse.modules.bangalore.banking import (
+    BangaloreBankingEngine,
     BankCategory,
     BankingCorridor,
     FitoutGrade,
     RegulatoryStatus,
-    BangaloreBankOffice,
-    GCCCapexOpexModel,
-    RBIAuditResult,
-    BangaloreBankingEngine,
 )
-from omniverse.api.app import create_app
-from omniverse.core.database import DatabaseEngine
+
 
 @pytest.fixture
 def mem_session(tmp_path):
@@ -176,12 +175,12 @@ def test_branches_and_talent_benchmarks(mem_session):
     engine = BangaloreBankingEngine(mem_session)
     branches = engine.get_branch_network_plans()
     assert len(branches) >= 4
-    indira = [b for b in branches if "Indiranagar" in b.locality][0]
+    indira = next(b for b in branches if "Indiranagar" in b.locality)
     assert indira.setup_capex_inr_cr == 2.20
     assert "Private Wealth Lounge" in indira.features
 
     talent = engine.get_talent_benchmarks()
     assert len(talent) >= 4
-    sde = [t for t in talent if "SDE" in t.role_title or "Software Development" in t.role_title][0]
+    sde = next(t for t in talent if "SDE" in t.role_title or "Software Development" in t.role_title)
     assert sde.fixed_base_inr_lakhs_min >= 14.0
     assert "IIIT-Bangalore" in sde.feeder_institutions

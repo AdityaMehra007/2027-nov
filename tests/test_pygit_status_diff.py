@@ -1,11 +1,13 @@
 import os
 import tempfile
 import unittest
+
 from pygit.diff import compute_diff
 from pygit.index import GitIndex, IndexEntry
 from pygit.objects import Blob, hash_object
 from pygit.repository import init_repo
 from pygit.status import get_status
+
 
 class TestPyGitStatusDiff(unittest.TestCase):
     def setUp(self):

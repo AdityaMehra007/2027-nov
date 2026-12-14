@@ -1,14 +1,15 @@
 """PyVM Bytecode Compilation & Execution Throughput Benchmark."""
 
 from __future__ import annotations
+
 import time
-from typing import List
+
+from byox.benchmarks.metrics import BenchmarkResult
 from pyvm.assembler import assemble
 from pyvm.vm import VirtualMachine
-from byox.benchmarks.metrics import BenchmarkResult
 
 
-def benchmark_pyvm(num_runs: int = 500) -> List[BenchmarkResult]:
+def benchmark_pyvm(num_runs: int = 500) -> list[BenchmarkResult]:
     assembly_source = """
         PUSH 10
         STORE n
@@ -38,10 +39,10 @@ def benchmark_pyvm(num_runs: int = 500) -> List[BenchmarkResult]:
         HALT
     """
 
-    results: List[BenchmarkResult] = []
+    results: list[BenchmarkResult] = []
 
     # 1. Two-Pass Assembly Benchmark
-    asm_latencies: List[float] = []
+    asm_latencies: list[float] = []
     t0_asm = time.perf_counter()
 
     for _ in range(num_runs):
@@ -62,7 +63,7 @@ def benchmark_pyvm(num_runs: int = 500) -> List[BenchmarkResult]:
     # 2. Virtual Machine Execution Throughput
     compiled_code = assemble(assembly_source)
     vm = VirtualMachine()
-    exec_latencies: List[float] = []
+    exec_latencies: list[float] = []
     t0_exec = time.perf_counter()
 
     for _ in range(num_runs):

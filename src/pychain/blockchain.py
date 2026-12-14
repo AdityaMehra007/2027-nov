@@ -1,12 +1,13 @@
 import time
-from typing import List, Optional
-from .transaction import Transaction
+
 from .block import Block, calculate_merkle_root
+from .transaction import Transaction
+
 
 class Blockchain:
     def __init__(self, difficulty: int = 1, mining_reward: float = 50.0):
-        self.chain: List[Block] = []
-        self.pending_transactions: List[Transaction] = []
+        self.chain: list[Block] = []
+        self.pending_transactions: list[Transaction] = []
         self.difficulty: int = difficulty
         self.mining_reward: float = mining_reward
         self.create_genesis_block()
@@ -87,7 +88,7 @@ class Blockchain:
         self.pending_transactions = []
         return block
 
-    def is_valid_chain(self, chain: Optional[List[Block]] = None) -> bool:
+    def is_valid_chain(self, chain: list[Block] | None = None) -> bool:
         """Validates the cryptographic integrity and proof-of-work of a blockchain."""
         if chain is None:
             chain = self.chain
@@ -125,7 +126,7 @@ class Blockchain:
 
         return True
 
-    def resolve_conflicts(self, foreign_chains: List[List[Block]]) -> bool:
+    def resolve_conflicts(self, foreign_chains: list[list[Block]]) -> bool:
         """Consensus: adopts the longest valid chain across candidate networks."""
         longest_chain = None
         max_length = len(self.chain)

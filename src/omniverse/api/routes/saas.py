@@ -1,15 +1,18 @@
+from pathlib import Path
+
 from fastapi import APIRouter, Query
 from pydantic import BaseModel
-from pathlib import Path
-from typing import Optional, List
-from omniverse.modules.saas_factory.scaffolder import SaaSFactoryScaffolder
+
 from omniverse.modules.saas.fleet import (
-    VerticalSaaSFleetEngine,
-    SaaSVertical,
     SaaSPlan,
     SaaSTenant,
+    SaaSVertical,
+    VerticalSaaSFleetEngine,
 )
-from omniverse.modules.saas.template_store import TemplateStoreEngine, AutomationTemplate
+from omniverse.modules.saas.template_store import (
+    TemplateStoreEngine,
+)
+from omniverse.modules.saas_factory.scaffolder import SaaSFactoryScaffolder
 
 # Global engine instances for fleet state
 _fleet_engine = VerticalSaaSFleetEngine()
@@ -27,12 +30,12 @@ class ProvisionTenantRequest(BaseModel):
     name: str
     vertical: SaaSVertical
     plan: SaaSPlan = SaaSPlan.GROWTH
-    custom_domain: Optional[str] = None
+    custom_domain: str | None = None
 
 
 class CloudBiteMarginRequest(BaseModel):
     selling_price: float
-    ingredient_costs: List[float]
+    ingredient_costs: list[float]
     labor_overhead: float = 0.0
 
 
@@ -48,7 +51,7 @@ class RentShieldRiskRequest(BaseModel):
 
 
 class ClinicFlowTriageRequest(BaseModel):
-    symptoms: List[str]
+    symptoms: list[str]
     severity_1_to_10: int
 
 
@@ -72,8 +75,8 @@ def get_saas_router():
         return _fleet_engine.calculate_fleet_summary()
 
     # 3. List & Provision Tenants
-    @router.get("/fleet/tenants", response_model=List[SaaSTenant])
-    def list_fleet_tenants(vertical: Optional[SaaSVertical] = None):
+    @router.get("/fleet/tenants", response_model=list[SaaSTenant])
+    def list_fleet_tenants(vertical: SaaSVertical | None = None):
         return _fleet_engine.list_tenants(vertical=vertical)
 
     @router.post("/fleet/provision", response_model=SaaSTenant)
@@ -118,7 +121,7 @@ def get_saas_router():
 
     # 5. 1-Click Automation Template Store & Viral Growth Engine
     @router.get("/templates")
-    def list_templates(category: Optional[str] = Query(default=None)):
+    def list_templates(category: str | None = Query(default=None)):
         """Retrieve pre-seeded 1-click automation templates."""
         return [t.model_dump() for t in _template_store.list_templates(category=category)]
 

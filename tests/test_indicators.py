@@ -1,10 +1,10 @@
-import pytest
 from omniverse.modules.intelligence.indicators import (
-    calculate_rsi,
-    calculate_macd,
+    calculate_atr,
     calculate_bollinger_bands,
-    calculate_atr
+    calculate_macd,
+    calculate_rsi,
 )
+
 
 def test_calculate_rsi():
     # 14 price points with upwards trend

@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import uuid
 from enum import Enum
-from typing import List, Optional
+from typing import ClassVar
+
 from pydantic import BaseModel, Field
 
 from omniverse.modules.agency.models import (
@@ -43,9 +44,9 @@ class WorldClient(BaseModel):
     sector: IndustrySector
     website: str
     country: str
-    tech_stack: List[str] = Field(default_factory=list)
+    tech_stack: list[str] = Field(default_factory=list)
     annual_revenue_usd: float = 1_000_000.0
-    declared_needs: List[str] = Field(default_factory=list)
+    declared_needs: list[str] = Field(default_factory=list)
     employee_count: int = 50
     founded_year: int = 2020
 
@@ -53,7 +54,7 @@ class WorldClient(BaseModel):
 class WorldClientDirectory:
     """Master repository and query engine for international commercial clients."""
 
-    SEED_CLIENTS: List[dict] = [
+    SEED_CLIENTS: ClassVar[list[dict]] = [
         # San Francisco / Silicon Valley
         {
             "name": "Apex Neural Compute",
@@ -372,21 +373,21 @@ class WorldClientDirectory:
     ]
 
     def __init__(self):
-        self._clients: List[WorldClient] = [
+        self._clients: list[WorldClient] = [
             WorldClient(**data) for data in self.SEED_CLIENTS
         ]
 
-    def get_all_clients(self) -> List[WorldClient]:
+    def get_all_clients(self) -> list[WorldClient]:
         """Returns the full international registry of commercial clients."""
         return list(self._clients)
 
     def filter_clients(
         self,
-        hub: Optional[GlobalHub] = None,
-        sector: Optional[IndustrySector] = None,
-        min_revenue: Optional[float] = None,
-        max_revenue: Optional[float] = None,
-    ) -> List[WorldClient]:
+        hub: GlobalHub | None = None,
+        sector: IndustrySector | None = None,
+        min_revenue: float | None = None,
+        max_revenue: float | None = None,
+    ) -> list[WorldClient]:
         """Filter global clients by geographical hub, industry sector, and revenue thresholds."""
         results = self._clients
         if hub is not None:
@@ -399,7 +400,7 @@ class WorldClientDirectory:
             results = [c for c in results if c.annual_revenue_usd <= max_revenue]
         return results
 
-    def get_client_by_name(self, name: str) -> Optional[WorldClient]:
+    def get_client_by_name(self, name: str) -> WorldClient | None:
         """Lookup a specific client by business name (case-insensitive substring match)."""
         target = name.strip().lower()
         for client in self._clients:
@@ -407,9 +408,9 @@ class WorldClientDirectory:
                 return client
         return None
 
-    def to_crm_leads(self, limit: int = 25) -> List[Lead]:
+    def to_crm_leads(self, limit: int = 25) -> list[Lead]:
         """Converts world clients into CRM Leads for immediate pipeline integration."""
-        leads: List[Lead] = []
+        leads: list[Lead] = []
         for client in self._clients[:limit]:
             # Map IndustrySector to ProspectArchetype
             if client.sector == IndustrySector.SAAS_DEVTOOLS:

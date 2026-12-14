@@ -4,21 +4,24 @@ OmniRoute <-> OmniVerse Master Bridge
 Controls, monitors, and routes inference through the OmniRoute AI Gateway inside CASHFLOW INFINITY: OMNIVERSE.
 """
 
-import sys
-import os
-import json
 import argparse
-import urllib.request
+import json
+import os
+import sys
 import urllib.error
+import urllib.request
 from pathlib import Path
 
 # Add project root to path
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))
 
-from src.pycontrolplane.ai_gateway.omniroute_engine import OmniRouteEngine, CompressionMode
-from src.pycontrolplane.ai_gateway.gateway_server import OmniRouteGatewayServer
 from src.pycontrolplane.ai_gateway.compressor import PromptCompressor
+from src.pycontrolplane.ai_gateway.gateway_server import OmniRouteGatewayServer
+from src.pycontrolplane.ai_gateway.omniroute_engine import (
+    CompressionMode,
+    OmniRouteEngine,
+)
 
 GATEWAY_URL = os.environ.get("OMNIROUTE_URL", "http://127.0.0.1:4000")
 
@@ -32,7 +35,7 @@ def get_status() -> dict:
             data["running"] = True
             data["url"] = GATEWAY_URL
             return data
-    except Exception as e:
+    except (OSError, urllib.error.URLError, json.JSONDecodeError, ValueError) as e:
         return {
             "running": False,
             "url": GATEWAY_URL,
@@ -47,7 +50,7 @@ def print_status() -> None:
     print("   OMNIROUTE AI GATEWAY - OMNIVERSE RUNTIME STATUS")
     print("=" * 65)
     if status["running"]:
-        print(f" Status:             ONLINE [Active]")
+        print(" Status:             ONLINE [Active]")
         print(f" URL:                {status['url']}")
         print(f" Service:            {status.get('service', 'OmniRoute')}")
         print(f" Version:            {status.get('version', '1.0.0')}")
@@ -56,7 +59,7 @@ def print_status() -> None:
         print(f" Configured Endpoints:{status.get('endpoints_count', 0)}")
         print(f" Cooldown Endpoints: {status.get('cooldown_endpoints', 0)}")
     else:
-        print(f" Status:             OFFLINE (Native fallback available)")
+        print(" Status:             OFFLINE (Native fallback available)")
         print(f" URL:                {status['url']}")
         print(f" Detail:             {status.get('error')}")
 

@@ -1,7 +1,9 @@
 import asyncio
 import time
 import unittest
+
 from pyredis.store import DataStore
+
 
 class TestStoreActiveTTL(unittest.TestCase):
     def test_purge_expired_probabilistic(self):
@@ -37,7 +39,7 @@ class TestStoreActiveTTL(unittest.TestCase):
                 store._expires[f"auto_exp:{i}"] = now - 5.0
 
             # Start active background expiration loop with 0.02s interval
-            task = store.start_active_expiration(interval_sec=0.02)
+            _task = store.start_active_expiration(interval_sec=0.02)
             await asyncio.sleep(0.08)
             store.stop_active_expiration()
 

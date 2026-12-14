@@ -1,8 +1,9 @@
-from sqlmodel import SQLModel, Field
-from pydantic import BaseModel
-from typing import Optional, List
-from enum import Enum
 import time
+from enum import Enum
+
+from pydantic import BaseModel
+from sqlmodel import Field, SQLModel
+
 
 class BangaloreCluster(str, Enum):
     KORAMANGALA = "Koramangala"
@@ -27,7 +28,7 @@ class RadarSubscriptionTier(str, Enum):
 class SMBGrowthClient(SQLModel, table=True):
     __tablename__ = "bangalore_smb_clients"
 
-    id: Optional[int] = Field(default=None, primary_key=True)
+    id: int | None = Field(default=None, primary_key=True)
     business_name: str
     niche: str
     cluster: BangaloreCluster
@@ -38,14 +39,14 @@ class SMBGrowthClient(SQLModel, table=True):
     monthly_fee_inr: float = Field(default=3999.0)
     is_active: bool = Field(default=False)
     status: str = Field(default="PROSPECT")  # PROSPECT, PITCHED, ACTIVE_RETAINER, CHURNED
-    pitch_url: Optional[str] = None
+    pitch_url: str | None = None
     created_at: float = Field(default_factory=time.time)
     updated_at: float = Field(default_factory=time.time)
 
 class RentalListing(SQLModel, table=True):
     __tablename__ = "bangalore_rental_listings"
 
-    id: Optional[int] = Field(default=None, primary_key=True)
+    id: int | None = Field(default=None, primary_key=True)
     title: str
     cluster: BangaloreCluster
     locality: str
@@ -54,19 +55,19 @@ class RentalListing(SQLModel, table=True):
     deposit_inr: float
     is_zero_brokerage: bool = Field(default=True)
     broker_confidence: float = Field(default=0.0)  # 0.0 (Direct Owner) to 1.0 (Broker)
-    contact_phone: Optional[str] = None
+    contact_phone: str | None = None
     source_platform: str = Field(default="Bangalore Flat & Flatmates")
-    listing_url: Optional[str] = None
+    listing_url: str | None = None
     raw_content: str
     verified_at: float = Field(default_factory=time.time)
 
 class FlatRadarSubscriber(SQLModel, table=True):
     __tablename__ = "bangalore_radar_subscribers"
 
-    id: Optional[int] = Field(default=None, primary_key=True)
+    id: int | None = Field(default=None, primary_key=True)
     name: str
     phone_whatsapp: str
-    email: Optional[str] = None
+    email: str | None = None
     target_clusters: str = Field(default="HSR Layout,Koramangala,Indiranagar")  # Comma-separated
     preferred_bhk: int = Field(default=2)
     max_budget_inr: float = Field(default=35000.0)
@@ -80,13 +81,13 @@ class FlatRadarSubscriber(SQLModel, table=True):
 class BangaloreCashTransaction(SQLModel, table=True):
     __tablename__ = "bangalore_cash_transactions"
 
-    id: Optional[int] = Field(default=None, primary_key=True)
+    id: int | None = Field(default=None, primary_key=True)
     transaction_id: str = Field(index=True, unique=True)
     revenue_stream: str  # "SMB_RETAINER" or "RADAR_PASS" or "CONSULTING"
     client_or_user: str
     amount_inr: float
     payment_mode: str = Field(default="UPI")  # "UPI", "RAZORPAY", "NETBANKING"
-    reference_id: Optional[str] = None
+    reference_id: str | None = None
     status: str = Field(default="SETTLED")  # "SETTLED", "PENDING", "FAILED"
     settled_at: float = Field(default_factory=time.time)
 
@@ -99,7 +100,7 @@ class BangaloreCashflowSummary(BaseModel):
     total_pipeline_inr: float
     projected_annual_runrate_inr: float
     system_uptime_hours: float
-    cluster_hotspots: List[str]
+    cluster_hotspots: list[str]
     status: str = "RUNNING_24_7"
 
 
@@ -189,9 +190,9 @@ class ProjectArchetype(BaseModel):
     project_id: str
     name: str
     primary_sector: str
-    archetype_companies: List[str]
+    archetype_companies: list[str]
     architecture_summary: str
-    core_tech_stack: List[str]
+    core_tech_stack: list[str]
     scale_metrics: dict
-    engineering_challenges: List[str]
+    engineering_challenges: list[str]
 

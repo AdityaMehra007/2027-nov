@@ -8,7 +8,9 @@ Zero external runtime dependencies.
 """
 
 from __future__ import annotations
+
 import asyncio
+import contextlib
 import json
 import os
 import shutil
@@ -72,10 +74,8 @@ async def async_http_request(
         body_part.extend(chunk)
 
     writer.close()
-    try:
+    with contextlib.suppress(OSError, RuntimeError, TimeoutError):
         await writer.wait_closed()
-    except Exception:
-        pass
 
     return status_code, resp_headers, bytes(body_part)
 
@@ -93,10 +93,8 @@ class TestBYOXWorkbench(unittest.IsolatedAsyncioTestCase):
 
     async def asyncTearDown(self):
         await self.server.stop()
-        try:
+        with contextlib.suppress(OSError, PermissionError):
             shutil.rmtree(self.tmp_dir)
-        except Exception:
-            pass
 
     async def test_workbench_http_endpoints(self):
         # 1. Test Static Index HTML
@@ -244,10 +242,8 @@ class TestBYOXWorkbench(unittest.IsolatedAsyncioTestCase):
         self.assertIn("BYOX_SHELL_TEST", resp_frame.payload.decode("utf-8"))
 
         writer.close()
-        try:
+        with contextlib.suppress(OSError, RuntimeError, TimeoutError):
             await writer.wait_closed()
-        except Exception:
-            pass
 
     async def test_workbench_websocket_llm_stream(self):
         reader, writer = await asyncio.open_connection("127.0.0.1", self.port)
@@ -312,10 +308,8 @@ class TestBYOXWorkbench(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(tokens_received), 3)
 
         writer.close()
-        try:
+        with contextlib.suppress(OSError, RuntimeError, TimeoutError):
             await writer.wait_closed()
-        except Exception:
-            pass
 
 
 if __name__ == "__main__":

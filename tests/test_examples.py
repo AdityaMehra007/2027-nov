@@ -1,6 +1,7 @@
 import subprocess
 import sys
 from pathlib import Path
+
 import pytest
 
 EXAMPLES_DIR = Path(__file__).parent.parent / "examples"
@@ -23,7 +24,8 @@ def test_example_script_runs_successfully(example_file):
         [sys.executable, str(script_path)],
         capture_output=True,
         text=True,
-        encoding="utf-8"
+        encoding="utf-8",
+        check=False,
     )
     assert result.returncode == 0, f"Script {example_file} failed with stderr: {result.stderr}\nstdout: {result.stdout}"
     assert "================================================================" in result.stdout

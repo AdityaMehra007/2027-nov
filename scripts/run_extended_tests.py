@@ -1,26 +1,26 @@
+import contextlib
 import sys
 import tempfile
 from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):
-    try:
+    with contextlib.suppress(OSError, AttributeError, ValueError):
         sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
-    except Exception:
-        pass
 
 # Add project root to sys.path
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))
 
 from tests.test_dev_universe_extended import (
-    test_selfhosted_readme_parsing,
-    test_selfhosted_nonfree_parsing,
     test_developer_roadmaps_parsing,
-    test_sqlite_db_and_fts_queries,
     test_search_saas_alternatives,
+    test_selfhosted_launcher_generate,
     test_selfhosted_launcher_stacks_integrity,
-    test_selfhosted_launcher_generate
+    test_selfhosted_nonfree_parsing,
+    test_selfhosted_readme_parsing,
+    test_sqlite_db_and_fts_queries,
 )
+
 
 def run():
     print("==================================================")

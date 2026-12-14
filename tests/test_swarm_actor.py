@@ -1,7 +1,7 @@
 """Tests for OmniSwarm virtual actors and supervisor auto-healing."""
 
 import asyncio
-import pytest
+
 from omniverse.swarm.actor import ActorSupervisor, RestartPolicy, SwarmActor
 from omniverse.swarm.mailbox import DeadLetterQueue
 from omniverse.swarm.models import ActorState, MessagePriority, SwarmMessage

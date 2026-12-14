@@ -20,6 +20,7 @@ from omniverse.omega_atlas.security import OmegaSecurityPlane, Permission, Tenan
 from pycontrolplane.ai_gateway.semantic_cache import SemanticCache, cosine_similarity
 
 DEFAULT_RUNTIME_DB = Path("data/omega_os_runtime.db")
+_WAL_INITIALIZED: set[Path] = set()
 
 _PUBLIC_TABLES = frozenset(
     {
@@ -75,9 +76,14 @@ def compute_text_embedding(text: str, dims: int = 128) -> list[float]:
 
 @contextmanager
 def open_sqlite(db_path: Path) -> Iterator[sqlite3.Connection]:
-    """Open SQLite connection with row_factory, transaction handling & guaranteed close()."""
-    conn = sqlite3.connect(str(db_path))
+    """Open SQLite connection with row_factory, WAL journal mode, and guaranteed close()."""
+    conn = sqlite3.connect(str(db_path), timeout=30.0)
     conn.row_factory = sqlite3.Row
+    if str(db_path) != ":memory:":
+        resolved = db_path.resolve()
+        if resolved not in _WAL_INITIALIZED:
+            conn.execute("PRAGMA journal_mode = WAL")
+            _WAL_INITIALIZED.add(resolved)
     conn.execute("PRAGMA synchronous = NORMAL")
     try:
         with conn:

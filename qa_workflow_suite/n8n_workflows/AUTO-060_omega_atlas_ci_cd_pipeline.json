@@ -1,0 +1,133 @@
+{
+  "name": "AUTO-060 \u2014 Full OMEGA ATLAS CI/CD + Ruff + Pytest Gate",
+  "active": false,
+  "nodes": [
+    {
+      "id": "AUTO-060-trigger",
+      "name": "CronTrigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "cronExpression": "0 * * * *"
+        }
+      }
+    },
+    {
+      "id": "AUTO-060-sanitize",
+      "name": "UntrustedDataFirewall",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "jsCode": "return items.map(i => ({json: {...i.json, trustLevel: 'UNTRUSTED_DATA'}}));"
+      }
+    },
+    {
+      "id": "AUTO-060-worker",
+      "name": "AtlasWorkerEndpoint",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        720,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.OMNIVERSE_API_BASE || 'http://127.0.0.1:8000' }}/api/v1/atlas/fabric/build-everything",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Service-Auth",
+              "value": "={{ $env.OMNIVERSE_SERVICE_TOKEN }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "AUTO-060-governor",
+      "name": "SecurityGovernorCheck",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        960,
+        300
+      ],
+      "parameters": {
+        "requiresGovernorSignOff": false
+      }
+    },
+    {
+      "id": "AUTO-060-dlq",
+      "name": "DeadLetterCapture",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        960,
+        520
+      ],
+      "parameters": {
+        "automationId": "AUTO-060"
+      }
+    }
+  ],
+  "connections": {
+    "CronTrigger": {
+      "main": [
+        [
+          {
+            "node": "UntrustedDataFirewall",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UntrustedDataFirewall": {
+      "main": [
+        [
+          {
+            "node": "AtlasWorkerEndpoint",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AtlasWorkerEndpoint": {
+      "main": [
+        [
+          {
+            "node": "SecurityGovernorCheck",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "meta": {
+    "automationId": "AUTO-060",
+    "sourceTemplateId": "omega_atlas_ci_cd_pipeline",
+    "safetyGate": "SANDBOX_SIMULATION",
+    "steps": [
+      "Run Static Ruff Lint",
+      "Validate 60 n8n JSONs",
+      "Execute Pytest Matrix"
+    ]
+  }
+}

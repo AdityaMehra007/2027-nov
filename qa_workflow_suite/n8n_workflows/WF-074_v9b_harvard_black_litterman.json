@@ -1,0 +1,99 @@
+{
+  "name": "WF-074: V9B Harvard Black-Litterman Equilibrium Runner",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node_trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        100,
+        200
+      ],
+      "parameters": {
+        "cronExpression": "0 6 * * *"
+      }
+    },
+    {
+      "id": "node_1",
+      "name": "Step_1_solve_posterior",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        320,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "solve_posterior"
+      }
+    },
+    {
+      "id": "node_2",
+      "name": "Step_2_assert_sum_one",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "assert_sum_one"
+      }
+    },
+    {
+      "id": "node_3",
+      "name": "Step_3_save_weights",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "save_weights"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Step_1_solve_posterior",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_1_solve_posterior": {
+      "main": [
+        [
+          {
+            "node": "Step_2_assert_sum_one",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_2_assert_sum_one": {
+      "main": [
+        [
+          {
+            "node": "Step_3_save_weights",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "safety_gate": "SANDBOX_SIMULATION",
+    "requires_governor_gate": false
+  }
+}

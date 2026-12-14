@@ -1,6 +1,7 @@
-from typing import List
-from .nfa import State, Fragment
+
+from .nfa import Fragment, State
 from .parser import to_postfix
+
 
 def compile_regex(regex: str) -> State:
     """Compiles a regular expression into an NFA using Thompson's construction."""
@@ -11,7 +12,7 @@ def compile_regex(regex: str) -> State:
         return s
 
     postfix = to_postfix(regex)
-    stack: List[Fragment] = []
+    stack: list[Fragment] = []
 
     for c in postfix:
         if c == '.':

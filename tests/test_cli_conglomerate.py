@@ -1,6 +1,6 @@
-import pytest
-from unittest.mock import patch
 import sys
+from unittest.mock import patch
+
 from omniverse.cli import main
 
 

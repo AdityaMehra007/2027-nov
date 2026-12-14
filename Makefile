@@ -1,4 +1,4 @@
-.PHONY: up down up-n8n lint test eval-ci orchestrate dev-api mcp goals-pack
+.PHONY: up down up-n8n lint test eval-ci orchestrate dev-api mcp goals-pack do-everything build-everything
 
 up:
 	docker compose up -d postgres redis
@@ -32,3 +32,6 @@ orchestrate:
 
 do-everything:
 	python -u -m omniverse.cli do-everything
+
+build-everything:
+	python -u -m omniverse.cli build-everything --full --verify

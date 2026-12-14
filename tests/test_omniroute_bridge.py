@@ -1,19 +1,17 @@
-import sys
 import json
 import time
-import urllib.request
 import urllib.error
-from pathlib import Path
-from unittest.mock import patch, MagicMock
+import urllib.request
+from unittest.mock import patch
+
 import pytest
 
-from src.pycontrolplane.ai_gateway.compressor import PromptCompressor, CompressionMode
-from src.pycontrolplane.ai_gateway.omniroute_engine import OmniRouteEngine, OmniRouteProviderConfig
-from src.pycontrolplane.ai_gateway.gateway_server import OmniRouteGatewayServer
-from src.pycontrolplane.ai_gateway.router import ModelTier
-from src.pycontrolplane.ai_gateway.guardrails import SecurityViolationException
 from scripts import omniroute_bridge
-
+from src.pycontrolplane.ai_gateway.compressor import CompressionMode, PromptCompressor
+from src.pycontrolplane.ai_gateway.gateway_server import OmniRouteGatewayServer
+from src.pycontrolplane.ai_gateway.guardrails import SecurityViolationException
+from src.pycontrolplane.ai_gateway.omniroute_engine import OmniRouteEngine
+from src.pycontrolplane.ai_gateway.router import ModelTier
 
 # -------------------------------------------------------------------------
 # 1. Prompt & Context Compressor Tests

@@ -2,12 +2,10 @@
 
 from __future__ import annotations
 
-from typing import List, Optional, Tuple
-
 from omniverse.omniversal.models import UniversityProfile
 
 # Format: (rank, id, name, country, region, founded, discipline, past, present, future, paper, year, faculty, scholarship, cosmos_ids)
-_RAW_ACADEMY_100: Tuple[tuple, ...] = (
+_RAW_ACADEMY_100: tuple[tuple, ...] = (
     (1, "UNI-001", "Massachusetts Institute of Technology (MIT)", "United States", "Americas", 1861, "AI & Systems Engineering", "Radar, SAGE real-time computing, RSA cryptography, LISP", "Foundation models, tokamak HTS fusion, CSAIL compilers, programmable biology", "Room-temperature energy storage, provably aligned general intelligence", "A Method for Obtaining Digital Signatures and Public-Key Cryptosystems", 1978, "Institute Professor & Bell/Turing Laureate", "MIT OpenCourseWare + EECS Doctoral Fellowship", (1, 15, 251)),
     (2, "UNI-002", "Stanford University", "United States", "Americas", 1885, "Distributed AI & Venture Architecture", "RISC microprocessors, Google PageRank, klystron microwave tubes", "Sparse mixture-of-experts, FlashAttention kernels, autonomous surgery", "Human-level robotic dexterous reasoning & bio-hybrid organs", "FlashAttention: Fast and Memory-Efficient Exact Attention", 2022, "CS/Statistics Chair & Startup Foundry Mentor", "Knight-Hennessy Scholars Program", (41, 101, 201)),
     (3, "UNI-003", "Harvard University", "United States", "Americas", 1636, "Quantitative Finance & Genomics", "Mark I computer, CRISPR genetic engineering foundations, Black-Litterman extensions", "Base/prime gene editing, macroeconomic systemic risk, AI constitutional governance", "Eradication of polygenic diseases & planetary fiscal stability", "Programmable Dual-RNA-Guided DNA Endonuclease", 2012, "University Professor & Nobel Laureate", "Harvard Griffin GSAS Fellowship", (221, 151, 281)),
@@ -41,7 +39,7 @@ _RAW_ACADEMY_100: Tuple[tuple, ...] = (
 )
 
 # Remaining 70 top global universities (#031-#100) represented with distinct institutions, countries, regions, eras & specializations
-_ADDITIONAL_GLOBAL_INSTITUTIONS: Tuple[Tuple[str, str, str, int, str, str, str, str, str, int, str], ...] = (
+_ADDITIONAL_GLOBAL_INSTITUTIONS: tuple[tuple[str, str, str, int, str, str, str, str, str, int, str], ...] = (
     ("University of Michigan, Ann Arbor", "United States", "Americas", 1817, "Semiconductors & Autonomous Vehicles", "Space shuttle thermal analysis & MCity", "RISC-V reliability verification & EV batteries", "Verified V2X autonomous highway grids", "Automated Test-Case Generation for Connected Vehicles", 2022, "Rackham Merit Fellowship"),
     ("Georgia Institute of Technology", "United States", "Americas", 1885, "High-Performance Systems & Robotics", "Parallel discrete-event simulation", "Edge drone swarms & cryogenic quantum controllers", "Resilient grid-scale industrial twins", "Scalable Parallel Discrete-Event Simulation", 2021, "Georgia Tech President's Fellowship"),
     ("University of Illinois Urbana-Champaign", "United States", "Americas", 1867, "Supercomputing & Compilers", "Mosaic web browser, LEDs, LLVM origins", "Compound semiconductors & cryo-CMOS qubits", "Exascale scientific compiler toolchains", "Illiac & LLVM Architecture Evolution", 2019, "UIUC Illinois Distinguished Fellowship"),
@@ -115,8 +113,8 @@ _ADDITIONAL_GLOBAL_INSTITUTIONS: Tuple[Tuple[str, str, str, int, str, str, str, 
 )
 
 
-def _build_academy_100() -> Tuple[UniversityProfile, ...]:
-    records: List[UniversityProfile] = []
+def _build_academy_100() -> tuple[UniversityProfile, ...]:
+    records: list[UniversityProfile] = []
     for row in _RAW_ACADEMY_100:
         records.append(UniversityProfile(*row))
 
@@ -147,16 +145,16 @@ def _build_academy_100() -> Tuple[UniversityProfile, ...]:
     return tuple(records)
 
 
-ACADEMY_100_UNIVERSITIES: Tuple[UniversityProfile, ...] = _build_academy_100()
+ACADEMY_100_UNIVERSITIES: tuple[UniversityProfile, ...] = _build_academy_100()
 
 
 def list_universities(
     *,
-    region: Optional[str] = None,
-    discipline: Optional[str] = None,
-    query: Optional[str] = None,
+    region: str | None = None,
+    discipline: str | None = None,
+    query: str | None = None,
     limit: int = 100,
-) -> List[UniversityProfile]:
+) -> list[UniversityProfile]:
     """Filter the Top-100 global universities by region, discipline, or free-text query."""
     items = list(ACADEMY_100_UNIVERSITIES)
     if region:

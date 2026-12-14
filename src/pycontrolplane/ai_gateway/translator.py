@@ -1,5 +1,5 @@
 import time
-from typing import Dict, Any, List, Optional, Tuple
+from typing import Any
 
 
 class FormatTranslator:
@@ -11,13 +11,13 @@ class FormatTranslator:
 
     @staticmethod
     def openai_to_anthropic(
-        messages: List[Dict[str, Any]],
+        messages: list[dict[str, Any]],
         model: str = "claude-3-5-sonnet-20241022",
         max_tokens: int = 4096,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Converts OpenAI format messages to Anthropic Messages API format."""
-        system_prompts: List[str] = []
-        anthropic_messages: List[Dict[str, Any]] = []
+        system_prompts: list[str] = []
+        anthropic_messages: list[dict[str, Any]] = []
 
         for m in messages:
             role = m.get("role", "user")
@@ -28,7 +28,7 @@ class FormatTranslator:
                 anth_role = "assistant" if role == "assistant" else "user"
                 anthropic_messages.append({"role": anth_role, "content": content})
 
-        payload: Dict[str, Any] = {
+        payload: dict[str, Any] = {
             "model": model,
             "messages": anthropic_messages,
             "max_tokens": max_tokens,
@@ -39,7 +39,7 @@ class FormatTranslator:
         return payload
 
     @staticmethod
-    def anthropic_to_openai(anthropic_response: Dict[str, Any], model: str) -> Dict[str, Any]:
+    def anthropic_to_openai(anthropic_response: dict[str, Any], model: str) -> dict[str, Any]:
         """Converts Anthropic Messages API response to OpenAI chat completion format."""
         content_blocks = anthropic_response.get("content", [])
         text_content = ""
@@ -74,10 +74,10 @@ class FormatTranslator:
 
     @staticmethod
     def openai_to_ollama(
-        messages: List[Dict[str, Any]],
+        messages: list[dict[str, Any]],
         model: str = "llama3",
         stream: bool = False,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Converts OpenAI format to Ollama native /api/chat payload."""
         return {
             "model": model,
@@ -86,7 +86,7 @@ class FormatTranslator:
         }
 
     @staticmethod
-    def ollama_to_openai(ollama_response: Dict[str, Any], model: str) -> Dict[str, Any]:
+    def ollama_to_openai(ollama_response: dict[str, Any], model: str) -> dict[str, Any]:
         """Converts Ollama /api/chat response to OpenAI chat completion format."""
         msg = ollama_response.get("message", {})
         content = msg.get("content", "")
@@ -114,11 +114,11 @@ class FormatTranslator:
 
     @staticmethod
     def openai_to_gemini(
-        messages: List[Dict[str, Any]],
+        messages: list[dict[str, Any]],
         model: str = "gemini-2.0-flash",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Converts OpenAI format to Gemini native generateContent payload."""
-        contents: List[Dict[str, Any]] = []
+        contents: list[dict[str, Any]] = []
         system_instruction = None
 
         for m in messages:
@@ -130,13 +130,13 @@ class FormatTranslator:
                 gemini_role = "model" if role == "assistant" else "user"
                 contents.append({"role": gemini_role, "parts": [{"text": content}]})
 
-        payload: Dict[str, Any] = {"contents": contents}
+        payload: dict[str, Any] = {"contents": contents}
         if system_instruction:
             payload["systemInstruction"] = system_instruction
         return payload
 
     @staticmethod
-    def gemini_to_openai(gemini_response: Dict[str, Any], model: str) -> Dict[str, Any]:
+    def gemini_to_openai(gemini_response: dict[str, Any], model: str) -> dict[str, Any]:
         """Converts Gemini generateContent response to OpenAI chat completion format."""
         candidates = gemini_response.get("candidates", [])
         text_content = ""

@@ -1,15 +1,14 @@
 import pytest
+
 from omniverse.modules.bangalore.models import (
+    BangaloreCluster,
+    ClusterCostOfLiving,
     CompanyTier,
-    TechRole,
     ExperienceLevel,
     SalaryBenchmark,
-    ClusterCostOfLiving,
-    ClusterLivingAnalysis,
-    MoneyFlowSimulationResult,
-    ProjectArchetype,
-    BangaloreCluster,
+    TechRole,
 )
+
 
 def test_bangalore_economic_models_instantiation():
     assert CompanyTier.TIER_1_GCC == "TIER_1_GCC"
@@ -65,8 +64,8 @@ def test_compute_new_regime_tax():
 
 def test_get_salary_benchmark():
     from omniverse.modules.bangalore.salary_benchmarking import (
-        get_salary_benchmark,
         compare_tiers,
+        get_salary_benchmark,
     )
 
     gcc_sde2 = get_salary_benchmark(CompanyTier.TIER_1_GCC, TechRole.SDE_2)
@@ -86,8 +85,8 @@ def test_get_salary_benchmark():
 
 def test_cost_of_living_hsr_layout():
     from omniverse.modules.bangalore.cost_of_living import (
-        get_cluster_col,
         analyze_cluster_living,
+        get_cluster_col,
     )
     from omniverse.modules.bangalore.salary_benchmarking import get_salary_benchmark
 
@@ -129,7 +128,10 @@ def test_money_flow_simulation_conservation():
 
 
 def test_project_archetypes_catalog():
-    from omniverse.modules.bangalore.projects import get_project_archetypes, get_project_by_id
+    from omniverse.modules.bangalore.projects import (
+        get_project_archetypes,
+        get_project_by_id,
+    )
 
     projects = get_project_archetypes()
     assert len(projects) >= 5
@@ -153,6 +155,7 @@ def test_project_archetypes_catalog():
 
 def test_api_salary_benchmarks(tmp_path):
     from fastapi.testclient import TestClient
+
     from omniverse.api.app import create_app
     from omniverse.core.database import DatabaseEngine
 
@@ -177,6 +180,7 @@ def test_api_salary_benchmarks(tmp_path):
 
 def test_api_col_simulate(tmp_path):
     from fastapi.testclient import TestClient
+
     from omniverse.api.app import create_app
     from omniverse.core.database import DatabaseEngine
 
@@ -201,6 +205,7 @@ def test_api_col_simulate(tmp_path):
 
 def test_api_moneyflow_simulate(tmp_path):
     from fastapi.testclient import TestClient
+
     from omniverse.api.app import create_app
     from omniverse.core.database import DatabaseEngine
 
@@ -222,6 +227,7 @@ def test_api_moneyflow_simulate(tmp_path):
 
 def test_api_projects(tmp_path):
     from fastapi.testclient import TestClient
+
     from omniverse.api.app import create_app
     from omniverse.core.database import DatabaseEngine
 
@@ -243,11 +249,11 @@ def test_api_projects(tmp_path):
 
 def test_cli_formatters():
     from omniverse.modules.bangalore.cli_commands import (
-        format_salary_benchmark,
         format_col_analysis,
         format_money_flow_simulation,
-        format_project_archetypes_list,
         format_overview,
+        format_project_archetypes_list,
+        format_salary_benchmark,
     )
 
     sal_text = format_salary_benchmark("TIER_1_GCC", "SDE_2")
@@ -272,6 +278,7 @@ def test_cli_formatters():
 
 def test_cli_execution_commands(monkeypatch, capsys):
     import sys
+
     from omniverse.cli import main
 
     # 1. bangalore-salary

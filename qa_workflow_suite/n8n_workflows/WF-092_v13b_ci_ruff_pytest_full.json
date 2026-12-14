@@ -1,0 +1,99 @@
+{
+  "name": "WF-092: V13B Autonomous Ruff + Pytest Continuous Gate",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node_trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        100,
+        200
+      ],
+      "parameters": {
+        "cronExpression": "0 */6 * * *"
+      }
+    },
+    {
+      "id": "node_1",
+      "name": "Step_1_run_ruff",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        320,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "run_ruff"
+      }
+    },
+    {
+      "id": "node_2",
+      "name": "Step_2_run_pytest",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "run_pytest"
+      }
+    },
+    {
+      "id": "node_3",
+      "name": "Step_3_block_if_red",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "block_if_red"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Step_1_run_ruff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_1_run_ruff": {
+      "main": [
+        [
+          {
+            "node": "Step_2_run_pytest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_2_run_pytest": {
+      "main": [
+        [
+          {
+            "node": "Step_3_block_if_red",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "safety_gate": "SANDBOX_SIMULATION",
+    "requires_governor_gate": false
+  }
+}

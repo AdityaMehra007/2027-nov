@@ -1,0 +1,99 @@
+{
+  "name": "WF-093: V13B C++23 RTOS, OpenQASM QEC & RTL Verifier",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node_trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        100,
+        200
+      ],
+      "parameters": {
+        "cronExpression": "0 2 * * *"
+      }
+    },
+    {
+      "id": "node_1",
+      "name": "Step_1_verify_rtos",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        320,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "verify_rtos"
+      }
+    },
+    {
+      "id": "node_2",
+      "name": "Step_2_verify_qec",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "verify_qec"
+      }
+    },
+    {
+      "id": "node_3",
+      "name": "Step_3_verify_systolic",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "verify_systolic"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Step_1_verify_rtos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_1_verify_rtos": {
+      "main": [
+        [
+          {
+            "node": "Step_2_verify_qec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_2_verify_qec": {
+      "main": [
+        [
+          {
+            "node": "Step_3_verify_systolic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "safety_gate": "SANDBOX_SIMULATION",
+    "requires_governor_gate": false
+  }
+}

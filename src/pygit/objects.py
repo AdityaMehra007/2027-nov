@@ -1,11 +1,12 @@
 """Canonical Git object model: Blob, Tree, Commit, and Tag with zlib compression."""
 
 from __future__ import annotations
-from dataclasses import dataclass, field
+
 import hashlib
 import os
-from typing import ClassVar, List, Optional
 import zlib
+from dataclasses import dataclass, field
+from typing import ClassVar
 
 
 class GitObject:
@@ -42,12 +43,12 @@ class TreeEntry:
         # Format: "<mode> <name>\x00<20-byte binary sha>"
         # Normalize mode (e.g. "100644" or "40000" -> "040000")
         mode_str = self.mode.lstrip("0") if self.mode.startswith("0") else self.mode
-        return f"{mode_str} {self.name}\x00".encode("utf-8") + bytes.fromhex(self.sha)
+        return f"{mode_str} {self.name}\x00".encode() + bytes.fromhex(self.sha)
 
 
 @dataclass
 class Tree(GitObject):
-    entries: List[TreeEntry] = field(default_factory=list)
+    entries: list[TreeEntry] = field(default_factory=list)
     obj_type: ClassVar[str] = "tree"
 
     def serialize(self) -> bytes:
@@ -63,7 +64,7 @@ class Tree(GitObject):
 
     @classmethod
     def parse(cls, data: bytes) -> Tree:
-        entries: List[TreeEntry] = []
+        entries: list[TreeEntry] = []
         pos = 0
         length = len(data)
 
@@ -89,14 +90,14 @@ class Tree(GitObject):
 @dataclass
 class Commit(GitObject):
     tree_sha: str
-    parent_shas: List[str]
+    parent_shas: list[str]
     author: str
     committer: str
     message: str
     obj_type: ClassVar[str] = "commit"
 
     def serialize(self) -> bytes:
-        lines: List[str] = [f"tree {self.tree_sha}"]
+        lines: list[str] = [f"tree {self.tree_sha}"]
         for p in self.parent_shas:
             lines.append(f"parent {p}")
         lines.append(f"author {self.author}")

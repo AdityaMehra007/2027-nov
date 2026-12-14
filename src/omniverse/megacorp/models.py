@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Dict, Tuple
+from typing import Any
 
 
 @dataclass(frozen=True)
@@ -23,7 +23,7 @@ class CompanyHorizon:
     will_build_future: str
     megacorp_play: str
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Serialize company horizon profile cleanly."""
         return {
             "rank": self.rank,
@@ -48,10 +48,10 @@ class JurisdictionSpec:
     code: str
     name: str
     corporate_tax_pct: float
-    regulatory_bodies: Tuple[str, ...]
+    regulatory_bodies: tuple[str, ...]
     data_privacy_law: str
     ai_governance_law: str
-    financial_compliance: Tuple[str, ...]
+    financial_compliance: tuple[str, ...]
     cross_border_rule: str
 
 
@@ -77,7 +77,7 @@ class InvestorProfile:
     archetype: str
     typical_check_usd: str
     target_return_profile: str
-    focus_metrics: Tuple[str, ...]
+    focus_metrics: tuple[str, ...]
     deal_style: str
 
 
@@ -89,4 +89,4 @@ class MegacorpSnapshot:
     vision: str
     mission: str
     sha256_seal: str
-    payload: Dict[str, Any] = field(default_factory=dict)
+    payload: dict[str, Any] = field(default_factory=dict)

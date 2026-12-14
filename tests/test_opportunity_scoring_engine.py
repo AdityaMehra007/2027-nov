@@ -5,14 +5,12 @@
 
 import tempfile
 from pathlib import Path
-import pytest
 
 from omniverse.modules.opportunity.engine import (
-    OpportunityScoringEngine,
+    EvidenceLevel,
     OpportunityFactorScores,
     OpportunityRubric,
-    EvidenceLevel,
-    Opportunity,
+    OpportunityScoringEngine,
 )
 
 
@@ -67,7 +65,7 @@ def test_opportunity_engine_sqlite_persistence_and_ranking():
         )
 
         # Evaluate Opportunity 2 (Lower Score)
-        opp2 = engine.evaluate_opportunity(
+        _opp2 = engine.evaluate_opportunity(
             title="Generic Meme Automation",
             category="Consumer",
             target_customer="Meme creators",

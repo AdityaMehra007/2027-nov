@@ -1,15 +1,16 @@
 import pytest
 from fastapi.testclient import TestClient
+
+from omniverse.api.app import create_app
+from omniverse.core.database import DatabaseEngine
 from omniverse.modules.bangalore.cash_logistics import (
     BangaloreCITLogisticsEngine,
     SecurityEscortTier,
-    BangaloreTrafficChokePoint,
 )
 from omniverse.modules.bangalore.regulatory_returns import (
     BangaloreRegulatoryReturnsEngine,
 )
-from omniverse.api.app import create_app
-from omniverse.core.database import DatabaseEngine
+
 
 @pytest.fixture
 def test_client(tmp_path):

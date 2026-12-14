@@ -1,16 +1,16 @@
 """Command registry and dispatcher for Redis clone."""
 
 from __future__ import annotations
-import os
+
 import sys
 import time
-from typing import Any, Callable, Optional, Sequence
+from collections.abc import Callable, Sequence
+
 from pyredis.protocol import (
     serialize_array,
     serialize_bulk_string,
     serialize_error,
     serialize_integer,
-    serialize_resp,
     serialize_simple_string,
 )
 from pyredis.store import DataStore, WrongTypeError
@@ -82,14 +82,14 @@ class CommandDispatcher:
         try:
             return handler(args)
         except WrongTypeError as e:
-            return serialize_error(f"WRONGTYPE {str(e)}"), False
+            return serialize_error(f"WRONGTYPE {e!s}"), False
         except ValueError as e:
             msg = str(e)
             if not msg.startswith("ERR "):
                 msg = f"ERR {msg}"
             return serialize_error(msg), False
-        except Exception as e:
-            return serialize_error(f"ERR {str(e)}"), False
+        except (TypeError, KeyError, IndexError, OverflowError, RuntimeError, OSError) as e:
+            return serialize_error(f"ERR {e!s}"), False
 
     # -------------------------------------------------------------------------
     # Connection Handlers
@@ -143,8 +143,8 @@ class CommandDispatcher:
 
         key = args[0]
         value = args[1]
-        ex_sec: Optional[float] = None
-        px_ms: Optional[float] = None
+        ex_sec: float | None = None
+        px_ms: float | None = None
         nx = False
         xx = False
 

@@ -17,20 +17,18 @@ Executes 100% offline with zero external toolchains (no gcc/clang, no verilator,
 from __future__ import annotations
 
 import math
-import os
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 import numpy as np
-
 
 # ============================================================================
 # 1. C++23 RTOS & CISLUNAR MASS DRIVER MPC VERIFIER
 # ============================================================================
 
-def verify_cpp23_rtos_headers(workspace_root: Path) -> Dict[str, Any]:
+def verify_cpp23_rtos_headers(workspace_root: Path) -> dict[str, Any]:
     """
     Verifies C++23 zero-allocation magnetic confinement controller and lunar mass driver MPC.
     Performs MISRA-C++ / NASA JPL flight-grade lexical AST checks and exact numerical simulation.
@@ -193,7 +191,7 @@ def verify_cpp23_rtos_headers(workspace_root: Path) -> Dict[str, Any]:
 # 2. OPENQASM 3.0 SURFACE CODE & QUANTUM SIMULATOR
 # ============================================================================
 
-def verify_openqasm_surface_code(workspace_root: Path) -> Dict[str, Any]:
+def verify_openqasm_surface_code(workspace_root: Path) -> dict[str, Any]:
     """
     Verifies OpenQASM 3.0 rotated surface code QEC and QAOA/VQE Ising unitaries.
     Simulates stabilizer syndrome extraction, Pauli feedforward, and statevector unitarity.
@@ -223,7 +221,7 @@ def verify_openqasm_surface_code(workspace_root: Path) -> Dict[str, Any]:
     assert "z data_q[4];" in qasm_src
 
     # 2.2 Rotated Surface Code Stabilizer Extraction Simulation (d=3 patch, 9 data qubits)
-    def extract_syndromes(errors_x: List[int], errors_z: List[int]) -> Tuple[List[int], List[int]]:
+    def extract_syndromes(errors_x: list[int], errors_z: list[int]) -> tuple[list[int], list[int]]:
         # Z-stabilizers measure parity of X (bit-flip) errors
         sz0 = (errors_x[1] ^ errors_x[2] ^ errors_x[4] ^ errors_x[5])
         sz1 = (errors_x[3] ^ errors_x[4] ^ errors_x[6] ^ errors_x[7])
@@ -330,7 +328,7 @@ class SystolicPESimulator:
 
     def clock_step(
         self, rst_n: int, opcode: int, act_in: int, weight_in: int, q_in: int
-    ) -> Tuple[int, int, int, int]:
+    ) -> tuple[int, int, int, int]:
         if not rst_n:
             self.acc = 0
             self.act_out = 0
@@ -354,8 +352,7 @@ class SystolicPESimulator:
             q0_new = q0 ^ (q2 & q1)
             self.q_out = (q2 << 2) | (q1 << 1) | q0_new
         elif opcode == 0b11:  # OP_RELU_CLIP
-            if self.acc < 0:
-                self.acc = 0
+            self.acc = max(self.acc, 0)
             self.q_out = q_in
 
         return self.acc, self.act_out, self.weight_out, self.q_out
@@ -378,7 +375,7 @@ class LIFSTDPCoreSimulator:
 
     def clock_step(
         self, rst_n: int, pre_spike: int, ext_current: int
-    ) -> Tuple[int, int, int, int]:
+    ) -> tuple[int, int, int, int]:
         if not rst_n:
             self.v_mem = self.V_REST
             self.weight = 100
@@ -391,8 +388,7 @@ class LIFSTDPCoreSimulator:
             self.trace = 255
         elif self.trace > 0:
             self.trace = self.trace - (self.trace >> 3) - 1
-            if self.trace < 0:
-                self.trace = 0
+            self.trace = max(self.trace, 0)
 
         # 2. LIF membrane calculation
         i_syn = self.weight if pre_spike else 0
@@ -413,7 +409,7 @@ class LIFSTDPCoreSimulator:
         return self.post_spike, self.weight, self.v_mem, self.trace
 
 
-def verify_systemverilog_rtl(workspace_root: Path) -> Dict[str, Any]:
+def verify_systemverilog_rtl(workspace_root: Path) -> dict[str, Any]:
     """
     Verifies synthesizable IEEE 1800-2017 SystemVerilog RTL modules:
       - Systolic Tensor Processing Element (prometheus_tensor_isa.sv)
@@ -556,8 +552,8 @@ def verify_systemverilog_rtl(workspace_root: Path) -> Dict[str, Any]:
 # ============================================================================
 
 def run_all_hardware_verifications(
-    workspace_root: Optional[Path] = None
-) -> Dict[str, Any]:
+    workspace_root: Path | None = None
+) -> dict[str, Any]:
     if workspace_root is None:
         workspace_root = Path(__file__).resolve().parent.parent.parent
 

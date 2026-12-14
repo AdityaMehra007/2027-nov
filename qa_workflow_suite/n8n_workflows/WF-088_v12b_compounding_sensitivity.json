@@ -1,0 +1,99 @@
+{
+  "name": "WF-088: V12B Theoretical Capital Compounding Sensitivity",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node_trigger",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        100,
+        200
+      ],
+      "parameters": {
+        "cronExpression": "0 1 * * 1"
+      }
+    },
+    {
+      "id": "node_1",
+      "name": "Step_1_tag_theoretical_only",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        320,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "tag_theoretical_only"
+      }
+    },
+    {
+      "id": "node_2",
+      "name": "Step_2_run_fcf_multiples",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        540,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "run_fcf_multiples"
+      }
+    },
+    {
+      "id": "node_3",
+      "name": "Step_3_separate_cash",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        760,
+        200
+      ],
+      "parameters": {
+        "url": "/api/v1/qa-workflows/do-all-work",
+        "step": "separate_cash"
+      }
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Step_1_tag_theoretical_only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_1_tag_theoretical_only": {
+      "main": [
+        [
+          {
+            "node": "Step_2_run_fcf_multiples",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step_2_run_fcf_multiples": {
+      "main": [
+        [
+          {
+            "node": "Step_3_separate_cash",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "safety_gate": "SANDBOX_SIMULATION",
+    "requires_governor_gate": false
+  }
+}

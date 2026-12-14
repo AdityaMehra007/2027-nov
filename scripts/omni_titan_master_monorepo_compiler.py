@@ -8,7 +8,6 @@ Materializes and verifies:
 Total: 1,428 verified production files with 0 placeholders.
 """
 
-import hashlib
 import json
 from pathlib import Path
 

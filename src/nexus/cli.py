@@ -5,12 +5,11 @@ Enables direct terminal execution, telemetry inspection, and capability discover
 
 import argparse
 import sys
-from typing import List, Optional
 
 from src.nexus.client import NexusClient
 
 
-def main(args: Optional[List[str]] = None) -> int:
+def main(args: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="nexus",
         description="ATLAS NEXUS: The Civilization-Scale Intelligence & Creation Engine CLI",

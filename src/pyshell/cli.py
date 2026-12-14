@@ -1,9 +1,11 @@
 """Interactive REPL and CLI runner for PyShell."""
 
 from __future__ import annotations
+
 import argparse
 import os
 import sys
+
 from pyshell.executor import ShellExecutor
 
 
@@ -31,7 +33,7 @@ def run_repl() -> None:
             break
         except SystemExit:
             break
-        except Exception as e:
+        except (OSError, ValueError, RuntimeError, LookupError) as e:
             print(f"pyshell: {e}", file=sys.stderr)
 
 

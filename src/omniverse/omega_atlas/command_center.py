@@ -2,17 +2,28 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from omniverse.omega_atlas.agent_os import OmegaAgentOS, ToolRegistry
-from omniverse.omega_atlas.financial_engine import GlobalFinancialIntelligenceEngine, QuantResearchLab
+from omniverse.omega_atlas.financial_engine import (
+    GlobalFinancialIntelligenceEngine,
+    QuantResearchLab,
+)
 from omniverse.omega_atlas.knowledge_graph import (
     AcademicSourceRegistry,
     OmegaKnowledgeGraph,
     WorldResearchEngine,
 )
-from omniverse.omega_atlas.operations_workbench import FDEWorkbench, OperationsWorkforceEngine
-from omniverse.omega_atlas.security import OmegaSecurityPlane, Permission, Role, TenantContext
+from omniverse.omega_atlas.operations_workbench import (
+    FDEWorkbench,
+    OperationsWorkforceEngine,
+)
+from omniverse.omega_atlas.security import (
+    OmegaSecurityPlane,
+    Permission,
+    Role,
+    TenantContext,
+)
 from omniverse.omega_atlas.venture_talent_math import (
     CareerHubTruthService,
     CompanyIntelligenceService,
@@ -40,7 +51,7 @@ class OmegaCommandCenter:
         self.career_hub = CareerHubTruthService()
         self.math_lab = MathSimulationLab()
 
-    def get_status_snapshot(self, ctx: Optional[TenantContext] = None) -> Dict[str, Any]:
+    def get_status_snapshot(self, ctx: TenantContext | None = None) -> dict[str, Any]:
         """Aggregate global ecosystem health, approvals, templates, agents & segregated metrics."""
         active_ctx = ctx or TenantContext(tenant_id="default", actor_id="system", role=Role.ANALYST)
         self.security.authorize(active_ctx, Permission.READ)
@@ -67,7 +78,7 @@ class OmegaCommandCenter:
             },
         }
 
-    def ask(self, *, ctx: TenantContext, question: str) -> Dict[str, Any]:
+    def ask(self, *, ctx: TenantContext, question: str) -> dict[str, Any]:
         """Answer natural-language executive questions with evidence, recommendations & gated actions."""
         self.security.consume_rate_limit(ctx)
         self.security.authorize(ctx, Permission.READ)
@@ -75,11 +86,11 @@ class OmegaCommandCenter:
         q_low = sanitized["clean_text"].lower()
 
         snap = self.get_status_snapshot(ctx)
-        evidence: List[str] = [
+        evidence: list[str] = [
             f"Agent OS active: {snap['agents_count']} specialized least-privilege agents via OmniRoute.",
             f"Pending human approvals in Security Governor: {snap['pending_approvals_count']}.",
         ]
-        recs: List[str] = []
+        recs: list[str] = []
 
         if any(k in q_low for k in ("bond", "money", "market", "yield", "crypto", "finance")):
             fin = self.finance.multi_asset_snapshot()

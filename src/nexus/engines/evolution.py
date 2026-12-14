@@ -4,7 +4,6 @@ Adversarial robustness evaluation and civilizational capability benchmarking.
 """
 
 from dataclasses import dataclass
-from typing import Dict, List
 
 
 @dataclass
@@ -18,8 +17,8 @@ class RedTeamChallengeResult:
 @dataclass
 class SystemMaturityScore:
     overall_score: float
-    department_scores: Dict[str, float]
-    recommendations: List[str]
+    department_scores: dict[str, float]
+    recommendations: list[str]
 
 
 class EvolutionaryBenchmarker:

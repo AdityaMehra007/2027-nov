@@ -1,9 +1,12 @@
-import pytest
 from pathlib import Path
-from omniverse.modules.agency.models import JobOrder, ServiceType, OrderStatus
+
 from omniverse.modules.agency.fulfillment.code_factory import CodeFactory
+from omniverse.modules.agency.models import JobOrder, ServiceType
 from omniverse.modules.agency.portal_engine import AgencyPortalEngine
-from omniverse.modules.agency.revision_manager import AutonomousRevisionAgent, RevisionResult
+from omniverse.modules.agency.revision_manager import (
+    AutonomousRevisionAgent,
+    RevisionResult,
+)
 
 
 def test_autonomous_revision_agent_refactors_and_qa_verifies(tmp_path):

@@ -4,9 +4,9 @@ Dynamic multi-model routing, fallback resilience, consensus voting, and memory s
 """
 
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 
 class ModelTier(str, Enum):
@@ -59,7 +59,7 @@ class ModelGateway:
         failing_primary: bool = False,
         prompt: str = "",
         tier: ModelTier = ModelTier.FAST,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         if failing_primary:
             fallback_model = self.fallback_models.get(tier, "claude-3-7-sonnet")
             return {
@@ -90,7 +90,7 @@ class ConsensusResult:
 
 
 class SwarmRuntime:
-    def evaluate_consensus(self, votes: List[AgentVote]) -> ConsensusResult:
+    def evaluate_consensus(self, votes: list[AgentVote]) -> ConsensusResult:
         if not votes:
             return ConsensusResult(decision="REJECT", approval_ratio=0.0, quorum_achieved=False)
 
@@ -110,9 +110,9 @@ class SwarmRuntime:
 
 class EpisodicMemoryStore:
     def __init__(self) -> None:
-        self._store: Dict[str, Dict[str, Any]] = {}
+        self._store: dict[str, dict[str, Any]] = {}
 
-    def store(self, key: str, content: str, tags: Optional[List[str]] = None) -> None:
+    def store(self, key: str, content: str, tags: list[str] | None = None) -> None:
         self._store[key] = {
             "key": key,
             "content": content,
@@ -122,9 +122,9 @@ class EpisodicMemoryStore:
 
     def query(
         self,
-        tag: Optional[str] = None,
-        keyword: Optional[str] = None,
-    ) -> List[Dict[str, Any]]:
+        tag: str | None = None,
+        keyword: str | None = None,
+    ) -> list[dict[str, Any]]:
         results = []
         for item in self._store.values():
             match = True

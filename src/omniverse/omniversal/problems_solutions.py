@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 from omniverse.omniversal.models import ProblemSolutionSpec
 
-_DOMAINS: Tuple[Tuple[str, str], ...] = (
+_DOMAINS: tuple[tuple[str, str], ...] = (
     ("COMPUTING_AND_AI", "CS/AI"),
     ("MATHEMATICS_AND_CRYPTO", "Math/Crypto"),
     ("MONEY_AND_BOND_MARKETS", "Money/Bonds"),
@@ -20,7 +20,7 @@ _DOMAINS: Tuple[Tuple[str, str], ...] = (
 )
 
 # 10 rich problem specifications per domain = 100 completely distinct problems (`P001`..`P100`)
-_PROBLEM_BLUEPRINTS: Tuple[Tuple[str, str, str, str, str, str, str], ...] = (
+_PROBLEM_BLUEPRINTS: tuple[tuple[str, str, str, str, str, str, str], ...] = (
     # --- 1. COMPUTING_AND_AI (P001-P010) ---
     ("COMPUTING_AND_AI", "Quadratic Attention Memory Wall in Long-Context Transformers", "Standard O(N^2) attention materializes massive HBM activation matrices.", "Memory traffic dominates FLOPs when sequence length N > 8192.", "Q*K^T / sqrt(d_k) tiled across SRAM blocks (Flash IO-aware online softmax)", "Tile Q/K/V into fast on-chip SRAM with running log-sum-exp rescaling.", "HBM Bandwidth Reduction >= 4.0x with exact FP16 equivalence"),
     ("COMPUTING_AND_AI", "KV-Cache External Fragmentation Under Variable Prompt Lengths", "Contiguous pre-allocation wastes 60-80% GPU VRAM under multi-tenant bursts.", "Monolithic tensor allocation fails on heterogeneous completion horizons.", "Paged virtual-to-physical KV block table P(v_i) -> f_j, block_size=16", "Adopt PagedAttention block tables with copy-on-write prefix sharing.", "VRAM utilization >= 94%, zero OOM fragmentation crashes"),
@@ -134,8 +134,8 @@ _PROBLEM_BLUEPRINTS: Tuple[Tuple[str, str, str, str, str, str, str], ...] = (
 )
 
 
-def _build_problems_100() -> Tuple[ProblemSolutionSpec, ...]:
-    specs: List[ProblemSolutionSpec] = []
+def _build_problems_100() -> tuple[ProblemSolutionSpec, ...]:
+    specs: list[ProblemSolutionSpec] = []
     for idx, row in enumerate(_PROBLEM_BLUEPRINTS, start=1):
         domain, title, stmt, root, eq, sol, metric = row
         uni_rank = ((idx - 1) % 100) + 1
@@ -159,16 +159,16 @@ def _build_problems_100() -> Tuple[ProblemSolutionSpec, ...]:
     return tuple(specs)
 
 
-GLOBAL_PROBLEMS_100: Tuple[ProblemSolutionSpec, ...] = _build_problems_100()
-PROBLEM_BY_ID: Dict[str, ProblemSolutionSpec] = {p.problem_id: p for p in GLOBAL_PROBLEMS_100}
+GLOBAL_PROBLEMS_100: tuple[ProblemSolutionSpec, ...] = _build_problems_100()
+PROBLEM_BY_ID: dict[str, ProblemSolutionSpec] = {p.problem_id: p for p in GLOBAL_PROBLEMS_100}
 
 
 def search_problems_solutions(
     *,
-    domain: Optional[str] = None,
-    query: Optional[str] = None,
+    domain: str | None = None,
+    query: str | None = None,
     limit: int = 100,
-) -> List[ProblemSolutionSpec]:
+) -> list[ProblemSolutionSpec]:
     """Filter the 100 canonical global problems & solutions by domain or query."""
     items = list(GLOBAL_PROBLEMS_100)
     if domain:
@@ -188,7 +188,7 @@ def search_problems_solutions(
     return items[: max(1, limit)]
 
 
-def verify_problem_solution(problem_id: str) -> Dict[str, Any]:
+def verify_problem_solution(problem_id: str) -> dict[str, Any]:
     """Deterministically verify completeness & architectural linkage of a problem entry."""
     spec = PROBLEM_BY_ID.get(problem_id.strip().upper())
     if spec is None:

@@ -11,7 +11,6 @@ import hashlib
 import threading
 import time
 import uuid
-import pytest
 
 
 class AtomicTokenBucketSim:

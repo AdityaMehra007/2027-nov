@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import math
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from omniverse.core.security import ActionType
 from omniverse.omega_atlas.security import OmegaSecurityPlane, Role, TenantContext
@@ -18,14 +18,14 @@ class LookAheadBiasError(ValueError):
 class GlobalFinancialIntelligenceEngine:
     """Strict asset-class isolated financial models with source & freshness metadata."""
 
-    def __init__(self, macro_engine: Optional[GlobalMacroMarketsEngine] = None) -> None:
+    def __init__(self, macro_engine: GlobalMacroMarketsEngine | None = None) -> None:
         self._macro = macro_engine or GlobalMacroMarketsEngine()
 
     @staticmethod
-    def _stamp(source: str) -> Dict[str, Any]:
+    def _stamp(source: str) -> dict[str, Any]:
         return {
             "source": source,
-            "as_of_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+            "as_of_utc": dt.datetime.now(dt.UTC).isoformat(),
             "freshness_seconds": 0,
             "decision_support_only": True,
         }
@@ -44,7 +44,7 @@ class GlobalFinancialIntelligenceEngine:
         precedent_multiple_ev_ebitda: float,
         net_debt_usd: float = 0.0,
         source: str = "FUNDAMENTAL_FILINGS_SANDBOX",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Run isolated 5-year DCF + Comparable EV/EBITDA + Precedent Transaction valuation."""
         if wacc_pct <= terminal_growth_pct or shares_outstanding <= 0:
             raise ValueError("Require wacc_pct > terminal_growth_pct and shares_outstanding > 0")
@@ -84,7 +84,7 @@ class GlobalFinancialIntelligenceEngine:
         horizon_days: int = 90,
         vol_30d_pct: float = 4.0,
         source: str = "FX_MACRO_CURVE_INDEX",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Evaluate currency pair via Covered Interest Rate Parity & carry spread."""
         t = horizon_days / 365.0
         cip_fwd = spot_rate * (1.0 + (quote_rate_pct / 100.0) * t) / (1.0 + (base_rate_pct / 100.0) * t)
@@ -106,7 +106,7 @@ class GlobalFinancialIntelligenceEngine:
         forward_3m_usd: float,
         inventory_days: float,
         source: str = "COMMODITY_FUTURES_INDEX",
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Assess commodity forward curve (Contango vs Backwardation) & inventory cushion."""
         basis_pct = ((forward_3m_usd - spot_usd) / max(1e-9, spot_usd)) * 100.0
         structure = "CONTANGO" if forward_3m_usd > spot_usd else "BACKWARDATION"
@@ -123,7 +123,7 @@ class GlobalFinancialIntelligenceEngine:
             **self._stamp(source),
         }
 
-    def multi_asset_snapshot(self) -> Dict[str, Any]:
+    def multi_asset_snapshot(self) -> dict[str, Any]:
         """Compose dedicated Money Market, Bond Market & Crypto Market analytics with timestamps."""
         return {
             "money_market": {**self._macro.analyze_money_market(), **self._stamp("MONEY_MARKET_BENCHMARK")},
@@ -135,23 +135,23 @@ class GlobalFinancialIntelligenceEngine:
 class QuantResearchLab:
     """Look-ahead and survivorship-bias-checked backtest sandbox with SecurityGovernor gate."""
 
-    def __init__(self, security: Optional[OmegaSecurityPlane] = None) -> None:
+    def __init__(self, security: OmegaSecurityPlane | None = None) -> None:
         self._security = security or OmegaSecurityPlane()
 
     def run_walkforward_backtest(
         self,
         *,
         strategy_id: str,
-        bars: List[Dict[str, Any]],
+        bars: list[dict[str, Any]],
         propose_live_trade_usd: float = 0.0,
-        ctx: Optional[TenantContext] = None,
-    ) -> Dict[str, Any]:
+        ctx: TenantContext | None = None,
+    ) -> dict[str, Any]:
         """Validate strict causal timestamps before computing OOS returns & gating live orders."""
         if len(bars) < 2:
             raise ValueError("Require at least 2 chronological bars for walk-forward evaluation")
 
         prev_ts = -math.inf
-        returns: List[float] = []
+        returns: list[float] = []
         equity = 1.0
         peak = 1.0
         max_dd = 0.0
@@ -200,5 +200,5 @@ class QuantResearchLab:
             "lookahead_bias_checked": True,
             "survivorship_bias_checked": True,
             "execution_gate": gate,
-            "evaluated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+            "evaluated_at_utc": dt.datetime.now(dt.UTC).isoformat(),
         }

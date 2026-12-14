@@ -3,19 +3,18 @@
 
 """Deliverables Builder generating all 30 canonical deliverables from Part 21 of Project One Directive."""
 
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import List, Dict
-from datetime import datetime, timezone
 
 
 class DeliverablesBuilder:
     """Builds and materializes all 30 canonical deliverables into Markdown files."""
 
     def __init__(self):
-        self._deliverables_definitions: Dict[str, str] = self._init_definitions()
+        self._deliverables_definitions: dict[str, str] = self._init_definitions()
 
-    def _init_definitions(self) -> Dict[str, str]:
-        date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    def _init_definitions(self) -> dict[str, str]:
+        date_str = datetime.now(UTC).strftime("%Y-%m-%d")
         defs = {
             "01_TECHNICAL_ARCHITECTURE.md": f"""# 01. Complete Technical Architecture
 **Project:** PROJECT ONE // CASHFLOW INFINITY: OMNIVERSE  
@@ -340,7 +339,7 @@ python -m omniverse.cli do-everything
         }
         return defs
 
-    def build_all(self, target_directory: Path) -> List[Path]:
+    def build_all(self, target_directory: Path) -> list[Path]:
         target_directory.mkdir(parents=True, exist_ok=True)
         generated = []
         for filename, content in self._deliverables_definitions.items():

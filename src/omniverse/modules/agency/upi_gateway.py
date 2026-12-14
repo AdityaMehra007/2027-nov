@@ -6,8 +6,9 @@
 from __future__ import annotations
 
 import urllib.parse
-from typing import Dict, Any, Optional
-from pydantic import BaseModel, Field
+from typing import Any
+
+from pydantic import BaseModel
 
 
 class UPIPaymentIntent(BaseModel):
@@ -18,7 +19,7 @@ class UPIPaymentIntent(BaseModel):
     currency: str = "INR"
     intent_url: str
     qr_payload: str
-    qr_svg: Optional[str] = None
+    qr_svg: str | None = None
     status: str = "PENDING"
 
 
@@ -28,8 +29,8 @@ class InstantUPIEngine:
     def __init__(self, vpa: str = "agency@icici", payee_name: str = "Omniverse Agency"):
         self.vpa = vpa
         self.payee_name = payee_name
-        self._intents: Dict[str, UPIPaymentIntent] = {}
-        self._redeemed_utrs: Dict[str, str] = {}  # utr -> order_id
+        self._intents: dict[str, UPIPaymentIntent] = {}
+        self._redeemed_utrs: dict[str, str] = {}  # utr -> order_id
 
     def generate_upi_intent(
         self,
@@ -56,7 +57,7 @@ class InstantUPIEngine:
         self._intents[order_id] = intent
         return intent
 
-    def confirm_upi_payment(self, order_id: str, utr_number: str) -> Dict[str, Any]:
+    def confirm_upi_payment(self, order_id: str, utr_number: str) -> dict[str, Any]:
         """Validates UTR uniqueness and marks order settled with replay protection."""
         if utr_number in self._redeemed_utrs:
             return {

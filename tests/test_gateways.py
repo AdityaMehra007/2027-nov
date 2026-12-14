@@ -1,20 +1,20 @@
-import pytest
-import hmac
 import hashlib
+import hmac
 import json
 import time
+
+import pytest
 from sqlmodel import Session, SQLModel, create_engine
 from sqlmodel.pool import StaticPool
 
-from omniverse.modules.revenue.models import Invoice, InvoiceStatus, Lead, LeadStage
-from omniverse.modules.revenue.payments import PaymentWorkflow
 from omniverse.modules.revenue.gateways import (
-    StripeGatewayAdapter,
     RazorpayGatewayAdapter,
     RTGSGatewayAdapter,
+    StripeGatewayAdapter,
     UnifiedPaymentRouter,
-    PaymentWebhookResult,
 )
+from omniverse.modules.revenue.models import InvoiceStatus, Lead, LeadStage
+from omniverse.modules.revenue.payments import PaymentWorkflow
 
 
 @pytest.fixture
@@ -50,7 +50,7 @@ def test_stripe_gateway_verify_webhook():
 
     payload = json.dumps({"id": "evt_test_1", "type": "checkout.session.completed", "data": {"object": {"invoice_id": 42, "amount_total": 15000, "currency": "usd", "id": "cs_test_123"}}}).encode("utf-8")
     timestamp = str(int(time.time()))
-    signed_payload = f"{timestamp}.".encode("utf-8") + payload
+    signed_payload = f"{timestamp}.".encode() + payload
     signature = hmac.new(webhook_secret.encode("utf-8"), signed_payload, hashlib.sha256).hexdigest()
     header = f"t={timestamp},v1={signature}"
 
@@ -81,7 +81,7 @@ def test_razorpay_gateway_payment_link_and_verify():
     # Valid webhook signature verification
     payment_id = "pay_test_9999"
     order_id = "order_test_8888"
-    msg = f"{payment_id}|{order_id}".encode("utf-8")
+    msg = f"{payment_id}|{order_id}".encode()
     sig = hmac.new(key_secret.encode("utf-8"), msg, hashlib.sha256).hexdigest()
 
     result = gateway.verify_payment_signature(payment_id, order_id, sig, invoice_id=99)
@@ -137,7 +137,7 @@ def test_unified_payment_router_routing_and_reconciliation(session: Session):
     webhook_secret = "whsec_mock"
     payload = json.dumps({"id": "evt_settle_1", "type": "checkout.session.completed", "data": {"object": {"invoice_id": invoice.id, "amount_total": 100000, "currency": "usd", "id": "cs_stripe_paid_99"}}}).encode("utf-8")
     timestamp = str(int(time.time()))
-    signed_payload = f"{timestamp}.".encode("utf-8") + payload
+    signed_payload = f"{timestamp}.".encode() + payload
     signature = hmac.new(webhook_secret.encode("utf-8"), signed_payload, hashlib.sha256).hexdigest()
     header = f"t={timestamp},v1={signature}"
 

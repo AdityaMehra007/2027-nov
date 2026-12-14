@@ -1,7 +1,8 @@
-import pytest
 from sqlmodel import Session
-from omniverse.modules.revenue.prospector import LocalProspector
+
 from omniverse.modules.revenue.models import LeadStage
+from omniverse.modules.revenue.prospector import LocalProspector
+
 
 def test_local_prospector_scan(test_db: Session):
     prospector = LocalProspector(session=test_db)

@@ -2,7 +2,6 @@
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import List, Optional, Dict, Any
 
 
 class Corridor(str, Enum):
@@ -20,11 +19,11 @@ class GCCAccount:
     corridor: Corridor
     sector: str
     headcount: int
-    tech_stack: List[str]
-    target_titles: List[str]
+    tech_stack: list[str]
+    target_titles: list[str]
     readiness_score: int
     annual_revenue_budget_usd: float = 50_000_000.0
-    key_challenges: List[str] = field(default_factory=list)
+    key_challenges: list[str] = field(default_factory=list)
     location_details: str = "Bengaluru, Karnataka, India"
 
 
@@ -38,7 +37,7 @@ class TeardownReport:
     quantified_annual_roi_inr: float
     agent_architecture_summary: str
     architecture_diagram: str
-    video_script_paragraphs: List[str]
+    video_script_paragraphs: list[str]
 
 
 @dataclass
@@ -54,7 +53,7 @@ class OutreachTouch:
 class OutreachSequence:
     company: str
     executive_title: str
-    touches: List[OutreachTouch]
+    touches: list[OutreachTouch]
     personalized_hook: str
 
 
@@ -72,7 +71,7 @@ class PilotAgreement:
     company: str
     pilot_fee_inr: float
     duration_weeks: int
-    milestones: List[Milestone]
+    milestones: list[Milestone]
     gst_rate: float
     gst_amount_inr: float
     total_contract_value_inr: float
@@ -88,4 +87,4 @@ class SecurityPack:
     data_boundary_policy: str
     encryption_architecture: str
     rbac_policy: str
-    compliance_standards: List[str]
+    compliance_standards: list[str]

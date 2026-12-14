@@ -9,11 +9,12 @@ from __future__ import annotations
 import time
 import urllib.parse
 from enum import Enum
-from typing import Dict, Any, List, Optional
+from typing import Any
+
 from pydantic import BaseModel, Field
 
-from omniverse.modules.agency.models import Lead, AuditReport, PersonalizedPitch
-from omniverse.modules.agency.acquisition import TechAuditor, PitchGenerator
+from omniverse.modules.agency.acquisition import PitchGenerator, TechAuditor
+from omniverse.modules.agency.models import AuditReport, Lead, PersonalizedPitch
 
 
 class OutreachChannel(str, Enum):
@@ -25,12 +26,12 @@ class OutreachChannel(str, Enum):
 class OutreachMessage(BaseModel):
     recipient_identifier: str
     channel: OutreachChannel
-    subject: Optional[str] = None
+    subject: str | None = None
     body: str
     action_url: str
     utm_campaign: str = "omniverse_agency_2027"
     delivered: bool = False
-    metadata: Dict[str, Any] = Field(default_factory=dict)
+    metadata: dict[str, Any] = Field(default_factory=dict)
 
 
 class WhatsAppOutreachEngine:
@@ -52,7 +53,7 @@ class WhatsAppOutreachEngine:
         encoded_text = urllib.parse.quote_plus(text)
         return f"https://wa.me/{sanitized}?text={encoded_text}"
 
-    def compose_audit_pitch(self, lead: Lead, pitch: PersonalizedPitch, audit: Optional[AuditReport] = None) -> str:
+    def compose_audit_pitch(self, lead: Lead, pitch: PersonalizedPitch, audit: AuditReport | None = None) -> str:
         health_score = f"{audit.overall_health_score:.0f}/100" if audit else "Below Baseline"
         rev_leak = f"${audit.estimated_monthly_loss_usd:,.0f}/mo" if audit else "$15,000/mo"
         contact_name = getattr(lead, "contact_person", None) or lead.business_name
@@ -70,7 +71,7 @@ class WhatsAppOutreachEngine:
         )
         return msg
 
-    def dispatch_simulated(self, phone: str, message: str) -> Dict[str, Any]:
+    def dispatch_simulated(self, phone: str, message: str) -> dict[str, Any]:
         return {
             "status": "SENT",
             "channel": "WHATSAPP",
@@ -88,9 +89,9 @@ class EmailOutreachEngine:
         self,
         lead: Lead,
         pitch: PersonalizedPitch,
-        audit: Optional[AuditReport] = None,
+        audit: AuditReport | None = None,
         sender: str = "concierge@omniverse.ai"
-    ) -> Dict[str, str]:
+    ) -> dict[str, str]:
         subject = f"Urgent: Tech audit & performance diagnostic for {lead.business_name}"
         health_score = f"{audit.overall_health_score:.1f}/100" if audit else "68.5/100"
         loss = f"${audit.estimated_monthly_loss_usd:,.2f}" if audit else "$18,500.00"
@@ -147,7 +148,7 @@ class MultiChannelOutreachDispatcher:
         self.auditor = TechAuditor()
         self.pitcher = PitchGenerator()
 
-    def generate_campaign_for_lead(self, lead: Lead, default_phone: str = "+919876543210") -> List[OutreachMessage]:
+    def generate_campaign_for_lead(self, lead: Lead, default_phone: str = "+919876543210") -> list[OutreachMessage]:
         audit = self.auditor.audit_lead(lead)
         pitch = self.pitcher.generate_pitch(lead, audit)
 
@@ -176,7 +177,7 @@ class MultiChannelOutreachDispatcher:
 
         return [wa_msg, em_msg]
 
-    def dispatch_campaign(self, channel: str = "ALL", limit: int = 5) -> Dict[str, Any]:
+    def dispatch_campaign(self, channel: str = "ALL", limit: int = 5) -> dict[str, Any]:
         """Dispatch outreach campaign for a batch of discovered leads."""
         from omniverse.modules.agency.acquisition import LeadHunter
         hunter = LeadHunter()
@@ -263,7 +264,7 @@ class OmnichannelOutreachDispatcher:
             call_to_action=cta,
         )
 
-    def build_outreach_campaign(self, lead: Lead) -> Dict[str, Any]:
+    def build_outreach_campaign(self, lead: Lead) -> dict[str, Any]:
         """Synthesize unified multi-channel campaign payloads."""
         email_recipient = lead.contact_email or f"founders@{lead.website.replace('https://', '').replace('http://', '').strip('/')}"
         subject = f"Accelerate {lead.business_name} Customer Conversion [Live Demo Attached]"

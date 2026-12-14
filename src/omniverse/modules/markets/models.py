@@ -1,7 +1,8 @@
-from enum import Enum
-from pydantic import BaseModel, Field
-from typing import List, Dict, Optional
 import time
+from enum import Enum
+
+from pydantic import BaseModel, Field
+
 
 class AssetClass(str, Enum):
     EQUITY = "EQUITY"
@@ -27,5 +28,5 @@ class MacroEnvironment(BaseModel):
     inflation_cpi_pct: float
     repo_rate_pct: float
     gdp_growth_pct: float
-    strategic_asset_allocation: Dict[str, float]
+    strategic_asset_allocation: dict[str, float]
     updated_at: float = Field(default_factory=time.time)

@@ -4,9 +4,8 @@ Tenancy isolation, Role-Based Access Control (RBAC), and quota enforcement.
 """
 
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
-from typing import Dict, List, Optional, Set
 
 
 class UserRole(str, Enum):
@@ -16,7 +15,7 @@ class UserRole(str, Enum):
     AUDITOR = "AUDITOR"
 
 
-ROLE_PERMISSIONS: Dict[UserRole, Set[str]] = {
+ROLE_PERMISSIONS: dict[UserRole, set[str]] = {
     UserRole.ADMIN: {"*"},
     UserRole.RESEARCHER: {
         "execute_research",
@@ -55,8 +54,8 @@ class NexusUser:
 
 class TenantManager:
     def __init__(self) -> None:
-        self._tenants: Dict[str, Tenant] = {}
-        self._users: Dict[str, NexusUser] = {}
+        self._tenants: dict[str, Tenant] = {}
+        self._users: dict[str, NexusUser] = {}
 
     def create_tenant(self, name: str, admin_email: str) -> Tenant:
         tenant_id = f"TEN-{uuid.uuid4().hex[:8].upper()}"
@@ -72,7 +71,7 @@ class TenantManager:
         self._users[user_id] = user
         return user
 
-    def get_user(self, user_id: str) -> Optional[NexusUser]:
+    def get_user(self, user_id: str) -> NexusUser | None:
         return self._users.get(user_id)
 
     def has_permission(self, user_id: str, permission_name: str) -> bool:

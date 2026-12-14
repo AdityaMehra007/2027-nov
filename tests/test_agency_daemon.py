@@ -1,5 +1,4 @@
-import pytest
-from omniverse.modules.agency.daemon import AutonomousAgencyDaemon, AgencyCycleReport
+from omniverse.modules.agency.daemon import AgencyCycleReport, AutonomousAgencyDaemon
 
 
 def test_agency_daemon_single_cycle():

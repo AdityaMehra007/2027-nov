@@ -1,6 +1,8 @@
-from typing import Dict, Any
-from omniverse.agents.base import BaseAgent, AgentTask
+from typing import Any
+
+from omniverse.agents.base import AgentTask, BaseAgent
 from omniverse.core.telemetry import global_event_bus
+
 
 class ChiefRevenueArchitect(BaseAgent):
     """Senior strategist directing business model selection and revenue prioritisation."""
@@ -13,7 +15,7 @@ class ChiefRevenueArchitect(BaseAgent):
     def division(self) -> str:
         return "Executive"
 
-    def execute_task(self, task: AgentTask) -> Dict[str, Any]:
+    def execute_task(self, task: AgentTask) -> dict[str, Any]:
         payload = task.payload
         niche = payload.get("niche", "General SMB")
         urgency = payload.get("urgency", "Normal")

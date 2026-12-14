@@ -2,25 +2,21 @@
 Comprehensive Test Suite for 996.ICU Integration, Analytics, and Licensing Tooling
 """
 
-import os
-import sys
 import json
 import sqlite3
-import pytest
+import sys
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))
 
 from scripts.anti996_tool import (
-    cmd_check,
     cmd_apply,
-    cmd_badge,
     cmd_audit_company,
-    ANTI_996_FULL_LICENSE,
-    ANTI_996_RIDER,
+    cmd_badge,
+    cmd_check,
 )
-from scripts.search_dev_universe import search, DB_PATH
+from scripts.search_dev_universe import DB_PATH, search
 
 
 class DummyArgs:

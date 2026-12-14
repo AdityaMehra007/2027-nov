@@ -2,8 +2,10 @@
 
 import asyncio
 import socket
+
 import pytest
-from omniverse.core.security import ActionType, ApprovalStatus, SecurityGovernor
+
+from omniverse.core.security import ActionType, SecurityGovernor
 from omniverse.core.telemetry import EventBus
 from omniverse.swarm.actor import SwarmActor
 from omniverse.swarm.kernel import SwarmKernel

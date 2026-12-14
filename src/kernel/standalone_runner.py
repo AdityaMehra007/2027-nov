@@ -7,16 +7,16 @@ Verifies native Rust compilation via rustc 1.98.0 when available.
 """
 
 from __future__ import annotations
+
 import enum
 import hashlib
-import json
 import os
 import struct
 import subprocess
 import sys
 import time
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any
 
 # ============================================================================
 # Core Cryptographic & Math Primitives
@@ -30,7 +30,7 @@ def sha3_512(data: bytes) -> bytes:
 def compute_canonical_digest(
     author_id: bytes,
     round_num: int,
-    parents: List[bytes],
+    parents: list[bytes],
     transition: PlanetaryStateTransition,
 ) -> bytes:
     """
@@ -81,7 +81,7 @@ class PostQuantumEnvelope:
     blake3_state_digest: bytes        # 64 bytes
 
     @classmethod
-    def encapsulate(cls, peer_pk: bytes) -> Tuple[bytes, bytes]:
+    def encapsulate(cls, peer_pk: bytes) -> tuple[bytes, bytes]:
         """
         Derives ephemeral 1568-byte ciphertext and 32-byte shared secret
         matching Rust PostQuantumEnvelope::encapsulate.
@@ -163,7 +163,7 @@ class DagVertex:
     vertex_digest: bytes
     author_id: bytes
     round: int
-    strong_parent_digests: List[bytes]
+    strong_parent_digests: list[bytes]
     transition: PlanetaryStateTransition
     pqc_envelope: PostQuantumEnvelope
 
@@ -172,9 +172,9 @@ class DagVertex:
         cls,
         author_id: bytes,
         round_num: int,
-        parents: List[bytes],
+        parents: list[bytes],
         transition: PlanetaryStateTransition,
-        pqc_envelope: Optional[PostQuantumEnvelope] = None,
+        pqc_envelope: PostQuantumEnvelope | None = None,
     ) -> DagVertex:
         digest = compute_canonical_digest(author_id, round_num, parents, transition)
         if pqc_envelope is None:
@@ -216,12 +216,12 @@ class BullsharkDagEngine:
         self.total_validators = total_validators
         self.max_byzantine_faults = max(0, (total_validators - 1) // 3)
         self.current_round = 0
-        self.dag_storage: Dict[bytes, DagVertex] = {}
-        self.rounds_index: Dict[int, List[bytes]] = {}
-        self.committed_anchors: List[bytes] = []
-        self.committed_vertex_set: Set[bytes] = set()
-        self.linearized_history: List[bytes] = []
-        self.last_committed_batch: List[DagVertex] = []
+        self.dag_storage: dict[bytes, DagVertex] = {}
+        self.rounds_index: dict[int, list[bytes]] = {}
+        self.committed_anchors: list[bytes] = []
+        self.committed_vertex_set: set[bytes] = set()
+        self.linearized_history: list[bytes] = []
+        self.last_committed_batch: list[DagVertex] = []
         self.planetary_state = PlanetaryState.genesis()
 
     def quorum_threshold(self) -> int:
@@ -230,7 +230,7 @@ class BullsharkDagEngine:
     def anchor_vote_threshold(self) -> int:
         return self.max_byzantine_faults + 1
 
-    def insert_vertex(self, vertex: DagVertex) -> Optional[bytes]:
+    def insert_vertex(self, vertex: DagVertex) -> bytes | None:
         """
         Validates vertex canonical digest, quorum parents, and checks Bullshark anchor commit.
         Returns committed anchor hash if a new anchor commits, else None.
@@ -263,8 +263,7 @@ class BullsharkDagEngine:
 
         self.dag_storage[digest] = vertex
         self.rounds_index.setdefault(v_round, []).append(digest)
-        if v_round > self.current_round:
-            self.current_round = v_round
+        self.current_round = max(self.current_round, v_round)
 
         # Bullshark Even-Round Anchor Commit Rule:
         # If round R is odd (R >= 3), check leader anchor at round R - 1
@@ -298,18 +297,18 @@ class BullsharkDagEngine:
 
         return None
 
-    def add_vertex(self, vertex: DagVertex) -> List[DagVertex]:
+    def add_vertex(self, vertex: DagVertex) -> list[DagVertex]:
         anchor = self.insert_vertex(vertex)
         if anchor:
             return list(self.last_committed_batch)
         return []
 
-    def linearize_subdag(self, anchor_hash: bytes) -> List[DagVertex]:
+    def linearize_subdag(self, anchor_hash: bytes) -> list[DagVertex]:
         """
         Traverses backwards from anchor and orders uncommitted ancestors topologically.
         """
-        uncommitted: List[DagVertex] = []
-        visited: Set[bytes] = set()
+        uncommitted: list[DagVertex] = []
+        visited: set[bytes] = set()
         queue = [anchor_hash]
 
         while queue:
@@ -320,8 +319,7 @@ class BullsharkDagEngine:
             v = self.dag_storage.get(cur)
             if v:
                 uncommitted.append(v)
-                for parent in v.strong_parent_digests:
-                    queue.append(parent)
+                queue.extend(v.strong_parent_digests)
 
         # Strictly deterministic topological sort by (round asc, digest asc)
         uncommitted.sort(key=lambda x: (x.round, x.vertex_digest))
@@ -485,7 +483,7 @@ class WireMessage:
     sender_id: bytes
     recipient_id: bytes
     payload: bytes
-    kem_ciphertext: Optional[bytes] = None
+    kem_ciphertext: bytes | None = None
     magic: bytes = b"AETH"
     version: int = 1
 
@@ -542,8 +540,8 @@ class PlanetaryKernelNode:
         self.node_id = node_id
         self.node_type = node_type
         self.keypair = KyberKemKeypair.generate()
-        self.peer_ledger: Dict[bytes, TelemetryPacket] = {}
-        self.channel: List[TelemetryPacket] = []
+        self.peer_ledger: dict[bytes, TelemetryPacket] = {}
+        self.channel: list[TelemetryPacket] = []
 
     def broadcast_telemetry(self, net_energy_surplus_mw: float, compute_load_pct: float) -> TelemetryPacket:
         now_ns = int(time.time() * 1_000_000_000)
@@ -571,7 +569,7 @@ class PlanetaryKernelNode:
                 net += packet.net_energy_surplus_mw
         return net
 
-    def establish_secure_channel(self, peer_pk: bytes) -> Tuple[KyberCiphertext, bytes]:
+    def establish_secure_channel(self, peer_pk: bytes) -> tuple[KyberCiphertext, bytes]:
         ct = self.keypair.encapsulate(peer_pk)
         return ct, ct.shared_secret
 
@@ -580,7 +578,7 @@ class PlanetaryKernelNode:
 # Verification Suite Functions
 # ============================================================================
 
-def verify_rust_compilation(workspace_root: str = "e:/2027 nov") -> Dict[str, Any]:
+def verify_rust_compilation(workspace_root: str = "e:/2027 nov") -> dict[str, Any]:
     """Compiles aether_core.rs and planetary_node.rs using native rustc."""
     results = {}
     rust_files = [
@@ -596,7 +594,7 @@ def verify_rust_compilation(workspace_root: str = "e:/2027 nov") -> Dict[str, An
         temp_rlib = os.path.join(workspace_root, ".agents", "teamwork", "worker_m2", f"lib{name}.rlib")
         cmd = ["rustc", "--edition=2021", "--crate-type=rlib", filepath, "-o", temp_rlib]
         try:
-            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30, check=False)
             success = (proc.returncode == 0)
             results[name] = {
                 "success": success,
@@ -606,19 +604,19 @@ def verify_rust_compilation(workspace_root: str = "e:/2027 nov") -> Dict[str, An
             }
             if os.path.exists(temp_rlib):
                 os.remove(temp_rlib)
-        except Exception as e:
+        except (OSError, subprocess.SubprocessError) as e:
             results[name] = {"success": False, "error": str(e)}
 
     return results
 
 
-def run_consensus_simulation() -> Dict[str, Any]:
+def run_consensus_simulation() -> dict[str, Any]:
     """Simulates N=4 (f=1) Bullshark DAG consensus across Rounds 1, 2, and 3."""
     engine = BullsharkDagEngine(total_validators=4)
     assert engine.quorum_threshold() == 3, f"Quorum should be 3, got {engine.quorum_threshold()}"
     assert engine.anchor_vote_threshold() == 2, f"Anchor vote threshold should be 2, got {engine.anchor_vote_threshold()}"
 
-    def make_vertex(author_byte: int, round_num: int, parents: List[bytes]) -> DagVertex:
+    def make_vertex(author_byte: int, round_num: int, parents: list[bytes]) -> DagVertex:
         author = bytes([author_byte] * 32)
         trans = PlanetaryStateTransition(
             epoch_round=round_num,
@@ -668,7 +666,7 @@ def run_consensus_simulation() -> Dict[str, Any]:
     }
 
 
-def run_wire_protocol_simulation() -> Dict[str, Any]:
+def run_wire_protocol_simulation() -> dict[str, Any]:
     """Tests Kyber KEM, telemetry wire framing, and Byzantine filtering."""
     # 1. Kyber KEM Shared Secret Equality
     alice = PlanetaryKernelNode(bytes([1] * 32), NodeType.TokamakFusionCore)
@@ -736,7 +734,7 @@ def run_wire_protocol_simulation() -> Dict[str, Any]:
     }
 
 
-def run_all_verifications(workspace_root: str = "e:/2027 nov") -> Dict[str, Any]:
+def run_all_verifications(workspace_root: str = "e:/2027 nov") -> dict[str, Any]:
     print("=" * 78)
     print("[*] RUNNING AETHER-OMEGA MILESTONE 2 VERIFICATION RUNNER")
     print("=" * 78)

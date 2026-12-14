@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Any, Dict, List, Sequence, Tuple
+from typing import Any
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
@@ -13,7 +14,6 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
-
 
 # ---------------------------------------------------------------------------
 # Shared PowerPoint Executive Deck Builder (16:9 Consulting Standard)
@@ -164,7 +164,7 @@ class PdfMemoBuilder:
         self.h2 = ParagraphStyle("H2Custom", parent=styles["Heading2"], fontSize=11.5, textColor=colors.HexColor("#0E7490"), spaceBefore=10, spaceAfter=4)
         self.body = ParagraphStyle("BodyCustom", parent=styles["BodyText"], fontSize=9.5, leading=13.5, textColor=colors.HexColor("#1E293B"))
         self.meta = ParagraphStyle("MetaCustom", parent=styles["BodyText"], fontSize=8.5, textColor=colors.HexColor("#64748B"), spaceAfter=10)
-        self.story: List[Any] = [
+        self.story: list[Any] = [
             Paragraph(title, self.h1),
             Paragraph(subtitle, self.meta),
         ]
@@ -207,11 +207,11 @@ class PdfMemoBuilder:
 # Build All 3 PowerPoint Decks + All 11 Executive PDFs
 # ---------------------------------------------------------------------------
 
-def build_all_decks_and_pdfs(output_dir: Path, analytics: Dict[str, Any], candidate_name: str) -> Dict[str, List[Path]]:
+def build_all_decks_and_pdfs(output_dir: Path, analytics: dict[str, Any], candidate_name: str) -> dict[str, list[Path]]:
     """Build 3 real .pptx executive slide decks and 11 real .pdf documents."""
     out = Path(output_dir)
-    pptx_paths: List[Path] = []
-    pdf_paths: List[Path] = []
+    pptx_paths: list[Path] = []
+    pdf_paths: list[Path] = []
 
     # 1. Deck: PRJ-04 CMO Retention Deck (8 slides)
     p4 = analytics["PRJ-04"]
@@ -245,7 +245,7 @@ def build_all_decks_and_pdfs(output_dir: Path, analytics: Dict[str, Any], candid
     entry_tbl = [["Criterion", "Weight", "Organic", "Telco JV", "M&A"]] + [
         [c[0], f"{int(c[1]*100)}%", str(c[2]), str(c[3]), str(c[4])] for c in p9["criteria"]
     ] + [["Weighted Total", "100%", str(p9["scores"]["Organic"]), str(p9["scores"]["Joint_Venture"]), str(p9["scores"]["Acquisition"])]]
-    slides_09: Tuple[Tuple[str, str, Tuple[str, ...], Any], ...] = (
+    slides_09: tuple[tuple[str, str, tuple[str, ...], Any], ...] = (
         ("Executive Resolution: Enter Indonesia via Telco Joint Venture, Targeting Month-18 Breakeven", "SCR Recommendation", ("Bottom-up SAM ($1.35B) offers rapid MSME QRIS monetization.", f"Telco JV scores {p9['scores']['Joint_Venture']}/10 vs Organic {p9['scores']['Organic']}/10 on licensing speed & CAC.", f"3-Year projected IRR reaches {p9['projected_irr_pct']}% with disciplined $18M capital outlay."), None),
         ("Situation & Complication: Indian Domestic Maturity Demands High-Yield Expansion", "Strategic Context", ("India UPI volumes mature toward lower merchant take-rates.", "Indonesia's MSME digitization mirrors India's 2018 inflection point.", "Complication: Solo Bank Indonesia payment licensing delays organic entry 18-36 months."), None),
         ("Bottom-Up TAM/SAM/SOM Enforces Strict Obtainable Discipline", "Market Sizing", (f"TAM: ${p9['tam_usd_m']:,.0f}M total digital merchant payment pool.", f"SAM: ${p9['sam_usd_m']:,.0f}M formal urban MSME segment.", f"SOM: ${p9['som_usd_m']:,.0f}M Year-3 realistic capture (SOM <= SAM <= TAM)."), None),
@@ -270,7 +270,7 @@ def build_all_decks_and_pdfs(output_dir: Path, analytics: Dict[str, Any], candid
         f"Sequoia-Format Pre-Seed Pitch Deck (Raising INR 1.50 Cr) | Founder's Office Portfolio by {candidate_name}",
         "PRJ-12 // STARTUP & VENTURE CAPITAL PITCH DECK",
     )
-    slides_12: Tuple[Tuple[str, str, Tuple[str, ...]], ...] = (
+    slides_12: tuple[tuple[str, str, tuple[str, ...]], ...] = (
         ("Company Purpose: Eliminate Manual Invoice & COD Reconciliation for Indian SMBs", "1. Purpose", ("One-line mission: Turn 18+ hours/week of finance toil into 60-second autonomous GST & freight reconciliation.",)),
         ("Problem: SMB Finance Teams Bleed Cash & Hours Across Fractured Spreadsheets", "2. Validated Problem", (f"60-respondent discovery survey proved avg {p12['survey_avg_hours_lost']} hours/week lost manually.", "Unreconciled courier COD & vendor GST penalties cost SMBs 2-4% of annual net margin.")),
         ("Solution: Zero-Touch OCR + Bank/UPI Feed + Air-Gapped Approval Guardrail", "3. Product Solution", ("Ingests multi-carrier freight bills, GST invoices & bank payouts automatically.", "Flags discrepancies via deterministic rules; high-value settlements gate cleanly for human sign-off.")),
@@ -363,8 +363,8 @@ def build_all_decks_and_pdfs(output_dir: Path, analytics: Dict[str, Any], candid
     res_pdf.add_section("VERIFIED PROOF-OF-WORK PROJECTS", [
         f"• 3-Statement FMCG Model & DCF (Excel): Balanced 8-year model (0.00 error), isolated INR 340 Cr CCC leak, implied share price INR {p1['dcf']['implied_share_price_inr']}.",
         f"• Credit Risk PD Scorecard (SQL/Python/Excel): Modeled 2,000 loans (AUC {p3['auc_roc']}); DTI/tenure cutoff cut NPA {p3['baseline_npa_pct']}% -> {p3['post_policy_npa_pct']}%.",
-        f"• E-Commerce RFM & 5-Model Attribution (SQL/PPTX): Segmented 5,000 orders + 3,000 journeys conserving 100% revenue; pitched CMO retention shift.",
-        f"• Fulfillment M/M/1 & ABC-XYZ Inventory (Excel): Diagnosed Pick bottlenecks across 3,000 orders + 200-SKU EOQ/Safety Stock optimization.",
+        "• E-Commerce RFM & 5-Model Attribution (SQL/PPTX): Segmented 5,000 orders + 3,000 journeys conserving 100% revenue; pitched CMO retention shift.",
+        "• Fulfillment M/M/1 & ABC-XYZ Inventory (Excel): Diagnosed Pick bottlenecks across 3,000 orders + 200-SKU EOQ/Safety Stock optimization.",
         f"• SEA FinTech Market Entry & Pre-Seed Startup Plan (PPTX/Excel): 12-slide McKinsey SCR deck ({p9['projected_irr_pct']}% IRR) + 10-slide Sequoia Pre-Seed pitch.",
     ])
     res_pdf.add_section("TECHNICAL & BUSINESS TOOLKIT", ["Excel (3-Statement, DCF, XLOOKUP, Sensitivity, EOQ, NPV/IRR) | SQL (SQLite CTEs, Joins, Aggregations) | Power BI / Charts | Python Analytics | PowerPoint SCR & Sequoia Decks | Process Mapping & BRD"])

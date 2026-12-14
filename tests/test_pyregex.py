@@ -1,7 +1,6 @@
-import pytest
 from src.pyregex.matcher import match, search
-from src.pyregex.parser import to_postfix, insert_explicit_concat
-from src.pyregex.compiler import compile_regex
+from src.pyregex.parser import insert_explicit_concat, to_postfix
+
 
 def test_explicit_concat_and_postfix():
     # Insert explicit concat

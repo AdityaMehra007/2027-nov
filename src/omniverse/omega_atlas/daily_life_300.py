@@ -7,7 +7,7 @@ import hashlib
 import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 from omniverse.omega_atlas.agent_os import OmegaAgentOS
 from omniverse.omega_atlas.security import Permission, TenantContext
@@ -27,20 +27,20 @@ class DailyLifeWay:
     daily_life_scenario: str
     assigned_agent: str
     tool_name: str
-    tool_payload: Dict[str, Any]
+    tool_payload: dict[str, Any]
     cli_command: str
     api_endpoint: str
     safety_gate: str
     expected_outcome: str
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
 # Tuple layout per domain: (domain_code, domain_name, items)
 # Item layout: (slug, title, cadence, scenario, agent, tool, cli_cmd, api_path, safety_gate, outcome)
-_LIFE_DOMAIN_DEFINITIONS: Tuple[
-    Tuple[str, str, Tuple[Tuple[str, str, str, str, str, str, str, str, str, str], ...]],
+_LIFE_DOMAIN_DEFINITIONS: tuple[
+    tuple[str, str, tuple[tuple[str, str, str, str, str, str, str, str, str, str], ...]],
     ...,
 ] = (
     (
@@ -406,8 +406,8 @@ _LIFE_DOMAIN_DEFINITIONS: Tuple[
 )
 
 
-def _build_catalog() -> Tuple[DailyLifeWay, ...]:
-    items: List[DailyLifeWay] = []
+def _build_catalog() -> tuple[DailyLifeWay, ...]:
+    items: list[DailyLifeWay] = []
     idx = 0
     for d_code, d_name, entries in _LIFE_DOMAIN_DEFINITIONS:
         for slug, title, cadence, scenario, agent, tool, cli_cmd, api_path, gate, outcome in entries:
@@ -434,14 +434,14 @@ def _build_catalog() -> Tuple[DailyLifeWay, ...]:
     return tuple(items)
 
 
-DAILY_LIFE_300_CATALOG: Tuple[DailyLifeWay, ...] = _build_catalog()
-_WAY_BY_ID: Dict[str, DailyLifeWay] = {w.way_id: w for w in DAILY_LIFE_300_CATALOG}
+DAILY_LIFE_300_CATALOG: tuple[DailyLifeWay, ...] = _build_catalog()
+_WAY_BY_ID: dict[str, DailyLifeWay] = {w.way_id: w for w in DAILY_LIFE_300_CATALOG}
 
 
 class DailyLifePlaybookEngine:
     """Search, schedule, execute & export all 300 OMEGA ATLAS day-to-day life workflows."""
 
-    def __init__(self, agent_os: Optional[OmegaAgentOS] = None) -> None:
+    def __init__(self, agent_os: OmegaAgentOS | None = None) -> None:
         self.agent_os = agent_os or OmegaAgentOS()
 
     def get_way(self, way_id: str) -> DailyLifeWay:
@@ -450,8 +450,8 @@ class DailyLifePlaybookEngine:
             raise KeyError(f"Unknown daily life way_id={way_id!r}")
         return way
 
-    def list_domains(self) -> List[Dict[str, Any]]:
-        counts: Dict[str, Dict[str, Any]] = {}
+    def list_domains(self) -> list[dict[str, Any]]:
+        counts: dict[str, dict[str, Any]] = {}
         for w in DAILY_LIFE_300_CATALOG:
             if w.domain_code not in counts:
                 counts[w.domain_code] = {"domain_code": w.domain_code, "domain_name": w.domain_name, "count": 0}
@@ -461,12 +461,12 @@ class DailyLifePlaybookEngine:
     def search(
         self,
         *,
-        query: Optional[str] = None,
-        domain_code: Optional[str] = None,
-        cadence: Optional[str] = None,
+        query: str | None = None,
+        domain_code: str | None = None,
+        cadence: str | None = None,
         limit: int = 50,
-    ) -> List[DailyLifeWay]:
-        items: List[DailyLifeWay] = list(DAILY_LIFE_300_CATALOG)
+    ) -> list[DailyLifeWay]:
+        items: list[DailyLifeWay] = list(DAILY_LIFE_300_CATALOG)
         if domain_code:
             d_up = domain_code.strip().upper()
             items = [w for w in items if w.domain_code == d_up]
@@ -487,7 +487,7 @@ class DailyLifePlaybookEngine:
             ]
         return items[: max(1, min(300, int(limit)))]
 
-    def build_daily_routine(self, *, ctx: TenantContext) -> Dict[str, Any]:
+    def build_daily_routine(self, *, ctx: TenantContext) -> dict[str, Any]:
         """Assemble an actionable 6-block morning-to-night daily schedule from real playbooks."""
         self.agent_os.security.authorize(ctx, Permission.READ)
         slots = (
@@ -498,7 +498,7 @@ class DailyLifePlaybookEngine:
             ("18:00 Career & Learning Digest", "LIFE-091"),
             ("21:00 Resilience & Approval Zero", "LIFE-271"),
         )
-        blocks: List[Dict[str, Any]] = []
+        blocks: list[dict[str, Any]] = []
         for slot_label, wid in slots:
             w = self.get_way(wid)
             blocks.append(
@@ -515,7 +515,7 @@ class DailyLifePlaybookEngine:
             )
         return {
             "tenant_id": ctx.tenant_id,
-            "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+            "generated_at_utc": dt.datetime.now(dt.UTC).isoformat(),
             "total_ways_referenced": len(blocks),
             "blocks": blocks,
         }
@@ -525,8 +525,8 @@ class DailyLifePlaybookEngine:
         *,
         ctx: TenantContext,
         way_id: str,
-        custom_prompt: Optional[str] = None,
-    ) -> Dict[str, Any]:
+        custom_prompt: str | None = None,
+    ) -> dict[str, Any]:
         """Execute a concrete daily-life playbook through OMEGA Agent OS + least-privilege ToolRegistry."""
         way = self.get_way(way_id)
         prompt = custom_prompt or f"{way.title}: {way.daily_life_scenario}"
@@ -547,7 +547,7 @@ class DailyLifePlaybookEngine:
             "expected_outcome": way.expected_outcome,
         }
 
-    def export_handbook(self, *, output_dir: Path = Path("dist/atlas_master_build")) -> Dict[str, Any]:
+    def export_handbook(self, *, output_dir: Path = Path("dist/atlas_master_build")) -> dict[str, Any]:
         """Materialize complete 300-Way Daily Life Playbook cleanly to Markdown and JSON."""
         out = Path(output_dir)
         out.mkdir(parents=True, exist_ok=True)
@@ -568,7 +568,7 @@ class DailyLifePlaybookEngine:
             encoding="utf-8",
         )
 
-        lines: List[str] = [
+        lines: list[str] = [
             "# OMEGA ATLAS: 300 Ways to Use Everything in Day-to-Day Life",
             "",
             f"- **Total Playbooks:** `{len(ways_dicts)}` across `10` life & mastery domains",

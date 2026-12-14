@@ -1,11 +1,13 @@
 """CLI entrypoint for PyRedis server."""
 
 from __future__ import annotations
+
 import argparse
 import asyncio
 import logging
 import signal
 import sys
+
 from pyredis.server import RedisServer
 
 

@@ -1,9 +1,10 @@
 import pytest
 from fastapi.testclient import TestClient
 from starlette.websockets import WebSocketDisconnect
+
 from omniverse.api.app import create_app
-from omniverse.core.database import DatabaseEngine
 from omniverse.api.routes.ws import ALLOWED_ORIGINS
+from omniverse.core.database import DatabaseEngine
 
 
 @pytest.fixture
@@ -38,12 +39,14 @@ def test_websocket_no_origin_header(client):
 
 def test_websocket_forbidden_origin(client):
     """Test forbidden origin triggers close with code 1008 (Policy Violation)."""
-    with pytest.raises(WebSocketDisconnect) as exc_info:
-        with client.websocket_connect(
+    with (
+        pytest.raises(WebSocketDisconnect) as exc_info,
+        client.websocket_connect(
             "/api/v1/ws/telemetry",
             headers={"origin": "http://evil-attacker.com"}
-        ):
-            pass
+        ),
+    ):
+        pass
     assert exc_info.value.code == 1008
 
 
@@ -60,12 +63,14 @@ def test_all_allowed_origins_permitted(client, origin):
 
 def test_websocket_forbidden_capitalized_origin_header(client):
     """Test forbidden origin with capitalized 'Origin' header is rejected."""
-    with pytest.raises(WebSocketDisconnect) as exc_info:
-        with client.websocket_connect(
+    with (
+        pytest.raises(WebSocketDisconnect) as exc_info,
+        client.websocket_connect(
             "/api/v1/ws/telemetry",
             headers={"Origin": "https://attacker-domain.xyz"}
-        ):
-            pass
+        ),
+    ):
+        pass
     assert exc_info.value.code == 1008
 
 
@@ -102,12 +107,14 @@ def test_websocket_valid_origin_with_surrounding_whitespace(client):
 ])
 def test_websocket_rejects_edge_case_and_malformed_origins(client, malicious_origin):
     """Test that null, subdomains, scheme mismatches, and trailing slashes are strictly rejected."""
-    with pytest.raises(WebSocketDisconnect) as exc_info:
-        with client.websocket_connect(
+    with (
+        pytest.raises(WebSocketDisconnect) as exc_info,
+        client.websocket_connect(
             "/api/v1/ws/telemetry",
             headers={"origin": malicious_origin}
-        ):
-            pass
+        ),
+    ):
+        pass
     assert exc_info.value.code == 1008
 
 

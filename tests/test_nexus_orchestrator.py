@@ -1,7 +1,11 @@
-import pytest
-from src.nexus.command import NexusCommandCenter, ProjectDirective
+from src.nexus.command import NexusCommandCenter
 from src.nexus.departments import DepartmentEnum
-from src.nexus.orchestrator import UniversalOrchestrator, ExecutionManifest, OrchestratorTelemetry
+from src.nexus.orchestrator import (
+    ExecutionManifest,
+    OrchestratorTelemetry,
+    UniversalOrchestrator,
+)
+
 
 def test_orchestrator_initialization():
     orchestrator = UniversalOrchestrator()

@@ -3,14 +3,14 @@
 
 """Productized Delivery Service & Recurring Subscription Ledger (PROJECT ONE Phase 3 & 5)."""
 
-from enum import Enum
-from typing import Dict, List, Optional, Any
-from pydantic import BaseModel, Field
-import uuid
-import time
-import hmac
 import hashlib
-from datetime import datetime, timezone
+import hmac
+import uuid
+from datetime import UTC, datetime
+from enum import Enum
+from typing import Any
+
+from pydantic import BaseModel, Field
 
 
 class SubscriptionTier(str, Enum):
@@ -19,7 +19,7 @@ class SubscriptionTier(str, Enum):
     ENTERPRISE = "ENTERPRISE"  # $299/mo
 
 
-TIER_PRICING_USD: Dict[SubscriptionTier, float] = {
+TIER_PRICING_USD: dict[SubscriptionTier, float] = {
     SubscriptionTier.STARTER: 49.0,
     SubscriptionTier.MANAGED: 99.0,
     SubscriptionTier.ENTERPRISE: 299.0,
@@ -39,7 +39,7 @@ class SubscriptionRecord(BaseModel):
     tier: SubscriptionTier
     monthly_fee_usd: float
     status: SubscriptionStatus = SubscriptionStatus.ACTIVE
-    started_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    started_at: str = Field(default_factory=lambda: datetime.now(UTC).isoformat())
     payments_settled_count: int = 0
 
 
@@ -48,9 +48,9 @@ class SubscriptionLedgerEngine:
 
     def __init__(self, secret_key: str = "OMNIVERSE_SETTLEMENT_KEY_2026"):
         self.secret_key = secret_key
-        self._subscriptions: Dict[str, SubscriptionRecord] = {}
+        self._subscriptions: dict[str, SubscriptionRecord] = {}
         self._reconciled_cash_usd: float = 0.0
-        self._settlement_log: List[Dict[str, Any]] = []
+        self._settlement_log: list[dict[str, Any]] = []
 
     def subscribe_client(
         self, client_id: str, client_name: str, tier: SubscriptionTier
@@ -71,7 +71,7 @@ class SubscriptionLedgerEngine:
             return True
         return False
 
-    def get_financial_metrics(self) -> Dict[str, Any]:
+    def get_financial_metrics(self) -> dict[str, Any]:
         active = [s for s in self._subscriptions.values() if s.status == SubscriptionStatus.ACTIVE]
         mrr = sum(s.monthly_fee_usd for s in active)
         daily_avg = mrr / 30.0
@@ -91,14 +91,14 @@ class SubscriptionLedgerEngine:
 
     def process_sandbox_payment(
         self, subscription_id: str, payment_method: str = "UPI_AUTOPAY"
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         sub = self._subscriptions.get(subscription_id)
         if not sub:
             raise ValueError(f"Subscription {subscription_id} not found")
 
         amount = sub.monthly_fee_usd
         tx_id = f"tx_{uuid.uuid4().hex[:12]}"
-        timestamp = datetime.now(timezone.utc).isoformat()
+        timestamp = datetime.now(UTC).isoformat()
 
         receipt_payload = f"{tx_id}:{subscription_id}:{amount}:{payment_method}:{timestamp}"
         receipt_hmac = hmac.new(
@@ -146,22 +146,22 @@ class ServiceJob(BaseModel):
     client_id: str
     job_type: ServiceJobType
     status: JobStatus = JobStatus.QUEUED
-    payload: Dict[str, Any]
+    payload: dict[str, Any]
     deliverable_artifact: str = ""
     qa_passed: bool = False
     revision_count: int = 0
-    created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
-    completed_at: Optional[str] = None
+    created_at: str = Field(default_factory=lambda: datetime.now(UTC).isoformat())
+    completed_at: str | None = None
 
 
 class ProductizedDeliveryEngine:
     """Manages intake, deterministic fulfillment, QA checks, and revision loops for customer jobs."""
 
     def __init__(self):
-        self._jobs: Dict[str, ServiceJob] = {}
+        self._jobs: dict[str, ServiceJob] = {}
 
     def submit_job(
-        self, client_id: str, job_type: ServiceJobType, payload: Dict[str, Any]
+        self, client_id: str, job_type: ServiceJobType, payload: dict[str, Any]
     ) -> ServiceJob:
         job = ServiceJob(client_id=client_id, job_type=job_type, payload=payload)
         self._jobs[job.job_id] = job
@@ -190,13 +190,13 @@ class ProductizedDeliveryEngine:
                 f"# Productized Service Fulfillment Artifact\n\n"
                 f"**Job Type:** {job.job_type.value}\n"
                 f"**Status:** Verified and sealed by Omniverse QA Governor\n"
-                f"**Execution Timestamp:** {datetime.now(timezone.utc).isoformat()}"
+                f"**Execution Timestamp:** {datetime.now(UTC).isoformat()}"
             )
 
         job.deliverable_artifact = artifact
         job.qa_passed = True
         job.status = JobStatus.COMPLETED
-        job.completed_at = datetime.now(timezone.utc).isoformat()
+        job.completed_at = datetime.now(UTC).isoformat()
         return job
 
     def request_revision(self, job_id: str, feedback: str) -> ServiceJob:
@@ -210,5 +210,5 @@ class ProductizedDeliveryEngine:
         job.deliverable_artifact += revision_note
         return job
 
-    def get_job(self, job_id: str) -> Optional[ServiceJob]:
+    def get_job(self, job_id: str) -> ServiceJob | None:
         return self._jobs.get(job_id)

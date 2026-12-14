@@ -5,12 +5,16 @@ from __future__ import annotations
 import hashlib
 import json
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from omniverse.core.security import ActionType, ApprovalStatus, SecurityGovernor
 from omniverse.cosmos300.catalog import COSMOS_300_CATALOG, get_project_spec
 from omniverse.cosmos300.kernels import execute_domain_kernel
-from omniverse.cosmos300.models import GovernanceClass, Project300Spec, ProjectExecutionResult
+from omniverse.cosmos300.models import (
+    GovernanceClass,
+    Project300Spec,
+    ProjectExecutionResult,
+)
 
 _GENESIS_SEAL = "COSMOS300_GENESIS_" + ("0" * 46)
 
@@ -21,15 +25,15 @@ class Cosmos300Engine:
     def __init__(
         self,
         strict_governance: bool = True,
-        governor: Optional[SecurityGovernor] = None,
+        governor: SecurityGovernor | None = None,
     ) -> None:
         self.strict_governance = strict_governance
         self.governor = governor or SecurityGovernor(strict_mode=strict_governance)
-        self.ledger: List[Dict[str, Any]] = []
+        self.ledger: list[dict[str, Any]] = []
         self._last_seal: str = _GENESIS_SEAL
 
     @staticmethod
-    def _seal_record(record: Dict[str, Any], prev_seal: str) -> str:
+    def _seal_record(record: dict[str, Any], prev_seal: str) -> str:
         canonical = json.dumps(
             {
                 "seq": record["seq"],
@@ -56,14 +60,14 @@ class Cosmos300Engine:
     def execute_project(
         self,
         project_id: int,
-        params: Optional[Dict[str, Any]] = None,
+        params: dict[str, Any] | None = None,
     ) -> ProjectExecutionResult:
         """Execute system `project_id` (1..300), enforcing SecurityGovernor gates and chain sealing."""
         t0 = time.perf_counter()
         spec = get_project_spec(project_id)
         exec_params = dict(params or {})
 
-        approval_req_id: Optional[str] = None
+        approval_req_id: str | None = None
         amount_usd = float(exec_params.get("amount_usd", 0.0))
         live_external = bool(exec_params.get("live_external", False))
         requires_human_gate = (
@@ -129,8 +133,8 @@ class Cosmos300Engine:
         metric_value: float,
         invariant_held: bool,
         elapsed_ms: float,
-        approval_request_id: Optional[str],
-        details: Dict[str, Any],
+        approval_request_id: str | None,
+        details: dict[str, Any],
     ) -> ProjectExecutionResult:
         seq = len(self.ledger) + 1
         prev_seal = self._last_seal
@@ -179,11 +183,11 @@ class Cosmos300Engine:
             prev = expected
         return prev == self._last_seal
 
-    def execute_all(self, primary: int = 12, secondary: int = 4) -> Dict[str, Any]:
+    def execute_all(self, primary: int = 12, secondary: int = 4) -> dict[str, Any]:
         """Run all 300 Cosmos projects deterministically and return unified verification summary."""
         t0 = time.perf_counter()
-        results: List[ProjectExecutionResult] = []
-        level_breakdown: Dict[str, int] = {}
+        results: list[ProjectExecutionResult] = []
+        level_breakdown: dict[str, int] = {}
         for spec in COSMOS_300_CATALOG:
             res = self.execute_project(
                 spec.project_id,

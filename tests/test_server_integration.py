@@ -2,7 +2,9 @@ import asyncio
 import os
 import tempfile
 import unittest
+
 from pyredis.server import RedisServer
+
 
 class TestServerIntegration(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):

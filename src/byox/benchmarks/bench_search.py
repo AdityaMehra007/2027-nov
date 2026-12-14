@@ -1,19 +1,20 @@
 """PySearch Inverted Index & BM25 Ranking Benchmark."""
 
 from __future__ import annotations
+
 import time
-from typing import List
-from pysearch.index import InvertedIndex
-from pysearch.bm25 import BM25Ranker
+
 from byox.benchmarks.metrics import BenchmarkResult
+from pysearch.bm25 import BM25Ranker
+from pysearch.index import InvertedIndex
 
 
-def benchmark_pysearch(num_docs: int = 500, num_queries: int = 200) -> List[BenchmarkResult]:
+def benchmark_pysearch(num_docs: int = 500, num_queries: int = 200) -> list[BenchmarkResult]:
     index = InvertedIndex()
-    results: List[BenchmarkResult] = []
+    results: list[BenchmarkResult] = []
 
     # 1. Document Ingestion & Stemmed Inverted Posting
-    ingest_latencies: List[float] = []
+    ingest_latencies: list[float] = []
     sample_corpus = [
         "Distributed database consistency models and raft consensus algorithms",
         "High performance neural network inference runtime with scalar autograd",
@@ -41,7 +42,7 @@ def benchmark_pysearch(num_docs: int = 500, num_queries: int = 200) -> List[Benc
 
     # 2. BM25 Query Evaluation
     ranker = BM25Ranker(index)
-    query_latencies: List[float] = []
+    query_latencies: list[float] = []
     queries = [
         "distributed consensus raft",
         "neural network inference autograd",

@@ -3,7 +3,6 @@ Verification test for packages/apex-core distribution.
 """
 import sys
 from pathlib import Path
-import pytest
 
 # Add package src to path for direct verification
 pkg_src = Path(__file__).parent.parent / "packages" / "apex-core" / "src"
@@ -12,14 +11,11 @@ if str(pkg_src) not in sys.path:
 
 from apex_core import (
     ApexVirtualMachine,
-    ApexLSMDatabase,
-    LimitOrderBookEngine,
     AutogradValue,
+    LimitOrderBookEngine,
     MerkleTreeProver,
-    ConsistentHashRing,
-    VectorClock,
-    ResilientCircuitBreaker
 )
+
 
 def test_apex_core_autograd():
     x = AutogradValue(2.0)

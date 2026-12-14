@@ -7,7 +7,7 @@ import hashlib
 import json
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 from xml.sax.saxutils import escape as xml_escape
 
 from omniverse.core.database import get_engine
@@ -15,16 +15,28 @@ from omniverse.core.security import ActionType
 from omniverse.enterprise.gcc_matrix import GCCMatrix
 from omniverse.modules.aether.models import HazardType
 from omniverse.modules.aether.risk_engine import AetherRiskEngine
-from omniverse.modules.bangalore.banking import BangaloreBankingEngine, BankingCorridor, FitoutGrade
+from omniverse.modules.bangalore.banking import (
+    BangaloreBankingEngine,
+    BankingCorridor,
+    FitoutGrade,
+)
 from omniverse.modules.bangalore.cash_logistics import BangaloreCITLogisticsEngine
-from omniverse.modules.bangalore.core_banking_switch import BangaloreCoreBankingSwitch, TransactionType
-from omniverse.modules.bangalore.cost_of_living import CLUSTER_COL_PROFILES, analyze_cluster_living
+from omniverse.modules.bangalore.core_banking_switch import (
+    BangaloreCoreBankingSwitch,
+    TransactionType,
+)
+from omniverse.modules.bangalore.cost_of_living import (
+    CLUSTER_COL_PROFILES,
+    analyze_cluster_living,
+)
 from omniverse.modules.bangalore.daemon import Bangalore247CashDaemon
 from omniverse.modules.bangalore.iso20022 import BangaloreISO20022Engine
 from omniverse.modules.bangalore.models import BangaloreCluster, CompanyTier, TechRole
 from omniverse.modules.bangalore.npci_upi_mesh import BangaloreNPCIUPIMesh
 from omniverse.modules.bangalore.projects import get_project_archetypes
-from omniverse.modules.bangalore.regulatory_returns import BangaloreRegulatoryReturnsEngine
+from omniverse.modules.bangalore.regulatory_returns import (
+    BangaloreRegulatoryReturnsEngine,
+)
 from omniverse.modules.bangalore.salary_benchmarking import get_salary_benchmark
 from omniverse.omega_atlas.command_center import OmegaCommandCenter
 from omniverse.omega_atlas.daily_life_300 import DAILY_LIFE_300_CATALOG
@@ -32,12 +44,11 @@ from omniverse.omega_atlas.security import Permission, TenantContext
 from omniverse.omega_atlas.universe_fabric import UniverseHyperFabric
 from omniverse.omniversal.omega_prompt_compiler import compile_omega_codex_prompt
 
-
 BENGALURU_VERSION_TAG = "V200,000,000.0-BENGALURU-SOVEREIGN-OMEGA"
 BENGALURU_XML_VERSION = "200000000.0-BENGALURU-SOVEREIGN-OMEGA"
 
 
-def _gather_bengaluru_telemetry() -> Dict[str, Any]:
+def _gather_bengaluru_telemetry() -> dict[str, Any]:
     """Collect verified live metrics across Bengaluru banking, GCC, COL, salary & infra engines."""
     db_engine = get_engine()
     with db_engine.get_session() as session:
@@ -110,7 +121,7 @@ def _build_bengaluru_markdown(founder_company: str) -> str:
     cmd = OmegaCommandCenter()
     global_md = compile_omega_codex_prompt(fmt="markdown", founder_company=founder_company)["content"]
 
-    lines: List[str] = [
+    lines: list[str] = [
         f"# OMNIVERSE {BENGALURU_VERSION_TAG}: THE SUPREME BENGALURU & GLOBAL MASTER PROMPT",
         "",
         f"**Target Sovereign Capital / Tech Entity:** `{founder_company}`  ",
@@ -237,7 +248,7 @@ def _build_bengaluru_xml(founder_company: str) -> str:
         line for line in omega_xml_raw.splitlines() if not line.lstrip().startswith("<?xml")
     )
 
-    parts: List[str] = [
+    parts: list[str] = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         f'<omniverse_v200m_bengaluru_sovereign version="{BENGALURU_XML_VERSION}" city="Bengaluru" country="India">',
         "  <sovereign_bengaluru_directive>",
@@ -294,7 +305,7 @@ def _build_bengaluru_xml(founder_company: str) -> str:
 def compile_bangalore_sovereign_prompt(
     fmt: str = "markdown",
     founder_company: str = "Bengaluru Sovereign Megacorp",
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Compile V200,000,000.0 Sovereign Bengaluru + OMEGA ATLAS Master Prompt in Markdown or XML."""
     norm = fmt.strip().lower()
     if norm in ("md", "markdown"):
@@ -327,7 +338,7 @@ def export_bangalore_sovereign_pack(
     prompts_dir: Path | str = Path("prompts"),
     root_dir: Path | str = Path("."),
     founder_company: str = "Bengaluru Sovereign Megacorp",
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Export validated V200M Sovereign Bengaluru Markdown and ElementTree-verified XML prompt packs."""
     p_dir = Path(prompts_dir)
     r_dir = Path(root_dir)
@@ -364,7 +375,7 @@ def export_bangalore_sovereign_pack(
 class BangaloreSovereignEngine:
     """Executes all Bengaluru commercial, banking, UPI, ISO 20022, CIT, GCC, COL & Atlas engines end to end."""
 
-    def __init__(self, command_center: Optional[OmegaCommandCenter] = None) -> None:
+    def __init__(self, command_center: OmegaCommandCenter | None = None) -> None:
         self.cmd = command_center or OmegaCommandCenter()
         self.fabric = UniverseHyperFabric(command_center=self.cmd)
 
@@ -373,9 +384,9 @@ class BangaloreSovereignEngine:
         *,
         ctx: TenantContext,
         founder_company: str = "Bengaluru Sovereign Megacorp",
-        materialize_dir: Optional[Path] = None,
+        materialize_dir: Path | None = None,
         propose_gcc_capex_gate: bool = True,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Run every Bengaluru & OMEGA ATLAS engine cleanly with strict RBAC & SecurityGovernor gating."""
         self.cmd.security.consume_rate_limit(ctx)
         self.cmd.security.authorize(ctx, Permission.EXECUTE_SANDBOX)
@@ -399,7 +410,7 @@ class BangaloreSovereignEngine:
         fabric_res = self.fabric.build_and_use_everything(ctx=ctx, include_ast_heal=False)
 
         upi_burst = telem["upi_burst"]
-        upi_success_count = max(1, int(round(upi_burst["burst_size"] * upi_burst["success_rate_pct"] / 100.0)))
+        upi_success_count = max(1, round(upi_burst["burst_size"] * upi_burst["success_rate_pct"] / 100.0))
 
         if propose_gcc_capex_gate:
             gate = self.cmd.security.gate_consequential_action(
@@ -414,12 +425,12 @@ class BangaloreSovereignEngine:
         else:
             gate = {"status": "SANDBOX_PAPER_ONLY", "action_id": None}
 
-        report: Dict[str, Any] = {
+        report: dict[str, Any] = {
             "status": "BENGALURU_DO_EVERYTHING_COMPLETE",
             "version": BENGALURU_VERSION_TAG,
             "founder_company": founder_company,
             "tenant_id": ctx.tenant_id,
-            "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+            "generated_at_utc": dt.datetime.now(dt.UTC).isoformat(),
             "clusters_count": len(BangaloreCluster),
             "bank_offices_count": len(telem["bank_offices"]),
             "gcc_accounts_count": len(telem["gcc_accounts"]),

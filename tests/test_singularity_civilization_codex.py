@@ -6,15 +6,12 @@ Automated Pytest Suite for:
   - bicentennial_omniverse_1926_2126.py (25-Engine Bicentennial Codex 1926-2126)
 """
 
-import os
-import json
 import numpy as np
-import pytest
 
 import aether_omni_singularity as s12
-import build_aether_omni_os as os15
-import build_aether_2052_civilization_os as civ20
 import bicentennial_omniverse_1926_2126 as bic25
+import build_aether_2052_civilization_os as civ20
+import build_aether_omni_os as os15
 
 
 class TestAetherOmniSingularity12:

@@ -1,5 +1,4 @@
-import pytest
-from omniverse.modules.saas.template_store import TemplateStoreEngine, AutomationTemplate
+from omniverse.modules.saas.template_store import TemplateStoreEngine
 
 
 def test_template_store_initialization_and_seeding():

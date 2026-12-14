@@ -1,9 +1,11 @@
 """Tests for OmniSwarm prioritized actor mailbox and dead letter queue."""
 
 import asyncio
+
 import pytest
-from omniverse.swarm.models import MessagePriority, SwarmMessage
+
 from omniverse.swarm.mailbox import ActorMailbox, DeadLetterQueue, MailboxFullError
+from omniverse.swarm.models import MessagePriority, SwarmMessage
 
 
 def _make_msg(msg_id: str, priority: MessagePriority) -> SwarmMessage:

@@ -11,7 +11,8 @@ from __future__ import annotations
 
 import time
 import uuid
-from typing import Dict, Any, List, Optional
+from typing import Any
+
 from pydantic import BaseModel, Field
 
 
@@ -24,7 +25,7 @@ class AutomationTemplate(BaseModel):
     target_audience: str
     install_count: int = 0
     estimated_monthly_roi_usd: float
-    workflow_config: Dict[str, Any] = Field(default_factory=dict)
+    workflow_config: dict[str, Any] = Field(default_factory=dict)
     viral_badge_html: str = ""
     one_click_install_url: str = ""
     created_at: float = Field(default_factory=time.time)
@@ -34,8 +35,8 @@ class TemplateStoreEngine:
     """Manages the catalog of 1-click templates and provisions them to active tenants."""
 
     def __init__(self):
-        self._templates: Dict[str, AutomationTemplate] = {}
-        self._tenant_installations: Dict[str, List[str]] = {}  # tenant_id -> list of template_ids
+        self._templates: dict[str, AutomationTemplate] = {}
+        self._tenant_installations: dict[str, list[str]] = {}  # tenant_id -> list of template_ids
         self._seed_flagship_catalog()
 
     def _seed_flagship_catalog(self) -> None:
@@ -181,7 +182,7 @@ class TemplateStoreEngine:
             t.one_click_install_url = f"/api/v1/saas/templates/{t.id}/install"
             self._templates[t.id] = t
 
-    def list_templates(self, category: Optional[str] = None) -> List[AutomationTemplate]:
+    def list_templates(self, category: str | None = None) -> list[AutomationTemplate]:
         """List templates optionally filtered by category."""
         templates = list(self._templates.values())
         if category:
@@ -189,11 +190,11 @@ class TemplateStoreEngine:
             templates = [t for t in templates if t.category.lower() == cat_lower]
         return templates
 
-    def get_template(self, template_id: str) -> Optional[AutomationTemplate]:
+    def get_template(self, template_id: str) -> AutomationTemplate | None:
         """Fetch a specific template by ID."""
         return self._templates.get(template_id)
 
-    def install_template(self, template_id: str, tenant_id: str) -> Dict[str, Any]:
+    def install_template(self, template_id: str, tenant_id: str) -> dict[str, Any]:
         """Install an automation template into a tenant's workspace."""
         template = self._templates.get(template_id)
         if not template:

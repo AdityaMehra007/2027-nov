@@ -1,5 +1,6 @@
 from pathlib import Path
-from typing import Dict, Any
+from typing import Any
+
 
 class SaaSFactoryScaffolder:
     """Scaffolds complete, deployable FastAPI micro-services, billing routes, and UI."""
@@ -10,7 +11,7 @@ class SaaSFactoryScaffolder:
         target_dir: Path,
         include_auth: bool = True,
         pricing_model: str = "freemium"
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         target_dir = Path(target_dir)
         target_dir.mkdir(parents=True, exist_ok=True)
         templates_dir = target_dir / "templates"
@@ -166,7 +167,7 @@ uvicorn main:app --reload --port 8080
         (target_dir / "README.md").write_text(readme, encoding="utf-8")
 
         # 6. Dockerfile
-        dockerfile = f'''FROM python:3.12-slim
+        dockerfile = '''FROM python:3.12-slim
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt

@@ -16,11 +16,12 @@ from __future__ import annotations
 
 import time
 import uuid
-from typing import Dict, Any, List, Optional
+from typing import Any
+
 from pydantic import BaseModel, Field
 
-from omniverse.modules.agency.models import Lead, LeadStage, ProspectArchetype
-from omniverse.modules.agency.acquisition import LeadHunter, TechAuditor, PitchGenerator
+from omniverse.modules.agency.acquisition import LeadHunter, PitchGenerator, TechAuditor
+from omniverse.modules.agency.models import LeadStage, ProspectArchetype
 from omniverse.modules.agency.outreach import MultiChannelOutreachDispatcher
 
 
@@ -34,7 +35,7 @@ class AutonomousCampaignResult(BaseModel):
     orders_created: int
     pipeline_value_usd: float
     simulated_collected_usd: float
-    details: List[Dict[str, Any]] = Field(default_factory=list)
+    details: list[dict[str, Any]] = Field(default_factory=list)
 
 
 class AutonomousAgencyPipelineRunner:
@@ -45,11 +46,11 @@ class AutonomousAgencyPipelineRunner:
         self.auditor = TechAuditor()
         self.pitcher = PitchGenerator()
         self.dispatcher = MultiChannelOutreachDispatcher()
-        self._history: List[AutonomousCampaignResult] = []
+        self._history: list[AutonomousCampaignResult] = []
 
     def run_autonomous_cycle(
         self,
-        archetype: Optional[ProspectArchetype] = None,
+        archetype: ProspectArchetype | None = None,
         limit: int = 2,
         budget_per_order: float = 3000.0,
     ) -> AutonomousCampaignResult:
@@ -104,5 +105,5 @@ class AutonomousAgencyPipelineRunner:
         self._history.append(result)
         return result
 
-    def get_pipeline_history(self) -> List[Dict[str, Any]]:
+    def get_pipeline_history(self) -> list[dict[str, Any]]:
         return [r.model_dump() for r in self._history]

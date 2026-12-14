@@ -1,6 +1,7 @@
 """Automated Unit Tests for the Universitas-Omniverse Academic-Industrial Engine."""
 
 import unittest
+
 from universitas_core.engine import (
     CorporateFinanceMBAEngine,
     EconometricsDBAGameTheoryEngine,

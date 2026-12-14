@@ -1,21 +1,22 @@
 """PyChain Proof-of-Work Mining & Merkle Ledger Benchmark."""
 
 from __future__ import annotations
+
 import time
-from typing import List
-from pychain.blockchain import Blockchain
+
 from byox.benchmarks.metrics import BenchmarkResult
+from pychain.blockchain import Blockchain
 
 
-def benchmark_pychain(num_txs: int = 50, difficulty: int = 1) -> List[BenchmarkResult]:
+def benchmark_pychain(num_txs: int = 50, difficulty: int = 1) -> list[BenchmarkResult]:
     bc = Blockchain(difficulty=difficulty)
-    results: List[BenchmarkResult] = []
+    results: list[BenchmarkResult] = []
 
     # Initial block to seed miner funds
     bc.mine_pending_transactions(miner_address="treasury")
 
     # 1. Transaction Generation & Validation
-    tx_latencies: List[float] = []
+    tx_latencies: list[float] = []
     t0_tx = time.perf_counter()
 
     for i in range(num_txs):
@@ -34,7 +35,7 @@ def benchmark_pychain(num_txs: int = 50, difficulty: int = 1) -> List[BenchmarkR
     )
 
     # 2. Block Mining & Proof-of-Work
-    mine_latencies: List[float] = []
+    mine_latencies: list[float] = []
     t0_mine = time.perf_counter()
 
     for _ in range(2):

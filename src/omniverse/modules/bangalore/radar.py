@@ -1,14 +1,16 @@
 import re
 import time
-from typing import List, Dict, Any, Tuple
+from typing import Any, ClassVar
+
 from sqlmodel import Session, select
-from omniverse.modules.bangalore.models import (
-    RentalListing,
-    FlatRadarSubscriber,
-    BangaloreCluster,
-    RadarSubscriptionTier,
-)
+
 from omniverse.core.telemetry import global_event_bus
+from omniverse.modules.bangalore.models import (
+    BangaloreCluster,
+    FlatRadarSubscriber,
+    RentalListing,
+)
+
 
 class BangaloreFlatRadar:
     """24/7 Real-Time Zero-Brokerage Flat & Flatmate Detection & Alert Engine.
@@ -17,7 +19,7 @@ class BangaloreFlatRadar:
     spam using pattern heuristics, and matches high-intent paid tech subscribers.
     """
 
-    BROKER_PENALTY_PATTERNS = [
+    BROKER_PENALTY_PATTERNS: ClassVar[list[str]] = [
         r"(?<!zero\s)(?<!no\s)(?<!without\s)\bbrokerage\b",
         r"(?<!zero\s)(?<!no\s)(?<!without\s)\bbrokers?\b",
         r"\bcommission\b",
@@ -30,7 +32,7 @@ class BangaloreFlatRadar:
         r"\bservice\s+fee\s+applicable\b",
     ]
 
-    DIRECT_OWNER_PATTERNS = [
+    DIRECT_OWNER_PATTERNS: ClassVar[list[str]] = [
         r"\bzero brokerage\b",
         r"\bno brokerage\b",
         r"\bdirect(ly)? from owner\b",
@@ -47,7 +49,7 @@ class BangaloreFlatRadar:
     def __init__(self, session: Session):
         self.session = session
 
-    def evaluate_listing_content(self, text: str) -> Tuple[bool, float]:
+    def evaluate_listing_content(self, text: str) -> tuple[bool, float]:
         """Analyzes listing text for broker probability.
 
         Returns (is_zero_brokerage, broker_confidence).
@@ -116,7 +118,7 @@ class BangaloreFlatRadar:
 
         return listing
 
-    def match_subscribers(self, listing: RentalListing) -> List[Dict[str, Any]]:
+    def match_subscribers(self, listing: RentalListing) -> list[dict[str, Any]]:
         """Matches a newly ingested zero-brokerage listing against active paying subscribers."""
         if not listing.is_zero_brokerage:
             return []
@@ -160,7 +162,7 @@ class BangaloreFlatRadar:
 
         return matched_alerts
 
-    def generate_simulated_bangalore_feed(self) -> List[RentalListing]:
+    def generate_simulated_bangalore_feed(self) -> list[RentalListing]:
         """Generates realistic Bangalore direct-owner and broker listings for testing/simulation."""
         sample_posts = [
             (

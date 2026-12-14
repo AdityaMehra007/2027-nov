@@ -1,13 +1,15 @@
-from typing import List, Dict, Any, Optional
-from .opcodes import Opcode, Instruction
+from typing import Any
+
+from .opcodes import Instruction, Opcode
+
 
 class VirtualMachine:
     def __init__(self):
-        self.stack: List[Any] = []
-        self.call_stack: List[int] = []
-        self.variables: Dict[str, Any] = {}
+        self.stack: list[Any] = []
+        self.call_stack: list[int] = []
+        self.variables: dict[str, Any] = {}
         self.ip: int = 0
-        self.output: List[Any] = []
+        self.output: list[Any] = []
 
     def get_var(self, name: str) -> Any:
         return self.variables.get(name)
@@ -15,7 +17,7 @@ class VirtualMachine:
     def set_var(self, name: str, val: Any):
         self.variables[name] = val
 
-    def run(self, bytecode: List[Instruction]) -> Any:
+    def run(self, bytecode: list[Instruction]) -> Any:
         """Executes a bytecode instruction stream until HALT or EOF."""
         self.ip = 0
         n_instructions = len(bytecode)

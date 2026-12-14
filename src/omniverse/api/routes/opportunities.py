@@ -3,36 +3,36 @@
 
 """FastAPI routes for Project One Global Opportunity Intelligence Subsystem."""
 
+
 from fastapi import APIRouter
 from pydantic import BaseModel
-from typing import List, Optional
 
-from omniverse.modules.opportunities.taxonomy import (
-    CustomerTaxonomy,
-    CustomerCategory,
-    RevenueModelCatalogue,
-    RevenueModel,
-)
-from omniverse.modules.opportunities.scoring import (
-    OpportunityScorer,
-    ScoredOpportunity,
-)
 from omniverse.modules.opportunities.beachhead import (
-    BeachheadAuditGenerator,
     AuditDeliverable,
-)
-from omniverse.modules.opportunities.prospect_pipeline import (
-    ProspectPipelineEngine,
-    ProspectCompany,
-    ProspectDossier,
+    BeachheadAuditGenerator,
 )
 from omniverse.modules.opportunities.delivery_service import (
     SubscriptionLedgerEngine,
     SubscriptionTier,
 )
+from omniverse.modules.opportunities.prospect_pipeline import (
+    ProspectCompany,
+    ProspectDossier,
+    ProspectPipelineEngine,
+)
+from omniverse.modules.opportunities.scoring import (
+    OpportunityScorer,
+    ScoredOpportunity,
+)
+from omniverse.modules.opportunities.taxonomy import (
+    CustomerCategory,
+    CustomerTaxonomy,
+    RevenueModel,
+    RevenueModelCatalogue,
+)
 from omniverse.modules.opportunities.workforce import (
-    WorkforceOrchestrator,
     AgentRole,
+    WorkforceOrchestrator,
 )
 
 
@@ -45,7 +45,7 @@ class ScoreOpportunityRequest(BaseModel):
     reachability: float
     automation_feasibility: float
     competition: float
-    evidence_sources: Optional[List[str]] = None
+    evidence_sources: list[str] | None = None
 
 
 class GenerateAuditRequest(BaseModel):
@@ -61,12 +61,12 @@ class GenerateAuditRequest(BaseModel):
 def get_opportunities_router() -> APIRouter:
     router = APIRouter(prefix="/opportunities", tags=["Project One Opportunities"])
 
-    @router.get("/taxonomy", response_model=List[CustomerCategory])
+    @router.get("/taxonomy", response_model=list[CustomerCategory])
     def get_taxonomy():
         taxonomy = CustomerTaxonomy()
         return taxonomy.list_categories()
 
-    @router.get("/models", response_model=List[RevenueModel])
+    @router.get("/models", response_model=list[RevenueModel])
     def get_models():
         catalogue = RevenueModelCatalogue()
         return catalogue.list_models()
@@ -86,7 +86,7 @@ def get_opportunities_router() -> APIRouter:
             evidence_sources=req.evidence_sources,
         )
 
-    @router.get("/top-ranked", response_model=List[ScoredOpportunity])
+    @router.get("/top-ranked", response_model=list[ScoredOpportunity])
     def get_top_ranked_opportunities():
         scorer = OpportunityScorer()
         canonical_ops = [
@@ -139,7 +139,7 @@ def get_opportunities_router() -> APIRouter:
             proposed_monthly_fee_usd=req.proposed_monthly_fee_usd,
         )
 
-    @router.get("/prospects", response_model=List[ProspectCompany])
+    @router.get("/prospects", response_model=list[ProspectCompany])
     def get_prospects():
         pipeline = ProspectPipelineEngine()
         return pipeline.load_target_prospects()

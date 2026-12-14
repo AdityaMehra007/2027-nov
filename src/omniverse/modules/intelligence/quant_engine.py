@@ -1,8 +1,11 @@
-from typing import List, Dict, Any, Optional
 import math
 import random
+from typing import Any
+
 from sqlmodel import Session, select
+
 from omniverse.modules.intelligence.models import PaperTrade, TradeDirection
+
 
 class Backtester:
     """Quantitative backtesting engine with multi-strategy support,
@@ -10,7 +13,7 @@ class Backtester:
     risk-adjusted return metrics, and Monte Carlo Value-at-Risk (VaR) modeling.
     """
 
-    def run_trend_following_backtest(self, prices: List[float]) -> Dict[str, Any]:
+    def run_trend_following_backtest(self, prices: list[float]) -> dict[str, Any]:
         if len(prices) < 2:
             return {"error": "Need at least 2 price points"}
 
@@ -29,11 +32,9 @@ class Backtester:
         peak = prices[0]
         max_dd = 0.0
         for p in prices:
-            if p > peak:
-                peak = p
+            peak = max(peak, p)
             dd = (peak - p) / peak
-            if dd > max_dd:
-                max_dd = dd
+            max_dd = max(max_dd, dd)
 
         return {
             "total_return_pct": round(total_return * 100, 2),
@@ -44,15 +45,15 @@ class Backtester:
 
     def run_moving_average_crossover(
         self,
-        prices: List[float],
+        prices: list[float],
         fast_period: int = 3,
         slow_period: int = 6
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Dual moving average crossover strategy (e.g., SMA fast vs SMA slow)."""
         if len(prices) < slow_period + 1:
             return {"error": f"Need at least {slow_period + 1} price points"}
 
-        def compute_sma(sub: List[float]) -> float:
+        def compute_sma(sub: list[float]) -> float:
             return sum(sub) / len(sub)
 
         trades = []
@@ -90,10 +91,10 @@ class Backtester:
 
     def run_monte_carlo_var(
         self,
-        prices: List[float],
+        prices: list[float],
         num_simulations: int = 200,
         horizon_days: int = 10
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Monte Carlo simulation estimating Value at Risk (VaR 95%, 99%) and Conditional VaR."""
         if len(prices) < 2:
             return {"error": "Need at least 2 price points"}
@@ -165,7 +166,7 @@ class PaperTradingEngine:
         self.session.refresh(trade)
         return trade
 
-    def get_portfolio_summary(self) -> Dict[str, Any]:
+    def get_portfolio_summary(self) -> dict[str, Any]:
         trades = list(self.session.exec(select(PaperTrade).where(PaperTrade.status == "OPEN")).all())
         spent = sum(t.quantity * t.entry_price for t in trades if t.direction == TradeDirection.BUY)
         cash_balance = self.capital - spent

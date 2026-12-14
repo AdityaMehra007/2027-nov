@@ -1,6 +1,11 @@
 """OMEGA ATLAS: Universal Intelligence, Agentic Execution, Business & Financial Operating System."""
 
-from omniverse.omega_atlas.agent_os import AgentDefinition, OmegaAgentOS, ToolRegistry, ToolSpec
+from omniverse.omega_atlas.agent_os import (
+    AgentDefinition,
+    OmegaAgentOS,
+    ToolRegistry,
+    ToolSpec,
+)
 from omniverse.omega_atlas.apex_billion_prompt import (
     APEX_BILLION_VERSION_TAG,
     compile_apex_billion_prompt,
@@ -39,12 +44,6 @@ from omniverse.omega_atlas.financial_engine import (
 )
 from omniverse.omega_atlas.goals_engine import OmegaGoalsEngine
 from omniverse.omega_atlas.hybrid_rag import HybridRAGEngine
-from omniverse.omega_atlas.prompt_registry import PromptRegistry, PromptSpec
-from omniverse.omega_atlas.verified_sql import (
-    SQLSecurityError,
-    VerifiedSQLEngine,
-    verify_and_rewrite_sql,
-)
 from omniverse.omega_atlas.knowledge_graph import (
     AcademicSourceRegistry,
     AcademicSourceSpec,
@@ -60,6 +59,7 @@ from omniverse.omega_atlas.operations_workbench import (
     OperationsWorkforceEngine,
     OpsWorkflowTemplate,
 )
+from omniverse.omega_atlas.prompt_registry import PromptRegistry, PromptSpec
 from omniverse.omega_atlas.security import (
     AtlasPermissionError,
     AtlasRateLimitError,
@@ -79,65 +79,70 @@ from omniverse.omega_atlas.venture_talent_math import (
     MathSimulationLab,
     VentureStudioEngine,
 )
+from omniverse.omega_atlas.verified_sql import (
+    SQLSecurityError,
+    VerifiedSQLEngine,
+    verify_and_rewrite_sql,
+)
 
 __all__ = [
     "APEX_BILLION_VERSION_TAG",
     "AUTOMATION_BLUEPRINTS_30",
     "AUTOMATION_BLUEPRINTS_60",
-    "compile_apex_billion_prompt",
-    "export_apex_billion_pack",
-    "make_everything_apex",
+    "BENGALURU_VERSION_TAG",
+    "DAILY_LIFE_300_CATALOG",
     "AcademicSourceRegistry",
     "AcademicSourceSpec",
     "AgentDefinition",
     "AtlasPermissionError",
     "AtlasRateLimitError",
     "AutomationBlueprint",
-    "BENGALURU_VERSION_TAG",
     "BangaloreSovereignEngine",
+    "BrandOpsEngine",
     "CareerHubTruthService",
-    "compile_bangalore_sovereign_prompt",
-    "export_bangalore_sovereign_pack",
     "CompanyIntelligenceService",
-    "DAILY_LIFE_300_CATALOG",
     "DLQEntry",
     "DailyLifePlaybookEngine",
     "DailyLifeWay",
     "DevUniverseAdapter",
+    "DurableAgentKernel",
     "EntityType",
+    "EvalRedTeamSuite",
     "FDEWorkbench",
     "FDEWorkspace",
     "GlobalFinancialIntelligenceEngine",
+    "HybridRAGEngine",
     "KGEdge",
     "KGNode",
+    "KernelBudgetExceededError",
     "LookAheadBiasError",
     "MathSimulationLab",
     "OmegaAgentOS",
     "OmegaCommandCenter",
+    "OmegaGoalsEngine",
     "OmegaKnowledgeGraph",
     "OmegaSecurityPlane",
     "OmniverseLedgerAdapter",
     "OperationsWorkforceEngine",
     "OpsWorkflowTemplate",
     "Permission",
+    "PromptRegistry",
+    "PromptSpec",
     "QuantResearchLab",
     "Role",
+    "SQLSecurityError",
     "SovereignAutomationEngine",
     "TenantContext",
     "ToolRegistry",
     "ToolSpec",
     "UniverseHyperFabric",
     "VentureStudioEngine",
-    "WorldResearchEngine",
-    "BrandOpsEngine",
-    "DurableAgentKernel",
-    "KernelBudgetExceededError",
-    "EvalRedTeamSuite",
-    "OmegaGoalsEngine",
-    "HybridRAGEngine",
-    "PromptRegistry",
-    "PromptSpec",
-    "SQLSecurityError",
     "VerifiedSQLEngine",
+    "WorldResearchEngine",
+    "compile_apex_billion_prompt",
+    "compile_bangalore_sovereign_prompt",
+    "export_apex_billion_pack",
+    "export_bangalore_sovereign_pack",
+    "make_everything_apex",
     "verify_and_rewrite_sql",
 ]

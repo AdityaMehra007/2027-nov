@@ -1,5 +1,9 @@
-import pytest
-from omniverse.modules.intelligence.derivatives import DerivativesEngine, OptionGreeks, TriangularArbitrageOpportunity
+from omniverse.modules.intelligence.derivatives import (
+    DerivativesEngine,
+    OptionGreeks,
+    TriangularArbitrageOpportunity,
+)
+
 
 def test_black_scholes_at_the_money_call():
     engine = DerivativesEngine()

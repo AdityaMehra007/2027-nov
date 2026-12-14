@@ -7,7 +7,7 @@ import time
 import uuid
 from dataclasses import asdict, dataclass, field
 from enum import Enum
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 from omniverse.omega_atlas.security import OmegaSecurityPlane, Permission
 from omniverse.omniversal import ACADEMY_100_UNIVERSITIES
@@ -30,7 +30,7 @@ class AcademicSourceSpec:
 class AcademicSourceRegistry:
     """Configurable university & research portal source registry without static dogma."""
 
-    _DISCIPLINES: Tuple[str, ...] = (
+    _DISCIPLINES: tuple[str, ...] = (
         "Computer Science",
         "Mathematics",
         "Economics",
@@ -47,7 +47,7 @@ class AcademicSourceRegistry:
     )
 
     def __init__(self) -> None:
-        self._sources: List[AcademicSourceSpec] = []
+        self._sources: list[AcademicSourceSpec] = []
         self._seed_configurable_sources()
 
     def _seed_configurable_sources(self) -> None:
@@ -66,7 +66,7 @@ class AcademicSourceRegistry:
                 )
             )
 
-    def list_sources(self, discipline: Optional[str] = None, limit: int = 100) -> List[AcademicSourceSpec]:
+    def list_sources(self, discipline: str | None = None, limit: int = 100) -> list[AcademicSourceSpec]:
         items = self._sources
         if discipline:
             d_low = discipline.strip().lower()
@@ -80,8 +80,8 @@ class WorldResearchEngine:
     def __init__(
         self,
         *,
-        academic_registry: Optional[AcademicSourceRegistry] = None,
-        security: Optional[OmegaSecurityPlane] = None,
+        academic_registry: AcademicSourceRegistry | None = None,
+        security: OmegaSecurityPlane | None = None,
     ) -> None:
         self.registry = academic_registry or AcademicSourceRegistry()
         self.security = security or OmegaSecurityPlane()
@@ -90,12 +90,12 @@ class WorldResearchEngine:
         self,
         *,
         query: str,
-        documents: List[Dict[str, Any]],
-    ) -> Dict[str, Any]:
+        documents: list[dict[str, Any]],
+    ) -> dict[str, Any]:
         """Grade evidence strictly into facts, interpretations, hypotheses, forecasts & unknowns."""
-        verified_facts: List[str] = []
-        interpretations: List[str] = []
-        citations: List[Dict[str, Any]] = []
+        verified_facts: list[str] = []
+        interpretations: list[str] = []
+        citations: list[dict[str, Any]] = []
         methodologies: set[str] = set()
 
         for doc in documents:
@@ -178,15 +178,15 @@ class KGNode:
     source_provenance: str
     confidence_score: float
     valid_from: dt.datetime
-    valid_to: Optional[dt.datetime] = None
+    valid_to: dt.datetime | None = None
     discovered_at: float = field(default_factory=time.time)
     last_verified_at: float = field(default_factory=time.time)
     version: int = 1
     required_permission: Permission = Permission.READ
     tenant_scope: str = "global"
-    attributes: Dict[str, Any] = field(default_factory=dict)
+    attributes: dict[str, Any] = field(default_factory=dict)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             **asdict(self),
             "entity_type": self.entity_type.value,
@@ -212,8 +212,8 @@ class OmegaKnowledgeGraph:
     """Temporal knowledge graph connecting all 19 OMEGA ATLAS domain entity categories."""
 
     def __init__(self) -> None:
-        self._nodes: Dict[str, KGNode] = {}
-        self._edges: List[KGEdge] = []
+        self._nodes: dict[str, KGNode] = {}
+        self._edges: list[KGEdge] = []
 
     def upsert_node(
         self,
@@ -223,14 +223,14 @@ class OmegaKnowledgeGraph:
         label: str,
         source_provenance: str,
         confidence_score: float = 0.85,
-        valid_from: Optional[dt.datetime] = None,
-        valid_to: Optional[dt.datetime] = None,
+        valid_from: dt.datetime | None = None,
+        valid_to: dt.datetime | None = None,
         tenant_scope: str = "global",
-        attributes: Optional[Dict[str, Any]] = None,
+        attributes: dict[str, Any] | None = None,
     ) -> KGNode:
         if not 0.0 <= confidence_score <= 1.0:
             raise ValueError("confidence_score must lie within [0.0, 1.0]")
-        vf = valid_from or dt.datetime.now(dt.timezone.utc)
+        vf = valid_from or dt.datetime.now(dt.UTC)
         existing = self._nodes.get(node_id)
         ver = (existing.version + 1) if existing else 1
         node = KGNode(
@@ -277,10 +277,10 @@ class OmegaKnowledgeGraph:
         self,
         *,
         as_of: dt.datetime,
-        entity_type: Optional[EntityType] = None,
-    ) -> List[KGNode]:
+        entity_type: EntityType | None = None,
+    ) -> list[KGNode]:
         """Return only nodes valid at the specified point in time (`past` vs `present`)."""
-        results: List[KGNode] = []
+        results: list[KGNode] = []
         for n in self._nodes.values():
             if entity_type and n.entity_type != entity_type:
                 continue
@@ -288,7 +288,7 @@ class OmegaKnowledgeGraph:
                 results.append(n)
         return results
 
-    def neighbors(self, node_id: str) -> List[Dict[str, Any]]:
+    def neighbors(self, node_id: str) -> list[dict[str, Any]]:
         return [
             {
                 "edge_id": e.edge_id,

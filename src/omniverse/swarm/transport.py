@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
-import asyncio
 import json
 import logging
-from typing import Any, Awaitable, Callable
+from collections.abc import Awaitable, Callable
+from typing import Any
+
 import websockets
 from websockets.asyncio.server import Server
+
 from omniverse.swarm.models import SwarmMessage
 
 logger = logging.getLogger(__name__)
@@ -67,10 +69,10 @@ class MeshTransport:
                     message = SwarmMessage(**data)
                     if self._inbound_handler:
                         await self._inbound_handler(message)
-                except Exception as exc:
+                except (json.JSONDecodeError, TypeError, ValueError, UnicodeDecodeError) as exc:
                     logger.warning("Failed to decode inbound swarm frame: %s", exc)
-        except Exception:
-            pass
+        except (OSError, RuntimeError, websockets.WebSocketException) as exc:
+            logger.debug("Inbound swarm websocket closed: %s", exc)
         finally:
             self._active_inbound_sockets.discard(websocket)
 
@@ -81,7 +83,7 @@ class MeshTransport:
             self._outbound_connections[peer_node_id] = conn
             logger.info("Connected to peer node %s at %s", peer_node_id, url)
             return True
-        except Exception as exc:
+        except (OSError, TimeoutError, ValueError, websockets.WebSocketException) as exc:
             logger.warning("Failed to connect to peer %s at %s: %s", peer_node_id, url, exc)
             return False
 
@@ -95,7 +97,7 @@ class MeshTransport:
             payload = message.model_dump_json()
             await conn.send(payload)
             return True
-        except Exception as exc:
+        except (OSError, TypeError, ValueError, websockets.WebSocketException) as exc:
             logger.warning(
                 "Failed to send frame to peer %s: %s. Evicting connection.",
                 target_node_id,
@@ -109,19 +111,19 @@ class MeshTransport:
         self._running = False
 
         # Close all outbound sockets
-        for node_id, conn in list(self._outbound_connections.items()):
+        for _node_id, conn in list(self._outbound_connections.items()):
             try:
                 await conn.close()
-            except Exception:
-                pass
+            except (OSError, websockets.WebSocketException) as exc:
+                logger.debug("Error closing outbound swarm socket: %s", exc)
         self._outbound_connections.clear()
 
         # Close all inbound sockets
         for sock in list(self._active_inbound_sockets):
             try:
                 await sock.close()
-            except Exception:
-                pass
+            except (OSError, websockets.WebSocketException) as exc:
+                logger.debug("Error closing inbound swarm socket: %s", exc)
         self._active_inbound_sockets.clear()
 
         # Close server
