@@ -2,7 +2,7 @@
   "version": "V17,000,000,000.0-HACKER-DEVELOPER-OMNIVERSE-ULTIMATE-OS",
   "status": "HACKER_DEV_V17B_DO_EVERYTHING_COMPLETE",
   "ethical_scope": "AUTHORIZED_DEFENSIVE_LAB_ONLY",
-  "generated_at_utc": "2026-12-21T00:20:56Z",
+  "generated_at_utc": "2026-12-21T05:53:44Z",
   "target_daily_inr": 100000.0,
   "hyper_pillars_executed": 16,
   "hyper_pillars_passed": 16,
@@ -40,7 +40,7 @@
     {
       "pillar_id": "HP-07",
       "passed": true,
-      "metric": "files=2296"
+      "metric": "files=1964"
     },
     {
       "pillar_id": "HP-08",
@@ -55,7 +55,7 @@
     {
       "pillar_id": "HP-10",
       "passed": true,
-      "metric": "skills=42, jds=124"
+      "metric": "skills=44, jds=124"
     },
     {
       "pillar_id": "HP-11",
@@ -110,8 +110,8 @@
     "scratch_kernels_count": 9,
     "scratch_kernels_present": 9,
     "hyper_pillars_count": 16,
-    "total_scanned_files": 2296,
-    "total_scanned_bytes": 243722320
+    "total_scanned_files": 1964,
+    "total_scanned_bytes": 223173461
   },
   "accounting": {
     "settled_vs_pipeline_enforced": true,
@@ -130,5 +130,5 @@
       "ORDER_EXECUTION"
     ]
   },
-  "execution_sha256": "d3b737582adebc24eb5fff6edff59bd410f60b99b703ce4d826b7dba55d0489d"
+  "execution_sha256": "5f8c84daa0dcc70d475a15e9f2a3d54c3d94f1092e3bb2b4ba5f2d2c534cf62c"
 }

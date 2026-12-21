@@ -11,9 +11,9 @@
   "sandbox_net_inr": 18000.0,
   "zero_speculative_guarantees": true,
   "artifact_hashes": {
-    "DAILY_TREASURY_BLUEPRINT.json": "c00644203e62bde6cbb9935c0dfecf79ee2430603e4369329a412955f3f5d1f4",
+    "DAILY_TREASURY_BLUEPRINT.json": "1472f25e9c5d6eeeceda8f303be175398403b52a53a400cb1f89e26933c4b576",
     "DAILY_TREASURY_DOSSIER.md": "ff08c517cdd671d0c01a0eef7a8cbfd1dc5c8f4b1550eb53f000b3acca2ae157",
-    "daily_treasury.db": "2127aeec13bbc274305a7d0d480129d83ed7deeafe40d478b0dcb510c24b6810",
+    "daily_treasury.db": "fb2b8f38632d3cba1ae4afb73cea8897f2edf4bffac972db91b657ae66cbbaa3",
     "index.html": "2b9ab2cf5135027d89ea0c09794487ee7b61b7d260b30c5a1157d6e4637df5e7",
     "incomes/in_01_agrarian_surplus_barter.py": "907931fb2a59ea4e306b89d583494272082fbf8a7913180870f28d7ca3ecd4ed",
     "incomes/in_02_guild_artisanal_craft.py": "80569cc78e5eb3c41cb681800e7177eff91c51ffacf312bd9b18865fadcea72c",
@@ -34,5 +34,5 @@
     "incomes/in_17_autonomous_sbom_security.py": "d3e09f709b2c34a04c2262f2a83be1ac64cf7365f7bacb72a6772e03373fcbb9",
     "incomes/in_18_clean_compute_grid_telemetry.py": "16bbe4d66c2a6ce61efff05e0e98bc7cd96ff7f4ae210d863f3bbfde7c640a27"
   },
-  "manifest_sha256": "533da32f45753473e101c939563eb6828484e78feccdd98c64ba8a9136f92362"
+  "manifest_sha256": "2bc25235a93d2de3aaa8cfdc1445a828e1ba52762e86ed25712dc91489d81416"
 }

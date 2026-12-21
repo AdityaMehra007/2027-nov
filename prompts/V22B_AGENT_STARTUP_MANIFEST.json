@@ -1,0 +1,28 @@
+{
+  "version": "V22,000,000,000.0-AGENT-FIRST-STARTUP-GEMINI-WORKFORCE-OMNIVERSE",
+  "generated_at_utc": "2026-12-21T05:39:18.000631+00:00",
+  "v21b_md_bytes": 4332147,
+  "v21b_xml_bytes": 17767060,
+  "markdown_bytes": 4363932,
+  "xml_bytes": 18735928,
+  "portable_bytes": 5647,
+  "xml_well_formed": true,
+  "files": {
+    "E:\\2027 nov\\prompts\\THE_CLEAN_PORTABLE_V22B_AGENT_STARTUP_PROMPT.md": {
+      "bytes": 5647,
+      "sha256": "cc688e9f76595d3b202a00cfec402b7fbb90d1a901f0f488b3689e8c667fbb05"
+    },
+    "E:\\2027 nov\\prompts\\OMNIVERSE_V22B_AGENT_STARTUP_PROMPT.md": {
+      "bytes": 4363932,
+      "sha256": "58a14b9f8c54e89bf28a838ffd61af5d0e91b00ca5184958e8807f18ebb6d7bd"
+    },
+    "E:\\2027 nov\\prompts\\OMNIVERSE_V22B_AGENT_STARTUP_PROMPT.xml": {
+      "bytes": 18735928,
+      "sha256": "c5fe1cc979988c3807aa8cac3d57a6afe86e94a8e657588e1b9dab5bff0092a4"
+    },
+    "E:\\2027 nov\\THE_SUPREME_V22B_AGENT_STARTUP_MASTER_PROMPT.md": {
+      "bytes": 4363932,
+      "sha256": "58a14b9f8c54e89bf28a838ffd61af5d0e91b00ca5184958e8807f18ebb6d7bd"
+    }
+  }
+}

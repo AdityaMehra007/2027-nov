@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>OMEGA V23B — Patterns for Building Persistent Agents</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #050a14; color: #e2e8f0; padding: 24px; }
+    .wrap { max-width: 1360px; margin: 0 auto; }
+    .hero { background: linear-gradient(135deg, #0b132b, #0f2e3f); border: 1px solid #334155; border-radius: 14px; padding: 22px; margin-bottom: 18px; }
+    h1 { margin: 0 0 8px; font-size: 1.65rem; }
+    .sub { color: #94a3b8; font-size: 0.92rem; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 14px; min-width: 0; }
+    .lbl { color: #94a3b8; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .val { color: #38bdf8; font-size: 1.0rem; font-weight: 700; margin-top: 4px; overflow-wrap: anywhere; }
+    .panel { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 16px; margin-bottom: 16px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #1e293b; }
+    th { color: #94a3b8; }
+    code { color: #7dd3fc; background: #070d1a; padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
+    button { background: #0284c7; color: #f8fafc; border: 1px solid #0ea5e9; border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+    pre { background: #030712; border: 1px solid #1e293b; border-radius: 8px; padding: 12px; overflow-x: auto; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>PROJECT OMEGA V23B — Patterns for Building Persistent Agents</h1>
+    <div class="sub"><code>V23,000,000,000.0-PERSISTENT-AGENTS-PATTERNS-OMNIVERSE</code> | WAL Crash Recovery | Idempotency Fencing | Tenant-Isolated Memory | HITL Gate = <strong>GATED_PENDING_APPROVAL</strong></div>
+  </div>
+  <div class="kpis">
+    <div class="card"><div class="lbl">Core Patterns</div><div class="val">12 Durable Patterns</div></div>
+    <div class="card"><div class="lbl">Memory Tiers</div><div class="val">6 Scoped Tiers</div></div>
+    <div class="card"><div class="lbl">Lifecycle Gates</div><div class="val">6 Safety Gates</div></div>
+    <div class="card"><div class="lbl">Crash Re-Execution</div><div class="val">0 Steps Repeated</div></div>
+  </div>
+  <div class="panel">
+    <h2>Interactive Crash-Resume &amp; Hash-Chain Proof</h2>
+    <button onclick="runSim()">Simulate Crash &amp; Resume</button>
+    <a href="/api/v1/persistent-agents/overview" style="color:#38bdf8;margin-left:10px;">JSON Overview</a>
+    <pre id="out">Click "Simulate Crash &amp; Resume" to run a live WAL checkpoint recovery proof.</pre>
+  </div>
+  <div class="panel">
+    <h2>12 Canonical Persistent Agent Patterns</h2>
+    <table><thead><tr><th>ID</th><th>Category</th><th>Name</th><th>Mechanism</th><th>Invariant</th></tr></thead><tbody><tr><td><code>PAT-01</code></td><td><code>DURABILITY</code></td><td><strong>Write-Ahead Checkpoint Log (WAL)</strong></td><td>Commit each step output to SQLite/Postgres WAL before advancing</td><td>reexecuted_steps == 0 on resume</td></tr>
+<tr><td><code>PAT-02</code></td><td><code>RELIABILITY</code></td><td><strong>Idempotency Key Fencing</strong></td><td>Deterministic `(run_id, step_index)` unique constraint &amp; replay return</td><td>Same key never executes twice</td></tr>
+<tr><td><code>PAT-03</code></td><td><code>MEMORY</code></td><td><strong>Tiered Memory Hierarchy</strong></td><td>Split ephemeral, checkpoint, episodic, semantic, procedural, and audit tiers</td><td>Bounded prompt budget with recall</td></tr>
+<tr><td><code>PAT-04</code></td><td><code>SAFETY</code></td><td><strong>HITL Approval Interrupts</strong></td><td>Persist `WAITING_APPROVAL` snapshot until human signs off</td><td>GATED_PENDING_APPROVAL default</td></tr>
+<tr><td><code>PAT-05</code></td><td><code>RESILIENCE</code></td><td><strong>Circuit Breaker &amp; DLQ Replay</strong></td><td>Open breaker after N failures; capture payload in DLQ for replay</td><td>DLQ replay is idempotent</td></tr>
+<tr><td><code>PAT-06</code></td><td><code>COORDINATION</code></td><td><strong>Lease &amp; Optimistic Lock Fencing</strong></td><td>Monotonic lease epoch token verified on every state write</td><td>Stale lease writes rejected</td></tr>
+<tr><td><code>PAT-07</code></td><td><code>GROUNDING</code></td><td><strong>Scoped Hybrid RAG + Abstention</strong></td><td>Pre-filter by `(tenant_id, department)` before BM25/vector rank</td><td>Abstain on insufficient evidence</td></tr>
+<tr><td><code>PAT-08</code></td><td><code>AUTONOMY</code></td><td><strong>Heartbeat &amp; Cron Wakeups</strong></td><td>Persist wake schedule and resume cleanly on timer or event</td><td>No shell sleep loops</td></tr>
+<tr><td><code>PAT-09</code></td><td><code>FINOPS</code></td><td><strong>Token &amp; Step Budget Guardrails</strong></td><td>Hard `max_steps` and `max_tokens` ceiling with checkpoint save</td><td>Status BUDGET_EXCEEDED on cap</td></tr>
+<tr><td><code>PAT-10</code></td><td><code>TRUTH</code></td><td><strong>Reconciliation &amp; Fact Ledger</strong></td><td>Re-verify settled cash vs pipeline and disk timestamps before claims</td><td>Evidence before assertions</td></tr>
+<tr><td><code>PAT-11</code></td><td><code>AUDIT</code></td><td><strong>Hash-Chained Event Sourcing</strong></td><td>SHA-256 chain linking `prev_hash -&gt; entry_hash` per mutation</td><td>verify_hash_chain() == True</td></tr>
+<tr><td><code>PAT-12</code></td><td><code>EVOLUTION</code></td><td><strong>Procedural Skill Crystallization</strong></td><td>Distill verified workflows into versioned `SKILL.md` + scripts</td><td>Skill verified with smoke test</td></tr></tbody></table>
+  </div>
+  <div class="panel">
+    <h2>6-Tier Memory Hierarchy</h2>
+    <table><thead><tr><th>ID</th><th>Tier</th><th>Scope</th><th>Backend</th><th>Isolation</th></tr></thead><tbody><tr><td><code>MEM-01</code></td><td>Ephemeral Turn Context</td><td>Single LLM call</td><td>In-memory prompt window</td><td>Scoped tool output redaction</td></tr>
+<tr><td><code>MEM-02</code></td><td>Working Run Checkpoint</td><td>Active multi-step run</td><td>SQLite/Postgres WAL</td><td>Tenant + lease token</td></tr>
+<tr><td><code>MEM-03</code></td><td>Session Episodic Log</td><td>Days–Months</td><td>Relational event table</td><td>`tenant_id` pre-filter</td></tr>
+<tr><td><code>MEM-04</code></td><td>Semantic Knowledge Base</td><td>Long-term</td><td>FTS5 BM25 + pgvector HNSW</td><td>`(tenant_id, department)` RLS</td></tr>
+<tr><td><code>MEM-05</code></td><td>Procedural Skill Library</td><td>Permanent</td><td>`.agents/skills/*/SKILL.md`</td><td>Versioned git review</td></tr>
+<tr><td><code>MEM-06</code></td><td>Immutable Audit Chain</td><td>Permanent</td><td>Append-only SHA-256 ledger</td><td>Read-only auditor role</td></tr></tbody></table>
+  </div>
+</div>
+<script>
+async function runSim() {
+  const r = await fetch('/api/v1/persistent-agents/simulate-crash-resume', { method: 'POST' });
+  document.getElementById('out').textContent = JSON.stringify(await r.json(), null, 2);
+}
+</script>
+</body>
+</html>

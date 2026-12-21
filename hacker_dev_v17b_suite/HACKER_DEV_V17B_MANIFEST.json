@@ -2,7 +2,7 @@
   "version": "V17,000,000,000.0-HACKER-DEVELOPER-OMNIVERSE-ULTIMATE-OS",
   "status": "HACKER_DEV_V17B_COMPLETE",
   "ethical_scope": "AUTHORIZED_DEFENSIVE_LAB_ONLY",
-  "generated_at_utc": "2026-12-21T00:20:59Z",
+  "generated_at_utc": "2026-12-21T05:53:48Z",
   "repos_cataloged": 22,
   "repos_present": 22,
   "scratch_kernels_count": 9,
@@ -18,12 +18,12 @@
   "receipt_path": "E:\\2027 nov\\hacker_dev_v17b_suite\\HACKER_DEV_V17B_DO_EVERYTHING_RECEIPT.json",
   "prompt_pack": {
     "version": "V17,000,000,000.0-HACKER-DEVELOPER-OMNIVERSE-ULTIMATE-OS",
-    "markdown_bytes": 3972747,
-    "xml_bytes": 13690654,
+    "markdown_bytes": 3975632,
+    "xml_bytes": 13694778,
     "portable_bytes": 20805,
-    "markdown_sha256": "56636aa9ce5320955ab3b059d20e4d46e8588fa97682f6bde10b87d3df474499",
-    "xml_sha256": "012bfab21e5ba25c5c12901f3ab19365fe8a2e79ac6dcab4db898655ac15e310",
-    "portable_sha256": "bbdfc6ee4d0e4233f606e33654bb7642c17dab62f7f3ffdbae987c2ac22dc84d",
+    "markdown_sha256": "7273d8eed4fc68b104791294b079e699b965d1663c42e626598623aaa2f4c53c",
+    "xml_sha256": "78ed828224b58637bef6dc416269d986782045228e38cf51181f0a01675e3cdd",
+    "portable_sha256": "80086f43e8f34558af726584700f1d46c3a94e6f5417220fed86f3cf46a871b8",
     "files": [
       "E:\\2027 nov\\prompts\\OMNIVERSE_V17B_HACKER_DEV_EVERYTHING_PROMPT.md",
       "E:\\2027 nov\\prompts\\OMNIVERSE_V17B_HACKER_DEV_EVERYTHING_PROMPT.xml",
@@ -31,5 +31,5 @@
       "E:\\2027 nov\\prompts\\THE_CLEAN_PORTABLE_V17B_HACKER_DEV_EVERYTHING_PROMPT.md"
     ]
   },
-  "manifest_sha256": "709766bfa04a55e656f4c00fd31245cf0c48d24f5439d1da434bf2c71871d011"
+  "manifest_sha256": "26b2370a7cb1d69518c2e28a9e6380a49d2414d6fb67569fc96cb168a3b7e00a"
 }

@@ -15019,6 +15019,302 @@
         }
       }
     },
+    "/api/v1/agent-startup/overview": {
+      "get": {
+        "tags": [
+          "Agent-First Startup V22B"
+        ],
+        "summary": "Overview",
+        "operationId": "overview_api_v1_agent_startup_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Overview Api V1 Agent Startup Overview Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agent-startup/universe": {
+      "get": {
+        "tags": [
+          "Agent-First Startup V22B"
+        ],
+        "summary": "Universe",
+        "operationId": "universe_api_v1_agent_startup_universe_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Universe Api V1 Agent Startup Universe Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agent-startup/plan": {
+      "get": {
+        "tags": [
+          "Agent-First Startup V22B"
+        ],
+        "summary": "Plan",
+        "operationId": "plan_api_v1_agent_startup_plan_get",
+        "parameters": [
+          {
+            "name": "startup_name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "Apex Agent Labs",
+              "title": "Startup Name"
+            }
+          },
+          {
+            "name": "monthly_token_usd_budget",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0.0,
+              "default": 500.0,
+              "title": "Monthly Token Usd Budget"
+            }
+          },
+          {
+            "name": "target_active_clients",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 5,
+              "title": "Target Active Clients"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Plan Api V1 Agent Startup Plan Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agent-startup/build-everything": {
+      "post": {
+        "tags": [
+          "Agent-First Startup V22B"
+        ],
+        "summary": "Build Everything",
+        "operationId": "build_everything_api_v1_agent_startup_build_everything_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build Everything Api V1 Agent Startup Build Everything Post"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/persistent-agents/overview": {
+      "get": {
+        "tags": [
+          "Persistent Agents V23B"
+        ],
+        "summary": "Overview",
+        "operationId": "overview_api_v1_persistent_agents_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Overview Api V1 Persistent Agents Overview Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/persistent-agents/patterns": {
+      "get": {
+        "tags": [
+          "Persistent Agents V23B"
+        ],
+        "summary": "Patterns",
+        "operationId": "patterns_api_v1_persistent_agents_patterns_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Patterns Api V1 Persistent Agents Patterns Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/persistent-agents/simulate-crash-resume": {
+      "post": {
+        "tags": [
+          "Persistent Agents V23B"
+        ],
+        "summary": "Simulate Crash Resume",
+        "operationId": "simulate_crash_resume_api_v1_persistent_agents_simulate_crash_resume_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Simulate Crash Resume Api V1 Persistent Agents Simulate Crash Resume Post"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/persistent-agents/build-everything": {
+      "post": {
+        "tags": [
+          "Persistent Agents V23B"
+        ],
+        "summary": "Build Everything",
+        "operationId": "build_everything_api_v1_persistent_agents_build_everything_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build Everything Api V1 Persistent Agents Build Everything Post"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mcp/info": {
+      "get": {
+        "tags": [
+          "Antigravity MCP Server"
+        ],
+        "summary": "Mcp Info",
+        "description": "Return Google Antigravity MCP server descriptor and surface counts.",
+        "operationId": "mcp_info_mcp_info_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Mcp Info Mcp Info Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mcp/config": {
+      "get": {
+        "tags": [
+          "Antigravity MCP Server"
+        ],
+        "summary": "Mcp Config",
+        "description": "Return ready-to-use Google Antigravity `mcp_config.json` templates (zero secrets).",
+        "operationId": "mcp_config_mcp_config_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Mcp Config Mcp Config Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "tags": [
+          "Antigravity MCP Server"
+        ],
+        "summary": "Mcp Streamable Http",
+        "description": "Handle JSON-RPC 2.0 MCP messages over Streamable HTTP transport.",
+        "operationId": "mcp_streamable_http_mcp_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
     "/portal": {
       "get": {
         "tags": [

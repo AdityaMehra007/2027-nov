@@ -1,0 +1,692 @@
+[
+  {
+    "id": 183,
+    "name": "Acquy annuaire",
+    "url": "https://annuaire.acquy.fr/api",
+    "description": "French company data: Sirene, RNE, BODACC, annual accounts, court decisions and a solvency score",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 184,
+    "name": "Apache Superset",
+    "url": "https://superset.apache.org/docs/api",
+    "description": "API to manage your BI dashboards and data sources on Superset",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 185,
+    "name": "Baltic Firms",
+    "url": "https://www.balticfirms.eu/en/developers",
+    "description": "Company registry data, finances and taxes for Lithuania, Latvia and Estonia",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Business"
+  },
+  {
+    "id": 186,
+    "name": "Belfirm",
+    "url": "https://belfirm.be/en/docs/",
+    "description": "Belgian company register (KBO/BCE) with webhooks and email alerts on bankruptcy, moves and renames",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 187,
+    "name": "CEA Digital",
+    "url": "https://ceadigital.io/tools",
+    "description": "Real estate LLC skip trace, video hook transcripts, eBay sold comps and building permits",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 188,
+    "name": "Charity Search",
+    "url": "http://charityapi.orghunter.com/",
+    "description": "Non-profit charity data",
+    "auth": "apiKey",
+    "https": "No",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 189,
+    "name": "Clearbit Logo",
+    "url": "https://clearbit.com/docs#logo-api",
+    "description": "Search for company logos and embed them in your projects",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 190,
+    "name": "Compabase",
+    "url": "https://compabase.com/docs/",
+    "description": "Polish company data: 3M+ KRS and CEIDG entities with financial statements, people and rankings",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 191,
+    "name": "Company Enrichment",
+    "url": "https://dataandapis.com/apis/companies",
+    "description": "Domain, URL or email to company name, industry, size, HQ, tickers and socials, 125k companies",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Business"
+  },
+  {
+    "id": 192,
+    "name": "Crustdata",
+    "url": "https://docs.crustdata.com",
+    "description": "People and company data covering profiles, headcount, funding and contacts",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 193,
+    "name": "Deedz",
+    "url": "https://www.deedz.fr/developpeurs",
+    "description": "French company, director and trademark autocomplete with SIREN, SIRET, VAT number and activity",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 194,
+    "name": "Domainsdb.info",
+    "url": "https://domainsdb.info/",
+    "description": "Registered Domain Names Search",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Business"
+  },
+  {
+    "id": 195,
+    "name": "EInvoice Engine",
+    "url": "https://einvoiceengine.com/docs/quickstart",
+    "description": "Validate, parse, convert and create EU e-invoices (XRechnung, ZUGFeRD, Peppol, KSeF), free sandbox",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Business"
+  },
+  {
+    "id": 196,
+    "name": "EInvoiceLint",
+    "url": "https://einvoicelint.com/#api",
+    "description": "Validate EU e-invoices (XRechnung, ZUGFeRD, Factur-X) incl. PDF/A-3, explained errors, no sign-up",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Business"
+  },
+  {
+    "id": 197,
+    "name": "EuroValidate",
+    "url": "https://eurovalidate.com",
+    "description": "EU VAT (VIES), IBAN and EORI validation with company name & address lookup",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 198,
+    "name": "Firmbase",
+    "url": "https://firmbase.be/en/api/docs",
+    "description": "Belgian company register (KBO/CBE), Official Gazette notices and VAT validation",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 199,
+    "name": "Freelancer",
+    "url": "https://developers.freelancer.com",
+    "description": "Hire freelancers to get work done",
+    "auth": "OAuth",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 200,
+    "name": "Funding Signals",
+    "url": "https://fundingsignals.net/docs",
+    "description": "Companies that just raised funding, scored as sales leads, from public SEC filings",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Business"
+  },
+  {
+    "id": 201,
+    "name": "GlobalEntity",
+    "url": "https://www.globalentityapi.com/docs",
+    "description": "Official company data from 56 European business registers as normalized JSON",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 202,
+    "name": "Gmail",
+    "url": "https://developers.google.com/gmail/api/",
+    "description": "Flexible, RESTful access to the user's inbox",
+    "auth": "OAuth",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 203,
+    "name": "Google Analytics",
+    "url": "https://developers.google.com/analytics/",
+    "description": "Collect, configure and analyze your data to reach the right audience",
+    "auth": "OAuth",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 204,
+    "name": "Govseer",
+    "url": "https://govseer.com/docs/api",
+    "description": "EU CLP hazard label elements from a safety data sheet PDF, in the 24 official EU languages",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Business"
+  },
+  {
+    "id": 206,
+    "name": "Hailtrades",
+    "url": "https://hailtrades.com/for-agents",
+    "description": "Emergency plumbers and electricians in Toronto/GTA: hours, call-out fees, licences",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 207,
+    "name": "Instatus",
+    "url": "https://instatus.com/help/api",
+    "description": "Post to and update maintenance and incidents on your status page through an HTTP REST API",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 208,
+    "name": "InvoiceIn",
+    "url": "https://invoicein.peculiar.systems/",
+    "description": "Parse and validate received e-invoices: XRechnung, ZUGFeRD, Peppol, FatturaPA, KSeF",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 209,
+    "name": "Invovate",
+    "url": "https://invovate.com/api",
+    "description": "Generate PDF, JSON & UBL invoices in 11 languages from one JSON POST",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Business"
+  },
+  {
+    "id": 210,
+    "name": "Katalis",
+    "url": "https://meetkatalis.com/apis",
+    "description": "UK company checks: payment practices, contracts won, registers, filed accounts, change feed",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Business"
+  },
+  {
+    "id": 211,
+    "name": "Kontoros",
+    "url": "https://www.kontoros.lt/api",
+    "description": "Lithuanian company register: search by name or code, VAT codes, addresses, employees, financials",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 212,
+    "name": "KontragentPro",
+    "url": "https://kontragentpro.ru/api/v2/docs",
+    "description": "Russian company data from state registers by INN or OGRN: profile, finances, timeline",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 213,
+    "name": "Lansary",
+    "url": "https://lansary.com/agents/",
+    "description": "Company intelligence on 328,886 companies in 29 sectors: dossiers, events, contracts, screening",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 215,
+    "name": "LeadMerlin",
+    "url": "https://leadmerlin.com/docs/",
+    "description": "Local business leads from Google Maps with owner names, checked emails and website tech stack",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 214,
+    "name": "Leadgen Romania",
+    "url": "https://leadgen.adrianhomelab.com/docs",
+    "description": "Romanian company registry, ANAF tax status and financial statements",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 216,
+    "name": "Legal Sandbox Georgia",
+    "url": "https://legal.ge/api/openapi.json",
+    "description": "Find verified legal specialists in Georgia from natural-language queries",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 217,
+    "name": "Logoapi",
+    "url": "https://logoapi.sh/docs",
+    "description": "SVG logos by domain, stock ticker or crypto symbol, plus favicons and search by name. No signup",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 218,
+    "name": "Mailchimp",
+    "url": "https://mailchimp.com/developer/",
+    "description": "Send marketing campaigns and transactional mails",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 221,
+    "name": "Meirra",
+    "url": "https://meirra.com/api",
+    "description": "SEO monitoring, email verification, lead generation, and marketing analytics",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 222,
+    "name": "ORB Intelligence",
+    "url": "https://api.orb-intelligence.com/docs/",
+    "description": "Company lookup",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 223,
+    "name": "PeopleSearch",
+    "url": "https://peoplesearch.im/developers",
+    "description": "People and company search in plain English, with verified work emails and email verification",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Business"
+  },
+  {
+    "id": 224,
+    "name": "Pick an Agency",
+    "url": "https://www.pickanagency.com/developers",
+    "description": "Search 47,000+ marketing agencies by service, location and rating",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 225,
+    "name": "RankFabrik Places",
+    "url": "https://rankfabrik.com/produits/etablissements",
+    "description": "Search businesses and points of interest by city, deduplicated with a coverage report",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 226,
+    "name": "Redash",
+    "url": "https://redash.io/help/user-guide/integrations-and-api/api",
+    "description": "Access your queries and dashboards on Redash",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 227,
+    "name": "RegBase Japan Company Verification",
+    "url": "https://regbase.local-connect-design.trade",
+    "description": "Signed evidence records for Japanese companies by corporate number, with Ed25519 verification",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 228,
+    "name": "RegisterWire",
+    "url": "https://www.registerwire.uk/docs/index.html",
+    "description": "Real-time alerts on UK company register changes",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Business"
+  },
+  {
+    "id": 229,
+    "name": "Requstory",
+    "url": "https://requstory.com/developers/api/",
+    "description": "How companies work: teams, processes, ease scores and AI-readiness from public websites",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 230,
+    "name": "RunDossier",
+    "url": "https://rundossier.com/docs/api",
+    "description": "Pre-meeting briefing on a person from public professional and web sources, as JSON",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Business"
+  },
+  {
+    "id": 231,
+    "name": "Seller Fee",
+    "url": "https://seller-fee-api.narwhalapis.workers.dev",
+    "description": "Marketplace and payment fees for Gumroad, Etsy, Stripe and PayPal with net payout breakdowns",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 232,
+    "name": "Signaliz",
+    "url": "https://signaliz.docs.buildwithfern.com/signaliz-api-public-docs/introduction",
+    "description": "GTM enrichment, lead generation, email verification, and company signals",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 233,
+    "name": "Smartsheet",
+    "url": "https://smartsheet.redoc.ly/",
+    "description": "Allows you to programmatically access and Smartsheet data and account information",
+    "auth": "OAuth",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Business"
+  },
+  {
+    "id": 234,
+    "name": "Softoteca",
+    "url": "https://softoteca.com.br/v1",
+    "description": "Catalog of Brazilian software with the source of each data point and prices in BRL",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 235,
+    "name": "Square",
+    "url": "https://developer.squareup.com/reference/square",
+    "description": "Easy way to take payments, manage refunds, and help customers checkout online",
+    "auth": "OAuth",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 236,
+    "name": "SwiftKanban",
+    "url": "https://www.digite.com/knowledge-base/swiftkanban/article/api-for-swift-kanban-web-services/#restapi",
+    "description": "Kanban software, Visualize Work, Increase Organizations Lead Time, Throughput & Productivity",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 237,
+    "name": "Tenders in Hungary",
+    "url": "https://tenders.guru/hu/api",
+    "description": "Get data for procurements in Hungary in JSON format",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 238,
+    "name": "Tenders in Poland",
+    "url": "https://tenders.guru/pl/api",
+    "description": "Get data for procurements in Poland in JSON format",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 239,
+    "name": "Tenders in Romania",
+    "url": "https://tenders.guru/ro/api",
+    "description": "Get data for procurements in Romania in JSON format",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 240,
+    "name": "Tenders in Spain",
+    "url": "https://tenders.guru/es/api",
+    "description": "Get data for procurements in Spain in JSON format",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 241,
+    "name": "Tenders in Ukraine",
+    "url": "https://tenders.guru/ua/api",
+    "description": "Get data for procurements in Ukraine in JSON format",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 243,
+    "name": "Tomba email finder",
+    "url": "https://tomba.io/api",
+    "description": "Email Finder for B2B sales and email marketing and email verifier",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 242,
+    "name": "TradeDataHub",
+    "url": "https://www.tradedatahub.net",
+    "description": "U.S. contractor datasets with a free discovery API for coverage, pricing and masked previews",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 244,
+    "name": "Trello",
+    "url": "https://developers.trello.com/",
+    "description": "Boards, lists and cards to help you organize and prioritize your projects",
+    "auth": "OAuth",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 245,
+    "name": "TrendsAGI",
+    "url": "https://trendsagi.com/api-docs",
+    "description": "Trending topic volume, velocity and growth with AI insights; free plan of 100 calls/day",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Business"
+  },
+  {
+    "id": 246,
+    "name": "UGC VZ",
+    "url": "https://ugc-vz.de/developers",
+    "description": "Directory of DACH user-generated-content creators with topics, cities, rates and contact requests",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Business"
+  },
+  {
+    "id": 247,
+    "name": "Ukraine Builders",
+    "url": "https://ukrainebuilders.com/developers",
+    "description": "Open tenders and signed contracts for Ukraine reconstruction as free JSON",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 248,
+    "name": "Verif Entreprise FR",
+    "url": "https://api-production-24833.up.railway.app",
+    "description": "French company checks by SIREN: status, insolvency (BODACC), VAT (VIES); free preview",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 249,
+    "name": "Vibe Manufacturing",
+    "url": "https://vibe-manufacturing.com/agents",
+    "description": "Manufacturer directory with supplier matching, cost estimates and prototype sourcing plans",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 250,
+    "name": "Village",
+    "url": "https://docs.village.ai",
+    "description": "Person and company enrichment plus warm introduction paths through your network",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 251,
+    "name": "W System EU Business Data",
+    "url": "https://api.wsystem.dev/docs",
+    "description": "EU VAT (VIES) and EORI validation, company registers, EU/UN/OFAC/UK sanctions screening",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Business"
+  },
+  {
+    "id": 205,
+    "name": "gstinapi",
+    "url": "https://www.gstinapi.in/docs",
+    "description": "Verify Indian GST numbers (GSTIN): legal name, status, address and return filing history; free tier",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Business"
+  },
+  {
+    "id": 219,
+    "name": "mailjet",
+    "url": "https://www.mailjet.com/",
+    "description": "Marketing email can be sent and mail templates made in MJML or HTML can be sent using API",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Business"
+  },
+  {
+    "id": 220,
+    "name": "markerapi",
+    "url": "https://markerapi.com",
+    "description": "Trademark Search",
+    "auth": "No",
+    "https": "No",
+    "cors": "Unknown",
+    "category": "Business"
+  }
+]

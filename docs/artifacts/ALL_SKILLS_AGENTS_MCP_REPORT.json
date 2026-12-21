@@ -1,11 +1,11 @@
 {
   "summary": {
     "status": "OMNI_STACK_ALL_VERIFIED",
-    "generated_at_utc": "2026-12-21T00:22:40Z",
-    "elapsed_ms": 2046.41,
+    "generated_at_utc": "2026-12-21T05:58:27Z",
+    "elapsed_ms": 4428.39,
     "inventory": {
-      "skills_count": 42,
-      "valid_skills_count": 42,
+      "skills_count": 44,
+      "valid_skills_count": 44,
       "plugins_count": 1,
       "agent_os_count": 25,
       "swarm_fleet_count": 8,
@@ -22,20 +22,26 @@
       "internal_tools_executed": 22,
       "stdio_mcp_roundtrip_ok": true,
       "stdio_mcp_tools": 95,
-      "stdio_mcp_resources": 24,
+      "stdio_mcp_resources": 25,
       "stdio_mcp_prompts": 21
     }
   },
   "inventory": {
     "status": "INVENTORY_READY",
-    "skills_count": 42,
-    "valid_skills_count": 42,
+    "skills_count": 44,
+    "valid_skills_count": 44,
     "plugins_count": 1,
     "agent_os_count": 25,
     "swarm_fleet_count": 8,
     "internal_tools_count": 22,
     "mcp_tools_count": 95,
     "skills": [
+      {
+        "name": "agent-first-startup-os",
+        "description": "Operates PROJECT OMEGA V22B (V22,000,000,000.0): Agent-First Startup & Gemini Autonomous Workforce OS (10 Departments, 12 Tiered Gemini Workforce Roles, 8 Production Deployment Playbooks), hash-chained SQLite WAL simulation, /agent-startup War Room & V22B + Portable Master Prompts under strict SecurityGovernor HITL gates.",
+        "path": "E:\\2027 nov\\.agents\\skills\\agent-first-startup-os\\SKILL.md",
+        "valid_frontmatter": true
+      },
       {
         "name": "agi-asi-skill-forge",
         "description": "Operates PROJECT OMEGA V7B (V7,000,000,000.0): All Tools & Skills Atlas (30+ workspace skills, machine skill census, 22 internal + 54 MCP tools), All-Job-Description Skill Forge (124+ career/JD specs), Bounded AGI -> Corrigible ASI architecture, /agi-asi War Room, and V7B Master Prompt.",
@@ -196,6 +202,12 @@
         "name": "perpetual-365-layers",
         "description": "Operates PROJECT OMEGA V16B (V16,000,000,000.0): 24/7/365 Perpetual Non-Stop Multi-Layer Sovereign OS (12 Architecture Layers L00..L11, 7 Continuous Cadences 60s->365d, SQLite WAL SHA-256 Hash Chains, Circuit Breaker + DLQ Replay, Cross-Platform Docker/Systemd/PowerShell/K8s Supervisor Templates, /perpetual-ops War Room & V16B + Portable Master Prompts) under strict cash-separation & SecurityGovernor HITL gates.",
         "path": "E:\\2027 nov\\.agents\\skills\\perpetual-365-layers\\SKILL.md",
+        "valid_frontmatter": true
+      },
+      {
+        "name": "persistent-agents-os",
+        "description": "Operates PROJECT OMEGA V23B (V23,000,000,000.0): 12 Patterns for Building Persistent Agents, 6-Tier Memory Hierarchy, 6 Lifecycle Gates, crash-resumable SQLite WAL runner (`reexecuted_steps == 0`), /persistent-agents War Room, and V23B + Portable Master Prompts under SecurityGovernor HITL gates.",
+        "path": "E:\\2027 nov\\.agents\\skills\\persistent-agents-os\\SKILL.md",
         "valid_frontmatter": true
       },
       {

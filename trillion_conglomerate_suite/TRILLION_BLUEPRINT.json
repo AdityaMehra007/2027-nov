@@ -8,7 +8,7 @@
       "past_docs": 5,
       "present_docs": 9,
       "future_docs": 4,
-      "repo_adrs_count": 27
+      "repo_adrs_count": 29
     },
     "research_verification": {
       "papers_indexed_count": 16,
@@ -68,7 +68,7 @@
     "security_governor": {
       "status": "GATED_PENDING_APPROVAL",
       "live_capital_deploy_allowed": false,
-      "approval_id": "a6701d73-e7ef-4f96-9102-281f91004a02"
+      "approval_id": "ef21ed04-0cc8-4fb6-bcd1-20d15948ebf3"
     }
   },
   "paperwork": [

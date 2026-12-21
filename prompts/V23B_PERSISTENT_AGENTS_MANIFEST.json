@@ -1,0 +1,28 @@
+{
+  "version": "V23,000,000,000.0-PERSISTENT-AGENTS-PATTERNS-OMNIVERSE",
+  "generated_at_utc": "2026-12-21T05:49:12.163592+00:00",
+  "v22b_md_bytes": 4363932,
+  "v22b_xml_bytes": 18735928,
+  "markdown_bytes": 4391147,
+  "xml_bytes": 19706272,
+  "portable_bytes": 3918,
+  "xml_well_formed": true,
+  "files": {
+    "E:\\2027 nov\\prompts\\THE_CLEAN_PORTABLE_V23B_PERSISTENT_AGENTS_PROMPT.md": {
+      "bytes": 3918,
+      "sha256": "62456b0a72888b18e3b02ddfb087e397a49494fcead38b597d64f5a70ba197c6"
+    },
+    "E:\\2027 nov\\prompts\\OMNIVERSE_V23B_PERSISTENT_AGENTS_PROMPT.md": {
+      "bytes": 4391147,
+      "sha256": "47a2d70f4301b13b859f84bc18696813a042ac6d31acc71bdfd9549f6bac7e29"
+    },
+    "E:\\2027 nov\\prompts\\OMNIVERSE_V23B_PERSISTENT_AGENTS_PROMPT.xml": {
+      "bytes": 19706272,
+      "sha256": "7d1ce68c090329b80d7414e9ccafd7cc5c078bd5282cd1a6f1dde35ea44f6e4d"
+    },
+    "E:\\2027 nov\\THE_SUPREME_V23B_PERSISTENT_AGENTS_MASTER_PROMPT.md": {
+      "bytes": 4391147,
+      "sha256": "47a2d70f4301b13b859f84bc18696813a042ac6d31acc71bdfd9549f6bac7e29"
+    }
+  }
+}

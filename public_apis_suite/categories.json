@@ -1,0 +1,308 @@
+[
+  {
+    "category": "Animals",
+    "count": 26,
+    "no_auth_count": 21,
+    "https_count": 26
+  },
+  {
+    "category": "Anime",
+    "count": 23,
+    "no_auth_count": 14,
+    "https_count": 22
+  },
+  {
+    "category": "Anti-Malware",
+    "count": 18,
+    "no_auth_count": 3,
+    "https_count": 18
+  },
+  {
+    "category": "Art & Design",
+    "count": 40,
+    "no_auth_count": 25,
+    "https_count": 36
+  },
+  {
+    "category": "Authentication & Authorization",
+    "count": 8,
+    "no_auth_count": 0,
+    "https_count": 8
+  },
+  {
+    "category": "Blockchain",
+    "count": 23,
+    "no_auth_count": 13,
+    "https_count": 22
+  },
+  {
+    "category": "Books",
+    "count": 44,
+    "no_auth_count": 35,
+    "https_count": 43
+  },
+  {
+    "category": "Business",
+    "count": 69,
+    "no_auth_count": 23,
+    "https_count": 67
+  },
+  {
+    "category": "Calendar",
+    "count": 36,
+    "no_auth_count": 25,
+    "https_count": 32
+  },
+  {
+    "category": "Cloud Storage & File Sharing",
+    "count": 21,
+    "no_auth_count": 5,
+    "https_count": 21
+  },
+  {
+    "category": "Continuous Integration",
+    "count": 6,
+    "no_auth_count": 0,
+    "https_count": 5
+  },
+  {
+    "category": "Cryptocurrency",
+    "count": 127,
+    "no_auth_count": 62,
+    "https_count": 126
+  },
+  {
+    "category": "Currency Exchange",
+    "count": 36,
+    "no_auth_count": 20,
+    "https_count": 35
+  },
+  {
+    "category": "Data Validation",
+    "count": 21,
+    "no_auth_count": 4,
+    "https_count": 20
+  },
+  {
+    "category": "Development",
+    "count": 278,
+    "no_auth_count": 143,
+    "https_count": 276
+  },
+  {
+    "category": "Dictionaries",
+    "count": 19,
+    "no_auth_count": 10,
+    "https_count": 18
+  },
+  {
+    "category": "Documents & Productivity",
+    "count": 80,
+    "no_auth_count": 9,
+    "https_count": 80
+  },
+  {
+    "category": "Email",
+    "count": 57,
+    "no_auth_count": 17,
+    "https_count": 57
+  },
+  {
+    "category": "Entertainment",
+    "count": 22,
+    "no_auth_count": 19,
+    "https_count": 22
+  },
+  {
+    "category": "Environment",
+    "count": 36,
+    "no_auth_count": 21,
+    "https_count": 34
+  },
+  {
+    "category": "Events",
+    "count": 9,
+    "no_auth_count": 4,
+    "https_count": 9
+  },
+  {
+    "category": "Finance",
+    "count": 138,
+    "no_auth_count": 55,
+    "https_count": 137
+  },
+  {
+    "category": "Food & Drink",
+    "count": 44,
+    "no_auth_count": 22,
+    "https_count": 42
+  },
+  {
+    "category": "Games & Comics",
+    "count": 132,
+    "no_auth_count": 87,
+    "https_count": 127
+  },
+  {
+    "category": "Geocoding",
+    "count": 132,
+    "no_auth_count": 63,
+    "https_count": 125
+  },
+  {
+    "category": "Government",
+    "count": 152,
+    "no_auth_count": 109,
+    "https_count": 144
+  },
+  {
+    "category": "Health",
+    "count": 58,
+    "no_auth_count": 41,
+    "https_count": 57
+  },
+  {
+    "category": "Jobs",
+    "count": 52,
+    "no_auth_count": 20,
+    "https_count": 49
+  },
+  {
+    "category": "Machine Learning",
+    "count": 75,
+    "no_auth_count": 18,
+    "https_count": 75
+  },
+  {
+    "category": "Music",
+    "count": 44,
+    "no_auth_count": 16,
+    "https_count": 44
+  },
+  {
+    "category": "News",
+    "count": 28,
+    "no_auth_count": 7,
+    "https_count": 27
+  },
+  {
+    "category": "Open Data",
+    "count": 119,
+    "no_auth_count": 86,
+    "https_count": 117
+  },
+  {
+    "category": "Open Source Projects",
+    "count": 11,
+    "no_auth_count": 9,
+    "https_count": 10
+  },
+  {
+    "category": "Patent",
+    "count": 6,
+    "no_auth_count": 3,
+    "https_count": 6
+  },
+  {
+    "category": "Personality",
+    "count": 29,
+    "no_auth_count": 23,
+    "https_count": 27
+  },
+  {
+    "category": "Phone",
+    "count": 13,
+    "no_auth_count": 3,
+    "https_count": 13
+  },
+  {
+    "category": "Photography",
+    "count": 45,
+    "no_auth_count": 11,
+    "https_count": 44
+  },
+  {
+    "category": "Programming",
+    "count": 7,
+    "no_auth_count": 2,
+    "https_count": 7
+  },
+  {
+    "category": "Science & Math",
+    "count": 65,
+    "no_auth_count": 58,
+    "https_count": 63
+  },
+  {
+    "category": "Security",
+    "count": 79,
+    "no_auth_count": 32,
+    "https_count": 79
+  },
+  {
+    "category": "Shopping",
+    "count": 46,
+    "no_auth_count": 16,
+    "https_count": 46
+  },
+  {
+    "category": "Social",
+    "count": 73,
+    "no_auth_count": 12,
+    "https_count": 73
+  },
+  {
+    "category": "Sports & Fitness",
+    "count": 87,
+    "no_auth_count": 36,
+    "https_count": 85
+  },
+  {
+    "category": "Test Data",
+    "count": 40,
+    "no_auth_count": 34,
+    "https_count": 36
+  },
+  {
+    "category": "Text Analysis",
+    "count": 22,
+    "no_auth_count": 2,
+    "https_count": 22
+  },
+  {
+    "category": "Tracking",
+    "count": 13,
+    "no_auth_count": 3,
+    "https_count": 11
+  },
+  {
+    "category": "Transportation",
+    "count": 112,
+    "no_auth_count": 55,
+    "https_count": 97
+  },
+  {
+    "category": "URL Shorteners",
+    "count": 22,
+    "no_auth_count": 10,
+    "https_count": 22
+  },
+  {
+    "category": "Vehicle",
+    "count": 26,
+    "no_auth_count": 16,
+    "https_count": 26
+  },
+  {
+    "category": "Video",
+    "count": 68,
+    "no_auth_count": 33,
+    "https_count": 64
+  },
+  {
+    "category": "Weather",
+    "count": 51,
+    "no_auth_count": 22,
+    "https_count": 48
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "omniverse-remote": {
+      "serverUrl": "https://your-omniverse-host.example/mcp",
+      "headers": {
+        "Authorization": "Bearer ${OMNIVERSE_MCP_TOKEN}"
+      }
+    }
+  }
+}

@@ -1,0 +1,368 @@
+{
+  "blueprint": {
+    "version": "V22,000,000,000.0-AGENT-FIRST-STARTUP-GEMINI-WORKFORCE-OMNIVERSE",
+    "startup_name": "Apex Agent Labs",
+    "mode": "SANDBOX_SIMULATION_ONLY",
+    "monthly_token_usd_budget": 500.0,
+    "estimated_monthly_tokens_at_blended_rate": 588235294,
+    "tokens_per_client_budget": 117647059,
+    "target_active_clients": 5,
+    "roles_count": 12,
+    "departments_count": 10,
+    "playbooks_count": 8,
+    "model_tier_counts": {
+      "PLANNER": 3,
+      "EXECUTOR": 5,
+      "VERIFIER": 4
+    },
+    "accounting": {
+      "real_settled_revenue_inr": 0.0,
+      "illustrative_pipeline_value_inr": 375000.0,
+      "settled_vs_pipeline_enforced": true,
+      "guaranteed_returns_offered": false
+    },
+    "security_governor": {
+      "status": "GATED_PENDING_APPROVAL",
+      "live_external_actions_allowed": false,
+      "note": "Live outreach, bank transfers, and cloud deploys always require explicit HITL approval."
+    }
+  },
+  "universe": {
+    "departments_10": [
+      {
+        "dept_id": "DEPT-01",
+        "name": "Executive Strategy & Capital",
+        "mandate": "Prioritize highest-ROI beachheads and weekly kill-switch reviews",
+        "primary_kpi": "Weekly Ship Velocity & Runway Months",
+        "cadence": "DAILY/WEEKLY",
+        "hitl_required_for": "Budget reallocation or pivot"
+      },
+      {
+        "dept_id": "DEPT-02",
+        "name": "Product & Spec Architecture",
+        "mandate": "Convert validated customer pain into ADRs and tracer-bullet specs",
+        "primary_kpi": "Spec-to-Merge Cycle Time",
+        "cadence": "DAILY",
+        "hitl_required_for": "Breaking public API changes"
+      },
+      {
+        "dept_id": "DEPT-03",
+        "name": "Autonomous Engineering",
+        "mandate": "Implement modular code with TDD red-green-refactor cycles",
+        "primary_kpi": "100% Test Pass Rate & Zero Lint",
+        "cadence": "CONTINUOUS",
+        "hitl_required_for": "Production schema migrations"
+      },
+      {
+        "dept_id": "DEPT-04",
+        "name": "QA, Eval & Red-Team",
+        "mandate": "Run deterministic golden evals, Browser QA, and OWASP LLM checks",
+        "primary_kpi": "Eval Pass Rate & p95 Latency",
+        "cadence": "PRE_RELEASE",
+        "hitl_required_for": "Waiving any safety gate"
+      },
+      {
+        "dept_id": "DEPT-05",
+        "name": "Security & Governance",
+        "mandate": "Enforce RBAC, tenant isolation, secret redaction, and HITL queues",
+        "primary_kpi": "0 Leaked Secrets / 0 Cross-Tenant Reads",
+        "cadence": "CONTINUOUS",
+        "hitl_required_for": "Any policy override"
+      },
+      {
+        "dept_id": "DEPT-06",
+        "name": "Growth, SEO & Authority",
+        "mandate": "Produce grounded technical content, teardowns, and programmatic pages",
+        "primary_kpi": "Qualified Inbound Leads",
+        "cadence": "WEEKLY",
+        "hitl_required_for": "Public brand launches or ad spend"
+      },
+      {
+        "dept_id": "DEPT-07",
+        "name": "Enterprise Sales & ABM",
+        "mandate": "Research ICP prospects and draft proof-first value proposals",
+        "primary_kpi": "Pipeline Value (strictly isolated)",
+        "cadence": "DAILY",
+        "hitl_required_for": "Sending external client outreach blasts"
+      },
+      {
+        "dept_id": "DEPT-08",
+        "name": "Customer Onboarding & Ops",
+        "mandate": "Provision sandbox demos, runbooks, and SLA monitoring",
+        "primary_kpi": "Time-to-First-Value & SLA %",
+        "cadence": "CONTINUOUS",
+        "hitl_required_for": "Contractual SLA credits"
+      },
+      {
+        "dept_id": "DEPT-09",
+        "name": "Treasury & Unit Economics",
+        "mandate": "Reconcile settled cash vs pipeline and track gross margin",
+        "primary_kpi": "Reconciled Collected Revenue & Net Margin",
+        "cadence": "DAILY",
+        "hitl_required_for": "Any live payout or bank transfer"
+      },
+      {
+        "dept_id": "DEPT-10",
+        "name": "Legal, Tax & Compliance",
+        "mandate": "Prepare GST-LUT/44ADA checklists, DPAs, and audit trails",
+        "primary_kpi": "Audit Chain Integrity & Filing Readiness",
+        "cadence": "MONTHLY",
+        "hitl_required_for": "Signing contracts or regulatory filings"
+      }
+    ],
+    "gemini_workforce_roles_12": [
+      {
+        "role_id": "WFR-01",
+        "title": "Chief Planner Orchestrator",
+        "dept_id": "DEPT-01",
+        "model_tier": "PLANNER",
+        "permission_tier": "ANALYZE",
+        "mcp_tools": [
+          "atlas_command_status",
+          "omega_goals_weekly_review"
+        ],
+        "daily_token_budget": 180000,
+        "escalation_trigger": "Conflicting strategic priorities"
+      },
+      {
+        "role_id": "WFR-02",
+        "title": "Product Spec Architect",
+        "dept_id": "DEPT-02",
+        "model_tier": "PLANNER",
+        "permission_tier": "WRITE_WORKSPACE",
+        "mcp_tools": [
+          "knowledge_search",
+          "omega_hybrid_rag"
+        ],
+        "daily_token_budget": 140000,
+        "escalation_trigger": "Unclear user requirement"
+      },
+      {
+        "role_id": "WFR-03",
+        "title": "Staff Implementation Engineer",
+        "dept_id": "DEPT-03",
+        "model_tier": "EXECUTOR",
+        "permission_tier": "EXECUTE_SANDBOX",
+        "mcp_tools": [
+          "vibe_coding_compile_and_audit",
+          "polyglot_inventory"
+        ],
+        "daily_token_budget": 260000,
+        "escalation_trigger": "Repeated test failure > 2x"
+      },
+      {
+        "role_id": "WFR-04",
+        "title": "MCP & Integration Engineer",
+        "dept_id": "DEPT-03",
+        "model_tier": "EXECUTOR",
+        "permission_tier": "EXECUTE_SANDBOX",
+        "mcp_tools": [
+          "omni_stack_inventory",
+          "build_everything_status"
+        ],
+        "daily_token_budget": 180000,
+        "escalation_trigger": "Breaking MCP schema"
+      },
+      {
+        "role_id": "WFR-05",
+        "title": "Eval & Red-Team Verifier",
+        "dept_id": "DEPT-04",
+        "model_tier": "VERIFIER",
+        "permission_tier": "EXECUTE_SANDBOX",
+        "mcp_tools": [
+          "omega_eval_redteam",
+          "qa_workflow_search"
+        ],
+        "daily_token_budget": 150000,
+        "escalation_trigger": "Any eval or OWASP failure"
+      },
+      {
+        "role_id": "WFR-06",
+        "title": "Browser & UI QA Agent",
+        "dept_id": "DEPT-04",
+        "model_tier": "EXECUTOR",
+        "permission_tier": "READ",
+        "mcp_tools": [
+          "get_system_status",
+          "nexus_overview"
+        ],
+        "daily_token_budget": 120000,
+        "escalation_trigger": "HTTP >= 400 or console error"
+      },
+      {
+        "role_id": "WFR-07",
+        "title": "AppSec Sentinel",
+        "dept_id": "DEPT-05",
+        "model_tier": "VERIFIER",
+        "permission_tier": "APPROVE_GATED",
+        "mcp_tools": [
+          "it_guardian_run_missions",
+          "omega_verified_sql"
+        ],
+        "daily_token_budget": 140000,
+        "escalation_trigger": "Injection or secret finding"
+      },
+      {
+        "role_id": "WFR-08",
+        "title": "Growth & Content Strategist",
+        "dept_id": "DEPT-06",
+        "model_tier": "EXECUTOR",
+        "permission_tier": "WRITE_WORKSPACE",
+        "mcp_tools": [
+          "generate_growth_kit",
+          "market_influence_overview"
+        ],
+        "daily_token_budget": 120000,
+        "escalation_trigger": "External publishing gate"
+      },
+      {
+        "role_id": "WFR-09",
+        "title": "ABM Proposal Architect",
+        "dept_id": "DEPT-07",
+        "model_tier": "PLANNER",
+        "permission_tier": "WRITE_WORKSPACE",
+        "mcp_tools": [
+          "market_influence_roi_proposal",
+          "bba_company_battle_brief"
+        ],
+        "daily_token_budget": 130000,
+        "escalation_trigger": "External blast requires HITL"
+      },
+      {
+        "role_id": "WFR-10",
+        "title": "Autonomous Ops Dispatcher",
+        "dept_id": "DEPT-08",
+        "model_tier": "EXECUTOR",
+        "permission_tier": "MANAGE_WORKFLOW",
+        "mcp_tools": [
+          "omega_dispatch_run",
+          "perpetual_ops_run_tick"
+        ],
+        "daily_token_budget": 160000,
+        "escalation_trigger": "Circuit breaker OPEN / DLQ > 0"
+      },
+      {
+        "role_id": "WFR-11",
+        "title": "Treasury Reconciliation Analyst",
+        "dept_id": "DEPT-09",
+        "model_tier": "VERIFIER",
+        "permission_tier": "ANALYZE",
+        "mcp_tools": [
+          "daily_treasury_overview",
+          "money_engine_unit_economics"
+        ],
+        "daily_token_budget": 110000,
+        "escalation_trigger": "Settled vs pipeline mismatch"
+      },
+      {
+        "role_id": "WFR-12",
+        "title": "Compliance & Risk Officer",
+        "dept_id": "DEPT-10",
+        "model_tier": "VERIFIER",
+        "permission_tier": "APPROVE_GATED",
+        "mcp_tools": [
+          "trillion_conglomerate_overview",
+          "investments_overview"
+        ],
+        "daily_token_budget": 110000,
+        "escalation_trigger": "Legal/tax/fiduciary flag"
+      }
+    ],
+    "deployment_playbooks_8": [
+      {
+        "playbook_id": "DEP-01",
+        "phase": "BOOTSTRAP",
+        "title": "Local stdio MCP Workforce",
+        "transport_or_layer": "Antigravity mcp_config.json (stdio)",
+        "verification_gate": "Pure stdout JSON-RPC round-trip",
+        "failure_recovery": "Stderr log triage + server refresh"
+      },
+      {
+        "playbook_id": "DEP-02",
+        "phase": "API_MESH",
+        "title": "Remote Streamable HTTP MCP",
+        "transport_or_layer": "HTTPS POST /mcp + OAuth/Bearer",
+        "verification_gate": "200 JSON-RPC / 202 notifications",
+        "failure_recovery": "Stateless container restart"
+      },
+      {
+        "playbook_id": "DEP-03",
+        "phase": "MODEL_ROUTING",
+        "title": "Gemini Planner-Executor Tiering",
+        "transport_or_layer": "OmniRoute / Orchestrator budget",
+        "verification_gate": "Gross margin & token cap check",
+        "failure_recovery": "Fallback to faster executor tier"
+      },
+      {
+        "playbook_id": "DEP-04",
+        "phase": "DURABILITY",
+        "title": "Crash-Resumable Agent Kernel",
+        "transport_or_layer": "SQLite/Postgres WAL checkpoints",
+        "verification_gate": "reexecuted_steps == 0 proof",
+        "failure_recovery": "Resume from last committed step"
+      },
+      {
+        "playbook_id": "DEP-05",
+        "phase": "RESILIENCE",
+        "title": "Circuit Breaker & DLQ Auto-Replay",
+        "transport_or_layer": "Async retry + idempotency keys",
+        "verification_gate": "5x 500 opens breaker; DLQ == 0",
+        "failure_recovery": "Idempotent replay after health OK"
+      },
+      {
+        "playbook_id": "DEP-06",
+        "phase": "QUALITY",
+        "title": "Deterministic Eval & Red-Team Gate",
+        "transport_or_layer": "100-case eval + Browser QA",
+        "verification_gate": "GREEN_READY ship gate",
+        "failure_recovery": "Block release until regression fixed"
+      },
+      {
+        "playbook_id": "DEP-07",
+        "phase": "SECURITY",
+        "title": "HITL Approval Firewall",
+        "transport_or_layer": "SecurityGovernor + PendingActionsQueue",
+        "verification_gate": "0 unauthorized live side effects",
+        "failure_recovery": "Quarantine action pending human sign-off"
+      },
+      {
+        "playbook_id": "DEP-08",
+        "phase": "FINOPS",
+        "title": "Settled-Cash Treasury Loop",
+        "transport_or_layer": "Double-entry cash vs pipeline DB",
+        "verification_gate": "Hash chain intact & balanced",
+        "failure_recovery": "Halt discretionary token spend on overrun"
+      }
+    ],
+    "totals": {
+      "departments_count": 10,
+      "roles_count": 12,
+      "playbooks_count": 8,
+      "model_tier_counts": {
+        "PLANNER": 3,
+        "EXECUTOR": 5,
+        "VERIFIER": 4
+      },
+      "total_daily_token_budget": 1800000
+    },
+    "invariants": {
+      "settled_vs_pipeline_enforced": true,
+      "security_governor_hitl_required": true,
+      "live_external_actions_allowed": false,
+      "guaranteed_returns_offered": false
+    }
+  },
+  "simulation": {
+    "mode": "SANDBOX_SIMULATION_ONLY",
+    "startup_name": "Apex Agent Labs",
+    "roles_executed": 12,
+    "departments_active": 10,
+    "daily_tokens_budgeted": 1800000,
+    "real_settled_revenue_inr": 0.0,
+    "live_external_actions_executed": 0,
+    "gate_status": "GATED_PENDING_APPROVAL",
+    "prev_hash": "GENESIS_V22B_WORKFORCE",
+    "entry_hash": "eb831189b42d1678852a57c7a38cf5d98b4a0e1dc772c0bacfd06a72f37a7b03",
+    "hash_chain_intact": true
+  }
+}

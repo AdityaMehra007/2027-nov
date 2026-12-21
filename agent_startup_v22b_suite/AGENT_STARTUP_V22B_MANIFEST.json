@@ -1,0 +1,29 @@
+{
+  "version": "V22,000,000,000.0-AGENT-FIRST-STARTUP-GEMINI-WORKFORCE-OMNIVERSE",
+  "status": "AGENT_STARTUP_V22B_COMPLETE",
+  "output_dir": "E:\\2027 nov\\agent_startup_v22b_suite",
+  "departments_count": 10,
+  "roles_count": 12,
+  "playbooks_count": 8,
+  "department_scripts_count": 10,
+  "real_settled_revenue_inr": 0.0,
+  "hash_chain_intact": true,
+  "hitl_gate": "GATED_PENDING_APPROVAL",
+  "artifact_hashes": {
+    "departments/dept_01.py": "ff50678ff577bbf02facbfee9cdaba6a9e2a6bd01e814ba61ef31ebb0f6e2bc0",
+    "departments/dept_02.py": "92f9ae0b55f8349ef71cea249b160c37974a5323ba406d23da162499f52abe96",
+    "departments/dept_03.py": "e770a2214e212c0ca2ab12d0bc43d7e25713aa2f1b09527283d596beff92593c",
+    "departments/dept_04.py": "1a6fcfbc1d03d1bbd67452fe0e74915d29f21d249f2664c14c646b9ac7c1e067",
+    "departments/dept_05.py": "ce22aff9cdbdc6d8882e3fde88cae3791ba90366dfe0ed091a02550e22145a2c",
+    "departments/dept_06.py": "e0db2eeadeefe8cd6dd27d8a309980439b10b3f68471da9b73903da94a2f740e",
+    "departments/dept_07.py": "7d882a6c7842b92ce78769aa2f4848a3d2de9c1aab750f0a811a7d4625a89f74",
+    "departments/dept_08.py": "6fea54413740063ba1763193e0aad0aaf4f2ba7a2b54ebe00fa4bf57f2d000da",
+    "departments/dept_09.py": "e18b8968d13b7a8f9c273435f576a28f3139ff1e96438f0e981ccc9a118cd837",
+    "departments/dept_10.py": "4e3f7b2c0b3bb7a3602e3b78a7d916edcae389260a5626f36d68f5c1d7124e26",
+    "agent_startup_v22b.db": "a50cede7bf0d3ccfbdfc7f113ad08f83671f16e1d51d7d6d4d973b435c72d7e7",
+    "AGENT_STARTUP_V22B_BLUEPRINT.json": "97635500ffbd5e9fef551681b2175467d45dbff78341365c511d7237878c4ae2",
+    "AGENT_STARTUP_V22B_DOSSIER.md": "35f02b4c2a59d2a3053290f23af783261cb176a73ee49dbd0311d0960cd19cbb",
+    "index.html": "dbb4525544d3027cfd2b20cd5925884e6dc027ca90a2fcc56177550dc95bf6e8"
+  },
+  "manifest_sha256": "100e0847f126336536659b57d438a695be505ed706a5de8356272233726b480c"
+}

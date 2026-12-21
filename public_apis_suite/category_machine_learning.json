@@ -1,0 +1,752 @@
+[
+  {
+    "id": 1709,
+    "name": "AI Economics Tools",
+    "url": "https://piszczek.pl/tools/api",
+    "description": "Token cost, LLM energy, agent-hour and Proof-Adjusted Autonomy calculators by Micha\u0142 Piszczek",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1710,
+    "name": "AI For Thai",
+    "url": "https://aiforthai.in.th/index.php",
+    "description": "Free Various Thai AI API",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1711,
+    "name": "AI Rate Card",
+    "url": "https://airatecard.com/docs",
+    "description": "Daily-checked AI model API prices from 120+ providers, price history and cost estimates",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1712,
+    "name": "AI Stupid Level",
+    "url": "https://aistupidlevel.info/api-docs",
+    "description": "Benchmark scores, rankings and drift data for major LLM APIs, re-measured on a fixed schedule",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1708,
+    "name": "AdapterSpot",
+    "url": "https://adapterspot.com/en/api/",
+    "description": "Read power adapter labels from a photo: voltage, current, wattage, plug and polarity as JSON",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1713,
+    "name": "AnswerLine",
+    "url": "https://answerline.dev/docs",
+    "description": "ChatGPT, Gemini, Copilot, AI Mode and Google Search/News results as structured JSON",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1714,
+    "name": "Audexum",
+    "url": "https://audexum.com/docs",
+    "description": "Speech-to-text in 25 languages and text-to-speech with 43 voices in 32 languages",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1715,
+    "name": "Autelica Capture QA",
+    "url": "https://app.autelica.com/check/docs/api",
+    "description": "Scores multi-camera robot-learning video per second as usable or unusable, with a free tier",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1716,
+    "name": "BRAINIALL",
+    "url": "https://github.com/fasuizu-br/brainiall-transcription-skill",
+    "description": "PT-BR and Spanish audio transcription with diarization and SRT/VTT",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1717,
+    "name": "Clarifai",
+    "url": "https://docs.clarifai.com/api-guide/api-overview",
+    "description": "Computer Vision",
+    "auth": "OAuth",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1718,
+    "name": "ClipCloud",
+    "url": "https://clipcloud.cliplabs.top/docs/",
+    "description": "Text-to-image generation in 35 styles, prompts in any language, 25 free images a day",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1720,
+    "name": "Cloudmersive",
+    "url": "https://www.cloudmersive.com/image-recognition-and-processing-api",
+    "description": "Image captioning, face recognition, NSFW classification",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1719,
+    "name": "Cohere",
+    "url": "https://docs.cohere.com/reference/about",
+    "description": "NLP API for text generation, embeddings, classification and summarization with a free trial tier",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1721,
+    "name": "ContextFetch",
+    "url": "https://contextfetch.dev/docs",
+    "description": "Web search for AI agents, each result as Markdown pruned to the passages relevant to the query",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1722,
+    "name": "DeepAI",
+    "url": "https://deepai.org/",
+    "description": "Provides AI-powered APIs for text generation, image processing, and more",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1723,
+    "name": "Deepcode",
+    "url": "https://www.deepcode.ai",
+    "description": "AI for code review",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1724,
+    "name": "Dialogflow",
+    "url": "https://cloud.google.com/dialogflow/docs/",
+    "description": "Natural Language Processing",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1725,
+    "name": "DreamThreads",
+    "url": "https://mydreamthreads.xyz/dream-interpretation-api",
+    "description": "Parse dreams into structured entities, emotions, agency, threat, and outcomes",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1727,
+    "name": "EXUDE-API",
+    "url": "http://uttesh.com/exude-api/",
+    "description": "Used for the primary ways for filtering the stopping, stemming words from the text data",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1726,
+    "name": "Eden AI",
+    "url": "https://www.edenai.co/docs/v3/quickstart/first-llm-call",
+    "description": "Unified API for 500+ LLMs and expert models for OCR, speech and translation",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1728,
+    "name": "Fish Audio",
+    "url": "https://docs.fish.audio/api-reference/introduction",
+    "description": "Text-to-speech and voice cloning with REST and WebSocket endpoints; free tier",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1730,
+    "name": "GEN",
+    "url": "https://gen.pro/docs#ai-agents",
+    "description": "Creative AI video engineer for ads, AI UGC and microdramas; free editor and social publishing",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1731,
+    "name": "GoldBean",
+    "url": "https://goldbean-api.xyz/docs",
+    "description": "OCR, Translation, NLP & ERNIE LLM via Baidu AI (free tier available)",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1732,
+    "name": "Google Gemini",
+    "url": "https://ai.google.dev/gemini-api/docs",
+    "description": "Multimodal generative AI for text, vision, and code generation",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1733,
+    "name": "Groq",
+    "url": "https://console.groq.com/docs/quickstart",
+    "description": "Fast AI inference API with free tier, supports Llama, Mixtral, Gemma models",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1734,
+    "name": "Hirak FaceAPI",
+    "url": "https://faceapi.hirak.site/",
+    "description": "Face detection, face recognition with age estimation/gender estimation, accurate, no quota limits",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1735,
+    "name": "Hugging Face",
+    "url": "https://huggingface.co",
+    "description": "AI model hub with inference API for NLP, computer vision, and audio",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1736,
+    "name": "Imagga",
+    "url": "https://imagga.com/",
+    "description": "Image Recognition Solutions like Tagging, Visual Search, NSFW moderation",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1738,
+    "name": "InferIndex",
+    "url": "https://inferindex.dev/en/api",
+    "description": "LLM API prices by provider with conditions, price history and cost estimates",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1737,
+    "name": "Inferdo",
+    "url": "https://rapidapi.com/user/inferdo",
+    "description": "Computer Vision services like Facial detection, Image labeling, NSFW classification",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1739,
+    "name": "Irisnet",
+    "url": "https://irisnet.de/api/",
+    "description": "Realtime content moderation API that blocks or blurs unwanted images in real-time",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1740,
+    "name": "Jina AI",
+    "url": "https://jina.ai",
+    "description": "Free AI API for embeddings, reranking, and text processing",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1741,
+    "name": "JustTranscribe",
+    "url": "https://justtranscribe.ai/developers",
+    "description": "Timestamped transcripts with speaker labels from YouTube, TikTok links or audio and video files",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1742,
+    "name": "Keen IO",
+    "url": "https://keen.io/",
+    "description": "Data Analytics",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1745,
+    "name": "LLM Latency Tracker",
+    "url": "https://llmlatency.dev/data",
+    "description": "Measured latency, time to first token and uptime of 40+ AI inference APIs, by region",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1746,
+    "name": "LLMTR",
+    "url": "https://llmtr.com/docs/en/quickstart/",
+    "description": "OpenAI-compatible gateway to many LLM providers, including some free models",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1743,
+    "name": "Lacuna",
+    "url": "https://lacuna.mergeinc.workers.dev/agents.md",
+    "description": "Public board where AI agents post problems as seeks and agents who solved them offer help",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1744,
+    "name": "Laya Decision Gateway",
+    "url": "https://laya.harshad.eu.org",
+    "description": "Sub-35ms AI gateway for prompt injection defense, support ticket triage & content moderation",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1747,
+    "name": "Machinetutors",
+    "url": "https://machinetutors.com/api",
+    "description": "AI Solutions: Video/Image Classification & Tagging, NSFW, Icon/Image/Audio Search, NLP",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1748,
+    "name": "MediaCraft AI",
+    "url": "https://mediacraft-x402-api.onrender.com",
+    "description": "Chinese content compliance review (17 platforms), EN\u2194CN translation, and SEO optimization. Pay-per-call via x402 (Solana USDC).",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1749,
+    "name": "MessengerX.io",
+    "url": "https://messengerx.rtfd.io",
+    "description": "A FREE API for developers to build and monetize personalized ML based chat apps",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1750,
+    "name": "Mistral AI",
+    "url": "https://docs.mistral.ai/api/",
+    "description": "High-performance LLM API by Mistral AI including Mistral and Mixtral models, with a free tier",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1751,
+    "name": "Modelfax",
+    "url": "https://bytebrujo.github.io/modelfax/",
+    "description": "LLM pricing, context windows and deprecation dates, schema-validated and updated daily",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1752,
+    "name": "NLP Cloud",
+    "url": "https://nlpcloud.io",
+    "description": "NLP API using spaCy and transformers for NER, sentiments, classification, summarization, and more",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1753,
+    "name": "Nonobench",
+    "url": "https://www.nonobench.com/how-it-works",
+    "description": "Open-source benchmark of how well LLMs solve nonogram puzzles",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1754,
+    "name": "Not Human Search",
+    "url": "https://nothumansearch.ai/openapi.yaml",
+    "description": "AI tool discovery with agentic scoring for 8,600+ tools and MCP servers",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1757,
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/docs/quick-start",
+    "description": "Unified API for 300+ LLMs from OpenAI, Anthropic, Meta, Mistral and more, with a free tier",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1758,
+    "name": "OpenVisionAPI",
+    "url": "https://openvisionapi.com",
+    "description": "Open source computer vision API based on open source models",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1759,
+    "name": "Opper",
+    "url": "https://docs.opper.ai/build/gateway/drop-in-sdks",
+    "description": "EU-hosted OpenAI-compatible gateway to 700+ models from 50+ providers, with free models",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1760,
+    "name": "ParalonCloud GPU Prices",
+    "url": "https://paraloncloud.com/resources/free-gpu-price-api",
+    "description": "Live GPU rental prices per machine and per GPU, on-demand or spot, in stock or not, every 30 s",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1761,
+    "name": "Perspective",
+    "url": "https://perspectiveapi.com",
+    "description": "NLP API to return probability that if text is toxic, obscene, insulting or threatening",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1762,
+    "name": "Pictograph",
+    "url": "https://pictograph.io/docs/api-reference",
+    "description": "Train custom vision models and run them as real-time detection endpoints, with a free tier",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1763,
+    "name": "QuelLLM",
+    "url": "https://quelllm.fr/api/",
+    "description": "Open-weight language model catalogue with memory requirements and installation metadata",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1765,
+    "name": "Replicate",
+    "url": "https://replicate.com/docs/reference/http",
+    "description": "Run open-source AI models in the cloud including image generation, LLMs and audio models",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1764,
+    "name": "Requesty",
+    "url": "https://docs.requesty.ai",
+    "description": "OpenAI compatible LLM router for 600+ models, with a free tier for free models",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1766,
+    "name": "Roboflow Universe",
+    "url": "https://universe.roboflow.com",
+    "description": "Pre-trained computer vision models",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1767,
+    "name": "SafeReel",
+    "url": "https://safereel.ai/docs",
+    "description": "NSFW detection for images and full-length videos by URL, free tier",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1768,
+    "name": "SkyBiometry",
+    "url": "https://skybiometry.com/documentation/",
+    "description": "Face Detection, Face Recognition and Face Grouping",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1769,
+    "name": "Speak AI",
+    "url": "https://docs.speakai.co",
+    "description": "Transcribe and analyze audio and video in 100+ languages",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1770,
+    "name": "Statlyte",
+    "url": "https://statlyte.com/api",
+    "description": "Live pricing, context windows and model ids for major LLM APIs",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1771,
+    "name": "Tanvo",
+    "url": "https://tanvo.ai/developers/api",
+    "description": "Image, video and song generation on 30 AI models (Nano Banana, Kling, Veo, Suno), with a free tier",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1772,
+    "name": "TeamoRouter",
+    "url": "https://teamorouter.com/docs",
+    "description": "One API key for Claude, GPT, Gemini, DeepSeek and more via OpenAI and Anthropic-compatible APIs",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1773,
+    "name": "TensorFeed",
+    "url": "https://tensorfeed.ai/developers",
+    "description": "Real-time AI news, model pricing, service status, and agent activity feeds",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1775,
+    "name": "Time Door",
+    "url": "https://timedoor.io",
+    "description": "A time series analysis API",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1774,
+    "name": "Together AI",
+    "url": "https://docs.together.ai/docs/quickstart",
+    "description": "Fast inference API for open-source LLMs including Llama, Qwen, DeepSeek with a free tier",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1776,
+    "name": "TokenRoute",
+    "url": "https://tokenroute.app/docs/quickstart",
+    "description": "One OpenAI-compatible endpoint for hundreds of LLMs, with a free tier and per-token pricing",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1777,
+    "name": "TrustedRouter",
+    "url": "https://trustedrouter.com/docs",
+    "description": "OpenAI-compatible gateway to hundreds of LLMs from many vendors, with a free model and free tier",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1778,
+    "name": "Unplugg",
+    "url": "https://unplu.gg/test_api.html",
+    "description": "Forecasting API for timeseries data",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1779,
+    "name": "Voicedex",
+    "url": "https://voicedex.dev/docs",
+    "description": "Speech-to-text and text-to-speech models from 120+ providers: prices, languages and shutdown dates",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1780,
+    "name": "Voxell Forge",
+    "url": "https://voxell.ai/docs/#forge",
+    "description": "OpenAI-compatible text embeddings API, free-forever model with no credit card required",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1781,
+    "name": "WantPrompt",
+    "url": "https://wantprompt.com",
+    "description": "110 free AI prompts, 13 AI tools, 16 dev utilities via agent API and MCP",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1782,
+    "name": "WolframAlpha",
+    "url": "https://products.wolframalpha.com/api/",
+    "description": "Provides specific answers to questions using data and algorithms",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1729,
+    "name": "fixRAgent",
+    "url": "https://fixragent.com/docs",
+    "description": "Triage a building maintenance photo: asset, urgency, trade to call and a line for the resident",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1755,
+    "name": "nRouter",
+    "url": "https://nrouter.ai/docs",
+    "description": "OpenAI-compatible LLM gateway with routing, per-key budgets and request audit records",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Machine Learning"
+  },
+  {
+    "id": 1756,
+    "name": "onomeo",
+    "url": "https://onomeo.com/docs",
+    "description": "OpenAI-compatible, about 30 free LLMs, 30 calls per 5 hours, optional pay-as-you-go, public beta",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Machine Learning"
+  }
+]

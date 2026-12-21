@@ -183,6 +183,13 @@ class OmniverseStdioMCPServer:
                 "description": "24 Past/Present/Future Flagship Projects, 18 GCC/MNC/Startup Archetypes & 12 Core Tech Engines",
                 "mimeType": "application/json",
             },
+            {
+                "uri": "ui://omniverse/console.html",
+                "name": "OMNIVERSE Antigravity MCP App Console",
+                "description": "Self-contained interactive MCP App UI view for Google Antigravity",
+                "mimeType": "text/html;profile=mcp-app",
+                "_meta": {"ui": {"prefersBorder": False}},
+            },
         ]
 
     def _read_resource(self, uri: str) -> dict[str, Any]:
@@ -279,6 +286,13 @@ class OmniverseStdioMCPServer:
 
             data = TechEmpireV19BEngine().get_overview()
             return {"contents": [{"uri": uri, "mimeType": "application/json", "text": json.dumps(data, default=str, indent=2)}]}
+        if uri == "ui://omniverse/console.html":
+            from omniverse.mcp.antigravity_http import (
+                MCP_APP_MIME_TYPE,
+                render_mcp_app_console_html,
+            )
+
+            return {"contents": [{"uri": uri, "mimeType": MCP_APP_MIME_TYPE, "text": render_mcp_app_console_html()}]}
         raise ValueError(f"Unknown resource URI: {uri}")
 
     @staticmethod

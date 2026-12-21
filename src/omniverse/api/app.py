@@ -4,6 +4,10 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 
 from omniverse.api.routes.aether import get_aether_router
 from omniverse.api.routes.agency import get_agency_router
+from omniverse.api.routes.agent_startup_v22b import (
+    get_agent_startup_v22b_router,
+    render_agent_startup_html_response,
+)
 from omniverse.api.routes.agi_asi import (
     get_agi_asi_router,
     render_agi_asi_html_response,
@@ -82,12 +86,17 @@ from omniverse.api.routes.perpetual_365 import (
     get_perpetual_365_router,
     render_perpetual_365_html_response,
 )
+from omniverse.api.routes.persistent_agents_v23b import (
+    get_persistent_agents_v23b_router,
+    render_persistent_agents_html_response,
+)
 from omniverse.api.routes.planetary import get_planetary_router
 from omniverse.api.routes.polyglot import (
     get_polyglot_router,
     render_polyglot_html_response,
 )
 from omniverse.api.routes.portal import get_portal_router
+from omniverse.api.routes.public_apis import get_public_apis_router
 from omniverse.api.routes.qa_workflow import (
     get_qa_workflow_router,
     render_qa_workflow_html_response,
@@ -130,6 +139,7 @@ from omniverse.api.world_empire_router import (
 )
 from omniverse.core.config import OmniverseSettings, get_settings
 from omniverse.core.database import DatabaseEngine, get_engine
+from omniverse.mcp.antigravity_http import router as antigravity_mcp_router
 from omniverse.ui.aether_map import render_aether_map_html
 from omniverse.ui.career_os_template import render_career_os_html
 from omniverse.ui.cockpit_template import render_conglomerate_cockpit_html
@@ -237,6 +247,10 @@ def create_app(
     app.include_router(get_investments_v18b_router(), prefix="/api/v1")
     app.include_router(get_tech_empire_v19b_router(), prefix="/api/v1")
     app.include_router(get_world_empire_router(), prefix="/api/v1")
+    app.include_router(get_agent_startup_v22b_router(), prefix="/api/v1")
+    app.include_router(get_persistent_agents_v23b_router(), prefix="/api/v1")
+    app.include_router(get_public_apis_router(), prefix="/api/v1")
+    app.include_router(antigravity_mcp_router)
     app.include_router(get_portal_router(get_session))
 
     @app.get("/omnia", response_class=HTMLResponse, tags=["Project Omnia Nexus"])
@@ -426,6 +440,14 @@ def create_app(
     @app.get("/world-empire", include_in_schema=False, response_class=HTMLResponse)
     def world_empire_console_root():
         return render_world_empire_html_response()
+
+    @app.get("/agent-startup", include_in_schema=False, response_class=HTMLResponse)
+    def agent_startup_v22b_console_root():
+        return render_agent_startup_html_response()
+
+    @app.get("/persistent-agents", include_in_schema=False, response_class=HTMLResponse)
+    def persistent_agents_v23b_console_root():
+        return render_persistent_agents_html_response()
 
     return app
 

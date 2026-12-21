@@ -72,6 +72,9 @@ public-apis/
 system-design-primer/
 superpowers/
 generated_saas/
+DeFormer/
+NOCA/
+omnia_ultimate/policy-kernel/target/
 
 # ─── Agent Teamwork Logs (internal) ───
 .agents/teamwork/

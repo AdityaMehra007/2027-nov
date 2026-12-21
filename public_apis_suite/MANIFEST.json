@@ -1,0 +1,35 @@
+{
+  "db_path": "E:\\2027 nov\\data\\public_apis.db",
+  "source_commit": "7551f699",
+  "source_sha256": "4a4a03c3ebaa14ea753957c47e6485a0a9a763687446892a98b2a716fd408068",
+  "indexed_at": "2026-12-21T06:01:21.813490+00:00",
+  "total_apis": 2788,
+  "total_categories": 51,
+  "total_mcp_servers": 104,
+  "api_auth_counts": {
+    "No": 1377,
+    "apiKey": 1250,
+    "OAuth": 151,
+    "X-Mashape-Key": 7,
+    "User-Agent": 3
+  },
+  "api_https_counts": {
+    "Yes": 2700,
+    "No": 88
+  },
+  "api_cors_counts": {
+    "Yes": 1301,
+    "Unknown": 1082,
+    "No": 405
+  },
+  "mcp_auth_counts": {
+    "No": 58,
+    "apiKey": 27,
+    "OAuth": 19
+  },
+  "mcp_transport_counts": {
+    "HTTP": 67,
+    "stdio, HTTP": 26,
+    "stdio": 11
+  }
+}

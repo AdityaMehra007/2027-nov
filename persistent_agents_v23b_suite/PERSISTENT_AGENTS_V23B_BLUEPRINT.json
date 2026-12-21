@@ -1,0 +1,226 @@
+{
+  "version": "V23,000,000,000.0-PERSISTENT-AGENTS-PATTERNS-OMNIVERSE",
+  "universe": {
+    "patterns_12": [
+      {
+        "pattern_id": "PAT-01",
+        "category": "DURABILITY",
+        "name": "Write-Ahead Checkpoint Log (WAL)",
+        "problem_solved": "Losing multi-step progress on crashes or restarts",
+        "mechanism": "Commit each step output to SQLite/Postgres WAL before advancing",
+        "failure_mode_prevented": "Redundant work & lost state",
+        "invariant": "reexecuted_steps == 0 on resume"
+      },
+      {
+        "pattern_id": "PAT-02",
+        "category": "RELIABILITY",
+        "name": "Idempotency Key Fencing",
+        "problem_solved": "Double-billing, duplicate emails, or duplicate DB writes",
+        "mechanism": "Deterministic `(run_id, step_index)` unique constraint & replay return",
+        "failure_mode_prevented": "Duplicate side effects",
+        "invariant": "Same key never executes twice"
+      },
+      {
+        "pattern_id": "PAT-03",
+        "category": "MEMORY",
+        "name": "Tiered Memory Hierarchy",
+        "problem_solved": "Context window bloat and forgetting facts across sessions",
+        "mechanism": "Split ephemeral, checkpoint, episodic, semantic, procedural, and audit tiers",
+        "failure_mode_prevented": "Lost history & token explosion",
+        "invariant": "Bounded prompt budget with recall"
+      },
+      {
+        "pattern_id": "PAT-04",
+        "category": "SAFETY",
+        "name": "HITL Approval Interrupts",
+        "problem_solved": "Runaway agents performing irreversible external actions",
+        "mechanism": "Persist `WAITING_APPROVAL` snapshot until human signs off",
+        "failure_mode_prevented": "Unauthorized sends/transfers",
+        "invariant": "GATED_PENDING_APPROVAL default"
+      },
+      {
+        "pattern_id": "PAT-05",
+        "category": "RESILIENCE",
+        "name": "Circuit Breaker & DLQ Replay",
+        "problem_solved": "Downstream HTTP 500 storms stalling workers",
+        "mechanism": "Open breaker after N failures; capture payload in DLQ for replay",
+        "failure_mode_prevented": "Infinite retry loops & lost jobs",
+        "invariant": "DLQ replay is idempotent"
+      },
+      {
+        "pattern_id": "PAT-06",
+        "category": "COORDINATION",
+        "name": "Lease & Optimistic Lock Fencing",
+        "problem_solved": "Two workers mutating the same agent run concurrently",
+        "mechanism": "Monotonic lease epoch token verified on every state write",
+        "failure_mode_prevented": "Split-brain state corruption",
+        "invariant": "Stale lease writes rejected"
+      },
+      {
+        "pattern_id": "PAT-07",
+        "category": "GROUNDING",
+        "name": "Scoped Hybrid RAG + Abstention",
+        "problem_solved": "Hallucinated or cross-tenant leaked context",
+        "mechanism": "Pre-filter by `(tenant_id, department)` before BM25/vector rank",
+        "failure_mode_prevented": "Cross-tenant leakage & fabrication",
+        "invariant": "Abstain on insufficient evidence"
+      },
+      {
+        "pattern_id": "PAT-08",
+        "category": "AUTONOMY",
+        "name": "Heartbeat & Cron Wakeups",
+        "problem_solved": "Agents dying after a single turn with no follow-up",
+        "mechanism": "Persist wake schedule and resume cleanly on timer or event",
+        "failure_mode_prevented": "Missed SLAs & stalled pipelines",
+        "invariant": "No shell sleep loops"
+      },
+      {
+        "pattern_id": "PAT-09",
+        "category": "FINOPS",
+        "name": "Token & Step Budget Guardrails",
+        "problem_solved": "Runaway reasoning loops burning unbounded cost",
+        "mechanism": "Hard `max_steps` and `max_tokens` ceiling with checkpoint save",
+        "failure_mode_prevented": "Bill shock & infinite loops",
+        "invariant": "Status BUDGET_EXCEEDED on cap"
+      },
+      {
+        "pattern_id": "PAT-10",
+        "category": "TRUTH",
+        "name": "Reconciliation & Fact Ledger",
+        "problem_solved": "Drifting beliefs vs real-world DB/bank state",
+        "mechanism": "Re-verify settled cash vs pipeline and disk timestamps before claims",
+        "failure_mode_prevented": "Stale/fabricated status reports",
+        "invariant": "Evidence before assertions"
+      },
+      {
+        "pattern_id": "PAT-11",
+        "category": "AUDIT",
+        "name": "Hash-Chained Event Sourcing",
+        "problem_solved": "Tampering or untraceable agent decisions",
+        "mechanism": "SHA-256 chain linking `prev_hash -> entry_hash` per mutation",
+        "failure_mode_prevented": "Silent corruption & lost forensics",
+        "invariant": "verify_hash_chain() == True"
+      },
+      {
+        "pattern_id": "PAT-12",
+        "category": "EVOLUTION",
+        "name": "Procedural Skill Crystallization",
+        "problem_solved": "Re-solving identical complex setups from scratch",
+        "mechanism": "Distill verified workflows into versioned `SKILL.md` + scripts",
+        "failure_mode_prevented": "Repeated regressions across runs",
+        "invariant": "Skill verified with smoke test"
+      }
+    ],
+    "memory_tiers_6": [
+      {
+        "tier_id": "MEM-01",
+        "name": "Ephemeral Turn Context",
+        "persistence_scope": "Single LLM call",
+        "storage_backend": "In-memory prompt window",
+        "retrieval_mode": "Direct injection",
+        "isolation_control": "Scoped tool output redaction"
+      },
+      {
+        "tier_id": "MEM-02",
+        "name": "Working Run Checkpoint",
+        "persistence_scope": "Active multi-step run",
+        "storage_backend": "SQLite/Postgres WAL",
+        "retrieval_mode": "Primary key `(run_id, step)`",
+        "isolation_control": "Tenant + lease token"
+      },
+      {
+        "tier_id": "MEM-03",
+        "name": "Session Episodic Log",
+        "persistence_scope": "Days\u2013Months",
+        "storage_backend": "Relational event table",
+        "retrieval_mode": "Recency + tag filter",
+        "isolation_control": "`tenant_id` pre-filter"
+      },
+      {
+        "tier_id": "MEM-04",
+        "name": "Semantic Knowledge Base",
+        "persistence_scope": "Long-term",
+        "storage_backend": "FTS5 BM25 + pgvector HNSW",
+        "retrieval_mode": "Hybrid reciprocal-rank fusion",
+        "isolation_control": "`(tenant_id, department)` RLS"
+      },
+      {
+        "tier_id": "MEM-05",
+        "name": "Procedural Skill Library",
+        "persistence_scope": "Permanent",
+        "storage_backend": "`.agents/skills/*/SKILL.md`",
+        "retrieval_mode": "Trigger description match",
+        "isolation_control": "Versioned git review"
+      },
+      {
+        "tier_id": "MEM-06",
+        "name": "Immutable Audit Chain",
+        "persistence_scope": "Permanent",
+        "storage_backend": "Append-only SHA-256 ledger",
+        "retrieval_mode": "Sequential chain verification",
+        "isolation_control": "Read-only auditor role"
+      }
+    ],
+    "lifecycle_gates_6": [
+      {
+        "gate_id": "GATE-01",
+        "stage": "INGEST",
+        "check": "Validate schema & redact secrets",
+        "on_failure": "Reject with HTTP 400 / quarantine"
+      },
+      {
+        "gate_id": "GATE-02",
+        "stage": "LEASE",
+        "check": "Acquire fenced worker lease",
+        "on_failure": "Backoff without double execution"
+      },
+      {
+        "gate_id": "GATE-03",
+        "stage": "BUDGET",
+        "check": "Check step & token ceilings",
+        "on_failure": "Checkpoint & emit BUDGET_EXCEEDED"
+      },
+      {
+        "gate_id": "GATE-04",
+        "stage": "HITL",
+        "check": "Check external side-effect flag",
+        "on_failure": "Persist WAITING_APPROVAL"
+      },
+      {
+        "gate_id": "GATE-05",
+        "stage": "COMMIT",
+        "check": "Atomic WAL step + hash-chain append",
+        "on_failure": "Rollback & preserve prior state"
+      },
+      {
+        "gate_id": "GATE-06",
+        "stage": "VERIFY",
+        "check": "Run eval/test & inspect real output",
+        "on_failure": "Block completion claim"
+      }
+    ],
+    "totals": {
+      "patterns_count": 12,
+      "memory_tiers_count": 6,
+      "lifecycle_gates_count": 6
+    },
+    "invariants": {
+      "wal_checkpointing_required": true,
+      "idempotency_fencing_required": true,
+      "settled_vs_pipeline_enforced": true,
+      "security_governor_hitl_required": true
+    }
+  },
+  "simulation": {
+    "run_id": "pa-20261221054910273690",
+    "tenant_id": "tenant-default",
+    "status": "COMPLETED_AFTER_RESUME",
+    "phase1_executed": 2,
+    "resumed_executed": 2,
+    "reexecuted_steps": 0,
+    "total_steps": 4,
+    "audit_chain_intact": true,
+    "gate_status": "GATED_PENDING_APPROVAL",
+    "real_settled_revenue_inr": 0.0
+  }
+}

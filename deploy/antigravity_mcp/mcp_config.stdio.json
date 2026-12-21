@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "omniverse-mcp": {
+      "command": "python",
+      "args": ["-u", "-m", "omniverse.mcp.stdio_server"],
+      "env": {
+        "PYTHONPATH": "e:/2027 nov/src",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    },
+    "omega-mcp": {
+      "command": "python",
+      "args": ["-u", "-m", "omega_mcp.cli", "serve"],
+      "env": {
+        "PYTHONPATH": "e:/2027 nov/src;e:/2027 nov/packages/omega-mcp/src",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}

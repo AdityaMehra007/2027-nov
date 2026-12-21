@@ -2,7 +2,7 @@
   "overview": {
     "version": "V6,000,000,000.0-TYCOON-WORLD-OMNIVERSE",
     "status": "TYCOON_WORLD_V6B_READY",
-    "generated_at_utc": "2026-12-21T00:21:46.388499+00:00",
+    "generated_at_utc": "2026-12-21T05:55:04.783752+00:00",
     "totals": {
       "world_domains_count": 10,
       "global_hubs_count": 12,
@@ -23,7 +23,7 @@
       "automations_total_count": 84,
       "benchmarks_count": 29,
       "dev_universe_resources": 44976,
-      "skills_count": 42,
+      "skills_count": 44,
       "agent_os_count": 25,
       "swarm_fleet_count": 8,
       "mcp_tools_count": 95
@@ -400,8 +400,8 @@
     },
     "accounting_invariants": {
       "settled_vs_pipeline_enforced": true,
-      "reconciled_collected_revenue_inr": 2608650.0,
-      "pipeline_value_inr": 5882500.0,
+      "reconciled_collected_revenue_inr": 2629687.5,
+      "pipeline_value_inr": 5921000.0,
       "ethical_guardrail": "AUTHORIZED_DEFENSIVE_AND_COMPLIANT_ONLY"
     }
   },
@@ -444,7 +444,7 @@
       "status": "GATED_PENDING_APPROVAL",
       "transfer_allowed": false,
       "proposed_payout_usd": 12000.0,
-      "approval_id": "009a04b1-2c38-4f50-984a-6f6739589566"
+      "approval_id": "0b348471-2f1f-4de6-b7b2-0ca65ed7be20"
     }
   }
 }

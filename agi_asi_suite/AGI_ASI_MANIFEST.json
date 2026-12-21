@@ -7,12 +7,12 @@
   "index_html": "E:\\2027 nov\\agi_asi_suite\\index.html",
   "forged_files_count": 16,
   "totals": {
-    "workspace_skills_count": 42,
-    "valid_workspace_skills_count": 42,
-    "runnable_skill_scripts_count": 22,
+    "workspace_skills_count": 44,
+    "valid_workspace_skills_count": 44,
+    "runnable_skill_scripts_count": 24,
     "user_global_skills_count": 142,
     "builtin_skills_count": 20,
-    "total_audited_skills_count": 204,
+    "total_audited_skills_count": 206,
     "plugins_count": 1,
     "internal_tools_count": 22,
     "mcp_tools_count": 95,
@@ -28,5 +28,5 @@
     "honest_bridges_flagged": 5,
     "cognitive_levels_count": 7
   },
-  "manifest_sha256": "68ebebafc0678cfa3399e52fe8688c09c9bf52fad80b4363c030464273491725"
+  "manifest_sha256": "2e51c485a265b354b03b0559aef0dc42e308199a871b83372298f4fb9928967d"
 }

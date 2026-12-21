@@ -20,7 +20,7 @@
     "languages_compiled_lib_or_bundle": 2,
     "languages_offline_verified": 7
   },
-  "elapsed_ms": 6210.41,
+  "elapsed_ms": 99875.29,
   "results": [
     {
       "lang_id": "go",
@@ -28,7 +28,7 @@
       "mode": "COMPILED_AND_EXECUTED",
       "status": "PASSED",
       "artifact": "E:\\2027 nov\\dist\\polyglot\\bin\\omniverse_go_engine.exe",
-      "elapsed_ms": 2015.04,
+      "elapsed_ms": 36961.73,
       "parity": {
         "settled_cash_inr": 100000,
         "pipeline_value_inr": 280000,
@@ -43,7 +43,7 @@
       "mode": "COMPILED_AND_EXECUTED",
       "status": "PASSED",
       "artifact": "E:\\2027 nov\\dist\\polyglot\\bin\\omniverse_cs_governor.exe",
-      "elapsed_ms": 750.67,
+      "elapsed_ms": 1891.12,
       "parity": {
         "settled_cash_inr": 100000,
         "pipeline_value_inr": 280000,
@@ -58,7 +58,7 @@
       "mode": "COMPILED_AND_EXECUTED",
       "status": "PASSED",
       "artifact": "E:\\2027 nov\\dist\\polyglot\\bin\\omniverse_vb_ledger.exe",
-      "elapsed_ms": 1230.96,
+      "elapsed_ms": 2227.04,
       "parity": {
         "settled_cash_inr": 100000,
         "pipeline_value_inr": 280000,
@@ -73,7 +73,7 @@
       "mode": "COMPILED_AND_EXECUTED",
       "status": "PASSED",
       "artifact": "E:\\2027 nov\\dist\\polyglot\\bin\\omniverse_il_kernel.exe",
-      "elapsed_ms": 223.83,
+      "elapsed_ms": 846.87,
       "parity": {
         "settled_cash_inr": 100000,
         "pipeline_value_inr": 280000,
@@ -88,7 +88,7 @@
       "mode": "COMPILED_AND_EXECUTED",
       "status": "PASSED",
       "artifact": "E:\\2027 nov\\dist\\polyglot\\bin\\omniverse_js_net_cli.exe",
-      "elapsed_ms": 1092.42,
+      "elapsed_ms": 1708.33,
       "parity": {
         "settled_cash_inr": 100000,
         "pipeline_value_inr": 280000,
@@ -103,7 +103,7 @@
       "mode": "COMPILED_AND_EXECUTED",
       "status": "PASSED",
       "artifact": "E:\\2027 nov\\dist\\polyglot\\bin\\omniverse_ts_core.js",
-      "elapsed_ms": 3437.77,
+      "elapsed_ms": 10957.78,
       "parity": {
         "settled_cash_inr": 100000,
         "pipeline_value_inr": 280000,
@@ -118,7 +118,7 @@
       "mode": "COMPILED_AND_EXECUTED",
       "status": "PASSED",
       "artifact": "E:\\2027 nov\\dist\\polyglot\\bin\\omniverse_ledger.wasm",
-      "elapsed_ms": 106.2,
+      "elapsed_ms": 389.05,
       "parity": {
         "settled_cash_inr": 100000,
         "pipeline_value_inr": 280000,
@@ -133,7 +133,7 @@
       "mode": "COMPILED_AND_EXECUTED",
       "status": "PASSED",
       "artifact": "E:\\2027 nov\\dist\\polyglot\\bin\\omniverse_py_kernel.pyc",
-      "elapsed_ms": 338.26,
+      "elapsed_ms": 782.41,
       "parity": {
         "settled_cash_inr": 100000,
         "pipeline_value_inr": 280000,
@@ -148,7 +148,7 @@
       "mode": "EXECUTED",
       "status": "PASSED",
       "artifact": "polyglot/wasm/build_and_run_wasm.mjs",
-      "elapsed_ms": 91.71,
+      "elapsed_ms": 543.18,
       "parity": {
         "settled_cash_inr": 100000,
         "pipeline_value_inr": 280000,
@@ -163,7 +163,7 @@
       "mode": "EXECUTED",
       "status": "PASSED",
       "artifact": "E:\\2027 nov\\polyglot\\sql\\omniverse_polyglot_schema.sql",
-      "elapsed_ms": 1.06,
+      "elapsed_ms": 11.57,
       "parity": {
         "settled_cash_inr": 100000,
         "pipeline_value_inr": 280000,
@@ -178,7 +178,7 @@
       "mode": "EXECUTED",
       "status": "PASSED",
       "artifact": "E:\\2027 nov\\polyglot\\sql\\omniverse_polyglot_schema.sql",
-      "elapsed_ms": 158.52,
+      "elapsed_ms": 1818.32,
       "parity": {
         "settled_cash_inr": 100000,
         "pipeline_value_inr": 280000,
@@ -193,7 +193,7 @@
       "mode": "EXECUTED",
       "status": "PASSED",
       "artifact": "E:\\2027 nov\\polyglot\\perl\\audit_ledger.pl",
-      "elapsed_ms": 81.22,
+      "elapsed_ms": 395.48,
       "parity": {
         "settled_cash_inr": 100000,
         "pipeline_value_inr": 280000,
@@ -208,7 +208,7 @@
       "mode": "EXECUTED",
       "status": "PASSED",
       "artifact": "E:\\2027 nov\\polyglot\\awk\\rollup_revenue.awk",
-      "elapsed_ms": 76.98,
+      "elapsed_ms": 316.2,
       "parity": {
         "settled_cash_inr": 100000,
         "pipeline_value_inr": 280000,
@@ -223,7 +223,7 @@
       "mode": "EXECUTED",
       "status": "PASSED",
       "artifact": "E:\\2027 nov\\polyglot\\bash\\verify_polyglot.sh",
-      "elapsed_ms": 68.46,
+      "elapsed_ms": 342.8,
       "parity": {
         "settled_cash_inr": 100000,
         "pipeline_value_inr": 280000,
@@ -238,7 +238,7 @@
       "mode": "EXECUTED",
       "status": "PASSED",
       "artifact": "E:\\2027 nov\\polyglot\\powershell\\Verify-Polyglot.ps1",
-      "elapsed_ms": 839.47,
+      "elapsed_ms": 1811.08,
       "parity": {
         "settled_cash_inr": 100000,
         "pipeline_value_inr": 280000,
@@ -253,7 +253,7 @@
       "mode": "EXECUTED",
       "status": "PASSED",
       "artifact": "E:\\2027 nov\\polyglot\\batch\\verify_polyglot.bat",
-      "elapsed_ms": 70.81,
+      "elapsed_ms": 224.17,
       "parity": {
         "settled_cash_inr": 100000,
         "pipeline_value_inr": 280000,
@@ -268,7 +268,7 @@
       "mode": "COMPILED_LIB_AND_ASM",
       "status": "PASSED",
       "artifact": "E:\\2027 nov\\dist\\polyglot\\bin\\planetary_node.s",
-      "elapsed_ms": 3644.83,
+      "elapsed_ms": 84824.25,
       "parity": {
         "settled_vs_pipeline_isolated": true,
         "asm_bytes": 660983,
@@ -281,7 +281,7 @@
       "mode": "TYPECHECKED_AND_BUNDLED",
       "status": "PASSED",
       "artifact": "E:\\2027 nov\\omni-titan-master-monorepo\\ui\\dist\\index.html",
-      "elapsed_ms": 3147.61,
+      "elapsed_ms": 11918.91,
       "parity": {
         "settled_vs_pipeline_isolated": true,
         "bundle_exists": true
@@ -305,7 +305,7 @@
       "mode": "OFFLINE_VERIFIED",
       "status": "PASSED",
       "artifact": "E:\\2027 nov\\src\\rtos\\fusion_orbital_rtos.hpp",
-      "elapsed_ms": 6.56,
+      "elapsed_ms": 520.43,
       "parity": {
         "settled_vs_pipeline_isolated": true,
         "offline_verified": true
@@ -329,7 +329,7 @@
       "mode": "OFFLINE_VERIFIED",
       "status": "PASSED",
       "artifact": "E:\\2027 nov\\src\\silicon\\prometheus_tensor_isa.sv",
-      "elapsed_ms": 6.56,
+      "elapsed_ms": 520.43,
       "parity": {
         "settled_vs_pipeline_isolated": true,
         "offline_verified": true
@@ -341,7 +341,7 @@
       "mode": "OFFLINE_VERIFIED",
       "status": "PASSED",
       "artifact": "E:\\2027 nov\\src\\qpu\\surface_code_vqe.qasm",
-      "elapsed_ms": 6.56,
+      "elapsed_ms": 520.43,
       "parity": {
         "settled_vs_pipeline_isolated": true,
         "offline_verified": true
@@ -376,5 +376,5 @@
   "blueprint_path": "E:\\2027 nov\\polyglot_suite\\POLYGLOT_BLUEPRINT.json",
   "dossier_path": "E:\\2027 nov\\polyglot_suite\\POLYGLOT_MASTER_DOSSIER.md",
   "index_html": "E:\\2027 nov\\polyglot_suite\\index.html",
-  "manifest_sha256": "2d3cbe350d684420c1b237be2bb424742d2879f44c763d5eee54de94fd15b72a"
+  "manifest_sha256": "462528bd829b56fae71f141645aa9957aedb0fb324fe9bdc1cf3d919c0006ac2"
 }

@@ -1,0 +1,1382 @@
+[
+  {
+    "id": 1001,
+    "name": "AIR Stock Discovery",
+    "url": "https://www.aistockradars.com/developers",
+    "description": "AI-scored SEC filing events for small and mid-cap US companies",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1002,
+    "name": "Aletheia",
+    "url": "https://aletheiaapi.com/",
+    "description": "Insider trading data, earnings call analysis, financial statements, and more",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1003,
+    "name": "Alpaca",
+    "url": "https://docs.alpaca.markets/us/docs/about-market-data-api",
+    "description": "Realtime and historical market data on all US equities and ETFs",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1004,
+    "name": "Alpha Vantage",
+    "url": "https://www.alphavantage.co/",
+    "description": "Realtime and historical stock data",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1005,
+    "name": "Arkleon",
+    "url": "https://arkleon.com",
+    "description": "Point-in-time SEC EDGAR fundamentals over /v1",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1006,
+    "name": "AuraStream",
+    "url": "https://aurastream.unbiased-alpha.com/docs/",
+    "description": "Crypto, FX, macro, COT, SEC filings and alt data from 47 sources through one endpoint and one schema",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Finance"
+  },
+  {
+    "id": 1007,
+    "name": "AwardClaw",
+    "url": "https://www.awardclaw.com/mcp",
+    "description": "US credit card welcome offer history, live transfer bonuses, bonuses since 2016, transfer partners",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1008,
+    "name": "Banco do Brasil",
+    "url": "https://developers.bb.com.br/home",
+    "description": "All Banco do Brasil financial transaction APIs",
+    "auth": "OAuth",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1009,
+    "name": "Bank Data",
+    "url": "https://apilayer.com/developers/suite",
+    "description": "Instant IBAN and SWIFT number validation across the globe",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1010,
+    "name": "Banking Access Index",
+    "url": "https://www.globalsolo.global/data/banking-access-index",
+    "description": "Which US business banking providers accept founders by country of residence, with sources",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1011,
+    "name": "Billionaire Tracker",
+    "url": "https://billionairetracker.us/developers",
+    "description": "Live net worth, rank and daily change for 3,400+ billionaires, free tier for the top 25",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1012,
+    "name": "Billplz",
+    "url": "https://www.billplz.com/api",
+    "description": "Payment platform",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1013,
+    "name": "BinAPI24",
+    "url": "https://binapi24.com/",
+    "description": "BIN lookup: issuing bank, country, brand, card type and prepaid flag from the first 6 to 8 digits",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1014,
+    "name": "Binlist",
+    "url": "https://binlist.net/",
+    "description": "Public access to a database of IIN/BIN information",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1016,
+    "name": "Boleto.Cloud",
+    "url": "https://boleto.cloud/",
+    "description": "A api to generate boletos in Brazil",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1017,
+    "name": "Brainy Prices",
+    "url": "https://prices.brainy.ae/developers.html",
+    "description": "UAE living costs: KHDA fees, DLD rents, fuel, utilities, telecom and relocation, with dated sources",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1018,
+    "name": "BriefTape",
+    "url": "https://brieftape.com",
+    "description": "Real-time AI-summarized SEC filings, Fed, FDA and BLS data, ticker-tagged",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1019,
+    "name": "CalcBloc",
+    "url": "https://calcbloc.com/developers",
+    "description": "Take-home pay, employer cost and official tax tables for US, UK, AU, NZ, CA, IE, IN",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1020,
+    "name": "CardBinCheck",
+    "url": "https://cardbincheck.com/bin-lookup-api",
+    "description": "Card BIN/IIN lookup: network, issuer, country and card type for the first 6-8 digits",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1021,
+    "name": "Citi",
+    "url": "https://sandbox.developerhub.citi.com/api-catalog-list",
+    "description": "All Citigroup account and statement data APIs",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1022,
+    "name": "Clear Street",
+    "url": "https://docs.clearstreet.com/?utm_source=github&utm_medium=developer&utm_campaign=api_listings&utm_content=public_apis",
+    "description": "Trade US stocks and options, with market data, fundamentals and account data",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Finance"
+  },
+  {
+    "id": 1023,
+    "name": "CongressInvests",
+    "url": "https://congressinvests.com",
+    "description": "Real-time U.S. congressional stock trade disclosures from Senate EFD and House Clerk",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1024,
+    "name": "Contas da Lia",
+    "url": "https://contasdalia.com.br/api/",
+    "description": "Brazilian payroll and tax calculations with 2026 tables: net salary, INSS, IRRF, severance, CBS",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1026,
+    "name": "Degenscan Intel Macro",
+    "url": "https://intel.degenscan.io/docs",
+    "description": "U.S. Treasury auctions, stablecoin supply, Brazil crypto-dollar premium vs BCB PTAX; free trial key",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Finance"
+  },
+  {
+    "id": 1027,
+    "name": "DescriptorAPI",
+    "url": "https://descriptorapi.com/docs",
+    "description": "Turn raw card statement lines into clean merchant data, Arabic script included",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1028,
+    "name": "Dino.markets",
+    "url": "https://dino.markets/docs",
+    "description": "Matched Kalshi and Polymarket prediction-market data, cross-venue spreads",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Finance"
+  },
+  {
+    "id": 1029,
+    "name": "Drillr",
+    "url": "https://drillr.ai/docs/api",
+    "description": "Fundamentals, filings, earnings, ownership and events for US, China and Japan equities",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Finance"
+  },
+  {
+    "id": 1030,
+    "name": "Duceus",
+    "url": "https://duceusapi.com/docs",
+    "description": "Insider (PDMR) trades and major shareholdings from EU, EEA and UK registers, in one schema",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Finance"
+  },
+  {
+    "id": 1033,
+    "name": "EOD Historical Data",
+    "url": "https://eodhd.com/",
+    "description": "Real-time and historical stock market data with 150+ exchanges",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1035,
+    "name": "EU ETF Check",
+    "url": "https://api.ucitsfinder.com/",
+    "description": "EU retail eligibility (PRIIPs) of tickers and UCITS alternatives to US ETFs",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1032,
+    "name": "EconPulse",
+    "url": "https://econpulse.io",
+    "description": "Live economic data \u2014 CPI, PPI, energy, treasury rates, BTC premium",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1031,
+    "name": "Econdb",
+    "url": "https://www.econdb.com/api/",
+    "description": "Global macroeconomic data",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1034,
+    "name": "EstimateTax",
+    "url": "https://estimatetax.net/api/",
+    "description": "US federal, state and local income tax calculation for 2026, with the source of every figure",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1047,
+    "name": "FRED",
+    "url": "https://fred.stlouisfed.org/docs/api/fred/",
+    "description": "Economic data from the Federal Reserve Bank of St. Louis",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1051,
+    "name": "FXNewsBias",
+    "url": "https://fxnewsbias.com/developers",
+    "description": "AI-scored news sentiment for the 8 major forex currencies, refreshed every 3 hours",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1036,
+    "name": "FairBill",
+    "url": "https://fairbill.nuttakul-sv.workers.dev/",
+    "description": "Split bills equally, by shares or by item, with tax, tip and currency-aware rounding",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1037,
+    "name": "FarmDash",
+    "url": "https://www.farmdash.one/agents",
+    "description": "DeFi intelligence, protocol risk, yield simulation plus 84 MCP agent tools, free Scout tier",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1038,
+    "name": "Fear Gauge by Trifecta Signals",
+    "url": "https://github.com/trifectasignals/fear-gauge-feed",
+    "description": "Daily close-based stock market sentiment gauge (0-100) as free JSON",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1039,
+    "name": "Fed Treasury",
+    "url": "https://fiscaldata.treasury.gov/api-documentation/",
+    "description": "U.S. Department of the Treasury Data",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1040,
+    "name": "Filingrail",
+    "url": "https://rapidapi.com/hudson-enterprises-llc-hudson-enterprises-llc-default/api/filingrail",
+    "description": "SEC EDGAR filings, XBRL financials, Form 4 insider trades, 8-K events and 13F holdings",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1044,
+    "name": "FinBridge",
+    "url": "https://www.gronox.kr/docs",
+    "description": "Official-source financials, segments, valuation, peers and prices for KR, US, JP, TW companies",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1041,
+    "name": "Finage",
+    "url": "https://finage.co.uk",
+    "description": "Finage is a stock, currency, cryptocurrency, indices, and ETFs real-time & historical data provider",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1042,
+    "name": "Finance Clearly Tax Rates",
+    "url": "https://financeclearly.com/tax-rates-api/",
+    "description": "Current UK and US tax rates, allowances and thresholds",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1043,
+    "name": "Financial Modeling Prep",
+    "url": "https://site.financialmodelingprep.com/developer/docs",
+    "description": "Realtime and historical stock data",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1045,
+    "name": "Finnhub",
+    "url": "https://finnhub.io/docs/api",
+    "description": "Real-Time RESTful APIs and Websocket for Stocks, Currencies, and Crypto",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1046,
+    "name": "FloorGuard",
+    "url": "https://floorguard-kappa.vercel.app/api/",
+    "description": "Sourced prop firm daily-loss and max-drawdown rules, plus a drawdown-room check",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1048,
+    "name": "Front Accounting APIs",
+    "url": "https://frontaccounting.com/fawiki/index.php?n=Devel.SimpleAPIModule",
+    "description": "Front accounting is multilingual and multicurrency software for small businesses",
+    "auth": "OAuth",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1049,
+    "name": "FundBiz",
+    "url": "https://fundbiz.co.uk/data/api/",
+    "description": "UK specialty business finance lender terms, typical rates and decision times",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1050,
+    "name": "Futures Clock",
+    "url": "https://futuresclock.com/en/data-methodology/#open-data",
+    "description": "Trading hours and session windows for 65 futures products on 16 global exchanges",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1052,
+    "name": "Goldprice.dev",
+    "url": "https://goldprice.dev/docs",
+    "description": "Cross-validated gold, silver & copper spot, futures & 30-year history in 13 currencies",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1053,
+    "name": "Grizzly Bulls",
+    "url": "https://grizzlybulls.com/economic-data-api",
+    "description": "U.S. GDP, CPI, unemployment, and payroll history",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1054,
+    "name": "HAI Composite",
+    "url": "https://happyai.today/developers/",
+    "description": "Daily history for an equal-weighted index of 53 AI stocks and its constituents",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1055,
+    "name": "Halal Terminal",
+    "url": "https://api.halalterminal.com/docs",
+    "description": "Shariah-compliant stock and ETF screening across 5 methodologies, zakat and purification",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1056,
+    "name": "Helious",
+    "url": "https://helious.io/developers/",
+    "description": "US Treasury auction results with the tail and bidder split, plus scored economic releases",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1057,
+    "name": "Helium",
+    "url": "https://heliumtrades.com/mcp-page/",
+    "description": "News with media bias scoring, balanced news synthesis, live market data, AI options pricing",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1058,
+    "name": "Hotstoks",
+    "url": "https://hotstoks.com?utm_source=public-apis",
+    "description": "Stock market data powered by SQL",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1059,
+    "name": "IBAN Analyzer",
+    "url": "https://iban-analyzer.com/free-iban-api",
+    "description": "Resolve an IBAN to its bank name, BIC, city and address for 60+ countries",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1060,
+    "name": "IBANforge",
+    "url": "https://ibanforge.com/docs",
+    "description": "IBAN checks and sourced bank/BIC references; free format checks and a keyless validation trial",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Finance"
+  },
+  {
+    "id": 1061,
+    "name": "IEX Cloud",
+    "url": "https://iexcloud.io/docs/api/",
+    "description": "Realtime & Historical Stock and Market Data",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1062,
+    "name": "IG",
+    "url": "https://labs.ig.com/gettingstarted",
+    "description": "Spreadbetting and CFD Market Data",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1063,
+    "name": "India GST HSN & SAC",
+    "url": "https://gst-hsn-sac-api.vercel.app/docs",
+    "description": "Indian GST HSN and SAC classification code lookup and search",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1064,
+    "name": "Indian Mutual Fund",
+    "url": "https://www.mfapi.in/",
+    "description": "Get complete history of India Mutual Funds Data",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1065,
+    "name": "Intrinio",
+    "url": "https://intrinio.com/",
+    "description": "A wide selection of financial data feeds",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1066,
+    "name": "Investboard Public Calculators",
+    "url": "https://investboard.com/calculators/api",
+    "description": "Compound interest, fund fees, rebalancing, and German investment tax calculations",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1067,
+    "name": "Invoice & Payment ID Validator",
+    "url": "https://rapidapi.com/MohamedBahaa/api/invoice-payment-id-validator",
+    "description": "Validate IBAN, BIC, EU VAT (live VIES), UK VAT and EIN, with a pay/review/hold payee check",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1068,
+    "name": "Japan Alternative Data (EDINET)",
+    "url": "https://vivlica.vivlica.workers.dev/docs/api",
+    "description": "EDINET filings, large-holding reports and tender offers for Japanese listed companies as JSON",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1069,
+    "name": "Klarna",
+    "url": "https://docs.klarna.com/klarna-payments/",
+    "description": "Klarna payment and shopping service",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1070,
+    "name": "KmalServico Gold Price Dataset",
+    "url": "https://www.kmalservico.com/data",
+    "description": "Current gold price per gram at 6 purities for 188 countries, JSON, no auth",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Finance"
+  },
+  {
+    "id": 1071,
+    "name": "LiquiLens",
+    "url": "https://liquilens.in/developers/",
+    "description": "Public-record bank and lender failure-risk evidence",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1072,
+    "name": "Live SEC Form 4 Insider Trades",
+    "url": "https://rapidapi.com/crisp-point-studio-crisp-point-studio-default/api/live-sec-form-4-insider-trades",
+    "description": "Latest SEC Form 4 insider trading filings from EDGAR, by ticker or market-wide",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1000,
+    "name": "Marketstack",
+    "url": "https://marketstack.com/?utm_source=Github&utm_medium=Referral&utm_campaign=Public-apis-repo-Best-sellers",
+    "description": "Real-Time, Intraday & Historical Market Data API",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1074,
+    "name": "MercadoPago",
+    "url": "https://www.mercadopago.com.br/developers/es/reference",
+    "description": "Mercado Pago API reference - all the information you need to develop your integrations",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1075,
+    "name": "Metal Sentinel",
+    "url": "https://metal-sentinel.com/endpoints",
+    "description": "Live and historical precious and base metal prices in 180+ currencies",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1076,
+    "name": "Mono",
+    "url": "https://mono.co/",
+    "description": "Connect with users\u2019 bank accounts and access transaction data in Africa",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1077,
+    "name": "Moov",
+    "url": "https://docs.moov.io/api/",
+    "description": "The Moov API makes it simple for platforms to send, receive, and store money",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1078,
+    "name": "MortgageCalculator",
+    "url": "https://mortgagecalculator.me/developers",
+    "description": "16 mortgage calculators: payment, refinance, APR, rent vs. buy, points and amortization schedules",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1081,
+    "name": "NORTH7 Agent",
+    "url": "https://north7.ai/v1/docs",
+    "description": "Trading signals, market analysis and geopolitical intelligence",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1079,
+    "name": "Narwhal",
+    "url": "https://narwhalapi.com/docs",
+    "description": "Sourced figures across economics, markets, companies and calendars, over REST and MCP",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1080,
+    "name": "Nigeria PAYE",
+    "url": "https://www.orionsoftlimited.com/developers",
+    "description": "Nigerian income tax (PAYE) and take-home pay under the Nigeria Tax Act 2025",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1082,
+    "name": "Nordigen",
+    "url": "https://nordigen.com/en/account_information_documenation/integration/quickstart_guide/",
+    "description": "Connect to bank accounts using official bank APIs and get raw transaction data",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1083,
+    "name": "Nubra",
+    "url": "https://nubra.io/products/api/docs/",
+    "description": "Indian broker API: orders, quotes, historical data, option chains with Greeks and live feeds",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1084,
+    "name": "Numbers, Singapore",
+    "url": "https://numbers.sg/developers/",
+    "description": "Singapore SORA, T-bills, COE, CPF, tax and SGD exchange rates, each with its source and date",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1085,
+    "name": "OpenFIGI",
+    "url": "https://www.openfigi.com/api",
+    "description": "Equity, index, futures, options symbology from Bloomberg LP",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1086,
+    "name": "OpenTaxRate",
+    "url": "https://opentaxrate.com",
+    "description": "US sales tax rates by street address, from the states' own published data",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1089,
+    "name": "PIT Financial State",
+    "url": "https://agent-economy-pit-evaluation.onrender.com/docs",
+    "description": "Point-in-time quarterly revenue for 20 U.S. issuers",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1087,
+    "name": "Pink Agentic AI Payments",
+    "url": "https://pinkwallet.com/agentic/developers/",
+    "description": "Approval layer for AI agent payments: per-agent budgets, rules, single-use credentials, sandbox",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1088,
+    "name": "PipAtlas",
+    "url": "https://pipatlas.com/api-docs",
+    "description": "Forex economic calendar JSON from the ForexFactory feed: time, currency, impact, forecast, previous",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1090,
+    "name": "Plaid",
+    "url": "https://www.plaid.com/docs",
+    "description": "Connect with user's bank accounts and access transaction data",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1093,
+    "name": "PolyKal Fees",
+    "url": "https://polymarket-kalshi.com/fee-schedule/",
+    "description": "Kalshi & Polymarket trading fee rates and formulas as verified JSON",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1091,
+    "name": "Polycool Polymarket",
+    "url": "https://polycoolapp.com/polymarket-api",
+    "description": "Polymarket top traders, trader profiles, smart money, whale trades, leaderboard and market odds",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1092,
+    "name": "Polygon",
+    "url": "https://polygon.io/",
+    "description": "Historical stock market data",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1094,
+    "name": "Portfolio Optimizer",
+    "url": "https://portfoliooptimizer.io/",
+    "description": "Portfolio analysis and optimization",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1095,
+    "name": "QuiVad",
+    "url": "https://www.quivad.com/api",
+    "description": "Net short positions disclosed to 23 market regulators, fund by fund, since 2010",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1096,
+    "name": "Quotelinks SEC Fundamentals",
+    "url": "https://www.quotelinks.com/api/sec-fundamentals/",
+    "description": "Standardized financial statements, profiles and filings for 21,000+ companies from SEC EDGAR",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1097,
+    "name": "Razorpay IFSC",
+    "url": "https://razorpay.com/docs/",
+    "description": "Indian Financial Systems Code (Bank Branch Codes)",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1098,
+    "name": "Real Time Finance",
+    "url": "https://github.com/Real-time-finance/finance-websocket-API/",
+    "description": "Websocket API to access realtime stock data",
+    "auth": "apiKey",
+    "https": "No",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1099,
+    "name": "SEC EDGAR Data",
+    "url": "https://www.sec.gov/edgar/sec-api-documentation",
+    "description": "API to access annual reports of public US companies",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1102,
+    "name": "SLDX",
+    "url": "https://api.sldx.com.br/docs/",
+    "description": "Brazilian B3 stock quotes, dividends, fundamentals, FIIs, investment funds and exchange rates",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1109,
+    "name": "Sales Tax Calculator",
+    "url": "https://salestaxcalculatorapi.com",
+    "description": "Computes exact sales tax amounts and breakdowns for checkout and billing",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1110,
+    "name": "Sanctions Screening",
+    "url": "https://dataandapis.com/apis/sanctions",
+    "description": "Fuzzy name screening against OFAC, UN, EU and UK sanctions lists plus PEPs, with list versions",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Finance"
+  },
+  {
+    "id": 1100,
+    "name": "Segmara",
+    "url": "https://segmara.com/syndicate",
+    "description": "IPO calendars, filing stages and estimated lockup dates",
+    "auth": "User-Agent",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1101,
+    "name": "Seiche",
+    "url": "https://seiche.info/developers",
+    "description": "Free public funding, FX and capital-market evidence with source clocks",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1103,
+    "name": "SmartAPI",
+    "url": "https://smartapi.angelbroking.com/",
+    "description": "Gain access to set of <SmartAPI> and create end-to-end broking services",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1104,
+    "name": "Stanza VAT Validator",
+    "url": "https://stanzaapi.com/tools/vat-validator",
+    "description": "Validate EU and UK VAT numbers with country formats, checksums, and VIES status",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Finance"
+  },
+  {
+    "id": 1105,
+    "name": "StockData",
+    "url": "https://www.StockData.org",
+    "description": "Real-Time, Intraday & Historical Market Data, News and Sentiment API",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1106,
+    "name": "StockFit",
+    "url": "https://api.stockfit.io/docs",
+    "description": "SEC filings, financial statements, earnings, ETF holdings and ownership data",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1107,
+    "name": "Styvio",
+    "url": "https://www.Styvio.com",
+    "description": "Realtime and historical stock data and current stock sentiment",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1108,
+    "name": "Sugra",
+    "url": "https://sugra.ai",
+    "description": "One API for market data, economics, commodities, climate, and global news. LLM-ready JSON",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1111,
+    "name": "T21",
+    "url": "https://t21.one/en/developers/",
+    "description": "Mongolian financial facts (prices, filings, ownership, statistics) with source and observation time",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Finance"
+  },
+  {
+    "id": 1116,
+    "name": "TILLA",
+    "url": "https://tillacrypto.com/docs",
+    "description": "Crypto, US stocks, FX, macro and spot ETF flows on one UTC clock, with 280,675 derived indicators",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1112,
+    "name": "Tax Data",
+    "url": "https://apilayer.com/developers/suite",
+    "description": "Instant VAT number and tax validation across the globe",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1113,
+    "name": "TickerInside",
+    "url": "https://tickerinside.com/api/",
+    "description": "Holdings of every US ETF, which ETFs hold a stock, and overlap between funds, each dated",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1114,
+    "name": "TickerLayer",
+    "url": "https://tickerlayer.com",
+    "description": "Real-time and historical market data for stocks, forex, crypto and more",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1117,
+    "name": "Top 5 Stocks",
+    "url": "https://top5stocks.netlify.app/developers",
+    "description": "Daily AI-ranked stock and crypto watchlists",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1118,
+    "name": "Tradier",
+    "url": "https://developer.tradier.com",
+    "description": "US equity/option market data (delayed, intraday, historical)",
+    "auth": "OAuth",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1119,
+    "name": "Tradoshi",
+    "url": "https://tradoshi.com/en/developers",
+    "description": "Rankings of trading schools and prop firms, every criterion with its source",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1120,
+    "name": "Trifecta Oscillator",
+    "url": "https://github.com/trifectasignals/oscillator-feed",
+    "description": "Daily close-based market-breadth oscillator reading as free JSON, history back to 1999",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1121,
+    "name": "Twelve Data",
+    "url": "https://twelvedata.com/",
+    "description": "Stock market data (real-time & historical)",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1123,
+    "name": "US Freelancer Tax",
+    "url": "https://narwhalthepong.github.io/gumroad-license-check/free-tax-finance-api",
+    "description": "2026 US self-employment tax, quarterly estimates, QBI, mileage and home office deductions",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1124,
+    "name": "US Mortgage Calculator",
+    "url": "https://www.usmortgagecalc.com/developers/api",
+    "description": "Mortgage payment, amortization, affordability and 50-state property tax data",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1125,
+    "name": "USTariffRates",
+    "url": "https://api.ustariffrates.com/openapi.json",
+    "description": "US HTS lookup and origin-specific tariff breakdowns with source context",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1122,
+    "name": "Undertow",
+    "url": "https://liquilens-undertow.com/developers/",
+    "description": "Public market-depth and sized exit estimates, not executable quotes",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1126,
+    "name": "VAT Validation",
+    "url": "https://www.abstractapi.com/vat-validation-rates-api",
+    "description": "Validate VAT numbers and calculate VAT rates",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1127,
+    "name": "VoxOdds",
+    "url": "https://voxodds.com/api",
+    "description": "Polymarket and Kalshi odds, all-in executable quotes, EV checks and audited forecast scores",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Finance"
+  },
+  {
+    "id": 1128,
+    "name": "WallstreetBets",
+    "url": "https://dashboard.nbshare.io/apps/reddit/api/",
+    "description": "WallstreetBets Stock Comments Sentiment Analysis",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1129,
+    "name": "Wealthnow",
+    "url": "https://app.wealthnow.io/docs/introduction",
+    "description": "Real-time and historical stock and crypto prices, fundamentals, SEC filings, insider and 13F data",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Finance"
+  },
+  {
+    "id": 1130,
+    "name": "XFINLAB",
+    "url": "https://www.xfinlab.com/intelligence-api.html",
+    "description": "Market events, sentiment, technical analysis and macro data for stocks",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1131,
+    "name": "XOOMAR",
+    "url": "https://xoomar.com/markets/api",
+    "description": "US market data from SEC, FINRA, CFTC and the Fed: filings, insiders, earnings dates, short interest",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1134,
+    "name": "YNAB",
+    "url": "https://api.youneedabudget.com/",
+    "description": "Budgeting & Planning",
+    "auth": "OAuth",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1132,
+    "name": "Yahoo Finance",
+    "url": "https://www.yahoofinanceapi.com/",
+    "description": "Real time low latency Yahoo Finance API for stock market, crypto currencies, and currency exchange",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1133,
+    "name": "YieldTerminal Pro",
+    "url": "https://yieldterminalpro.com/developers",
+    "description": "Quarterly revenue, net income and EPS read from company results filings, each with its SEC link",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1135,
+    "name": "Zahab Today",
+    "url": "https://www.zahabtoday.com/api-docs",
+    "description": "Live gold price per gram (24k, 22k, 21k, 18k) in the six Gulf states, Egypt and Jordan",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1136,
+    "name": "Zelothorn",
+    "url": "https://zelothorn.com/developers",
+    "description": "Plain-English explanations of US public companies with SEC filings and earnings data",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1137,
+    "name": "Zoho Books",
+    "url": "https://www.zoho.com/books/api/v3/",
+    "description": "Online accounting software, built for your business",
+    "auth": "OAuth",
+    "https": "Yes",
+    "cors": "Unknown",
+    "category": "Finance"
+  },
+  {
+    "id": 1015,
+    "name": "bluerate",
+    "url": "https://www.bluerate.ai/developers",
+    "description": "Licensed US mortgage loan officers by state, city, ZIP, loan type or language, with NMLS IDs",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1025,
+    "name": "contix",
+    "url": "https://contix.es/api/#herramientas",
+    "description": "Spain: IBAN validation with bank and BIC, EU VAT number check (VIES), Modelo 303 VAT sums",
+    "auth": "No",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  },
+  {
+    "id": 1073,
+    "name": "matchwire.win",
+    "url": "https://matchwire.win/docs/",
+    "description": "Matched prediction-market games across Kalshi, Polymarket US/Intl and Predict.fun",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "No",
+    "category": "Finance"
+  },
+  {
+    "id": 1115,
+    "name": "tickstream",
+    "url": "https://tick-stream.xyz/docs",
+    "description": "CME futures ticks, order book, OPRA options chains with Greeks and dealer gamma (GEX)",
+    "auth": "apiKey",
+    "https": "Yes",
+    "cors": "Yes",
+    "category": "Finance"
+  }
+]

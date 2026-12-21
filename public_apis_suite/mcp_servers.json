@@ -1,0 +1,938 @@
+[
+  {
+    "id": 3,
+    "name": "12happy",
+    "url": "https://github.com/12happyhq/12happy-mcp",
+    "description": "Create uptime monitors and read incidents, uptime and response times from an AI client",
+    "auth": "apiKey",
+    "transport": "stdio",
+    "install_markdown": "[Glama](https://glama.ai/mcp/servers/12happyhq/12happy-mcp)"
+  },
+  {
+    "id": 5,
+    "name": "Agent Nexus",
+    "url": "https://agentnexus.app",
+    "description": "Find agent-callable APIs, MCP servers and CLIs by capability, with live health and uptime data",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/servers/agent-nexus)"
+  },
+  {
+    "id": 6,
+    "name": "Atwork",
+    "url": "https://atwork.so/mcp",
+    "description": "Connect Claude, ChatGPT or any MCP client to your Atwork sheets, tasks, pages and dashboards",
+    "auth": "OAuth",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/so.atwork/workspace) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=so.atwork)"
+  },
+  {
+    "id": 8,
+    "name": "BLIA",
+    "url": "https://www.bliahub.com/mcp-guide.html",
+    "description": "Bank account terms as banks publish them, dated: fees, waivers, offers. Read-only. Canada today",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/com.bliahub/blia-catalogue) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.bliahub)"
+  },
+  {
+    "id": 10,
+    "name": "BTB Finance",
+    "url": "https://mcp.btb.finance/developers",
+    "description": "DeFi on 50+ EVM chains and Solana: risk-graded pools, LP sims, wallet P&L, yields, swaps",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/io.github.btb-finance/defi) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.btb-finance/defi)"
+  },
+  {
+    "id": 7,
+    "name": "Bewary",
+    "url": "https://bewary.app/mcp",
+    "description": "Scam checks for links, domains, phone numbers, emails, wallets and IBANs before an agent acts",
+    "auth": "OAuth",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/app.bewary/bewary) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=app.bewary)"
+  },
+  {
+    "id": 9,
+    "name": "BlockVectra",
+    "url": "https://github.com/blockvectra/mcp",
+    "description": "Blockchain RPC and indexed data; keyless documentation and chain discovery",
+    "auth": "apiKey",
+    "transport": "stdio, HTTP",
+    "install_markdown": "\u2013"
+  },
+  {
+    "id": 11,
+    "name": "Cambio Uruguay",
+    "url": "https://github.com/eduair94/cambio-uruguay/tree/main/mcp",
+    "description": "Uruguayan exchange rates, rental listings, used cars and product prices; 29 read-only tools",
+    "auth": "No",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/servers/eduair94/cambio-uruguay) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.eduair94/cambio-uruguay)"
+  },
+  {
+    "id": 12,
+    "name": "CartViral",
+    "url": "https://cartviral.com/mcp",
+    "description": "AI product videos, photos and ads for e-commerce from a product link or photos",
+    "auth": "OAuth",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/com.cartviral/cartviral) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.cartviral/cartviral)"
+  },
+  {
+    "id": 13,
+    "name": "Catastro GPS",
+    "url": "https://github.com/TheHiddenPandaDev/catastro_gps_mcp",
+    "description": "Cadastral parcels in 29 European countries by reference, point or address",
+    "auth": "apiKey",
+    "transport": "stdio",
+    "install_markdown": "[Glama](https://glama.ai/mcp/servers/TheHiddenPandaDev/catastro_gps_mcp)"
+  },
+  {
+    "id": 14,
+    "name": "ChangedOn",
+    "url": "https://github.com/changedon/changedon",
+    "description": "Dated row-level changes of public registers (SEC, FDA, ESMA, AMF): what changed and on which day",
+    "auth": "No",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/com.changedon/changedon) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.changedon)"
+  },
+  {
+    "id": 15,
+    "name": "CityOn",
+    "url": "https://cityon.pl/asystent-ai",
+    "description": "Polish real estate listings, apartment prices and 950k local businesses with opening hours",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/pl.cityon/mcp)"
+  },
+  {
+    "id": 16,
+    "name": "Company Facts",
+    "url": "https://companyfacts.dev",
+    "description": "New US businesses from state registers, company registers, tech stack and hiring, each sourced",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=dev.companyfacts) \u00b7 [Glama](https://glama.ai/mcp/servers/groundtruthtools/ats-jobs-mcp)"
+  },
+  {
+    "id": 17,
+    "name": "ContextFetch",
+    "url": "https://github.com/lachy3433/contextfetch-mcp",
+    "description": "Web search and any page as Markdown pruned to the query, plus research, crawl and site maps",
+    "auth": "No",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/servers/lachy3433/contextfetch-mcp)"
+  },
+  {
+    "id": 19,
+    "name": "Council of AI",
+    "url": "https://councilof.ai/connect/claude/",
+    "description": "Read a signed AI measurement board and verify its signed records and Merkle proofs",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/ai.councilof/gspc-free)"
+  },
+  {
+    "id": 20,
+    "name": "CoworkingView",
+    "url": "https://coworkingview.com/en/mcp",
+    "description": "Search coworking spaces, private offices and operator-published prices in 70+ cities",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "\u2013"
+  },
+  {
+    "id": 22,
+    "name": "CrowdWisdom Trading",
+    "url": "https://www.crowdwisdomtrading.com/x402",
+    "description": "Crowd sentiment score (-100 to +100) and pro trader count for stocks, ETFs, crypto, futures and FX",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/com.crowdwisdomtrading.api/crowd-wisdom-trading)"
+  },
+  {
+    "id": 23,
+    "name": "Data and APIs",
+    "url": "https://dataandapis.com/mcp/setup",
+    "description": "Search, read and call 125+ data APIs: sanctions, barcodes, IP intelligence, companies, holidays",
+    "auth": "apiKey",
+    "transport": "HTTP",
+    "install_markdown": "\u2013"
+  },
+  {
+    "id": 24,
+    "name": "Disban",
+    "url": "https://disban.io/docs#mcp",
+    "description": "Check if a signup email is disposable, free, an alias, testing, parked or unknown",
+    "auth": "apiKey",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/io.disban/disban) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.disban)"
+  },
+  {
+    "id": 25,
+    "name": "Dispola",
+    "url": "https://dispola.ca/en",
+    "description": "Same-day appointment openings at Quebec salons and clinics: hair, nails, massage, physio",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/ca.dispola/places) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=ca.dispola)"
+  },
+  {
+    "id": 27,
+    "name": "EU ETF Check",
+    "url": "https://api.ucitsfinder.com/#mcp",
+    "description": "EU retail eligibility (PRIIPs) of tickers and UCITS alternatives to US ETFs",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.ucitsfinder/ucits-finder) \u00b7 [Glama](https://glama.ai/mcp/connectors/com.ucitsfinder/ucits-finder)"
+  },
+  {
+    "id": 28,
+    "name": "EU Nordic Open Data",
+    "url": "https://github.com/itulo/eu-nordic-open-data-mcp",
+    "description": "EU tenders, sanctions, VIES VAT, ECB FX, ENISA EUVD, GLEIF LEI and Finnish/Norwegian registries",
+    "auth": "No",
+    "transport": "stdio",
+    "install_markdown": "[npm](https://www.npmjs.com/package/eu-nordic-open-data-mcp) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.itulo/eu-nordic-open-data-mcp) \u00b7 [Glama](https://glama.ai/mcp/servers/itulo/eu-nordic-open-data-mcp)"
+  },
+  {
+    "id": 26,
+    "name": "Edgepedia",
+    "url": "https://github.com/EdgePlat/edgepedia-mcp",
+    "description": "Search and read Edgepedia, a free and growing encyclopedia with citations",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/ai.edgechat/edgepedia)"
+  },
+  {
+    "id": 29,
+    "name": "European Financial Data",
+    "url": "https://eurofindata.com/docs/mcp",
+    "description": "European listed-company financials from ESEF filings, short positions, insider trades and holdings",
+    "auth": "apiKey",
+    "transport": "HTTP",
+    "install_markdown": "\u2013"
+  },
+  {
+    "id": 32,
+    "name": "FMCSA Carrier Intelligence",
+    "url": "https://kmcto.github.io/fmcsa-carrier-intelligence/",
+    "description": "FMCSA carrier authority, insurance and identity data; free MC lookup, paid per-call records",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.KMCTO/fmcsa-carrier-intelligence)"
+  },
+  {
+    "id": 2,
+    "name": "Filestack MCP",
+    "url": "https://github.com/filestack/filestack-claude-plugin",
+    "description": "Upload, transform, OCR, convert and sign files for agents; 19 tools",
+    "auth": "apiKey",
+    "transport": "stdio",
+    "install_markdown": "[Claude Code / Cursor](https://go.filestack.com/docs/plugins/filestack-claude-plugin/)"
+  },
+  {
+    "id": 30,
+    "name": "Filesystem",
+    "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+    "description": "Read/write local files",
+    "auth": "No",
+    "transport": "stdio",
+    "install_markdown": "\u2013"
+  },
+  {
+    "id": 31,
+    "name": "FindIP MCP",
+    "url": "https://github.com/findip-net/findip-mcp",
+    "description": "IP lookups and FindIP Shield risky-event checks for agents",
+    "auth": "apiKey",
+    "transport": "stdio",
+    "install_markdown": "[Glama](https://glama.ai/mcp/servers/findip-net/findip-mcp) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.findip-net/findip-mcp)"
+  },
+  {
+    "id": 33,
+    "name": "Geo Govoy",
+    "url": "https://geo.govoy.es",
+    "description": "Spanish address geocoding, departure-time travel matrices, DGT traffic and AEMET weather on routes",
+    "auth": "apiKey",
+    "transport": "HTTP",
+    "install_markdown": "[Cursor](https://cursor.directory/plugins/geo-govoy) \u00b7 [Glama](https://glama.ai/mcp/connectors/es.govoy.geo/geo-govoy)"
+  },
+  {
+    "id": 34,
+    "name": "Git",
+    "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/git",
+    "description": "Read, search, diff, and commit to local Git repositories",
+    "auth": "No",
+    "transport": "stdio",
+    "install_markdown": "\u2013"
+  },
+  {
+    "id": 35,
+    "name": "GitHub",
+    "url": "https://github.com/github/github-mcp-server",
+    "description": "Repos, issues, PRs, code search",
+    "auth": "OAuth",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/servers/@github/github-mcp-server)"
+  },
+  {
+    "id": 36,
+    "name": "Green Screen Memes",
+    "url": "https://api.greenscreenmemes.app/mcp",
+    "description": "Search 2,600+ green screen meme video clips by reaction, see trending memes, get ffmpeg recipes",
+    "auth": "OAuth",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/app.greenscreenmemes.api/green-screen-memes) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=app.greenscreenmemes.api/green-screen-memes)"
+  },
+  {
+    "id": 38,
+    "name": "HEY Research Lab",
+    "url": "https://heyresearch.xyz/developers/agents",
+    "description": "Is a Robinhood Chain token or project still being built? Ships and contracts, each with its source",
+    "auth": "No",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Anthropic](https://claude.ai/directory/hey-research-lab) \u00b7 [Glama](https://glama.ai/mcp/servers/hey-research-lab/hey-research-open) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.hey-research-lab/hey-research) \u00b7 [npm](https://www.npmjs.com/package/@hey-research-lab/mcp)"
+  },
+  {
+    "id": 37,
+    "name": "Hearthis",
+    "url": "https://hearthis.at/api/#mcp",
+    "description": "Search and read tracks, DJ mixes, profiles, sets, groups and events on hearthis.at",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/at.hearthis/hearthis-public)"
+  },
+  {
+    "id": 1,
+    "name": "IPstack MCP",
+    "url": "https://ipstack.com/mcp",
+    "description": "IP geolocation, threat and timezone lookups for agents",
+    "auth": "apiKey",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Cursor](https://cursor.directory/plugins/apilayer-mcp-adapter) \u00b7 [Glama](https://glama.ai/mcp/connectors/com.apilayer.mcp/apilayer-mcp-adapter)"
+  },
+  {
+    "id": 40,
+    "name": "Inbox eSIM",
+    "url": "https://inboxesim.com/llms.txt",
+    "description": "Find and buy travel data eSIMs for 195 countries, compare eSIM prices across brands, check a phone",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/com.inboxesim/esim) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.inboxesim/esim)"
+  },
+  {
+    "id": 41,
+    "name": "IndiaInsurances",
+    "url": "https://indiainsurances.com/for-agents",
+    "description": "Indian insurance policy wordings read clause by clause, with verbatim quotes",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "\u2013"
+  },
+  {
+    "id": 42,
+    "name": "InferIndex MCP",
+    "url": "https://inferindex.dev/en/mcp",
+    "description": "LLM API prices by provider: cheapest offer, comparison, history and cost estimates",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=inferindex)"
+  },
+  {
+    "id": 43,
+    "name": "InjectScan",
+    "url": "https://github.com/Duffey234/injectscan",
+    "description": "Scores text, web pages and MCP tool definitions for prompt injection with deterministic rules",
+    "auth": "No",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/servers/Duffey234/injectscan) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=co.youraitools/injectscan)"
+  },
+  {
+    "id": 46,
+    "name": "Ironflow",
+    "url": "https://github.com/ironflowsh/mcp",
+    "description": "Hyperliquid trades, liquidations, funding and wallet data, SQL and liquidation alerts",
+    "auth": "No",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/servers/ironflowsh/mcp)"
+  },
+  {
+    "id": 47,
+    "name": "JamFrame MCP",
+    "url": "https://jamframe.com/docs/ai-apps/",
+    "description": "Render images, carousels, PDFs and videos from your templates and post them to social accounts",
+    "auth": "OAuth",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/com.jamframe/mcp) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.jamframe/mcp)"
+  },
+  {
+    "id": 49,
+    "name": "KWeather",
+    "url": "https://api.kweather.co.kr/guides/weather-mcp",
+    "description": "Korean neighborhood weather, fine dust, warnings and world/model forecasts",
+    "auth": "apiKey",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/kr.co.kweather.api/weather) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=kr.co.kweather.api)"
+  },
+  {
+    "id": 48,
+    "name": "Kuro",
+    "url": "https://meetkuro.com/agents/",
+    "description": "Create AI images, video clips, voice-overs, music and editable storyboard films",
+    "auth": "OAuth",
+    "transport": "HTTP",
+    "install_markdown": "\u2013"
+  },
+  {
+    "id": 50,
+    "name": "Lead Scorer",
+    "url": "https://lead-scorer.com/mcp-server",
+    "description": "Track posts and comments, schedule approved LinkedIn posts, qualify leads and follow deals to close",
+    "auth": "OAuth",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/io.github.nymphar-ai/lead-scorer)"
+  },
+  {
+    "id": 51,
+    "name": "Loupe",
+    "url": "https://loupe.legal/support#assistants",
+    "description": "US legal citations checked: existence, the case named, pin cites; free lookup, filings by sign-in",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Anthropic](https://claude.ai/directory/connectors/loupe) \u00b7 [Glama](https://glama.ai/mcp/connectors/legal.loupe/citation-lookup)"
+  },
+  {
+    "id": 52,
+    "name": "LucyESL",
+    "url": "https://lucyesl.com/developers",
+    "description": "English-teaching jobs in South Korea with pay, hours and housing as facts, plus salary statistics",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Anthropic](https://claude.ai/directory/lucyesl) \u00b7 [Glama](https://glama.ai/mcp/connectors/com.lucyesl/jobs) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.lucyesl/jobs)"
+  },
+  {
+    "id": 54,
+    "name": "MDR Ledger",
+    "url": "https://mdrledger.com/connect",
+    "description": "FDA MAUDE device adverse event reports: counts by product code and period, records with FDA links",
+    "auth": "OAuth",
+    "transport": "HTTP",
+    "install_markdown": "[MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.mdrledger)"
+  },
+  {
+    "id": 53,
+    "name": "Master Setter",
+    "url": "https://api.master-setter.com",
+    "description": "Pok\u00e9mon TCG cards, sets and printings in 14 languages, searchable by name in any language",
+    "auth": "apiKey",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/com.master-setter/pokemon-tcg) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.master-setter)"
+  },
+  {
+    "id": 55,
+    "name": "Moedux",
+    "url": "https://github.com/jhonnysabino/moedux-agent-tools",
+    "description": "Brazilian personal finance: salary end date (Mar Vermelho), net pay, severance, FGTS",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/io.github.jhonnysabino/moedux) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.jhonnysabino/moedux)"
+  },
+  {
+    "id": 56,
+    "name": "Monocrawl",
+    "url": "https://github.com/monocrawl/monocrawl-mcp",
+    "description": "Public posts, profiles, comments and products from 70+ social, shopping and search platforms",
+    "auth": "apiKey",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/com.monocrawl/mcp)"
+  },
+  {
+    "id": 57,
+    "name": "NameOcean",
+    "url": "https://nameocean.net/developers/mcp/",
+    "description": "Manage domains, DNS, SSL, app servers, email and uptime monitors at NameOcean",
+    "auth": "OAuth",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/net.nameocean/mcp) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=net.nameocean/mcp)"
+  },
+  {
+    "id": 58,
+    "name": "Octocrawl",
+    "url": "https://octocrawl.dev/docs/connect-mcp/",
+    "description": "Web pages as Markdown or JSON with an Evidence Record; a blocked or empty page returns a reason",
+    "auth": "No",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/servers/77777R7/Octocrawl) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.77777R7/octocrawl)"
+  },
+  {
+    "id": 59,
+    "name": "Oil & Miles",
+    "url": "https://oilandmiles.com/developers",
+    "description": "US car data for agents: OBD-II code meanings, coolant specs, repair costs, warranty extensions",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/com.oilandmiles/oil-and-miles) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=oil-and-miles)"
+  },
+  {
+    "id": 60,
+    "name": "OpenApps",
+    "url": "https://theopenapps.com/docs/mcp",
+    "description": "Rankings, launches and featuring across the ChatGPT, Claude, Cursor and Grok Bot app stores",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "\u2013"
+  },
+  {
+    "id": 62,
+    "name": "OpenShorts",
+    "url": "https://openshorts.io/api",
+    "description": "Turn video links into captioned vertical clips with a free tier",
+    "auth": "apiKey",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/io.openshorts/openshorts)"
+  },
+  {
+    "id": 63,
+    "name": "OpenSwissData",
+    "url": "https://github.com/cammac-creator/openswissdata/tree/main/sdks/mcp-server",
+    "description": "Swiss customs tariff (TARES), FINMA register and warnings, NOGA/NACE/ISIC code crosswalks",
+    "auth": "No",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/io.github.cammac-creator/openswissdata)"
+  },
+  {
+    "id": 61,
+    "name": "Openpath",
+    "url": "https://openpath.sh/docs/connect",
+    "description": "US job listings and local businesses for agents, with apply links and owner inboxes",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Anthropic](https://claude.ai/directory/openpath) \u00b7 [Glama](https://glama.ai/mcp/connectors/sh.openpath/openpath) \u00b7 [Smithery](https://smithery.ai/servers/openpath/openpath)"
+  },
+  {
+    "id": 64,
+    "name": "OptimistFi",
+    "url": "https://optimistfi.com/mcp",
+    "description": "Perps funding, open interest, liquidations, Hyperliquid positions, prop firms and US stock theses",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/com.optimistfi/optimistfi) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.optimistfi)"
+  },
+  {
+    "id": 65,
+    "name": "Pom Labs",
+    "url": "https://glama.ai/mcp/connectors/dev.workers.pomlabs.pom-data-api/pomlabs-social-data",
+    "description": "Transcripts, comments, profiles and reviews from YouTube, Instagram, TikTok, Reddit; 38 tools",
+    "auth": "apiKey",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/dev.workers.pomlabs.pom-data-api/pomlabs-social-data) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=dev.workers.pomlabs.pom-data-api/pomlabs-social-data)"
+  },
+  {
+    "id": 66,
+    "name": "PourWire",
+    "url": "https://pourwire.com/mcp",
+    "description": "New US liquor license filings: restaurants and bars about to open in 7 metros, plus metro stats",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/com.pourwire/pourwire) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.pourwire)"
+  },
+  {
+    "id": 68,
+    "name": "QRlanza",
+    "url": "https://qrlanza.com/free-qr-code-api",
+    "description": "Create static QR codes as PNG or SVG from a link or text; no account, 20 a day",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "\u2013"
+  },
+  {
+    "id": 67,
+    "name": "Qelka",
+    "url": "https://qelka.com/mcp",
+    "description": "Phone, email and IP validation plus IBAN, VAT, VIN, LEI and sanctions checks for agents",
+    "auth": "apiKey",
+    "transport": "HTTP",
+    "install_markdown": "[MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.qelka)"
+  },
+  {
+    "id": 69,
+    "name": "RealMarket",
+    "url": "https://realmarketapi.com/docs/mcp",
+    "description": "Live gold, forex, crypto and stock prices, indicators and market analysis for AI agents",
+    "auth": "apiKey",
+    "transport": "HTTP",
+    "install_markdown": "\u2013"
+  },
+  {
+    "id": 70,
+    "name": "Refnusa",
+    "url": "https://refnusa.dev/",
+    "description": "Indonesian holidays, wages, regions, postal codes, tax, food prices and NIK/plate checks (31 tools)",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/dev.refnusa/refnusa)"
+  },
+  {
+    "id": 71,
+    "name": "RegSentry",
+    "url": "https://regsentry.com/mcp-guide",
+    "description": "Inspect authorized static tracking signals and review supplied consent evidence",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/com.regsentry/tracking-inspector)"
+  },
+  {
+    "id": 72,
+    "name": "Requstory",
+    "url": "https://requstory.com/developers/api/",
+    "description": "Map how a company works, who owns each process, and which steps AI agents can run",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "\u2013"
+  },
+  {
+    "id": 84,
+    "name": "SLDX",
+    "url": "https://api.sldx.com.br/homepage/mcp",
+    "description": "MCP server for Brazilian B3 market data: stock quotes, dividends, fundamentals and funds",
+    "auth": "apiKey",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/br.com.sldx/sldx) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=br.com.sldx/sldx)"
+  },
+  {
+    "id": 73,
+    "name": "Sapling",
+    "url": "https://sapling.ai/docs/mcp/",
+    "description": "Grammar checking, AI-generated text detection, paraphrasing and other writing tools for agents",
+    "auth": "apiKey",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[npm](https://www.npmjs.com/package/@saplingai/mcp-server)"
+  },
+  {
+    "id": 74,
+    "name": "Scalekit",
+    "url": "https://github.com/scalekit-inc/scalekit-mcp-server",
+    "description": "Manage auth for AI agents and MCP servers: environments, orgs, users, SSO connections and roles",
+    "auth": "OAuth",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/servers/scalekit-inc/scalekit-mcp-server)"
+  },
+  {
+    "id": 75,
+    "name": "Scigantic",
+    "url": "https://scigantic.com/blog/scigantic-mcp-server",
+    "description": "Search 8,000+ public scientific datasets, read schema cards and loading code, query patent chemistry",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/com.scigantic/mcp) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.scigantic/mcp)"
+  },
+  {
+    "id": 76,
+    "name": "Scrape.ly",
+    "url": "https://scrape.ly/docs/mcp",
+    "description": "Search 500+ ready-made web scrapers, run them in the cloud and read structured results from datasets",
+    "auth": "OAuth",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/ly.scrape/scrapely-mcp-server) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=ly.scrape/scrapely-mcp-server)"
+  },
+  {
+    "id": 77,
+    "name": "ShapelessAI",
+    "url": "https://shapelessai.com/docs/mcp",
+    "description": "Write, schedule and publish social posts, carousels and short video to 8 networks",
+    "auth": "OAuth",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Cursor](https://cursor.directory/plugins/shapeless) \u00b7 [Glama](https://glama.ai/mcp/connectors/com.shapelessai/shapeless)"
+  },
+  {
+    "id": 78,
+    "name": "Shop Nobi",
+    "url": "https://github.com/Locusive/shop-nobi-claude-plugin",
+    "description": "Search US retail products and look up prices, product details, and product links",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/ai.nobi/shop-nobi)"
+  },
+  {
+    "id": 79,
+    "name": "ShortSync",
+    "url": "https://www.shortsync.app/docs/mcp",
+    "description": "Draft, schedule and publish posts to TikTok, YouTube, Instagram and more, with analytics and replies",
+    "auth": "OAuth",
+    "transport": "HTTP",
+    "install_markdown": "[Anthropic](https://claude.ai/directory/shortsync) \u00b7 [Glama](https://glama.ai/mcp/connectors/app.shortsync/shortsync) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=app.shortsync/shortsync)"
+  },
+  {
+    "id": 80,
+    "name": "Signal Lab",
+    "url": "https://signal-lab-jet.vercel.app/mcp",
+    "description": "Catalog of free market, macro, weather, news and OSINT data sources, with terms links and skills",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/io.github.QDThead/signal-lab) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.QDThead/signal-lab)"
+  },
+  {
+    "id": 81,
+    "name": "Silicon Floor",
+    "url": "https://siliconfloor.com/docs/mcp",
+    "description": "Who owns AI and chip stocks, what insiders sell, how fast they grow: answers from SEC filings",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Anthropic](https://claude.ai/directory/silicon-floor) \u00b7 [Glama](https://glama.ai/mcp/connectors/com.siliconfloor/silicon-floor)"
+  },
+  {
+    "id": 82,
+    "name": "Site-Shot",
+    "url": "https://github.com/site-shot/site-shot-mcp",
+    "description": "Website screenshots for AI agents: full-page, country proxies, ad and cookie removal; free plan",
+    "auth": "apiKey",
+    "transport": "stdio",
+    "install_markdown": "[Glama](https://glama.ai/mcp/servers/site-shot/site-shot-mcp) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.site-shot/site-shot-mcp)"
+  },
+  {
+    "id": 83,
+    "name": "SkyAccess",
+    "url": "https://github.com/sky-access/skyaccess-mcp",
+    "description": "Search 5,000+ live empty leg flights, get charter price estimates and booking links",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Cursor](https://cursor.directory/plugins/skyaccess) \u00b7 [Glama](https://glama.ai/mcp/connectors/com.skyaccess/skyaccess)"
+  },
+  {
+    "id": 85,
+    "name": "SocialTap",
+    "url": "https://socialtap.dev/mcp/",
+    "description": "Public posts, profiles, comments and transcripts from TikTok, YouTube, X and 32 more platforms",
+    "auth": "OAuth",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/dev.socialtap/mcp) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=dev.socialtap)"
+  },
+  {
+    "id": 86,
+    "name": "Sofya",
+    "url": "https://github.com/sofya-co/sofya-mcp",
+    "description": "Web search with its own index, pages as Markdown, AI extraction and cited research reports",
+    "auth": "apiKey",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Anthropic](https://claude.ai/directory/connectors/sofya) \u00b7 [Glama](https://glama.ai/mcp/connectors/co.sofya/sofya) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=co.sofya/sofya)"
+  },
+  {
+    "id": 87,
+    "name": "Suumer",
+    "url": "https://github.com/suumer-app/suumer-events",
+    "description": "Local US events by town, date and kind, each checked at its source",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/com.suumer/events)"
+  },
+  {
+    "id": 93,
+    "name": "TRTcompare",
+    "url": "https://trtcompare.co/data",
+    "description": "US online testosterone (TRT) clinic cash prices, first-year costs and public records, each dated",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/co.trtcompare/trt-clinic-prices) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=co.trtcompare)"
+  },
+  {
+    "id": 88,
+    "name": "TextKit",
+    "url": "https://jointextkit.com/docs/mcp",
+    "description": "Send and receive SMS, verify phones and buy US and Canada numbers from an agent",
+    "auth": "OAuth",
+    "transport": "HTTP",
+    "install_markdown": "[MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.jointextkit)"
+  },
+  {
+    "id": 89,
+    "name": "The Board Game Database",
+    "url": "https://docs.theboardgamedb.com/guides/mcp/",
+    "description": "Board games for agents: players, play time, designers, publishers, awards and rules in 7 languages",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/org.thebgdb/mcp) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.theboardgamedb)"
+  },
+  {
+    "id": 90,
+    "name": "TheWavly",
+    "url": "https://github.com/rudraswami/thewavly-open",
+    "description": "Checks an AI agent's purchase against what the user approved before it pays: proceed, ask or stop",
+    "auth": "apiKey",
+    "transport": "stdio",
+    "install_markdown": "[MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.rudraswami/wavly)"
+  },
+  {
+    "id": 91,
+    "name": "Toolalize",
+    "url": "https://github.com/Vertisky/toolalize-mcp",
+    "description": "Unit and live currency conversion tools for agents, no key needed",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/io.github.Vertisky/toolalize-mcp) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=toolalize)"
+  },
+  {
+    "id": 92,
+    "name": "Transcript Dock",
+    "url": "https://github.com/TranscriptDock/transcriptdock-mcp",
+    "description": "Transcripts of YouTube, TikTok and Instagram videos in one tool call, with SRT and VTT exports",
+    "auth": "OAuth",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/com.transcriptdock/mcp) \u00b7 [npm](https://www.npmjs.com/package/@transcriptdock/mcp)"
+  },
+  {
+    "id": 94,
+    "name": "Twinbay",
+    "url": "https://docs.twinbay.ai/mcp-server",
+    "description": "Spin up stateful API twins, read request logs and grade agent runs",
+    "auth": "OAuth",
+    "transport": "HTTP",
+    "install_markdown": "\u2013"
+  },
+  {
+    "id": 97,
+    "name": "US Recalls",
+    "url": "https://recallsapi.com/docs/mcp",
+    "description": "Check US recalls from 9 agencies by UPC, model, NDC, lot or VIN; 4 read-only tools",
+    "auth": "apiKey",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/com.recallsapi/recallsapi) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.recallsapi/recallsapi)"
+  },
+  {
+    "id": 95,
+    "name": "UnblockingAPI",
+    "url": "https://github.com/unblockingapi/mcp",
+    "description": "Fetch pages that block bots, need JavaScript or are geo-blocked, as Markdown or HTML for AI agents",
+    "auth": "apiKey",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/servers/unblockingapi/mcp) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.unblockingapi/mcp) \u00b7 [npm](https://www.npmjs.com/package/@unblockingapi/mcp)"
+  },
+  {
+    "id": 96,
+    "name": "Unique.domains",
+    "url": "https://github.com/UniqueDomains/mcp-server",
+    "description": "Find the strongest domain names you can still buy and analyse any one in depth with an AI assistant",
+    "auth": "No",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/domains.unique/mcp-server) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=domains.unique/mcp-server)"
+  },
+  {
+    "id": 98,
+    "name": "VesselAPI MCP",
+    "url": "https://github.com/vessel-api/vesselapi-mcp",
+    "description": "Vessel search, positions, ETAs, port events and EU MRV emissions as 19 tools for AI agents",
+    "auth": "apiKey",
+    "transport": "stdio",
+    "install_markdown": "[Glama](https://glama.ai/mcp/servers/vessel-api/vesselapi-mcp) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.vessel-api/vesselapi-mcp)"
+  },
+  {
+    "id": 99,
+    "name": "Vitalityfit",
+    "url": "https://vitality-fit.de/mcp/#english",
+    "description": "Cheapest offers for health products from German online shops and pharmacies by name, PZN or EAN",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=de.vitality-fit/prices)"
+  },
+  {
+    "id": 100,
+    "name": "VoltPlan",
+    "url": "https://voltplan.app/wiring-diagram-mcp",
+    "description": "12V/24V/48V wiring diagrams and wire, fuse, battery, solar, inverter sizing for campers and boats",
+    "auth": "No",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/io.github.YUZU-Hub/wiring-diagram-mcp) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.YUZU-Hub/wiring-diagram-mcp) \u00b7 [npm](https://www.npmjs.com/package/wiring-diagram-mcp)"
+  },
+  {
+    "id": 101,
+    "name": "Vuntum",
+    "url": "https://github.com/RAAAAAGEEEEE/vuntum-mcp",
+    "description": "Sourced, dated data on consumer robots and physical AI: specs, prices, evidence",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/servers/RAAAAAGEEEEE/vuntum-mcp)"
+  },
+  {
+    "id": 102,
+    "name": "Waitlyze",
+    "url": "https://waitlyze.com/docs/mcp",
+    "description": "Open-source waitlist platform: launch pages, referral fraud checks, analytics and broadcasts",
+    "auth": "OAuth",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/com.waitlyze/waitlyze) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=waitlyze)"
+  },
+  {
+    "id": 103,
+    "name": "XposedOrNot",
+    "url": "https://xposedornot.com/mcp",
+    "description": "Check an email against known data breaches, read its breach history and get domain breach counts",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Cursor](https://cursor.directory/plugins/xposedornot) \u00b7 [Glama](https://glama.ai/mcp/connectors/com.xposedornot/xposedornot)"
+  },
+  {
+    "id": 104,
+    "name": "ZeroBounce",
+    "url": "https://github.com/zerobounce/zerobounce-mcp",
+    "description": "Validate, score and find emails, clean lists in bulk, run inbox placement tests and email warmup",
+    "auth": "apiKey",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/servers/zerobounce/zerobounce-mcp) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=zerobounce)"
+  },
+  {
+    "id": 4,
+    "name": "aamio",
+    "url": "https://aamio.at/",
+    "description": "Ephemeral rendezvous for agents: expiring threads, receipts and an open board",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/at.aamio/aamio)"
+  },
+  {
+    "id": 18,
+    "name": "corpusAI Cloud Pricing",
+    "url": "https://cloud.trycorpus.ai/docs#quick-start-for-agents",
+    "description": "Cloud, GPU and LLM token prices for agents, free discovery tools and paid per-call data",
+    "auth": "No",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[npm](https://www.npmjs.com/package/corpus-cloud-pricing-mcp) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=corpus-cloud-pricing)"
+  },
+  {
+    "id": 21,
+    "name": "crawlbrulee",
+    "url": "https://github.com/crawlbrulee/crawlbrulee-mcp",
+    "description": "EU-native web scraping for AI agents & developers: turn any page into markdown, screenshots and more",
+    "auth": "apiKey",
+    "transport": "stdio",
+    "install_markdown": "[npm](https://www.npmjs.com/package/@crawlbrulee/mcp) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.crawlbrulee/mcp) \u00b7 [Glama](https://glama.ai/mcp/servers/crawlbrulee/crawlbrulee-mcp)"
+  },
+  {
+    "id": 39,
+    "name": "iGaming Tools",
+    "url": "https://i-gaming.tools/docs/mcp/",
+    "description": "Online slot specs, RTP variants, providers, regulators, news, jobs and search demand",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "\u2013"
+  },
+  {
+    "id": 45,
+    "name": "iQuota",
+    "url": "https://iquota.io/developers",
+    "description": "Live availability, rates and direct booking at independent hotels and holiday rentals",
+    "auth": "No",
+    "transport": "HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/connectors/io.iquota/hotels)"
+  },
+  {
+    "id": 44,
+    "name": "ipvolt Proxy Toolkit",
+    "url": "https://github.com/ipvolt/proxy-toolkit-mcp",
+    "description": "Search proxy guides, generate tested client configs and diagnose proxy errors, no account needed",
+    "auth": "No",
+    "transport": "stdio, HTTP",
+    "install_markdown": "[Glama](https://glama.ai/mcp/servers/ipvolt/proxy-toolkit-mcp) \u00b7 [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.ipvolt/proxy-toolkit)"
+  }
+]

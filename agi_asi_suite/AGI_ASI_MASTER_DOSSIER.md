@@ -1,7 +1,7 @@
 # PROJECT OMEGA V7,000,000,000.0-AGI-ASI-SKILLS-OMNIVERSE — MASTER DOSSIER
 
-- **Workspace Skills:** `42` (`42` valid, `22` runnable scripts)
-- **Host Ecosystem Skills:** `204` (`142` user + `20` builtin + workspace)
+- **Workspace Skills:** `44` (`44` valid, `24` runnable scripts)
+- **Host Ecosystem Skills:** `206` (`142` user + `20` builtin + workspace)
 - **Tools & Agents:** `22` internal | `95` Omniverse MCP | `97` omega-mcp | `25` AgentOS | `8` Swarm
 - **Polyglot Languages:** `25`
 - **Job Descriptions Audited:** `24` detailed + `100` careers = `124` total

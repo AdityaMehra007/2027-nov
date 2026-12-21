@@ -1,0 +1,28 @@
+{
+  "version": "V21,000,000,000.0-SUPREME-SINGULARITY-MCP-ANTIGRAVITY-OMNIVERSE",
+  "generated_at_utc": "2026-12-21T05:34:58.513192+00:00",
+  "v20b_md_bytes": 4303677,
+  "v20b_xml_bytes": 16806690,
+  "mcp_tools_count": 95,
+  "mcp_resources_count": 25,
+  "mcp_prompts_count": 21,
+  "xml_well_formed": true,
+  "files": {
+    "E:\\2027 nov\\prompts\\THE_CLEAN_PORTABLE_V21B_SUPREME_MCP_PROMPT.md": {
+      "bytes": 20706,
+      "sha256": "39e7fc266e0495071c397a899ae53793ee2a63b0bb0b770814fb609dbbfc6e21"
+    },
+    "E:\\2027 nov\\prompts\\OMNIVERSE_V21B_SUPREME_MCP_PROMPT.md": {
+      "bytes": 4332147,
+      "sha256": "5f21c7829275fd3cd5f60abe99dbe58a3e5003ba60e44fd4a0e443e7695c1c42"
+    },
+    "E:\\2027 nov\\prompts\\OMNIVERSE_V21B_SUPREME_MCP_PROMPT.xml": {
+      "bytes": 17767060,
+      "sha256": "488aef595ae20eaa6eba944e846dfa4e936da1e331197c73455b5181c678a149"
+    },
+    "E:\\2027 nov\\THE_SUPREME_V21B_MCP_ANTIGRAVITY_MASTER_PROMPT.md": {
+      "bytes": 4332147,
+      "sha256": "5f21c7829275fd3cd5f60abe99dbe58a3e5003ba60e44fd4a0e443e7695c1c42"
+    }
+  }
+}

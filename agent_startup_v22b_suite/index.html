@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>OMEGA V22B — Agent-First Startup &amp; Gemini Autonomous Workforce</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #050a14; color: #e2e8f0; padding: 24px; }
+    .wrap { max-width: 1360px; margin: 0 auto; }
+    .hero { background: linear-gradient(135deg, #0b132b, #1e1b4b); border: 1px solid #334155; border-radius: 14px; padding: 22px; margin-bottom: 18px; }
+    h1 { margin: 0 0 8px; font-size: 1.65rem; }
+    .sub { color: #94a3b8; font-size: 0.92rem; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 14px; min-width: 0; }
+    .lbl { color: #94a3b8; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .val { color: #38bdf8; font-size: 1.0rem; font-weight: 700; margin-top: 4px; overflow-wrap: anywhere; }
+    .amber { color: #f59e0b; }
+    .panel { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 16px; margin-bottom: 16px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #1e293b; }
+    th { color: #94a3b8; }
+    code { color: #7dd3fc; background: #070d1a; padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
+    button, input { background: #070d1a; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px; padding: 8px 12px; }
+    button { background: #0284c7; border-color: #0ea5e9; font-weight: 600; cursor: pointer; }
+    pre { background: #030712; border: 1px solid #1e293b; border-radius: 8px; padding: 12px; overflow-x: auto; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>PROJECT OMEGA V22B — Agent-First Startup &amp; Gemini Autonomous Workforce</h1>
+    <div class="sub"><code>V22,000,000,000.0-AGENT-FIRST-STARTUP-GEMINI-WORKFORCE-OMNIVERSE</code> | Reconciled Collected Revenue = <strong>INR 0.00</strong> (isolated from Pipeline) | SecurityGovernor = <strong>GATED_PENDING_APPROVAL</strong></div>
+  </div>
+  <div class="kpis">
+    <div class="card"><div class="lbl">Departments</div><div class="val">10 Autonomous Units</div></div>
+    <div class="card"><div class="lbl">Gemini Workforce</div><div class="val">12 Tiered Roles</div></div>
+    <div class="card"><div class="lbl">Deploy Playbooks</div><div class="val">8 Production Gates</div></div>
+    <div class="card"><div class="lbl">External Actions</div><div class="val amber">GATED_PENDING_APPROVAL</div></div>
+  </div>
+  <div class="panel">
+    <h2>Workforce Budget &amp; Unit Economics Simulator (Sandbox Only)</h2>
+    <input id="sname" value="Apex Agent Labs" />
+    <input id="budget" type="number" value="500" />
+    <input id="clients" type="number" value="5" />
+    <button onclick="runPlan()">Plan Workforce</button>
+    <a href="/api/v1/agent-startup/overview" style="color:#38bdf8;margin-left:10px;">JSON Overview</a>
+    <pre id="out">Click "Plan Workforce" to simulate token budgets &amp; HITL-gated pipeline.</pre>
+  </div>
+  <div class="panel">
+    <h2>10 Autonomous Startup Departments</h2>
+    <table><thead><tr><th>ID</th><th>Name</th><th>Primary KPI</th><th>Cadence</th><th>HITL Gate</th></tr></thead><tbody><tr><td><code>DEPT-01</code></td><td><strong>Executive Strategy &amp; Capital</strong></td><td>Weekly Ship Velocity &amp; Runway Months</td><td>DAILY/WEEKLY</td><td>Budget reallocation or pivot</td></tr>
+<tr><td><code>DEPT-02</code></td><td><strong>Product &amp; Spec Architecture</strong></td><td>Spec-to-Merge Cycle Time</td><td>DAILY</td><td>Breaking public API changes</td></tr>
+<tr><td><code>DEPT-03</code></td><td><strong>Autonomous Engineering</strong></td><td>100% Test Pass Rate &amp; Zero Lint</td><td>CONTINUOUS</td><td>Production schema migrations</td></tr>
+<tr><td><code>DEPT-04</code></td><td><strong>QA, Eval &amp; Red-Team</strong></td><td>Eval Pass Rate &amp; p95 Latency</td><td>PRE_RELEASE</td><td>Waiving any safety gate</td></tr>
+<tr><td><code>DEPT-05</code></td><td><strong>Security &amp; Governance</strong></td><td>0 Leaked Secrets / 0 Cross-Tenant Reads</td><td>CONTINUOUS</td><td>Any policy override</td></tr>
+<tr><td><code>DEPT-06</code></td><td><strong>Growth, SEO &amp; Authority</strong></td><td>Qualified Inbound Leads</td><td>WEEKLY</td><td>Public brand launches or ad spend</td></tr>
+<tr><td><code>DEPT-07</code></td><td><strong>Enterprise Sales &amp; ABM</strong></td><td>Pipeline Value (strictly isolated)</td><td>DAILY</td><td>Sending external client outreach blasts</td></tr>
+<tr><td><code>DEPT-08</code></td><td><strong>Customer Onboarding &amp; Ops</strong></td><td>Time-to-First-Value &amp; SLA %</td><td>CONTINUOUS</td><td>Contractual SLA credits</td></tr>
+<tr><td><code>DEPT-09</code></td><td><strong>Treasury &amp; Unit Economics</strong></td><td>Reconciled Collected Revenue &amp; Net Margin</td><td>DAILY</td><td>Any live payout or bank transfer</td></tr>
+<tr><td><code>DEPT-10</code></td><td><strong>Legal, Tax &amp; Compliance</strong></td><td>Audit Chain Integrity &amp; Filing Readiness</td><td>MONTHLY</td><td>Signing contracts or regulatory filings</td></tr></tbody></table>
+  </div>
+  <div class="panel">
+    <h2>12 Gemini Autonomous Workforce Roles</h2>
+    <table><thead><tr><th>ID</th><th>Role</th><th>Model Tier</th><th>Permission</th><th>Daily Tokens</th><th>Escalation</th></tr></thead><tbody><tr><td><code>WFR-01</code></td><td>Chief Planner Orchestrator</td><td><code>PLANNER</code></td><td><code>ANALYZE</code></td><td>180,000</td><td>Conflicting strategic priorities</td></tr>
+<tr><td><code>WFR-02</code></td><td>Product Spec Architect</td><td><code>PLANNER</code></td><td><code>WRITE_WORKSPACE</code></td><td>140,000</td><td>Unclear user requirement</td></tr>
+<tr><td><code>WFR-03</code></td><td>Staff Implementation Engineer</td><td><code>EXECUTOR</code></td><td><code>EXECUTE_SANDBOX</code></td><td>260,000</td><td>Repeated test failure &gt; 2x</td></tr>
+<tr><td><code>WFR-04</code></td><td>MCP &amp; Integration Engineer</td><td><code>EXECUTOR</code></td><td><code>EXECUTE_SANDBOX</code></td><td>180,000</td><td>Breaking MCP schema</td></tr>
+<tr><td><code>WFR-05</code></td><td>Eval &amp; Red-Team Verifier</td><td><code>VERIFIER</code></td><td><code>EXECUTE_SANDBOX</code></td><td>150,000</td><td>Any eval or OWASP failure</td></tr>
+<tr><td><code>WFR-06</code></td><td>Browser &amp; UI QA Agent</td><td><code>EXECUTOR</code></td><td><code>READ</code></td><td>120,000</td><td>HTTP &gt;= 400 or console error</td></tr>
+<tr><td><code>WFR-07</code></td><td>AppSec Sentinel</td><td><code>VERIFIER</code></td><td><code>APPROVE_GATED</code></td><td>140,000</td><td>Injection or secret finding</td></tr>
+<tr><td><code>WFR-08</code></td><td>Growth &amp; Content Strategist</td><td><code>EXECUTOR</code></td><td><code>WRITE_WORKSPACE</code></td><td>120,000</td><td>External publishing gate</td></tr>
+<tr><td><code>WFR-09</code></td><td>ABM Proposal Architect</td><td><code>PLANNER</code></td><td><code>WRITE_WORKSPACE</code></td><td>130,000</td><td>External blast requires HITL</td></tr>
+<tr><td><code>WFR-10</code></td><td>Autonomous Ops Dispatcher</td><td><code>EXECUTOR</code></td><td><code>MANAGE_WORKFLOW</code></td><td>160,000</td><td>Circuit breaker OPEN / DLQ &gt; 0</td></tr>
+<tr><td><code>WFR-11</code></td><td>Treasury Reconciliation Analyst</td><td><code>VERIFIER</code></td><td><code>ANALYZE</code></td><td>110,000</td><td>Settled vs pipeline mismatch</td></tr>
+<tr><td><code>WFR-12</code></td><td>Compliance &amp; Risk Officer</td><td><code>VERIFIER</code></td><td><code>APPROVE_GATED</code></td><td>110,000</td><td>Legal/tax/fiduciary flag</td></tr></tbody></table>
+  </div>
+</div>
+<script>
+async function runPlan() {
+  const name = encodeURIComponent(document.getElementById('sname').value);
+  const budget = encodeURIComponent(document.getElementById('budget').value);
+  const clients = encodeURIComponent(document.getElementById('clients').value);
+  const r = await fetch(`/api/v1/agent-startup/plan?startup_name=${name}&monthly_token_usd_budget=${budget}&target_active_clients=${clients}`);
+  document.getElementById('out').textContent = JSON.stringify(await r.json(), null, 2);
+}
+</script>
+</body>
+</html>
