@@ -14000,6 +14000,1025 @@
         }
       }
     },
+    "/api/v1/infisical/status": {
+      "get": {
+        "tags": [
+          "Infisical Secrets & KMS"
+        ],
+        "summary": "Get Status",
+        "operationId": "get_status_api_v1_infisical_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Status Api V1 Infisical Status Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/infisical/audit-env": {
+      "get": {
+        "tags": [
+          "Infisical Secrets & KMS"
+        ],
+        "summary": "Audit Env",
+        "operationId": "audit_env_api_v1_infisical_audit_env_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Audit Env Api V1 Infisical Audit Env Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/infisical/secrets": {
+      "get": {
+        "tags": [
+          "Infisical Secrets & KMS"
+        ],
+        "summary": "List Secrets",
+        "operationId": "list_secrets_api_v1_infisical_secrets_get",
+        "parameters": [
+          {
+            "name": "environment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Environment"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Secrets Api V1 Infisical Secrets Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/infisical/secrets/mutate": {
+      "post": {
+        "tags": [
+          "Infisical Secrets & KMS"
+        ],
+        "summary": "Mutate Secret",
+        "operationId": "mutate_secret_api_v1_infisical_secrets_mutate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SecretMutateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Mutate Secret Api V1 Infisical Secrets Mutate Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/infisical/pending-approvals": {
+      "get": {
+        "tags": [
+          "Infisical Secrets & KMS"
+        ],
+        "summary": "Pending Approvals",
+        "operationId": "pending_approvals_api_v1_infisical_pending_approvals_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Pending Approvals Api V1 Infisical Pending Approvals Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/infisical/approvals/{request_id}/decide": {
+      "post": {
+        "tags": [
+          "Infisical Secrets & KMS"
+        ],
+        "summary": "Decide Approval",
+        "operationId": "decide_approval_api_v1_infisical_approvals__request_id__decide_post",
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Request Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/omniverse__api__routes__infisical__ApprovalDecisionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Decide Approval Api V1 Infisical Approvals  Request Id  Decide Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/investments/overview": {
+      "get": {
+        "tags": [
+          "Project Omega V18B Global Investments & Fiduciary Capital OS"
+        ],
+        "summary": "Get Overview",
+        "operationId": "get_overview_api_v1_investments_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Overview Api V1 Investments Overview Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/investments/allocate": {
+      "get": {
+        "tags": [
+          "Project Omega V18B Global Investments & Fiduciary Capital OS"
+        ],
+        "summary": "Allocate",
+        "operationId": "allocate_api_v1_investments_allocate_get",
+        "parameters": [
+          {
+            "name": "investable_capital_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0.0,
+              "default": 1000000.0,
+              "title": "Investable Capital Inr"
+            }
+          },
+          {
+            "name": "horizon_years",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 60,
+              "minimum": 1,
+              "default": 10,
+              "title": "Horizon Years"
+            }
+          },
+          {
+            "name": "risk_profile",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "BALANCED",
+              "title": "Risk Profile"
+            }
+          },
+          {
+            "name": "monthly_contribution_inr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0.0,
+              "default": 0.0,
+              "title": "Monthly Contribution Inr"
+            }
+          },
+          {
+            "name": "hitl_approved",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Hitl Approved"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Allocate Api V1 Investments Allocate Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/investments/rebalance-paper": {
+      "post": {
+        "tags": [
+          "Project Omega V18B Global Investments & Fiduciary Capital OS"
+        ],
+        "summary": "Rebalance Paper",
+        "operationId": "rebalance_paper_api_v1_investments_rebalance_paper_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaperRebalanceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Rebalance Paper Api V1 Investments Rebalance Paper Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/investments/portable-prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V18B Global Investments & Fiduciary Capital OS"
+        ],
+        "summary": "Get Portable Prompt",
+        "operationId": "get_portable_prompt_api_v1_investments_portable_prompt_get",
+        "parameters": [
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Portable Prompt Api V1 Investments Portable Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/investments/prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V18B Global Investments & Fiduciary Capital OS"
+        ],
+        "summary": "Get Prompt",
+        "operationId": "get_prompt_api_v1_investments_prompt_get",
+        "parameters": [
+          {
+            "name": "fmt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "markdown",
+              "title": "Fmt"
+            }
+          },
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Prompt Api V1 Investments Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/investments/build-everything": {
+      "post": {
+        "tags": [
+          "Project Omega V18B Global Investments & Fiduciary Capital OS"
+        ],
+        "summary": "Build Everything",
+        "operationId": "build_everything_api_v1_investments_build_everything_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvestmentsBuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build Everything Api V1 Investments Build Everything Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tech-empire/overview": {
+      "get": {
+        "tags": [
+          "Project Omega V19B Global Tech Empire, GCC, MNC & Startup OS"
+        ],
+        "summary": "Get Overview",
+        "operationId": "get_overview_api_v1_tech_empire_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Overview Api V1 Tech Empire Overview Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tech-empire/architect": {
+      "get": {
+        "tags": [
+          "Project Omega V19B Global Tech Empire, GCC, MNC & Startup OS"
+        ],
+        "summary": "Architect",
+        "operationId": "architect_api_v1_tech_empire_architect_get",
+        "parameters": [
+          {
+            "name": "company_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "HYBRID_EMPIRE",
+              "title": "Company Mode"
+            }
+          },
+          {
+            "name": "target_scale",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "HYPERSCALE",
+              "title": "Target Scale"
+            }
+          },
+          {
+            "name": "budget_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0.0,
+              "default": 10000000.0,
+              "title": "Budget Usd"
+            }
+          },
+          {
+            "name": "hitl_approved",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Hitl Approved"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Architect Api V1 Tech Empire Architect Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tech-empire/simulate": {
+      "post": {
+        "tags": [
+          "Project Omega V19B Global Tech Empire, GCC, MNC & Startup OS"
+        ],
+        "summary": "Simulate",
+        "operationId": "simulate_api_v1_tech_empire_simulate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmpireSimulationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Simulate Api V1 Tech Empire Simulate Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tech-empire/portable-prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V19B Global Tech Empire, GCC, MNC & Startup OS"
+        ],
+        "summary": "Get Portable Prompt",
+        "operationId": "get_portable_prompt_api_v1_tech_empire_portable_prompt_get",
+        "parameters": [
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Portable Prompt Api V1 Tech Empire Portable Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tech-empire/prompt": {
+      "get": {
+        "tags": [
+          "Project Omega V19B Global Tech Empire, GCC, MNC & Startup OS"
+        ],
+        "summary": "Get Prompt",
+        "operationId": "get_prompt_api_v1_tech_empire_prompt_get",
+        "parameters": [
+          {
+            "name": "fmt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "markdown",
+              "title": "Fmt"
+            }
+          },
+          {
+            "name": "include_body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Body"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Prompt Api V1 Tech Empire Prompt Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tech-empire/build-everything": {
+      "post": {
+        "tags": [
+          "Project Omega V19B Global Tech Empire, GCC, MNC & Startup OS"
+        ],
+        "summary": "Build Everything",
+        "operationId": "build_everything_api_v1_tech_empire_build_everything_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TechEmpireBuildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build Everything Api V1 Tech Empire Build Everything Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/world-empire/gdp": {
+      "get": {
+        "tags": [
+          "World Empire"
+        ],
+        "summary": "Get World Gdp",
+        "operationId": "get_world_gdp_api_v1_world_empire_gdp_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get World Gdp Api V1 World Empire Gdp Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/world-empire/industries": {
+      "get": {
+        "tags": [
+          "World Empire"
+        ],
+        "summary": "Get Industries",
+        "operationId": "get_industries_api_v1_world_empire_industries_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Industries Api V1 World Empire Industries Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/world-empire/industries/{industry_id}": {
+      "get": {
+        "tags": [
+          "World Empire"
+        ],
+        "summary": "Get Industry Blueprint",
+        "operationId": "get_industry_blueprint_api_v1_world_empire_industries__industry_id__get",
+        "parameters": [
+          {
+            "name": "industry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Industry Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Industry Blueprint Api V1 World Empire Industries  Industry Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/world-empire/stress-test": {
+      "post": {
+        "tags": [
+          "World Empire"
+        ],
+        "summary": "Run Stress Test",
+        "operationId": "run_stress_test_api_v1_world_empire_stress_test_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StressTestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Run Stress Test Api V1 World Empire Stress Test Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/world-empire/ledger/simulate": {
+      "post": {
+        "tags": [
+          "World Empire"
+        ],
+        "summary": "Simulate Ledger",
+        "operationId": "simulate_ledger_api_v1_world_empire_ledger_simulate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LedgerSimulateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Simulate Ledger Api V1 World Empire Ledger Simulate Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/world-empire/company/build": {
+      "post": {
+        "tags": [
+          "World Empire"
+        ],
+        "summary": "Build Full Company",
+        "operationId": "build_full_company_api_v1_world_empire_company_build_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompanyBuildApiRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Build Full Company Api V1 World Empire Company Build Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/portal": {
       "get": {
         "tags": [
@@ -15453,6 +16472,48 @@
         ],
         "title": "CompanyAnalysisRequest"
       },
+      "CompanyBuildApiRequest": {
+        "properties": {
+          "company_name": {
+            "type": "string",
+            "title": "Company Name"
+          },
+          "jurisdiction": {
+            "type": "string",
+            "title": "Jurisdiction",
+            "default": "US_DELAWARE_AND_INDIA_GCC"
+          },
+          "industry_id": {
+            "type": "string",
+            "title": "Industry Id",
+            "default": "IND-02"
+          },
+          "initial_authorized_shares": {
+            "type": "integer",
+            "title": "Initial Authorized Shares",
+            "default": 10000000
+          },
+          "seed_capital_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              }
+            ],
+            "title": "Seed Capital Usd",
+            "default": "250000.00"
+          }
+        },
+        "type": "object",
+        "required": [
+          "company_name"
+        ],
+        "title": "CompanyBuildApiRequest",
+        "description": "Input payload for building a complete company blueprint."
+      },
       "CompanyTier": {
         "type": "string",
         "enum": [
@@ -15936,6 +16997,33 @@
         },
         "type": "object",
         "title": "DailyTreasuryBuildRequest"
+      },
+      "EmpireSimulationRequest": {
+        "properties": {
+          "company_mode": {
+            "type": "string",
+            "title": "Company Mode",
+            "default": "HYBRID_EMPIRE"
+          },
+          "target_scale": {
+            "type": "string",
+            "title": "Target Scale",
+            "default": "HYPERSCALE"
+          },
+          "budget_usd": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Budget Usd",
+            "default": 10000000.0
+          },
+          "hitl_approved": {
+            "type": "boolean",
+            "title": "Hitl Approved",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "EmpireSimulationRequest"
       },
       "EquityAnalysisRequest": {
         "properties": {
@@ -16813,6 +17901,17 @@
         ],
         "title": "InterviewPrepPack"
       },
+      "InvestmentsBuildRequest": {
+        "properties": {
+          "output_dir": {
+            "type": "string",
+            "title": "Output Dir",
+            "default": "investments_v18b_suite"
+          }
+        },
+        "type": "object",
+        "title": "InvestmentsBuildRequest"
+      },
       "JobDescriptionAnalysis": {
         "properties": {
           "opportunity_id": {
@@ -17311,6 +18410,41 @@
           "amount_inr"
         ],
         "title": "LedgerRecordRequest"
+      },
+      "LedgerSimulateRequest": {
+        "properties": {
+          "pipeline_amount_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              }
+            ],
+            "title": "Pipeline Amount Usd"
+          },
+          "settled_cash_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              }
+            ],
+            "title": "Settled Cash Usd"
+          }
+        },
+        "type": "object",
+        "required": [
+          "pipeline_amount_usd",
+          "settled_cash_usd"
+        ],
+        "title": "LedgerSimulateRequest",
+        "description": "Input payload for double-entry cash-vs-pipeline ledger simulation."
       },
       "LifeWayExecuteRequest": {
         "properties": {
@@ -18063,6 +19197,28 @@
           "our_solution"
         ],
         "title": "PSEOGenerateRequest"
+      },
+      "PaperRebalanceRequest": {
+        "properties": {
+          "capital_inr": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Capital Inr",
+            "default": 1000000.0
+          },
+          "risk_profile": {
+            "type": "string",
+            "title": "Risk Profile",
+            "default": "BALANCED"
+          },
+          "hitl_approved": {
+            "type": "boolean",
+            "title": "Hitl Approved",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "PaperRebalanceRequest"
       },
       "PaymentRequest": {
         "properties": {
@@ -19403,6 +20559,51 @@
         ],
         "title": "ScoredOpportunity"
       },
+      "SecretMutateRequest": {
+        "properties": {
+          "operation": {
+            "type": "string",
+            "title": "Operation",
+            "default": "set"
+          },
+          "secret_name": {
+            "type": "string",
+            "title": "Secret Name"
+          },
+          "secret_value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Secret Value"
+          },
+          "environment": {
+            "type": "string",
+            "title": "Environment",
+            "default": "prod"
+          },
+          "approval_req_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approval Req Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "secret_name"
+        ],
+        "title": "SecretMutateRequest"
+      },
       "SecurityEscortTier": {
         "type": "string",
         "enum": [
@@ -19727,6 +20928,111 @@
         ],
         "title": "StatusUpdateRequest"
       },
+      "StressTestRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "base_revenue_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              }
+            ],
+            "title": "Base Revenue Usd"
+          },
+          "cogs_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              }
+            ],
+            "title": "Cogs Pct"
+          },
+          "opex_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              }
+            ],
+            "title": "Opex Usd"
+          },
+          "base_dso_days": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              }
+            ],
+            "title": "Base Dso Days"
+          },
+          "dso_shock_days": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              }
+            ],
+            "title": "Dso Shock Days"
+          },
+          "gdp_growth_delta_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              }
+            ],
+            "title": "Gdp Growth Delta Pct"
+          },
+          "fx_shock_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              }
+            ],
+            "title": "Fx Shock Pct"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "base_revenue_usd",
+          "cogs_pct",
+          "opex_usd",
+          "base_dso_days",
+          "dso_shock_days",
+          "gdp_growth_delta_pct",
+          "fx_shock_pct"
+        ],
+        "title": "StressTestRequest",
+        "description": "Input payload for macro-to-business stress simulation."
+      },
       "SupremeMetaBuildRequest": {
         "properties": {
           "output_dir": {
@@ -19957,6 +21263,17 @@
           "status"
         ],
         "title": "TaskStatusUpdate"
+      },
+      "TechEmpireBuildRequest": {
+        "properties": {
+          "output_dir": {
+            "type": "string",
+            "title": "Output Dir",
+            "default": "tech_empire_v19b_suite"
+          }
+        },
+        "type": "object",
+        "title": "TechEmpireBuildRequest"
       },
       "TechRole": {
         "type": "string",
@@ -20483,6 +21800,22 @@
         "required": [
           "approved"
         ],
+        "title": "ApprovalDecisionRequest"
+      },
+      "omniverse__api__routes__infisical__ApprovalDecisionRequest": {
+        "properties": {
+          "decision": {
+            "type": "string",
+            "title": "Decision",
+            "default": "APPROVED"
+          },
+          "approver": {
+            "type": "string",
+            "title": "Approver",
+            "default": "human_operator"
+          }
+        },
+        "type": "object",
         "title": "ApprovalDecisionRequest"
       },
       "omniverse__api__routes__omni_stack__AgentExecuteRequest": {

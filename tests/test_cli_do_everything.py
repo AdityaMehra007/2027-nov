@@ -41,4 +41,7 @@ def test_cli_do_everything():
     assert "BrandOps & Kernel" in result.stdout
     assert "100-Case Eval/RedTeam" in result.stdout
     assert "OMEGA-GOALS OS" in result.stdout
+    assert "Hacker Dev V17B OS" in result.stdout
+    assert "Investments V18B OS" in result.stdout
+    assert "Infisical & Bridges" in result.stdout
     assert "ALL ENGINES EXECUTED & 100% OPERATIONAL" in result.stdout

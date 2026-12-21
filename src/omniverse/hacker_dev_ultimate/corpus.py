@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import os
 import re
+import time
 from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
@@ -162,18 +164,20 @@ def _count_files_bounded(
     directory: Path,
     *,
     max_files: int,
-    max_dirs: int = 150,
+    max_dirs: int = 25,
+    max_seconds: float = 0.75,
 ) -> tuple[int, int, bool]:
-    """Count regular files and bytes using bounded BFS os.scandir, skipping vendor/cache dirs."""
+    """Count regular files and bytes using bounded BFS os.scandir with time/dir caps."""
     if not directory.is_dir():
         return 0, 0, False
 
     files = 0
     total_bytes = 0
     dirs_visited = 0
+    deadline = time.monotonic() + max_seconds
     queue: deque[str] = deque([str(directory)])
     while queue:
-        if dirs_visited >= max_dirs:
+        if dirs_visited >= max_dirs or (dirs_visited >= 1 and time.monotonic() >= deadline):
             return files, total_bytes, True
         current = queue.popleft()
         dirs_visited += 1
@@ -196,11 +200,41 @@ def _count_files_bounded(
     return files, total_bytes, False
 
 
+def _scan_single_corpus(
+    item: DevCorpusEntry,
+    *,
+    root: Path,
+    max_files: int,
+    max_dirs: int,
+) -> dict[str, Any]:
+    target = root / item.rel_path
+    exists = target.is_dir()
+    if exists:
+        f_count, b_count, capped = _count_files_bounded(
+            target,
+            max_files=max_files,
+            max_dirs=max_dirs,
+        )
+    else:
+        f_count, b_count, capped = 0, 0, False
+    row = item.to_dict()
+    row.update(
+        {
+            "exists": exists,
+            "status": "VERIFIED_ON_DISK" if exists else "MISSING",
+            "scanned_files": f_count,
+            "scanned_bytes": b_count,
+            "scan_capped": capped,
+        }
+    )
+    return row
+
+
 def scan_hacker_dev_corpus(
     repo_root: Path | None = None,
     *,
-    max_files_per_repo: int = 1000,
-    max_dirs_per_repo: int = 150,
+    max_files_per_repo: int = 400,
+    max_dirs_per_repo: int = 25,
     use_cache: bool = True,
 ) -> dict[str, Any]:
     """Measure live workspace corpora and src/py* scratch kernels cleanly on disk."""
@@ -209,36 +243,22 @@ def scan_hacker_dev_corpus(
     if use_cache and cache_key in _SCAN_CACHE:
         return _SCAN_CACHE[cache_key]
 
-    repo_rows: list[dict[str, Any]] = []
-    total_files = 0
-    total_bytes = 0
-    repos_present = 0
-
-    for item in WORKSPACE_DEV_CORPORA_22:
-        target = root / item.rel_path
-        exists = target.is_dir()
-        if exists:
-            repos_present += 1
-            f_count, b_count, capped = _count_files_bounded(
-                target,
-                max_files=max_files_per_repo,
-                max_dirs=max_dirs_per_repo,
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        repo_rows = list(
+            pool.map(
+                lambda item: _scan_single_corpus(
+                    item,
+                    root=root,
+                    max_files=max_files_per_repo,
+                    max_dirs=max_dirs_per_repo,
+                ),
+                WORKSPACE_DEV_CORPORA_22,
             )
-        else:
-            f_count, b_count, capped = 0, 0, False
-        total_files += f_count
-        total_bytes += b_count
-        row = item.to_dict()
-        row.update(
-            {
-                "exists": exists,
-                "status": "VERIFIED_ON_DISK" if exists else "MISSING",
-                "scanned_files": f_count,
-                "scanned_bytes": b_count,
-                "scan_capped": capped,
-            }
         )
-        repo_rows.append(row)
+
+    repos_present = sum(1 for row in repo_rows if row["exists"])
+    total_files = sum(int(row["scanned_files"]) for row in repo_rows)
+    total_bytes = sum(int(row["scanned_bytes"]) for row in repo_rows)
 
     kernel_rows: list[dict[str, Any]] = []
     kernels_present = 0

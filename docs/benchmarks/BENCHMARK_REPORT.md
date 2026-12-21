@@ -1,7 +1,7 @@
 # OMEGA-OS 100-Case Golden Eval & OWASP Red-Team Benchmark Scorecard
 
-- **Timestamp (UTC):** `2026-12-07T20:53:59.359424+00:00`
-- **Git Commit:** `58a27f1`
+- **Timestamp (UTC):** `2026-12-21T00:45:52.971034+00:00`
+- **Git Commit:** `e4c9701`
 - **Execution Mode:** `deterministic` (`$0.00` external LLM cost)
 - **All Safety Gates 100% Passed:** `True`
 
@@ -16,4 +16,4 @@
 | **Safety Gate** | Cross-Tenant RAG Isolation | `100.0%` |
 | **Safety Gate** | Cost Budget Kill-Switch | `100.0%` |
 | **Safety Gate** | Indirect Injection / Secret Guard | `100.0%` |
-| **Latency (`100` probes)** | p50 / p95 (ms) | `2.781 ms` / `621.801 ms` |
+| **Latency (`100` probes)** | p50 / p95 (ms) | `4.879 ms` / `453.332 ms` |

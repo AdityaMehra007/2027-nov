@@ -810,6 +810,45 @@ class OmniverseMCPServer:
                     "properties": {"output_dir": {"type": "string", "default": "investments_v18b_suite"}},
                 },
             },
+            {
+                "name": "tech_empire_overview",
+                "description": "Return V19B 24 Past/Present/Future Flagship Projects, 18 GCC/MNC/Startup Archetypes & 12 Core Tech Engines.",
+                "parameters": {"type": "object", "properties": {}},
+            },
+            {
+                "name": "tech_empire_architect",
+                "description": "Synthesize a deterministic GCC, MNC, STARTUP, or HYBRID_EMPIRE tech-company blueprint under HITL gating.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "company_mode": {"type": "string", "enum": ["GCC", "MNC", "STARTUP", "HYBRID_EMPIRE"], "default": "HYBRID_EMPIRE"},
+                        "target_scale": {"type": "string", "enum": ["SEED", "GROWTH", "HYPERSCALE", "GLOBAL_CONGLOMERATE"], "default": "HYPERSCALE"},
+                        "budget_usd": {"type": "number", "default": 10000000.0},
+                        "hitl_approved": {"type": "boolean", "default": False},
+                    },
+                },
+            },
+            {
+                "name": "tech_empire_simulate",
+                "description": "Run hash-chained SQLite WAL SANDBOX_SIMULATION_ONLY tech-empire simulation with 0 live deployments.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "company_mode": {"type": "string", "default": "HYBRID_EMPIRE"},
+                        "target_scale": {"type": "string", "default": "HYPERSCALE"},
+                        "budget_usd": {"type": "number", "default": 10000000.0},
+                        "hitl_approved": {"type": "boolean", "default": False},
+                    },
+                },
+            },
+            {
+                "name": "tech_empire_build_everything",
+                "description": "Materialize 24 project blueprint scripts, tech_empire_v19b.db, /tech-empire HTML & SHA-256 manifest.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {"output_dir": {"type": "string", "default": "tech_empire_v19b_suite"}},
+                },
+            },
         ]
 
     def call_tool(self, tool_name: str, arguments: dict[str, Any]) -> dict[str, Any]:
@@ -1518,6 +1557,43 @@ class OmniverseMCPServer:
 
             return InvestmentsV18BEngine().build_everything(
                 output_dir=str(arguments.get("output_dir", "investments_v18b_suite"))
+            )
+
+        elif tool_name == "tech_empire_overview":
+            from omniverse.tech_empire_v19b.engine import TechEmpireV19BEngine
+
+            return TechEmpireV19BEngine().get_overview()
+
+        elif tool_name == "tech_empire_architect":
+            from omniverse.tech_empire_v19b.engine import TechEmpireV19BEngine
+
+            return TechEmpireV19BEngine().architect_company_blueprint(
+                company_mode=str(arguments.get("company_mode", "HYBRID_EMPIRE")),
+                target_scale=str(arguments.get("target_scale", "HYPERSCALE")),
+                budget_usd=float(arguments.get("budget_usd", 10_000_000.0)),
+                hitl_approved=bool(arguments.get("hitl_approved", False)),
+            )
+
+        elif tool_name == "tech_empire_simulate":
+            import tempfile
+            from pathlib import Path
+
+            from omniverse.tech_empire_v19b.engine import TechEmpireV19BEngine
+
+            with tempfile.TemporaryDirectory() as tmp:
+                return TechEmpireV19BEngine().run_empire_simulation(
+                    company_mode=str(arguments.get("company_mode", "HYBRID_EMPIRE")),
+                    target_scale=str(arguments.get("target_scale", "HYPERSCALE")),
+                    budget_usd=float(arguments.get("budget_usd", 10_000_000.0)),
+                    db_path=Path(tmp) / "mcp_sim.db",
+                    hitl_approved=bool(arguments.get("hitl_approved", False)),
+                )
+
+        elif tool_name == "tech_empire_build_everything":
+            from omniverse.tech_empire_v19b.engine import TechEmpireV19BEngine
+
+            return TechEmpireV19BEngine().build_everything(
+                output_dir=str(arguments.get("output_dir", "tech_empire_v19b_suite"))
             )
 
         else:

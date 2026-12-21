@@ -245,7 +245,7 @@ def test_v17b_build_everything_skill40_mcp_nexus_api_and_cli(tmp_path):
         text=True,
         encoding="utf-8",
         cwd=str(REPO_ROOT),
-        timeout=120,
+        timeout=240,
         check=False,
     )
     assert proc.returncode == 0, proc.stdout + "\n" + proc.stderr

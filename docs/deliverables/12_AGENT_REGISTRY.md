@@ -1,6 +1,6 @@
 # 12. Agent Registry
 **Project:** PROJECT ONE // Bounded Workforce Roles  
-**Date:** 2026-12-07  
+**Date:** 2026-12-21  
 
 ## Workforce Roles & Token Allocations
 - **Market Researcher:** Token budget: 5,000. Authority: Market reports & pain point ranking.

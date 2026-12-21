@@ -681,6 +681,16 @@ def main():
     hd_p.add_argument("--output-dir", default="hacker_dev_v17b_suite", help="Output suite directory")
     hd_p.add_argument("--verify", action="store_true", help="Verify 22 corpora, 9 scratch kernels, 16 pillars, HITL gate & V17B prompt")
 
+    # Command: tech-empire
+    te_p = subparsers.add_parser("tech-empire", help="Operate V19B Global Tech Empire, GCC, MNC & Startup Build-Everything OS")
+    te_p.add_argument("--build-everything", action="store_true", help="Materialize tech_empire_v19b_suite (24 project scripts, WAL DB, HTML, SHA-256)")
+    te_p.add_argument("--export-prompt", action="store_true", help="Export V19B Mega Prompt (>4.15MB MD, >13.70MB XML) + Portable prompt pack")
+    te_p.add_argument("--company-mode", default="HYBRID_EMPIRE", choices=["GCC", "MNC", "STARTUP", "HYBRID_EMPIRE"], help="Target operating archetype")
+    te_p.add_argument("--target-scale", default="HYPERSCALE", choices=["SEED", "GROWTH", "HYPERSCALE", "GLOBAL_CONGLOMERATE"], help="Target company scale tier")
+    te_p.add_argument("--budget-usd", type=float, default=10_000_000.0, help="Simulated engineering budget in USD")
+    te_p.add_argument("--output-dir", default="tech_empire_v19b_suite", help="Output suite directory")
+    te_p.add_argument("--verify", action="store_true", help="Verify 24 projects, 18 org archetypes, 12 engines, simulation hash chain & V19B prompt")
+
     # Command: investments
     iv_p = subparsers.add_parser("investments", help="Operate V18B Global Investments, Asset Universes & Fiduciary Capital OS")
     iv_p.add_argument("--build-everything", action="store_true", help="Materialize investments_v18b_suite (24 asset modules, WAL DB, HTML, SHA-256)")
@@ -705,10 +715,44 @@ def main():
     be_p.add_argument("--verify", action="store_true", help="Assert zero failed stages and verify manifest SHA-256 chain")
     be_p.add_argument("--json", action="store_true", help="Emit full JSON manifest output")
 
+    # Command: world-empire
+    we_p = subparsers.add_parser(
+        "world-empire",
+        help="Inspect World GDP, M2 money velocity, and 12 Million/Billion/Trillion-dollar global industries",
+    )
+    we_p.add_argument("--industry", default=None, help="Optional industry ID (e.g. IND-01) for build blueprint")
+    we_p.add_argument("--json", action="store_true", help="Emit JSON output")
+
     args = parser.parse_args()
 
-    init_db()
-    engine = get_engine()
+    _SKIP_TOP_LEVEL_INIT_DB = frozenset(
+        {
+            "world-empire",
+            "tech-empire",
+            "investments",
+            "hacker-dev",
+            "perpetual-ops",
+            "supreme-meta",
+            "daily-treasury",
+            "qa-workflows",
+            "trillion-conglomerate",
+            "it-guardian",
+            "vibe-coding",
+            "university-projects",
+            "market-influence",
+            "agi-asi",
+            "tycoon-world",
+            "polyglot",
+            "singularity-v5b",
+            "hacker-codex",
+            "omni-stack",
+            "build-everything",
+        }
+    )
+    engine = None
+    if args.command not in _SKIP_TOP_LEVEL_INIT_DB:
+        init_db()
+        engine = get_engine()
 
     if args.command == "status":
         with engine.get_session() as session:
@@ -2379,6 +2423,16 @@ def main():
             f"Prompt={_iv_pr.get('byte_count', 0) / 1024:.1f} KB | UI={client.get('/investments').status_code}"
         )
 
+        # 42. Infisical Secrets Vault, Hygiene Audit & Unified Ecosystem Bridges / Sibling Cores
+        _inf_st = client.get("/api/v1/infisical/status").json()
+        _inf_hy = client.get("/api/v1/infisical/audit-env").json()
+        print(
+            f"42. Infisical & Bridges   : Keys={_inf_hy.get('total_keys')} "
+            f"({_inf_hy.get('configured_count')} cfg) | "
+            f"PendingHITL={_inf_st.get('pending_approvals_count')} | "
+            f"Bridges=4 | Cores=4 | UI={client.get('/infisical').status_code}"
+        )
+
         elapsed = (time.time() - t0) * 1000.0
         print("=" * 80)
         print(f"  ALL ENGINES EXECUTED & 100% OPERATIONAL IN {elapsed:.2f} ms")
@@ -3400,6 +3454,55 @@ def main():
         if args.verify and (man["status"] != "BUILD_EVERYTHING_MASTER_COMPLETE" or man["stages_failed"] != 0):
             sys.exit(1)
 
+    elif args.command == "world-empire":
+        from dataclasses import asdict
+        from decimal import Decimal
+
+        from omniverse.global_money.industries_empire import GlobalIndustriesEngine
+        from omniverse.global_money.world_gdp_moneyflow import WorldGDPMoneyFlowEngine
+
+        gdp_engine = WorldGDPMoneyFlowEngine()
+        ind_engine = GlobalIndustriesEngine()
+        if args.industry:
+            bp = ind_engine.generate_build_blueprint(args.industry)
+            payload = {k: str(v) if isinstance(v, Decimal) else v for k, v in bp.items()}
+        else:
+            gdp = gdp_engine.compute_world_gdp_summary()
+            ind = ind_engine.build_portfolio_summary()
+            payload = {
+                "total_world_gdp_usd_t": str(gdp["total_world_gdp_usd_t"]),
+                "global_money_velocity": str(gdp["global_money_velocity"]),
+                "industry_count": ind["industry_count"],
+                "total_theoretical_tam_usd_b": str(ind["total_theoretical_tam_usd_b"]),
+                "reconciled_collected_revenue_usd": str(ind["reconciled_collected_revenue_usd"]),
+                "gate_status": ind["gate_status"],
+                "industries": [
+                    {
+                        "id": i.industry_id,
+                        "name": i.name,
+                        "tier": i.tier.value,
+                        "tam_usd_b": str(i.theoretical_tam_usd_b),
+                    }
+                    for i in ind["industries"]
+                ],
+                "blocs": [asdict(b) for b in gdp["blocs"]],
+            }
+        if args.json:
+            print(json.dumps(payload, indent=2, default=str))
+        else:
+            print("\n=== OMNIVERSE WORLD EMPIRE ===")
+            if args.industry:
+                print(f"{payload['industry_id']} | {payload['name']} ({payload['tier']})")
+                print(f"Flagship: {payload['flagship_project']}")
+                print(f"Stack   : {', '.join(payload['stack'])}")
+                print(f"Gate    : {payload['gate_status']} | Settled Cash: ${payload['reconciled_collected_revenue_usd']}")
+            else:
+                print(f"World GDP: ${payload['total_world_gdp_usd_t']}T | M2 Velocity: {payload['global_money_velocity']}x")
+                print(f"Industries: {payload['industry_count']} | Theoretical TAM: ${payload['total_theoretical_tam_usd_b']}B")
+                print(f"Gate: {payload['gate_status']} | Settled Cash: ${payload['reconciled_collected_revenue_usd']}")
+                for item in payload["industries"]:
+                    print(f"  • {item['id']} [{item['tier']}] {item['name']} (${item['tam_usd_b']}B)")
+
     elif args.command == "tycoon-world":
         from omniverse.tycoon_world import (
             V6B_VERSION_TAG,
@@ -4087,7 +4190,10 @@ def main():
             man = hd_eng.build_everything(
                 output_dir=args.output_dir,
                 include_prompts=not bool(args.skip_prompts),
+                precomputed_do_everything=do_res,
             )
+            if do_res is None and man.get("receipt_path"):
+                do_res = json.loads(Path(str(man["receipt_path"])).read_text(encoding="utf-8"))
             print(f"Status           : {man['status']}")
             print(
                 f"Outputs          : Repos={man['repos_present']}/{man['repos_cataloged']} | "
@@ -4121,6 +4227,85 @@ def main():
             print(
                 f"[OK] 22 Corpora | 9 Kernels | 16/16 Pillars | Settled Cash=INR 0.00 | "
                 f"Portable {portable['byte_count']:,} B | V17B Supreme {md['byte_count']:,} B VERIFIED"
+            )
+        print("=" * 90 + "\n")
+
+    elif args.command == "tech-empire":
+        import tempfile
+
+        from omniverse.tech_empire_v19b.engine import (
+            V19B_VERSION_TAG,
+            TechEmpireV19BEngine,
+        )
+        from omniverse.tech_empire_v19b.prompt_compiler import (
+            compile_portable_v19b_tech_empire_prompt,
+            compile_v19b_tech_empire_prompt,
+            export_v19b_tech_empire_prompt_pack,
+        )
+
+        te_eng = TechEmpireV19BEngine()
+        ov = te_eng.get_overview()
+        bp = te_eng.architect_company_blueprint(
+            company_mode=str(args.company_mode),
+            target_scale=str(args.target_scale),
+            budget_usd=float(args.budget_usd),
+            hitl_approved=False,
+        )
+        print("\n" + "=" * 90)
+        print(f"       {V19B_VERSION_TAG}       ")
+        print("=" * 90)
+        print(
+            f"Universe         : Projects={ov['totals']['flagship_projects_count']} | "
+            f"Orgs={ov['totals']['org_archetypes_count']} | Engines={ov['totals']['company_engines_count']}"
+        )
+        print(
+            f"Blueprint        : Mode={bp['company_mode']} | Scale={bp['target_scale']} | "
+            f"Budget=USD {bp['budget_usd']:,.2f} | Settled=INR 0.00 | Gate={bp['security_governor']['status']}"
+        )
+        if args.build_everything:
+            man = te_eng.build_everything(output_dir=args.output_dir)
+            print(f"Status           : {man['status']}")
+            print(
+                f"Outputs          : Projects={man['flagship_projects_count']} | Orgs={man['org_archetypes_count']} | "
+                f"Engines={man['company_engines_count']} | Scripts={man['project_scripts_count']}"
+            )
+            print(f"Manifest SHA-256 : {man['manifest_sha256'][:24]}...")
+        if args.export_prompt:
+            pack = export_v19b_tech_empire_prompt_pack()
+            print(
+                f"V19B Prompts     : MD={pack['markdown_bytes']:,} B | XML={pack['xml_bytes']:,} B | "
+                f"Portable={pack['portable_bytes']:,} B"
+            )
+            for fp in pack["files"]:
+                print(f"  - [SAVED PROMPT] {fp}")
+        if args.verify or not (args.build_everything or args.export_prompt):
+            with tempfile.TemporaryDirectory() as tmp:
+                sim = te_eng.run_empire_simulation(
+                    company_mode=str(args.company_mode),
+                    target_scale=str(args.target_scale),
+                    budget_usd=float(args.budget_usd),
+                    db_path=Path(tmp) / "verify_sim.db",
+                    hitl_approved=False,
+                )
+            portable = compile_portable_v19b_tech_empire_prompt()
+            md = compile_v19b_tech_empire_prompt(fmt="markdown")
+            ok = (
+                ov["totals"]["flagship_projects_count"] == 24
+                and ov["totals"]["org_archetypes_count"] == 18
+                and ov["totals"]["company_engines_count"] == 12
+                and sim["mode"] == "SANDBOX_SIMULATION_ONLY"
+                and sim["hash_chain_intact"] is True
+                and sim["accounting"]["real_settled_revenue_inr"] == 0.0
+                and sim["security_governor"]["status"] == "GATED_PENDING_APPROVAL"
+                and portable["byte_count"] >= 16_000
+                and md["byte_count"] >= 4_150_000
+            )
+            if not ok:
+                print("[FAIL] V19B Global Tech Empire invariants failed!")
+                sys.exit(1)
+            print(
+                f"[OK] 24 Projects | 18 GCC/MNC/Startup Orgs | 12 Engines | Settled Cash=INR 0.00 | "
+                f"Portable {portable['byte_count']:,} B | V19B Mega {md['byte_count']:,} B VERIFIED"
             )
         print("=" * 90 + "\n")
 

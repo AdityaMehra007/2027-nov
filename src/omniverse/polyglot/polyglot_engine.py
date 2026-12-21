@@ -353,17 +353,18 @@ class PolyglotBuildEngine:
                     by_id["rust"]["tool_path"],
                     "--edition=2021",
                     "--crate-type=rlib",
-                    "-O",
+                    "-C",
+                    "opt-level=1",
                     "--emit=asm",
                     str(self.repo_root / "src/kernel/planetary_node.rs"),
                     "-o",
                     str(asm_path),
                 ],
-                timeout=300,
+                timeout=600,
             )
             self._run(
                 [by_id["rust"]["tool_path"].replace("rustc", "cargo"), "check", "--all-targets", "--manifest-path", "Cargo.toml"],
-                timeout=300,
+                timeout=600,
             )
             return {
                 "lang_id": "rust",
@@ -407,7 +408,7 @@ class PolyglotBuildEngine:
             _task_rust,
             _task_vite_tsc,
         ]
-        with ThreadPoolExecutor(max_workers=8) as pool:
+        with ThreadPoolExecutor(max_workers=4) as pool:
             par_results = list(pool.map(lambda fn: fn(), parallel_tasks))
 
         # Keep exact 1..18 order (inserting sqlite_sql and duckdb_sql cleanly in positions 9 & 10)

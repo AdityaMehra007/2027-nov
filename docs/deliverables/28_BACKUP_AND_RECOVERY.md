@@ -1,6 +1,6 @@
 # 28. Backup and Disaster Recovery
 **Project:** PROJECT ONE // Resilience Protocol  
-**Date:** 2026-12-07  
+**Date:** 2026-12-21  
 
 ## Disaster Recovery Procedure
 - Daily automated hot-backup of SQLite database using `VACUUM INTO 'backups/backup_YYYYMMDD.db'`.

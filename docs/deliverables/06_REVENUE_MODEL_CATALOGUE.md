@@ -1,6 +1,6 @@
 # 06. Revenue Model Catalogue
 **Project:** PROJECT ONE // 50 Monetization Strategies  
-**Date:** 2026-12-07  
+**Date:** 2026-12-21  
 
 ## Canonical Pricing & Economics
 - **SaaS Subscriptions:** $49–$99/mo (85% gross margin). 4 clients hit $10/day; 31 clients hit $100/day.

@@ -338,6 +338,7 @@ class HackerDevUltimateV17BEngine:
         *,
         output_dir: str | Path = "hacker_dev_v17b_suite",
         include_prompts: bool = True,
+        precomputed_do_everything: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         """Materialize 16 pillar scripts, SQLite WAL DB, /hacker-dev HTML War Room, prompts & SHA-256 manifest."""
         out_dir = Path(output_dir)
@@ -348,7 +349,13 @@ class HackerDevUltimateV17BEngine:
         pillars_dir.mkdir(parents=True, exist_ok=True)
 
         scan = scan_hacker_dev_corpus(repo_root=self.repo_root)
-        do_res = self.do_everything(target_daily_inr=100_000.0, hitl_approved=False, output_dir=out_dir)
+        if precomputed_do_everything is not None:
+            do_res = dict(precomputed_do_everything)
+            receipt_path = out_dir / "HACKER_DEV_V17B_DO_EVERYTHING_RECEIPT.json"
+            receipt_path.write_text(json.dumps(do_res, indent=2), encoding="utf-8")
+            do_res["receipt_path"] = str(receipt_path)
+        else:
+            do_res = self.do_everything(target_daily_inr=100_000.0, hitl_approved=False, output_dir=out_dir)
 
         pillar_files: list[str] = []
         for idx, hp in enumerate(HYPER_PILLARS_16, start=1):
@@ -464,7 +471,7 @@ class HackerDevUltimateV17BEngine:
 
             prompt_info = export_v17b_hacker_dev_prompt_pack(repo_root=self.repo_root)
 
-        manifest: dict[str, Any] = {
+        manifest = {
             "version": V17B_VERSION_TAG,
             "status": "HACKER_DEV_V17B_COMPLETE",
             "ethical_scope": "AUTHORIZED_DEFENSIVE_LAB_ONLY",
@@ -481,6 +488,7 @@ class HackerDevUltimateV17BEngine:
             "index_html": str(html_path),
             "dossier_path": str(dossier_path),
             "blueprint_path": str(bp_path),
+            "receipt_path": do_res.get("receipt_path"),
             "prompt_pack": prompt_info,
         }
         manifest["manifest_sha256"] = _sha256_bytes(

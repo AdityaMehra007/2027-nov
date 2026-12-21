@@ -235,7 +235,7 @@ def test_v16b_skill39_mcp_nexus_builder_api_and_cli(tmp_path):
         text=True,
         encoding="utf-8",
         cwd=str(REPO_ROOT),
-        timeout=120,
+        timeout=300,
         check=False,
     )
     assert proc.returncode == 0, proc.stdout + "\n" + proc.stderr

@@ -102,6 +102,10 @@ from omniverse.api.routes.supreme_meta import (
     get_supreme_meta_router,
     render_supreme_meta_html_response,
 )
+from omniverse.api.routes.tech_empire_v19b import (
+    get_tech_empire_v19b_router,
+    render_tech_empire_v19b_html_response,
+)
 from omniverse.api.routes.trillion_conglomerate import (
     get_trillion_conglomerate_router,
     render_trillion_conglomerate_html_response,
@@ -120,6 +124,10 @@ from omniverse.api.routes.vibe_coding import (
 )
 from omniverse.api.routes.webhooks import get_webhooks_router
 from omniverse.api.routes.ws import get_ws_router
+from omniverse.api.world_empire_router import (
+    get_world_empire_router,
+    render_world_empire_html_response,
+)
 from omniverse.core.config import OmniverseSettings, get_settings
 from omniverse.core.database import DatabaseEngine, get_engine
 from omniverse.ui.aether_map import render_aether_map_html
@@ -227,6 +235,8 @@ def create_app(
     app.include_router(get_hacker_dev_ultimate_router(), prefix="/api/v1")
     app.include_router(get_infisical_router(), prefix="/api/v1")
     app.include_router(get_investments_v18b_router(), prefix="/api/v1")
+    app.include_router(get_tech_empire_v19b_router(), prefix="/api/v1")
+    app.include_router(get_world_empire_router(), prefix="/api/v1")
     app.include_router(get_portal_router(get_session))
 
     @app.get("/omnia", response_class=HTMLResponse, tags=["Project Omnia Nexus"])
@@ -408,6 +418,14 @@ def create_app(
     @app.get("/investments", include_in_schema=False, response_class=HTMLResponse)
     def investments_v18b_console_root():
         return render_investments_v18b_html_response()
+
+    @app.get("/tech-empire", include_in_schema=False, response_class=HTMLResponse)
+    def tech_empire_v19b_console_root():
+        return render_tech_empire_v19b_html_response()
+
+    @app.get("/world-empire", include_in_schema=False, response_class=HTMLResponse)
+    def world_empire_console_root():
+        return render_world_empire_html_response()
 
     return app
 

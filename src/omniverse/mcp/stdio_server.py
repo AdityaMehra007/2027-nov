@@ -177,6 +177,12 @@ class OmniverseStdioMCPServer:
                 "description": "24 Past/Present/Future Asset Classes, 16 Strategies, 12 Risk Models & Paper Portfolio Isolation",
                 "mimeType": "application/json",
             },
+            {
+                "uri": "omniverse://tech-empire",
+                "name": "V19B Global Tech Empire, GCC, MNC & Startup Build-Everything OS",
+                "description": "24 Past/Present/Future Flagship Projects, 18 GCC/MNC/Startup Archetypes & 12 Core Tech Engines",
+                "mimeType": "application/json",
+            },
         ]
 
     def _read_resource(self, uri: str) -> dict[str, Any]:
@@ -267,6 +273,11 @@ class OmniverseStdioMCPServer:
             from omniverse.investments_v18b.engine import InvestmentsV18BEngine
 
             data = InvestmentsV18BEngine().get_overview()
+            return {"contents": [{"uri": uri, "mimeType": "application/json", "text": json.dumps(data, default=str, indent=2)}]}
+        if uri == "omniverse://tech-empire":
+            from omniverse.tech_empire_v19b.engine import TechEmpireV19BEngine
+
+            data = TechEmpireV19BEngine().get_overview()
             return {"contents": [{"uri": uri, "mimeType": "application/json", "text": json.dumps(data, default=str, indent=2)}]}
         raise ValueError(f"Unknown resource URI: {uri}")
 
@@ -372,6 +383,11 @@ class OmniverseStdioMCPServer:
                 "name": "supreme_v18b_investments",
                 "description": "Operate V18B Global Investments & Fiduciary Capital OS: 24 Asset Classes, 16 Strategies, 12 Risk Laws, Monte Carlo VaR & Paper Rebalance under HITL + Non-Advisory Rules.",
                 "arguments": [{"name": "capital_inr", "description": "Investable capital in INR (default 1000000)", "required": False}],
+            },
+            {
+                "name": "supreme_v19b_tech_empire",
+                "description": "Operate V19B Global Tech Empire, GCC, MNC & Startup OS: 24 Past/Present/Future Flagship Projects, 18 Org Archetypes & 12 Core Engines under HITL + Settled-Cash Rules.",
+                "arguments": [{"name": "company_mode", "description": "GCC, MNC, STARTUP, or HYBRID_EMPIRE", "required": False}],
             },
         ]
 
@@ -496,6 +512,14 @@ class OmniverseStdioMCPServer:
                 "`investments_rebalance_paper()`, and `investments_build_everything()`, strictly keeping "
                 "educational_quant_model_only=True, guaranteed_returns_offered=False, Reconciled Collected Revenue == INR 0.00, "
                 "and SecurityGovernor HITL gating before live brokerage orders."
+            )
+        elif name == "supreme_v19b_tech_empire":
+            cm = arguments.get("company_mode", "HYBRID_EMPIRE")
+            text = (
+                f"Read `omniverse://tech-empire`, run `tech_empire_architect(company_mode={cm!r})`, "
+                "`tech_empire_simulate()`, and `tech_empire_build_everything()`, strictly keeping "
+                "Reconciled Collected Revenue == INR 0.00 pre-settlement and SecurityGovernor HITL gating "
+                "before live infrastructure provisioning or financial transfers."
             )
         else:
             raise ValueError(f"Unknown MCP prompt: {name}")

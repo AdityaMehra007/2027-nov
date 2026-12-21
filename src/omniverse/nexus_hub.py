@@ -29,6 +29,7 @@ class ConsoleRouteSpec:
 
 CONSOLE_ROUTES: tuple[ConsoleRouteSpec, ...] = (
     ConsoleRouteSpec("/nexus", "Sovereign Nexus Switchboard", "CONTROL_PLANE", "Interactive unified switchboard across all consoles, prompts, agents & MCP tools"),
+    ConsoleRouteSpec("/tech-empire", "V19B Global Tech Empire, GCC, MNC & Startup OS", "TECH_EMPIRE_OS", "24 Past/Present/Future Flagship Projects, 18 GCC/MNC/Startup Archetypes & 12 Core Tech Engines"),
     ConsoleRouteSpec("/investments", "V18B Global Investments & Fiduciary Capital OS", "INVESTMENTS_OS", "24 Past/Present/Future Assets, 16 Strategies, 12 Risk Models, VaR/Greeks & Paper Rebalance"),
     ConsoleRouteSpec("/hacker-dev", "V17B Supreme Hacker, Developer & Everything OS", "ULTIMATE_HACKER_DEV", "Biggest V17B Prompt (>3.8MB MD / >12.8MB XML), 22 Dev Corpora, 9 Scratch Kernels & 16 Hyper-Pillars"),
     ConsoleRouteSpec("/supreme-meta", "V15B Supreme Meta Prompt & Autonomous Do-Everything OS", "META_OS", "Biggest Supreme Meta Prompt (>3.25MB MD / >10.35MB XML), 15-Crown Lineage & 12-Division Autonomous Orchestrator"),

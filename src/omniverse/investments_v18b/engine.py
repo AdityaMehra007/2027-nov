@@ -247,9 +247,9 @@ def render_investments_v18b_html() -> str:
     h1 {{ margin: 0 0 8px 0; font-size: 1.7rem; color: #f8fafc; }}
     .sub {{ color: var(--muted); font-size: 0.94rem; }}
     .kpis {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0; }}
-    .card {{ background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }}
+    .card {{ background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-width: 0; }}
     .kpi-lbl {{ font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }}
-    .kpi-val {{ font-size: 1.38rem; font-weight: 700; color: var(--accent); }}
+    .kpi-val {{ font-size: 0.96rem; font-weight: 700; color: var(--accent); overflow-wrap: anywhere; }}
     .kpi-val.green {{ color: var(--green); }}
     .kpi-val.amber {{ color: var(--amber); }}
     .panel {{ background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 18px; overflow-x: auto; }}
@@ -257,7 +257,8 @@ def render_investments_v18b_html() -> str:
     th, td {{ text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }}
     th {{ color: var(--muted); font-weight: 600; }}
     code {{ background: #070d1a; padding: 2px 6px; border-radius: 5px; color: #7dd3fc; font-size: 0.81rem; }}
-    .badge {{ padding: 2px 8px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; }}
+    td:first-child code, .badge {{ white-space: nowrap; }}
+    .badge {{ display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; }}
     .era-past {{ background: #334155; color: #e2e8f0; }}
     .era-present {{ background: #065f46; color: #6ee7b7; }}
     .era-future {{ background: #1e3a8a; color: #93c5fd; }}

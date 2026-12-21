@@ -1,6 +1,6 @@
 # 15. Customer Portal
 **Project:** PROJECT ONE // Public Self-Service Interface  
-**Date:** 2026-12-07  
+**Date:** 2026-12-21  
 
 ## Portal Capabilities
 - URL: `http://127.0.0.1:8888/portal`
