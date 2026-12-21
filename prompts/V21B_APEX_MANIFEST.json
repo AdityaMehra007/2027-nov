@@ -1,0 +1,24 @@
+{
+  "version": "V21,000,000,000.0-OMNIVERSE-32STAGE-FULL-STACK-APEX-SINGULARITY-MASTER",
+  "generated_at_utc": "2026-12-21T17:04:22.168781+00:00",
+  "terminal_build_sha256": "cf022e23281cea316aac2a78306f20c21186a2ed9bbf85e42d86055f7285237f",
+  "verified_stages": 32,
+  "files": {
+    "e:\\2027 nov\\prompts\\THE_CLEAN_PORTABLE_V21B_APEX_MASTER_PROMPT.md": {
+      "bytes": 17862,
+      "sha256": "a23ed0cfa96bbc64cc9ee1056a34673638367275729d3cdb428e306b7ee243b0"
+    },
+    "e:\\2027 nov\\prompts\\OMNIVERSE_V21B_APEX_MASTER_PROMPT.md": {
+      "bytes": 4400749,
+      "sha256": "04fcd4dbc6ac56b88985b341e068bbd86d0490249b5eced5682638941f7a2305"
+    },
+    "e:\\2027 nov\\prompts\\OMNIVERSE_V21B_APEX_MASTER_PROMPT.xml": {
+      "bytes": 17787773,
+      "sha256": "2d0c9ca3eb101c5a6f125290b5221fd5207a5c8c88d425ca63f6b4eb61d6e7ae"
+    },
+    "e:\\2027 nov\\THE_SUPREME_V21B_APEX_SINGULARITY_MASTER_PROMPT.md": {
+      "bytes": 4400749,
+      "sha256": "04fcd4dbc6ac56b88985b341e068bbd86d0490249b5eced5682638941f7a2305"
+    }
+  }
+}

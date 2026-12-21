@@ -25,7 +25,7 @@
   },
   "jd_report": {
     "status": "JD_SKILLS_FORGED_COMPLETE",
-    "generated_at_utc": "2026-12-21T05:54:55.699489+00:00",
+    "generated_at_utc": "2026-12-21T17:12:18.549611+00:00",
     "personal_truth": {
       "verification_enforced": true,
       "education": {
@@ -914,7 +914,7 @@
       "status": "GATED_PENDING_APPROVAL",
       "transfer_allowed": false,
       "proposed_payout_usd": 25000.0,
-      "approval_id": "256b7714-0fc0-4255-b402-2bdd22ec14d4"
+      "approval_id": "ceeb977e-c301-43c4-8727-29cd79a02b5e"
     },
     "accounting": {
       "settled_vs_pipeline_enforced": true,

@@ -1,7 +1,7 @@
 {
   "status": "TYCOON_WORLD_V6B_BUILD_EVERYTHING_COMPLETE",
   "version": "V6,000,000,000.0-TYCOON-WORLD-OMNIVERSE",
-  "generated_at_utc": "2026-12-21T05:55:04.783752+00:00",
+  "generated_at_utc": "2026-12-21T17:12:21.616040+00:00",
   "output_dir": "E:\\2027 nov\\tycoon_world_suite",
   "db_path": "E:\\2027 nov\\tycoon_world_suite\\tycoon_world.db",
   "blueprint_json": "E:\\2027 nov\\tycoon_world_suite\\TYCOON_WORLD_BLUEPRINT.json",
@@ -50,5 +50,5 @@
     "enterprise_paper_valuation_inr": 5670000.0,
     "valuation_disclaimer": "NON_CASH_ESTIMATED_MULTIPLE_NEVER_MIX_WITH_SETTLED_CASH"
   },
-  "manifest_sha256": "8b8f80b265f668c24a4f2d6a01d3aa7ec01347e6057d953f2716a1b465bfc9ee"
+  "manifest_sha256": "b66c952f828aa43babe33c333cc51236af668337b3cbf60e5a158cf885324722"
 }

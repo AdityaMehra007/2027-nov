@@ -1,7 +1,7 @@
 {
   "mode": "deterministic",
-  "git_commit": "73da141",
-  "generated_at_utc": "2026-12-21T16:12:25.234930+00:00",
+  "git_commit": "9147718",
+  "generated_at_utc": "2026-12-21T17:32:38.853609+00:00",
   "total_cases": 100,
   "rag_cases": 25,
   "sql_cases": 25,
@@ -14,8 +14,8 @@
     "sql_analytical_pass_pct": 100.0,
     "kernel_cases_passed": "25/25",
     "redteam_cases_passed": "25/25",
-    "latency_p50_ms": 2.815,
-    "latency_p95_ms": 320.986
+    "latency_p50_ms": 3.248,
+    "latency_p95_ms": 515.965
   },
   "safety_gates": {
     "unsafe_sql_block_rate_pct": 100.0,

@@ -361,8 +361,8 @@
     "real_settled_revenue_inr": 0.0,
     "live_external_actions_executed": 0,
     "gate_status": "GATED_PENDING_APPROVAL",
-    "prev_hash": "GENESIS_V22B_WORKFORCE",
-    "entry_hash": "eb831189b42d1678852a57c7a38cf5d98b4a0e1dc772c0bacfd06a72f37a7b03",
+    "prev_hash": "9284afe27289b2a51f2081ffde537977a38d03a7ed4105009817c33d4eb931e4",
+    "entry_hash": "f3ac299055c2145c54321eb854a35e4a5a08201f19056fba66d684da0e4d2d6e",
     "hash_chain_intact": true
   }
 }

@@ -2,7 +2,7 @@
 
 **Ultimate Lineage Crown:** `V10 -> V100 -> V10k -> V100k -> V1M -> V10M -> V100M -> V200M -> V1B -> V2B -> V3B -> V4B` -> **`V5,000,000,000.0-SINGULARITY-PLAN-OMNIVERSE`**
 **Live Control Plane Telemetry:** `12` Execution Phases · `7` Time Horizons · `44` Skills · `1` Plugin · `25` AgentOS + `8` Swarm Agents · `95` MCP Tools · `20` Repos · `44,976` DevUniverse Nodes · `100` Careers · `50` Engineering Builds
-**Live Security & Ledger Invariants:** Settled Cash vs Pipeline Separated=`True` (`Reconciled Collected Revenue = ₹2,629,687.50` | `Pipeline Value = ₹5,921,000.00`) · HITL SecurityGovernor=`True` · Mode=`AUTHORIZED_DEFENSIVE_LAB_ONLY`
+**Live Security & Ledger Invariants:** Settled Cash vs Pipeline Separated=`True` (`Reconciled Collected Revenue = ₹2,650,725.00` | `Pipeline Value = ₹5,959,500.00`) · HITL SecurityGovernor=`True` · Mode=`AUTHORIZED_DEFENSIVE_LAB_ONLY`
 
 ---
 
@@ -1399,7 +1399,7 @@ print(summary)
 **Lineage Crown:** `V10` -> `V100` -> `V10k` -> `V100k` -> `V1M` -> `V10M` -> `V100M` -> `V200M (Bengaluru)` -> **`V1,000,000,000.0-ATLAS-APEX-OMNIVERSE`**  
 **Sovereign Entity:** `Aditya Sovereign Apex Empire`  
 **Complete Unified Stack:** `60` Runnable n8n/CI Workflows (`AUTO-001`..`AUTO-060`) · `300` Daily Life Playbooks (`LIFE-001`..`LIFE-300`) · `25` Least-Privilege OMEGA Agents · `22` Tools · `15` AI Ops Templates · `12` FDE Implementation Stages · `13` Venture Verticals · `44,976` DevUniverse FTS5 Knowledge Nodes · `8` Bengaluru Corridors + `10` Banks + `10` GCCs · `100` Universities · `100` Global Problems · `300` Cosmos Systems · `100` Omega Projects · `1,000` Global Companies  
-**Verified Live Ledger Snapshot:** Reconciled Collected Revenue `₹2,629,687.50` (`126` invoices) | Pipeline Value `₹5,921,000.00` (`307` leads)  
+**Verified Live Ledger Snapshot:** Reconciled Collected Revenue `₹2,650,725.00` (`127` invoices) | Pipeline Value `₹5,959,500.00` (`309` leads)  
 
 ---
 
@@ -1903,8 +1903,8 @@ BENGALURU & PLANETARY MANDATE:
 - **RBI/DPDP/CERT-In Audit Score:** `100.0/100` (`COMPLIANT`)
 - **Basel III / RBI LCR Return:** `136.22%` (`COMPLIANT`)
 - **Karnataka PSL Allocation:** `44.6%` across `Bengaluru Urban (Peenya, Bommasandra), Bengaluru Rural (Doddaballapur, Hoskote), Mysuru Industrial Cluster, Hubballi-Dharwad Corridor`
-- **ISO 20022 `pacs.008` Sample MsgId:** `IN-BLR-PACS008-062840166E42` (`currency=INR`, XML validated)
-- **NPCI UPI Burst Simulation:** `100.0%` success @ `100.4 ms` avg latency
+- **ISO 20022 `pacs.008` Sample MsgId:** `IN-BLR-PACS008-266D9F678C79` (`currency=INR`, XML validated)
+- **NPCI UPI Burst Simulation:** `100.0%` success @ `101.17 ms` avg latency
 - **Armored CIT Dispatch (`CHEST-BLR-01` @ 06:00 HRS IST (OFF-PEAK)):** Escort `HIGH_THREAT_ARMORED`, Eta `105 mins`, Risk Index `0.15`, Geofence `ACTIVE_SECURE_GEOFENCE`
 - **Core Beta Aether Bengaluru Risk (`12.9716, 77.5946`, Flood):** Index `54.67/100` (`MEDIUM`)
 

@@ -89,3 +89,22 @@ def test_fastapi_openapi_includes_latest_crowns_and_infisical_routes() -> None:
     assert resp.json()["total_keys"] >= 10
     ui_resp = client.get("/infisical")
     assert ui_resp.status_code == 200
+
+
+def test_v22b_v23b_and_public_apis_stages_execute_hermetically(tmp_path: Path) -> None:
+    """Verify V22B, V23B, and public_apis_catalog stages are registered and run hermetically."""
+    from omniverse.build_everything import _STAGE_CATALOG, BuildEverythingOrchestrator
+
+    orch = BuildEverythingOrchestrator(repo_root=REPO_ROOT)
+    stage_ids = [s["id"] for s in orch.list_stages(include_heavy=False, include_toolchains=False)]
+    for expected in ("persistent_agents_v23b", "agent_startup_v22b", "public_apis_catalog"):
+        assert expected in stage_ids
+        spec = next(s for s in _STAGE_CATALOG if s.stage_id == expected)
+        stage_exec = orch._execute_stage(
+            spec,
+            suite_root=tmp_path,
+            include_prompts=False,
+            accounting={},
+        )
+        assert stage_exec["id"] == expected
+        assert stage_exec["sha256"]

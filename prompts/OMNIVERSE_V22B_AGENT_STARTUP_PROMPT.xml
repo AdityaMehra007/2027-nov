@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<omniverse_v22b_agent_startup_prompt version="V22,000,000,000.0-AGENT-FIRST-STARTUP-GEMINI-WORKFORCE-OMNIVERSE" generated_at_utc="2026-12-21T05:39:17.103701+00:00">
+<omniverse_v22b_agent_startup_prompt version="V22,000,000,000.0-AGENT-FIRST-STARTUP-GEMINI-WORKFORCE-OMNIVERSE" generated_at_utc="2026-12-21T17:11:20.938701+00:00">
   <departments_10>
     <department id="DEPT-01" name="Executive Strategy &amp; Capital">Prioritize highest-ROI beachheads and weekly kill-switch reviews</department>
     <department id="DEPT-02" name="Product &amp; Spec Architecture">Convert validated customer pain into ADRs and tracer-bullet specs</department>

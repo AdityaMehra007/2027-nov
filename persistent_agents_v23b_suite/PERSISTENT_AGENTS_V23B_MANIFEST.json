@@ -20,10 +20,10 @@
     "patterns/pat_10.py": "2cad7ff5d15296b5a68d8fb25de32dd7fa865b7f4fc5ac44d0b8489983cee470",
     "patterns/pat_11.py": "116952da149a2301fbf66f0427ad533dfcc591269ecdefcf436c1091ceae3909",
     "patterns/pat_12.py": "dd19adf07ccca3d98ebba485600be80633147b9a51b47b106644e57d7470d685",
-    "persistent_agents_v23b.db": "f925b4d37048cfdd3dc1354643d216d9ccc536230c17ed8a16e7228232f3383e",
-    "PERSISTENT_AGENTS_V23B_BLUEPRINT.json": "3b6e16ad941de36eb85d75c6c2df1b7ea71ba617770477b2d45b9a7d534b42e5",
+    "persistent_agents_v23b.db": "021f4cf0adaed68aade8840b0d39468c4d78d6c25e481713bbebc88ca49d202a",
+    "PERSISTENT_AGENTS_V23B_BLUEPRINT.json": "83d47939d6819754f3b43c763a7f2c333bb45fb85acfd7b24806bb731b57c2fe",
     "PERSISTENT_AGENTS_V23B_DOSSIER.md": "11d0c14f3ef6f190a641cdd8e8f40b5ac5f412f7c1c4de473815ae00eff46b5e",
     "index.html": "7d73f090583dccdf38fb88d2f7f55a84df5472c9de1e819020f33d078db8af47"
   },
-  "manifest_sha256": "9a40cc241112967733280871fe066b02d225901cb911080183554d719efc60d4"
+  "manifest_sha256": "7d376e2d1ffcfc003b43fb4bb78a3b3723701ce0685ad37931ad1dba7fcc12fe"
 }

@@ -2,15 +2,15 @@
   "version": "V17,000,000,000.0-HACKER-DEVELOPER-OMNIVERSE-ULTIMATE-OS",
   "status": "HACKER_DEV_V17B_READY",
   "ethical_scope": "AUTHORIZED_DEFENSIVE_LAB_ONLY",
-  "generated_at_utc": "2026-12-21T05:53:45Z",
+  "generated_at_utc": "2026-12-21T17:11:33Z",
   "totals": {
     "repos_cataloged": 22,
     "repos_present": 22,
     "scratch_kernels_count": 9,
     "scratch_kernels_present": 9,
     "hyper_pillars_count": 16,
-    "total_scanned_files": 1964,
-    "total_scanned_bytes": 223173461,
+    "total_scanned_files": 2300,
+    "total_scanned_bytes": 243833938,
     "polyglot_languages_count": 25,
     "crown_lineages_count": 17,
     "zero_speculative_guarantees": true
@@ -58,9 +58,9 @@
       "core_value": "Interview & production design blueprints",
       "exists": true,
       "status": "VERIFIED_ON_DISK",
-      "scanned_files": 115,
-      "scanned_bytes": 12430070,
-      "scan_capped": true
+      "scanned_files": 139,
+      "scanned_bytes": 13600232,
+      "scan_capped": false
     },
     {
       "corpus_id": "CORPUS-04",
@@ -82,8 +82,8 @@
       "core_value": "96+ developer & security roadmaps",
       "exists": true,
       "status": "VERIFIED_ON_DISK",
-      "scanned_files": 11,
-      "scanned_bytes": 38849,
+      "scanned_files": 29,
+      "scanned_bytes": 74226,
       "scan_capped": true
     },
     {
@@ -94,8 +94,8 @@
       "core_value": "Certifications & hands-on challenges",
       "exists": true,
       "status": "VERIFIED_ON_DISK",
-      "scanned_files": 162,
-      "scanned_bytes": 1307154,
+      "scanned_files": 241,
+      "scanned_bytes": 14285172,
       "scan_capped": true
     },
     {
@@ -119,7 +119,7 @@
       "exists": true,
       "status": "VERIFIED_ON_DISK",
       "scanned_files": 23,
-      "scanned_bytes": 490849,
+      "scanned_bytes": 584686,
       "scan_capped": false
     },
     {
@@ -178,8 +178,8 @@
       "core_value": "52+ agent skills & channel adapters",
       "exists": true,
       "status": "VERIFIED_ON_DISK",
-      "scanned_files": 230,
-      "scanned_bytes": 11268687,
+      "scanned_files": 400,
+      "scanned_bytes": 16330529,
       "scan_capped": true
     },
     {
@@ -202,8 +202,8 @@
       "core_value": "Circuit-breaking AI inference gateway",
       "exists": true,
       "status": "VERIFIED_ON_DISK",
-      "scanned_files": 131,
-      "scanned_bytes": 11973067,
+      "scanned_files": 160,
+      "scanned_bytes": 13053296,
       "scan_capped": true
     },
     {
@@ -214,8 +214,8 @@
       "core_value": "End-to-end encrypted secrets hygiene",
       "exists": true,
       "status": "VERIFIED_ON_DISK",
-      "scanned_files": 132,
-      "scanned_bytes": 3761870,
+      "scanned_files": 148,
+      "scanned_bytes": 3996176,
       "scan_capped": true
     },
     {
@@ -263,7 +263,7 @@
       "exists": true,
       "status": "VERIFIED_ON_DISK",
       "scanned_files": 2,
-      "scanned_bytes": 10378,
+      "scanned_bytes": 10380,
       "scan_capped": false
     },
     {
@@ -287,7 +287,7 @@
       "exists": true,
       "status": "VERIFIED_ON_DISK",
       "scanned_files": 89,
-      "scanned_bytes": 833402,
+      "scanned_bytes": 840106,
       "scan_capped": true
     }
   ],

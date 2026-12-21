@@ -20,10 +20,10 @@
     "departments/dept_08.py": "6fea54413740063ba1763193e0aad0aaf4f2ba7a2b54ebe00fa4bf57f2d000da",
     "departments/dept_09.py": "e18b8968d13b7a8f9c273435f576a28f3139ff1e96438f0e981ccc9a118cd837",
     "departments/dept_10.py": "4e3f7b2c0b3bb7a3602e3b78a7d916edcae389260a5626f36d68f5c1d7124e26",
-    "agent_startup_v22b.db": "a50cede7bf0d3ccfbdfc7f113ad08f83671f16e1d51d7d6d4d973b435c72d7e7",
-    "AGENT_STARTUP_V22B_BLUEPRINT.json": "97635500ffbd5e9fef551681b2175467d45dbff78341365c511d7237878c4ae2",
+    "agent_startup_v22b.db": "9b387a006cee4866984f189681409da1358500303c4b20d24fcd45b22063c9ab",
+    "AGENT_STARTUP_V22B_BLUEPRINT.json": "166e25ad1871bfdfa21393ce313fd50cb9f26256c995673f635693c94da03ab8",
     "AGENT_STARTUP_V22B_DOSSIER.md": "35f02b4c2a59d2a3053290f23af783261cb176a73ee49dbd0311d0960cd19cbb",
     "index.html": "dbb4525544d3027cfd2b20cd5925884e6dc027ca90a2fcc56177550dc95bf6e8"
   },
-  "manifest_sha256": "100e0847f126336536659b57d438a695be505ed706a5de8356272233726b480c"
+  "manifest_sha256": "f59c0c0c3b2899c11483cc69b7d40b9ad48e163b3d443ccbb3cc4bdb3bfb321f"
 }

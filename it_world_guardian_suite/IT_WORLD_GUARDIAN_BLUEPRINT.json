@@ -55,7 +55,7 @@
         }
       ],
       "merkle_root_sha256": "180e0aa0115ca0bc9a609f7be90c6f1537370cfd5943a4833c9566392ff6b187",
-      "hmac_sha256_prefix": "6a1e7c2002877ca3f4a6efcd",
+      "hmac_sha256_prefix": "1bb449fcec4a7a24424d522e",
       "valid_attestation_verified": true,
       "tamper_detected": true
     },
@@ -67,7 +67,7 @@
     "security_governor": {
       "status": "GATED_PENDING_APPROVAL",
       "external_deploy_allowed": false,
-      "approval_id": "5ba8ebfd-ffd2-41e2-9454-8a95bb833037"
+      "approval_id": "79c31849-bb39-4cfc-bffd-ed4b37f4c54d"
     }
   },
   "tracks": [

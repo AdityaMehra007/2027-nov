@@ -1,7 +1,7 @@
 {
   "status": "SUPREME_META_V15B_COMPLETE",
   "version": "V15,000,000,000.0-OMNIVERSE-INFINITE-SOVEREIGN-META-PROMPT-OS",
-  "generated_at_utc": "2026-12-21T06:04:29Z",
+  "generated_at_utc": "2026-12-21T17:11:42Z",
   "crown_lineages_count": 15,
   "execution_divisions_count": 12,
   "divisions_passed_count": 12,
@@ -12,11 +12,6 @@
   "html_path": "E:\\2027 nov\\supreme_meta_v15b_suite\\index.html",
   "blueprint_path": "E:\\2027 nov\\supreme_meta_v15b_suite\\SUPREME_META_V15B_BLUEPRINT.json",
   "dossier_path": "E:\\2027 nov\\supreme_meta_v15b_suite\\SUPREME_META_V15B_DOSSIER.md",
-  "execution_sha256": "8403d9986d244edfe7acb6d3156e489bebee58d8f12e8ea7507cf2e9d3d4d570",
-  "manifest_sha256": "cd400a109b2335cf2885a93fcb7946404e7d53b698be432a67162f1323af5213",
-  "prompt_pack": {
-    "markdown_bytes": 3373974,
-    "xml_bytes": 11381747,
-    "portable_bytes": 18048
-  }
+  "execution_sha256": "d2d7c164245c2d55377e8bebaae0d3e7a74f0892bd40cf384a1c9a5f0f365779",
+  "manifest_sha256": "45f61789243236e6b705815b0a5b16178fd6ed8d59216d692db5aa541d4099e5"
 }

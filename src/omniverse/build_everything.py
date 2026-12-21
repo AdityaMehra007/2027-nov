@@ -36,6 +36,9 @@ class BuildStageSpec:
 
 _STAGE_CATALOG: tuple[BuildStageSpec, ...] = (
     BuildStageSpec("nexus", "Sovereign Nexus Control Switchboard", "CONTROL_PLANE"),
+    BuildStageSpec("persistent_agents_v23b", "Persistent Agents Patterns & 6-Tier Memory OS V23B", "PERSISTENT_AGENTS_OS"),
+    BuildStageSpec("agent_startup_v22b", "Agent-First Startup & Gemini Workforce OS V22B", "AGENT_STARTUP_OS"),
+    BuildStageSpec("public_apis_catalog", "Public APIs & MCP Servers SQLite/FTS5 Catalog", "PUBLIC_APIS_CATALOG"),
     BuildStageSpec("tech_empire_v19b", "Global Tech Empire, GCC, MNC & Startup OS V19B", "TECH_EMPIRE_OS"),
     BuildStageSpec("investments_v18b", "Global Investments, Asset Universes & Fiduciary Capital OS V18B", "INVESTMENTS_OS"),
     BuildStageSpec("hacker_dev_v17b", "Supreme Hacker, Developer & Everything Sovereign OS V17B", "ULTIMATE_HACKER_DEV"),
@@ -195,6 +198,9 @@ class BuildEverythingOrchestrator:
         """Dispatch a single build stage uniformly and compute its SHA-256 receipt."""
         handlers: dict[str, Callable[[], dict[str, Any]]] = {
             "nexus": lambda: self._build_nexus(suite_root),
+            "persistent_agents_v23b": lambda: self._build_persistent_agents_v23b(suite_root, include_prompts),
+            "agent_startup_v22b": lambda: self._build_agent_startup_v22b(suite_root, include_prompts),
+            "public_apis_catalog": lambda: self._build_public_apis_catalog(suite_root),
             "tech_empire_v19b": lambda: self._build_tech_empire_v19b(suite_root, include_prompts),
             "investments_v18b": lambda: self._build_investments_v18b(suite_root, include_prompts),
             "hacker_dev_v17b": lambda: self._build_hacker_dev_v17b(suite_root, include_prompts),
@@ -289,6 +295,69 @@ class BuildEverythingOrchestrator:
             res["prompt_md_bytes"] = pack["markdown_bytes"]
             res["prompt_xml_bytes"] = pack["xml_bytes"]
         return res
+
+    def _build_persistent_agents_v23b(self, suite_root: Path | None, include_prompts: bool) -> dict[str, Any]:
+        from omniverse.persistent_agents_v23b.engine import PersistentAgentsV23BEngine
+        from omniverse.persistent_agents_v23b.prompt_compiler import (
+            export_v23b_prompt_pack,
+        )
+
+        out = self._stage_target(suite_root, "persistent_agents_v23b_suite", "persistent_agents_v23b_suite")
+        man = PersistentAgentsV23BEngine(repo_root=self.repo_root).build_everything(output_dir=out)
+        res: dict[str, Any] = {
+            "patterns_count": man["patterns_count"],
+            "memory_tiers_count": man["memory_tiers_count"],
+            "lifecycle_gates_count": man["lifecycle_gates_count"],
+            "reexecuted_steps": man["reexecuted_steps"],
+            "audit_chain_intact": man["audit_chain_intact"],
+            "real_settled_revenue_inr": man["real_settled_revenue_inr"],
+            "manifest_sha256": man["manifest_sha256"],
+        }
+        if include_prompts:
+            pack = export_v23b_prompt_pack(repo_root=self.repo_root)
+            res["prompt_md_bytes"] = pack["markdown_bytes"]
+            res["prompt_xml_bytes"] = pack["xml_bytes"]
+            res["portable_prompt_bytes"] = pack["portable_bytes"]
+        return res
+
+    def _build_agent_startup_v22b(self, suite_root: Path | None, include_prompts: bool) -> dict[str, Any]:
+        from omniverse.agent_startup_v22b.engine import AgentFirstStartupV22BEngine
+        from omniverse.agent_startup_v22b.prompt_compiler import (
+            export_v22b_prompt_pack,
+        )
+
+        out = self._stage_target(suite_root, "agent_startup_v22b_suite", "agent_startup_v22b_suite")
+        man = AgentFirstStartupV22BEngine(repo_root=self.repo_root).build_everything(output_dir=out)
+        res: dict[str, Any] = {
+            "departments_count": man["departments_count"],
+            "roles_count": man["roles_count"],
+            "playbooks_count": man["playbooks_count"],
+            "department_scripts_count": man["department_scripts_count"],
+            "hash_chain_intact": man["hash_chain_intact"],
+            "real_settled_revenue_inr": man["real_settled_revenue_inr"],
+            "manifest_sha256": man["manifest_sha256"],
+        }
+        if include_prompts:
+            pack = export_v22b_prompt_pack(repo_root=self.repo_root)
+            res["prompt_md_bytes"] = pack["markdown_bytes"]
+            res["prompt_xml_bytes"] = pack["xml_bytes"]
+            res["portable_prompt_bytes"] = pack["portable_bytes"]
+        return res
+
+    def _build_public_apis_catalog(self, suite_root: Path | None) -> dict[str, Any]:
+        from omniverse.public_apis.catalog import DEFAULT_SOURCE_README, build_catalog
+
+        db_path = (suite_root / "public_apis.db") if suite_root is not None else (self.repo_root / "data" / "public_apis.db")
+        readme_path = self.repo_root / DEFAULT_SOURCE_README
+        if not readme_path.exists():
+            return {"status": "SKIPPED_SOURCE_README_MISSING", "readme": str(readme_path)}
+        summary = build_catalog(readme_path=readme_path, db_path=db_path)
+        return {
+            "status": "BUILT",
+            "total_apis": summary["total_apis"],
+            "total_categories": summary["total_categories"],
+            "total_mcp_servers": summary["total_mcp_servers"],
+        }
 
     def _build_tech_empire_v19b(self, suite_root: Path | None, include_prompts: bool) -> dict[str, Any]:
         from omniverse.tech_empire_v19b.engine import TechEmpireV19BEngine

@@ -10,10 +10,10 @@
   "hash_chain_intact": true,
   "zero_speculative_guarantees": true,
   "artifact_hashes": {
-    "INVESTMENTS_V18B_BLUEPRINT.json": "7bef84095d79ff704847605a9ff0af6ceb046890b3c87ccf2d23f59922218fd4",
+    "INVESTMENTS_V18B_BLUEPRINT.json": "c9af0816c11743f8084d91c379c20a64c384e24b548d086b347df0d74744f234",
     "INVESTMENTS_V18B_DOSSIER.md": "bb59b9a248ca8773b00dca6f3407ec8c1206569c78f831afb5db4a3a4df857e9",
     "index.html": "36a953a477774d10126587024f06303eb30a3c53bbf1880d7dd6a4dbefea9bfe",
-    "investments_v18b.db": "d7dd23cad6954cec66e818f18fe866f12b269e22c7e704fb926e4d40617bc5e1",
+    "investments_v18b.db": "81ef08b002bf492166edd4c41ec85cdbbc210f7e9f71b359d2894f37470ed200",
     "assets/inv_01_gold_bullion_sovereign_reserves.py": "d5e0a7f714daab07b8f4beea784ae5ff8eca558e84ce181866a26bb5c6b5b442",
     "assets/inv_02_sovereign_government_bonds.py": "c6c7dff0b00f0f20595f5f0ec5c392f7fdcc86430c5e6f6e00595918bf7642de",
     "assets/inv_03_farmland_timberland_real_assets.py": "e6d5761984564da1bec4932c9856e99869f495f15d383937de274a398bc8724a",
@@ -39,5 +39,5 @@
     "assets/inv_23_systematic_trend_cta.py": "1a2a8e95a58bf98c8eb36727d61e166b56f5917b92064606dad556d20d402f43",
     "assets/inv_24_multi_currency_sovereign_reserve.py": "616fd1322f89eeb7f7c00118f7687c28090dbd345066d77e1c105946df68dfa4"
   },
-  "manifest_sha256": "a6278b42b45da120ff799b6f60ef36ab01f64258ff074e3cb193eef3239aded8"
+  "manifest_sha256": "adde6d7fa38ef5f047e5d73fef8159c1afd9231caf49b116d7a6c06c8bf8e865"
 }

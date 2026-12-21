@@ -2433,6 +2433,39 @@ def main():
             f"Bridges=4 | Cores=4 | UI={client.get('/infisical').status_code}"
         )
 
+        # 43. Agent-First Startup & Gemini Workforce OS (V22B)
+        _as_ov = client.get("/api/v1/agent-startup/overview").json()
+        _as_pl = client.get("/api/v1/agent-startup/plan").json()
+        print(
+            f"43. Agent Startup V22B    : Depts={_as_ov.get('totals', {}).get('departments_count')} | "
+            f"Roles={_as_ov.get('totals', {}).get('roles_count')} | "
+            f"Playbooks={_as_ov.get('totals', {}).get('playbooks_count')} | "
+            f"Settled=INR {_as_pl.get('accounting', {}).get('real_settled_revenue_inr', 0.0):.2f} | "
+            f"Gate={_as_pl.get('security_governor', {}).get('status')} | "
+            f"UI={client.get('/agent-startup').status_code}"
+        )
+
+        # 44. Persistent Agents Patterns & 6-Tier Memory OS (V23B)
+        _pa_ov = client.get("/api/v1/persistent-agents/overview").json()
+        _pa_sim = client.post("/api/v1/persistent-agents/simulate-crash-resume").json()
+        print(
+            f"44. Persistent Agents V23B: Patterns={_pa_ov.get('totals', {}).get('patterns_count')} | "
+            f"MemoryTiers={_pa_ov.get('totals', {}).get('memory_tiers_count')} | "
+            f"Gates={_pa_ov.get('totals', {}).get('lifecycle_gates_count')} | "
+            f"Reexecuted={_pa_sim.get('reexecuted_steps')} | "
+            f"Chain={_pa_sim.get('audit_chain_intact')} | "
+            f"UI={client.get('/persistent-agents').status_code}"
+        )
+
+        # 45. Public APIs & MCP Servers Catalog
+        _pub_sum = client.get("/api/v1/public-apis/summary").json()
+        _pub_mcp = client.get("/api/v1/public-apis/mcp-servers").json()
+        print(
+            f"45. Public APIs Catalog   : APIs={_pub_sum.get('total_apis')} | "
+            f"Categories={_pub_sum.get('total_categories')} | "
+            f"MCPServers={len(_pub_mcp.get('mcp_servers', []))}"
+        )
+
         elapsed = (time.time() - t0) * 1000.0
         print("=" * 80)
         print(f"  ALL ENGINES EXECUTED & 100% OPERATIONAL IN {elapsed:.2f} ms")
