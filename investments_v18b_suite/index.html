@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OMEGA V18B — Global Investments, Asset Universes &amp; Fiduciary Capital OS</title>
+  <style>
+    :root {
+      --bg: #050a14; --panel: #0f172a; --border: #1e293b;
+      --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8;
+      --green: #10b981; --amber: #f59e0b;
+    }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 24px; line-height: 1.5; }
+    .wrap { max-width: 1380px; margin: 0 auto; }
+    .hero { background: linear-gradient(135deg, #0b132b, #1e1b4b); border: 1px solid #334155; border-radius: 14px; padding: 24px; margin-bottom: 20px; }
+    h1 { margin: 0 0 8px 0; font-size: 1.7rem; color: #f8fafc; }
+    .sub { color: var(--muted); font-size: 0.94rem; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-width: 0; }
+    .kpi-lbl { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .kpi-val { font-size: 0.96rem; font-weight: 700; color: var(--accent); overflow-wrap: anywhere; }
+    .kpi-val.green { color: var(--green); }
+    .kpi-val.amber { color: var(--amber); }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 18px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    code { background: #070d1a; padding: 2px 6px; border-radius: 5px; color: #7dd3fc; font-size: 0.81rem; }
+    td:first-child code, .badge { white-space: nowrap; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; }
+    .era-past { background: #334155; color: #e2e8f0; }
+    .era-present { background: #065f46; color: #6ee7b7; }
+    .era-future { background: #1e3a8a; color: #93c5fd; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    input, select, button { background: #070d1a; color: var(--text); border: 1px solid #334155; border-radius: 8px; padding: 8px 12px; }
+    button { background: #0284c7; border-color: #0ea5e9; font-weight: 600; cursor: pointer; }
+    pre { background: #030712; border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>PROJECT OMEGA V18B — Global Investments, Asset Universes &amp; Fiduciary Capital OS</h1>
+    <div class="sub">
+      <code>V18,000,000,000.0-GLOBAL-INVESTMENTS-PORTFOLIO-OS-OMNIVERSE</code> | <strong>EDUCATIONAL QUANT MODEL ONLY (NOT FINANCIAL ADVICE / ZERO GUARANTEED RETURNS)</strong> |
+      Reconciled Collected Revenue = <strong>INR 0.00</strong> (isolated from Paper Simulation) | <strong>SecurityGovernor = GATED_PENDING_APPROVAL</strong>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="card"><div class="kpi-lbl">Past/Present/Future Assets</div><div class="kpi-val">24 Asset Classes</div></div>
+    <div class="card"><div class="kpi-lbl">Portfolio Methodologies</div><div class="kpi-val">16 Global Strategies</div></div>
+    <div class="card"><div class="kpi-lbl">Risk &amp; Ruin Laws</div><div class="kpi-val">12 Math &amp; Tail Models</div></div>
+    <div class="card"><div class="kpi-lbl">Live Broker Execution</div><div class="kpi-val amber">GATED_PENDING_APPROVAL</div></div>
+    <div class="card"><div class="kpi-lbl">Guaranteed Returns</div><div class="kpi-val green">NONE (0x Leverage Default)</div></div>
+  </div>
+
+  <div class="panel">
+    <h2>Quantitative Portfolio &amp; VaR Simulator (Paper Model Only)</h2>
+    <div class="controls">
+      <label>Capital (INR): <input id="cap" type="number" value="1200000" min="1000" /></label>
+      <label>Years: <input id="yrs" type="number" value="15" min="1" max="50" /></label>
+      <label>Monthly SIP (INR): <input id="sip" type="number" value="25000" min="0" /></label>
+      <label>Profile:
+        <select id="prof">
+          <option value="BALANCED" selected>BALANCED</option>
+          <option value="CONSERVATIVE">CONSERVATIVE</option>
+          <option value="GROWTH">GROWTH</option>
+          <option value="BARBELL">BARBELL</option>
+        </select>
+      </label>
+      <button onclick="runAlloc()">Simulate Allocation</button>
+      <a href="/api/v1/investments/overview" style="color:#38bdf8">JSON Overview</a> &nbsp;|&nbsp;
+      <a href="/nexus" style="color:#38bdf8">Sovereign Nexus</a>
+    </div>
+    <pre id="allocOut">Click "Simulate Allocation" or query GET /api/v1/investments/allocate</pre>
+  </div>
+
+  <div class="panel">
+    <h2>24 Past / Present / Future Asset Classes</h2>
+    <table><thead><tr><th>ID</th><th>Era</th><th>Class</th><th>Name</th><th>Liquidity</th><th>Vol Band</th><th>Max Drawdown</th></tr></thead>
+    <tbody><tr><td><code>INV-01</code></td><td><span class='badge era-past'>PAST</span></td><td><code>COMMODITY_STORE_OF_VALUE</code></td><td><strong>Physical Gold Bullion &amp; Sovereign Gold Reserves</strong></td><td>T+1 to T+2 days</td><td>14% - 19%</td><td>40%</td></tr>
+<tr><td><code>INV-02</code></td><td><span class='badge era-past'>PAST</span></td><td><code>SOVEREIGN_TREASURIES</code></td><td><strong>Long-History Sovereign Government Bonds &amp; G-Secs</strong></td><td>T+1 days</td><td>4% - 13%</td><td>25% (long duration rate shock)</td></tr>
+<tr><td><code>INV-03</code></td><td><span class='badge era-past'>PAST</span></td><td><code>LAND_AND_FARMLAND</code></td><td><strong>Agricultural Farmland, Timberland &amp; Productive Land</strong></td><td>Months to Years (Illiquid)</td><td>6% - 12% (appraisal-smoothed)</td><td>30%</td></tr>
+<tr><td><code>INV-04</code></td><td><span class='badge era-past'>PAST</span></td><td><code>INDUSTRIAL_EQUITIES</code></td><td><strong>Chartered Blue-Chip Dividend &amp; Cashflow Equities</strong></td><td>T+1 days</td><td>14% - 22%</td><td>50% (recession bear markets)</td></tr>
+<tr><td><code>INV-05</code></td><td><span class='badge era-past'>PAST</span></td><td><code>COMMERCIAL_TRADE_CREDIT</code></td><td><strong>Discounted Commercial Paper &amp; Trade Bills</strong></td><td>7 to 90 days</td><td>1% - 3%</td><td>Default tail on uncollateralized issuers</td></tr>
+<tr><td><code>INV-06</code></td><td><span class='badge era-past'>PAST</span></td><td><code>DIRECT_PHYSICAL_REAL_ESTATE</code></td><td><strong>Direct Urban Residential &amp; Commercial Rental Property</strong></td><td>3 to 12+ months</td><td>8% - 15%</td><td>35%</td></tr>
+<tr><td><code>INV-07</code></td><td><span class='badge era-present'>PRESENT</span></td><td><code>CASH_EQUIVALENT_RUNWAY</code></td><td><strong>Emergency Liquid Debt, Overnight Funds &amp; Bank Auto-Sweep</strong></td><td>Instant to T+1</td><td>0.3% - 1.2%</td><td>&lt; 0.5% (AAA/sovereign overnight only)</td></tr>
+<tr><td><code>INV-08</code></td><td><span class='badge era-present'>PRESENT</span></td><td><code>INDIA_INDEX_EQUITIES</code></td><td><strong>Broad India Market Index Funds (Nifty 50 / Nifty 500)</strong></td><td>T+1 to T+2</td><td>15% - 21%</td><td>55% (2008 / 2020 systemic shocks)</td></tr>
+<tr><td><code>INV-09</code></td><td><span class='badge era-present'>PRESENT</span></td><td><code>US_TECH_AND_SP500</code></td><td><strong>Global &amp; US Core Equities (S&amp;P 500 / Nasdaq-100 / MSCI ACWI)</strong></td><td>T+1 to T+3</td><td>16% - 24%</td><td>50%</td></tr>
+<tr><td><code>INV-10</code></td><td><span class='badge era-present'>PRESENT</span></td><td><code>INFLATION_PROTECTED_BONDS</code></td><td><strong>TIPS &amp; Floating-Rate Inflation-Indexed Debt</strong></td><td>T+1 to T+2</td><td>3% - 8%</td><td>15%</td></tr>
+<tr><td><code>INV-11</code></td><td><span class='badge era-present'>PRESENT</span></td><td><code>CORPORATE_IG_BONDS</code></td><td><strong>Investment-Grade Corporate Bond &amp; Target-Maturity Laddering</strong></td><td>T+1 to T+2</td><td>4% - 9%</td><td>18%</td></tr>
+<tr><td><code>INV-12</code></td><td><span class='badge era-present'>PRESENT</span></td><td><code>REITS_AND_INVITS</code></td><td><strong>Listed Commercial REITs &amp; Power/Highway InvITs</strong></td><td>T+1 exchange liquidity</td><td>11% - 18%</td><td>35%</td></tr>
+<tr><td><code>INV-13</code></td><td><span class='badge era-present'>PRESENT</span></td><td><code>SMALL_MID_FACTOR_EQUITIES</code></td><td><strong>Small-Cap Value &amp; Profitability-Screened Factor Equities</strong></td><td>T+1 to T+2</td><td>20% - 30%</td><td>65%</td></tr>
+<tr><td><code>INV-14</code></td><td><span class='badge era-present'>PRESENT</span></td><td><code>PROFITABLE_MICRO_SAAS_ACQUISITIONS</code></td><td><strong>Bootstrapped Cashflowing Micro-SaaS &amp; Digital Asset Ownership</strong></td><td>12 to 48+ months (Operated Equity)</td><td>22% - 40% (concentration risk)</td><td>80% if platform API or churn spikes</td></tr>
+<tr><td><code>INV-15</code></td><td><span class='badge era-present'>PRESENT</span></td><td><code>SEED_VENTURE_POWER_LAW</code></td><td><strong>Early-Stage Deep-Tech Venture &amp; Angel Syndicates</strong></td><td>7 to 12 years (Highly Illiquid)</td><td>45% - 80%+</td><td>100% per individual position</td></tr>
+<tr><td><code>INV-16</code></td><td><span class='badge era-present'>PRESENT</span></td><td><code>SME_INVOICE_FACTORING_TREDS</code></td><td><strong>Verified B2B Receivable Discounting &amp; TReDS Senior Tranches</strong></td><td>30 to 90 days</td><td>2% - 5%</td><td>Default exposure on non-anchor SMEs — cap &lt;= 5% portfolio</td></tr>
+<tr><td><code>INV-17</code></td><td><span class='badge era-present'>PRESENT</span></td><td><code>BROAD_COMMODITIES_AND_ENERGY</code></td><td><strong>Diversified Commodities, Industrial Metals &amp; Energy Producers</strong></td><td>T+1 to T+2</td><td>18% - 28%</td><td>55%</td></tr>
+<tr><td><code>INV-18</code></td><td><span class='badge era-present'>PRESENT</span></td><td><code>HUMAN_CAPITAL_RSU_AND_SKILL_EQUITY</code></td><td><strong>Founder Equity, Principal Engineering Human Capital &amp; IP Royalties</strong></td><td>Continuous cashflow + vesting cliffs</td><td>N/A (Concentrated career risk — hedge via external liquid index portfolio)</td><td>Platform/employer obsolescence if skills stagnate</td></tr>
+<tr><td><code>INV-19</code></td><td><span class='badge era-future'>FUTURE</span></td><td><code>PROTECTIVE_OPTIONS_COLLAR</code></td><td><strong>Defined-Risk Covered-Call &amp; Protective Collar Overlays</strong></td><td>Exchange continuous</td><td>8% - 15% (dampened vs unhedged equity)</td><td>Capped by long protective put strike minus net premium</td></tr>
+<tr><td><code>INV-20</code></td><td><span class='badge era-future'>FUTURE</span></td><td><code>TOKENIZED_TBILLS_AND_RWA</code></td><td><strong>Audited Tokenized US T-Bills &amp; Regulated On-Chain Money Markets</strong></td><td>T+0 to T+1</td><td>0.5% - 1.5%</td><td>Smart-contract &amp; regulatory compliance risk — limit to verified audited issuers</td></tr>
+<tr><td><code>INV-21</code></td><td><span class='badge era-future'>FUTURE</span></td><td><code>CLEAN_GRID_STORAGE_YIELDCO</code></td><td><strong>Grid-Scale Battery Storage, Solar PPA &amp; Clean Compute Infrastructure</strong></td><td>T+1 listed / Multi-year PPA</td><td>12% - 20%</td><td>35% (interest-rate sensitive duration)</td></tr>
+<tr><td><code>INV-22</code></td><td><span class='badge era-future'>FUTURE</span></td><td><code>AGENTIC_COMPUTE_ROYALTY_POOLS</code></td><td><strong>Verified Enterprise API &amp; Autonomous Workflow IP Licensing Pools</strong></td><td>Quarterly distributions</td><td>18% - 28%</td><td>Model commoditization requiring continuous feature moats</td></tr>
+<tr><td><code>INV-23</code></td><td><span class='badge era-future'>FUTURE</span></td><td><code>QUANTUM_RESILIENT_SYSTEMATIC_CTA</code></td><td><strong>Multi-Asset Trend-Following &amp; Volatility-Targeted Systematic Allocation</strong></td><td>T+1 to T+2</td><td>10% - 15%</td><td>22% (whipsaw range-bound regimes)</td></tr>
+<tr><td><code>INV-24</code></td><td><span class='badge era-future'>FUTURE</span></td><td><code>MULTI_CURRENCY_SOVEREIGN_RESERVE</code></td><td><strong>Hard-Currency Basket (USD/CHF/SGD/AED/INR) PPP Arbitrage Treasury</strong></td><td>T+1 FX wire</td><td>4% - 9% vs INR</td><td>FX mean-reversion cycles</td></tr></tbody></table>
+  </div>
+
+  <div class="panel">
+    <h2>16 Institutional Investment Strategies</h2>
+    <table><thead><tr><th>ID</th><th>Strategy</th><th>School</th><th>Core Rule</th><th>Failure Mode</th></tr></thead>
+    <tbody><tr><td><code>STRAT-01</code></td><td><strong>Global Core-Satellite Low-Cost Indexing</strong></td><td>Vanguard / Bogle</td><td><code>80-90% Broad Global/India Index (TER &lt; 0.30%) + 10-20% high-conviction satellites</code></td><td>Panic selling in -40% drawdowns</td></tr>
+<tr><td><code>STRAT-02</code></td><td><strong>All-Weather Risk Parity</strong></td><td>Bridgewater / Dalio</td><td><code>Equalize volatility-weighted risk contribution across Growth, Recession, Inflation &amp; Deflation regimes</code></td><td>Prolonged rising rates hurting nominal duration simultaneously</td></tr>
+<tr><td><code>STRAT-03</code></td><td><strong>Harvard Endowment Black-Litterman Blend</strong></td><td>Black-Litterman (Harvard V9B)</td><td><code>Combine market-equilibrium implied returns Sigma*w with confidence-weighted views cleanly</code></td><td>Overconfident tactical view weights</td></tr>
+<tr><td><code>STRAT-04</code></td><td><strong>Antifragile Barbell Allocation</strong></td><td>Taleb</td><td><code>80-90% ultra-safe sovereign T-Bills/Runway + 10-20% convex high-upside assets (0% fragile mid-risk)</code></td><td>Neglecting negative-carry decay inside speculative convex leg</td></tr>
+<tr><td><code>STRAT-05</code></td><td><strong>Fractional Kelly Geometric Growth (0.25x)</strong></td><td>Thorp / Shannon</td><td><code>f* = 0.25 * (edge / variance); never bet full Kelly or borrow on margin</code></td><td>Overestimating edge or underestimating fat-tail variance</td></tr>
+<tr><td><code>STRAT-06</code></td><td><strong>Wide-Moat Free-Cashflow Quality Compounding</strong></td><td>Buffett / Munger</td><td><code>Buy ROIC &gt; 18%, low debt/equity (&lt;0.5x), pricing-power businesses below intrinsic FCF yield</code></td><td>Value traps with decaying competitive moats</td></tr>
+<tr><td><code>STRAT-07</code></td><td><strong>Fama-French Five-Factor Equity Tilt</strong></td><td>Fama-French / DFA</td><td><code>Tilt market beta systematically toward Small, Value, Profitability (RMW) &amp; Conservative Investment</code></td><td>Multi-year factor tracking error vs headline benchmarks</td></tr>
+<tr><td><code>STRAT-08</code></td><td><strong>Swensen Institutional Liquidity Tiering</strong></td><td>Yale / Swensen</td><td><code>Match liquid buckets to 3-year cash needs before allocating illiquid real/private equity</code></td><td>Retail investors mimicking institutional illiquidity with high 2-and-20 fees</td></tr>
+<tr><td><code>STRAT-09</code></td><td><strong>India Tax-Aware LTCG/STCG &amp; 87A/44ADA Harvester</strong></td><td>India Tax Alpha</td><td><code>Harvest annual tax-free LTCG exemption cleanly, maximize 44ADA 50% shield &amp; avoid short-term churn</code></td><td>Violating wash/holding-period tax rules or skipping Schedule FA</td></tr>
+<tr><td><code>STRAT-10</code></td><td><strong>Multi-Currency Purchasing-Power Sovereign Ladder</strong></td><td>FX Parity / PPP</td><td><code>Hold operating runway in domestic INR liquid bills while sweeping long-term surplus into USD/Global ACWI</code></td><td>Exceeding FEMA/LRS boundaries or ignoring FX wire spread</td></tr>
+<tr><td><code>STRAT-11</code></td><td><strong>Cashflow-First Entrepreneurial Reinvestment Waterfall</strong></td><td>OMNIVERSE Treasury Law</td><td><code>Stage 1: 6m Cash Runway -&gt; Stage 2: Zero High-Cost Debt -&gt; Stage 3: High-ROI Business Systems -&gt; Stage 4: Global Index Assets</code></td><td>Keeping 100% net worth locked inside one fragile startup</td></tr>
+<tr><td><code>STRAT-12</code></td><td><strong>CTA Volatility-Targeted Trend Following</strong></td><td>Systematic Macro (`Backtester`)</td><td><code>Scale trend weights inversely to 20d/60d realized volatility with trailing drawdown stops</code></td><td>Whipsaw losses in sideways choppy markets</td></tr>
+<tr><td><code>STRAT-13</code></td><td><strong>Protective Collar Tail-Risk Overlay</strong></td><td>Black-Scholes (`DerivativesEngine`)</td><td><code>Sell OTM covered calls (~20-delta) to partially finance OTM protective puts on concentrated ESOP/equity</code></td><td>Capping upside during sharp vertical rallies</td></tr>
+<tr><td><code>STRAT-14</code></td><td><strong>Profitable Micro-SaaS Rollup &amp; Automation</strong></td><td>Operating HoldCo</td><td><code>Acquire cashflowing B2B SaaS &lt; 4.5x SDE, automate support/infra with AI Agents, reinvest cashflow</code></td><td>Key-person founder dependency or SEO traffic collapse</td></tr>
+<tr><td><code>STRAT-15</code></td><td><strong>Liability-Driven Bucket Matching</strong></td><td>Institutional ALM</td><td><code>Match near-term dated liabilities (tax, tuition, EMI) strictly to maturity-matched sovereign debt</code></td><td>Reinvesting fixed-maturity cash at lower future rates</td></tr>
+<tr><td><code>STRAT-16</code></td><td><strong>Clean-Grid &amp; Deep-Tech Infrastructure Compounder</strong></td><td>Real Assets Yield</td><td><code>Combine inflation-linked grid InvIT yield + global semiconductor/cloud picks-and-shovels</code></td><td>Overpaying during capex hype peaks</td></tr></tbody></table>
+  </div>
+
+  <div class="panel">
+    <h2>12 Financial Risk &amp; Variance-Drag Laws</h2>
+    <table><thead><tr><th>ID</th><th>Law</th><th>Formula</th><th>Hard Guardrail</th></tr></thead>
+    <tbody><tr><td><code>RISK-01</code></td><td><strong>Geometric vs Arithmetic Variance Drag</strong></td><td><code>g_real ~= mu_arith - 0.5 * sigma^2</code></td><td>Reject any asset claim ignoring volatility drag</td></tr>
+<tr><td><code>RISK-02</code></td><td><strong>Sequence-of-Returns Ruin Risk</strong></td><td><code>early_-40%_drawdown_plus_withdrawals =&gt; permanent_capital_depletion</code></td><td>Never fund near-term obligations from volatile equity</td></tr>
+<tr><td><code>RISK-03</code></td><td><strong>Monte Carlo Value-at-Risk &amp; Expected Shortfall (CVaR 99%)</strong></td><td><code>CVaR_99 = E[loss | loss &gt; VaR_99]</code></td><td>Hard limit on 99% CVaR relative to liquid net worth</td></tr>
+<tr><td><code>RISK-04</code></td><td><strong>Single-Asset / Employer Concentration Ruin</strong></td><td><code>single_name_weight &lt;= 15% of liquid NW (outside controlled founder company)</code></td><td>Flag single equity &gt; 25% of total wealth as CRITICAL</td></tr>
+<tr><td><code>RISK-05</code></td><td><strong>Fee &amp; Expense-Ratio Compounding Erosion</strong></td><td><code>wealth_retained_30y = (1 - ter)^30</code></td><td>Zero high-load insurance-investment hybrids</td></tr>
+<tr><td><code>RISK-06</code></td><td><strong>Tax-Churn &amp; STCG Drag</strong></td><td><code>net_cagr = gross_cagr - realized_churn_tax_drag</code></td><td>Maintain dedicated tax escrow account</td></tr>
+<tr><td><code>RISK-07</code></td><td><strong>Leverage, Margin Call &amp; Forced Liquidation</strong></td><td><code>borrowed_ratio &gt; 0 flips survivable drawdown into total wipeout</code></td><td>Block unapproved derivatives/margin execution in SecurityGovernor</td></tr>
+<tr><td><code>RISK-08</code></td><td><strong>Counterparty Fraud, Rug-Pull &amp; Guaranteed-Return Trap</strong></td><td><code>advertised_guaranteed_alpha &gt; sovereign_risk_free + 3% =&gt; fraud/hidden_tail_flag</code></td><td>Mandatory SecurityGovernor rejection on guaranteed ROI promises</td></tr>
+<tr><td><code>RISK-09</code></td><td><strong>Inflation Purchasing-Power Illusion</strong></td><td><code>real_return = (1 + nominal) / (1 + inflation) - 1</code></td><td>Always report real vs nominal wealth separately</td></tr>
+<tr><td><code>RISK-10</code></td><td><strong>Illiquidity Discount &amp; Fire-Sale Haircut</strong></td><td><code>stressed_exit_value = nav * (1 - illiquidity_haircut)</code></td><td>Verify emergency fund coverage &gt;= 6 months first</td></tr>
+<tr><td><code>RISK-11</code></td><td><strong>FX &amp; Sovereign Home-Bias Drift</strong></td><td><code>global_purchasing_power = inr_assets / fx_depreciation_factor</code></td><td>Report cross-border FX impact cleanly</td></tr>
+<tr><td><code>RISK-12</code></td><td><strong>Behavioral Whip-Saw &amp; Horizon Mismatch</strong></td><td><code>investor_return &lt; fund_return due to buying highs &amp; selling bottoms</code></td><td>SecurityGovernor HITL cooldown before impulsive sells</td></tr></tbody></table>
+  </div>
+</div>
+<script>
+async function runAlloc() {
+  const cap = Number(document.getElementById('cap').value || 1200000);
+  const yrs = Number(document.getElementById('yrs').value || 15);
+  const sip = Number(document.getElementById('sip').value || 25000);
+  const prof = document.getElementById('prof').value;
+  const out = document.getElementById('allocOut');
+  out.textContent = 'Querying /api/v1/investments/allocate...';
+  const r = await fetch(`/api/v1/investments/allocate?investable_capital_inr=${cap}&horizon_years=${yrs}&monthly_contribution_inr=${sip}&risk_profile=${prof}`);
+  out.textContent = JSON.stringify(await r.json(), null, 2);
+}
+</script>
+</body>
+</html>

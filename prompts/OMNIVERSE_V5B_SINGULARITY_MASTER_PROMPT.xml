@@ -24,7 +24,7 @@
       <horizon id="H6" window="Years 2-5" target="Scale &amp; Optional MS Bridge">Operate global software/AI agency compounding or leverage 2+ yrs FinOps/AI track + math/CS bridge into global MSBA/OMSCS || exit=Audited tax compliance (44ADA/GST) + high-margin asset equity</horizon>
       <horizon id="H7" window="Years 6-30" target="Compounding Sovereign Wealth">Reinvest post-tax free cashflow under SecurityGovernor capital guardrails into global indices, T-Bills &amp; deep-tech IP || exit=Multi-currency liquid net worth with zero unhedged ruin risk</horizon>
     </horizons>
-    <skills count="40">
+    <skills count="42">
       <skill name="agi-asi-skill-forge">Operates PROJECT OMEGA V7B (V7,000,000,000.0): All Tools &amp; Skills Atlas (30+ workspace skills, machine skill census, 22 internal + 54 MCP tools), All-Job-Description Skill Forge (124+ career/JD specs), Bounded AGI -&gt; Corrigible ASI architecture, /agi-asi War Room, and V7B Master Prompt.</skill>
       <skill name="ai-foundry-optimizer">Optimizes multi-model LLM routing, token budgets, quantization choices, and inference unit economics across OmniRoute Gateway and local/cloud tiers with strict gross-margin and SecurityGovernor guardrails.</skill>
       <skill name="browser-qa">Uses Antigravity's built-in Browser Subagent or live HTTP probe to verify OMEGA-OS Mission Control routes (/atlas, /goals, /evals, /cosmos300, /megacorp, /omega) with zero console/network errors.</skill>
@@ -34,8 +34,10 @@
       <skill name="dpi-qcomm-engine">Analyzes India Digital Public Infrastructure (UPI 2.0, ONDC, Account Aggregator, DigiLocker) and 10-minute Quick-Commerce unit economics, SLA routing, and working-capital turnover.</skill>
       <skill name="eval-and-redteam">Runs the OMEGA-OS 100-Case Golden Evaluation Suite and OWASP LLM Top 10 Red-Team suite, publishing a verified Markdown scorecard.</skill>
       <skill name="first-principles-sol">Decomposes complex engineering, economic, and career bottlenecks from physical, mathematical, and constraint-level first principles before selecting tooling or strategy.</skill>
+      <skill name="global-investments-os">Operates PROJECT OMEGA V18B (V18,000,000,000.0): Complete Past/Present/Future Investment Universe (24 Asset Classes, 16 Strategies, 12 Quantitative Risk Laws), Variance-Drag Compounding &amp; Monte Carlo VaR/Greeks, Hash-Chained Paper Portfolio Rebalances, /investments War Room &amp; V18B + Portable Master Prompts under strict SecurityGovernor HITL gates and zero guaranteed returns.</skill>
       <skill name="global-market-influence">Operates PROJECT OMEGA V8B (V8,000,000,000.0): Global Influence &amp; Geoeconomic Levers (12), High-Signal Authority Channels (8), Cross-Border FX/GST-LUT Pricing Calculator, Client ROI &amp; Payback Proposal Forge, Macro/DSO Shock Stress-Tester, /market-influence War Room, and V8B Master Prompt.</skill>
       <skill name="global-money-engine">Operates the Global Money Engine (ADR-0009) from ₹1/day to ₹1,00,000/day across FY26-27 India tax/FX, 27-metric unit economics, 29 benchmarks, 10 deliverables, 24 n8n workflows, and V2B Antigravity Master Prompt packs.</skill>
+      <skill name="global-tech-empire-os">Operates PROJECT OMEGA V19B (V19,000,000,000.0): Global Tech Empire, GCC, MNC &amp; Startup Build-Everything OS (24 Past/Present/Future Flagship Projects, 18 GCC/MNC/Startup Archetypes, 12 Core Tech Engines), hash-chained SQLite WAL simulations, /tech-empire War Room &amp; V19B + Portable Master Prompts under strict SecurityGovernor HITL gates.</skill>
       <skill name="hacker-dev-omniverse">Operates PROJECT OMEGA V4B Hacker, Developer &amp; Open-Source Codex: 20+ workspace repos, 44,976 DevUniverse FTS5 nodes, 16 Build-Your-Own-X systems, 23 BYOX benchmarks, 4 runnable prototypes, 12 hacker archetypes, and V4B Master Prompt packs.</skill>
       <skill name="hacker-dev-ultimate-v17b">Operates PROJECT OMEGA V17B (V17,000,000,000.0): Biggest Supreme Hacker, Developer &amp; Everything Master Prompt (Portable + V1B..V17B MD/XML), 22 open-source dev corpora, 9 scratch systems kernels, 16 executable Hyper-Pillars, /hacker-dev War Room &amp; SecurityGovernor HITL gates.</skill>
       <skill name="hacker-it-world-guardian">Operates PROJECT OMEGA V11B (V11,000,000,000.0): Hacker Defensive Security, ALL 20 Principal IT Industry Tracks, 10 World-Improvement Missions (Aether WGS84 Hazard Radar, Merkle+HMAC SBOM Tamper Detection, DevUniverse 44.9k, AST &amp; SQL Firewalls), /it-guardian War Room, and V11B + Portable Master Prompts.</skill>
@@ -93,7 +95,7 @@
       <agent name="Quality Assurance Agent" tier="EXECUTE_SANDBOX">Verify test coverage, regression reproduction &amp; output fidelity || tools=code_audit, math_simulate</agent>
       <agent name="Chief Risk Officer Agent" tier="APPROVE_GATED">Audit cross-system financial, operational &amp; governance gates || tools=macro_analyze, quant_backtest, bond_price, money_market_analyze, aether_hazard_assess, omniverse_ledger_read</agent>
     </agent_os_roles>
-    <mcp_tools count="87">
+    <mcp_tools count="95">
       <mcp_tool name="generate_growth_kit">Generate a localized SMB growth kit (social captions, hooks, WhatsApp store copy, and pitch).</mcp_tool>
       <mcp_tool name="get_system_status">Inspect live system diagnostics, database health, disk availability, and memory usage.</mcp_tool>
       <mcp_tool name="evaluate_resilience_risk">Evaluate multi-hazard climate and disaster resilience vulnerability index for coordinates.</mcp_tool>
@@ -181,6 +183,14 @@
       <mcp_tool name="hacker_dev_do_everything">Execute all 16 V17B Hacker, Systems Developer &amp; OMEGA Hyper-Pillars under SecurityGovernor &amp; cash isolation.</mcp_tool>
       <mcp_tool name="hacker_dev_compile_prompt">Compile V17B Biggest Hacker, Developer &amp; Everything Prompt (markdown, xml, or portable).</mcp_tool>
       <mcp_tool name="hacker_dev_build_everything">Materialize 16 V17B pillar modules, hacker_dev_v17b.db, /hacker-dev HTML, prompts &amp; SHA-256 manifest.</mcp_tool>
+      <mcp_tool name="investments_overview">Return V18B 24 Asset Classes, 16 Portfolio Strategies, 12 Risk Models &amp; Fiduciary Guardrails.</mcp_tool>
+      <mcp_tool name="investments_allocate">Compute risk-targeted educational asset allocation, geometric variance-drag compounding &amp; Monte Carlo VaR under HITL.</mcp_tool>
+      <mcp_tool name="investments_rebalance_paper">Execute hash-chained SQLite WAL PAPER_SIMULATION portfolio rebalance with 0 live broker orders.</mcp_tool>
+      <mcp_tool name="investments_build_everything">Materialize 24 asset simulators, investments_v18b.db, /investments HTML &amp; SHA-256 manifest.</mcp_tool>
+      <mcp_tool name="tech_empire_overview">Return V19B 24 Past/Present/Future Flagship Projects, 18 GCC/MNC/Startup Archetypes &amp; 12 Core Tech Engines.</mcp_tool>
+      <mcp_tool name="tech_empire_architect">Synthesize a deterministic GCC, MNC, STARTUP, or HYBRID_EMPIRE tech-company blueprint under HITL gating.</mcp_tool>
+      <mcp_tool name="tech_empire_simulate">Run hash-chained SQLite WAL SANDBOX_SIMULATION_ONLY tech-empire simulation with 0 live deployments.</mcp_tool>
+      <mcp_tool name="tech_empire_build_everything">Materialize 24 project blueprint scripts, tech_empire_v19b.db, /tech-empire HTML &amp; SHA-256 manifest.</mcp_tool>
     </mcp_tools>
   </master_plan>
 <omniverse_v4b_hacker_dev_master_prompt version="4000000000.0-HACKER-DEV-OMNIVERSE">

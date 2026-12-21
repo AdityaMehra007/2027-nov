@@ -2,15 +2,15 @@
   "version": "V17,000,000,000.0-HACKER-DEVELOPER-OMNIVERSE-ULTIMATE-OS",
   "status": "HACKER_DEV_V17B_READY",
   "ethical_scope": "AUTHORIZED_DEFENSIVE_LAB_ONLY",
-  "generated_at_utc": "2026-12-14T00:18:10Z",
+  "generated_at_utc": "2026-12-21T00:20:57Z",
   "totals": {
     "repos_cataloged": 22,
     "repos_present": 22,
     "scratch_kernels_count": 9,
     "scratch_kernels_present": 9,
     "hyper_pillars_count": 16,
-    "total_scanned_files": 7301,
-    "total_scanned_bytes": 436249904,
+    "total_scanned_files": 2296,
+    "total_scanned_bytes": 243722320,
     "polyglot_languages_count": 25,
     "crown_lineages_count": 17,
     "zero_speculative_guarantees": true
@@ -82,8 +82,8 @@
       "core_value": "96+ developer & security roadmaps",
       "exists": true,
       "status": "VERIFIED_ON_DISK",
-      "scanned_files": 1000,
-      "scanned_bytes": 846659,
+      "scanned_files": 29,
+      "scanned_bytes": 74226,
       "scan_capped": true
     },
     {
@@ -94,8 +94,8 @@
       "core_value": "Certifications & hands-on challenges",
       "exists": true,
       "status": "VERIFIED_ON_DISK",
-      "scanned_files": 1000,
-      "scanned_bytes": 136740041,
+      "scanned_files": 241,
+      "scanned_bytes": 14285172,
       "scan_capped": true
     },
     {
@@ -166,9 +166,9 @@
       "core_value": "Sustainable engineering governance",
       "exists": true,
       "status": "VERIFIED_ON_DISK",
-      "scanned_files": 326,
-      "scanned_bytes": 169681820,
-      "scan_capped": false
+      "scanned_files": 263,
+      "scanned_bytes": 156971179,
+      "scan_capped": true
     },
     {
       "corpus_id": "CORPUS-13",
@@ -178,8 +178,8 @@
       "core_value": "52+ agent skills & channel adapters",
       "exists": true,
       "status": "VERIFIED_ON_DISK",
-      "scanned_files": 1000,
-      "scanned_bytes": 25274545,
+      "scanned_files": 400,
+      "scanned_bytes": 16330529,
       "scan_capped": true
     },
     {
@@ -202,8 +202,8 @@
       "core_value": "Circuit-breaking AI inference gateway",
       "exists": true,
       "status": "VERIFIED_ON_DISK",
-      "scanned_files": 1000,
-      "scanned_bytes": 21011682,
+      "scanned_files": 156,
+      "scanned_bytes": 13042781,
       "scan_capped": true
     },
     {
@@ -214,8 +214,8 @@
       "core_value": "End-to-end encrypted secrets hygiene",
       "exists": true,
       "status": "VERIFIED_ON_DISK",
-      "scanned_files": 976,
-      "scanned_bytes": 38469459,
+      "scanned_files": 148,
+      "scanned_bytes": 3996176,
       "scan_capped": true
     },
     {
@@ -226,9 +226,9 @@
       "core_value": "Deterministic agent coding methodology",
       "exists": true,
       "status": "VERIFIED_ON_DISK",
-      "scanned_files": 236,
-      "scanned_bytes": 1603212,
-      "scan_capped": false
+      "scanned_files": 54,
+      "scanned_bytes": 476628,
+      "scan_capped": true
     },
     {
       "corpus_id": "CORPUS-18",
@@ -238,8 +238,8 @@
       "core_value": "Full polyglot production monorepo",
       "exists": true,
       "status": "VERIFIED_ON_DISK",
-      "scanned_files": 413,
-      "scanned_bytes": 439328,
+      "scanned_files": 54,
+      "scanned_bytes": 212327,
       "scan_capped": true
     },
     {
@@ -263,7 +263,7 @@
       "exists": true,
       "status": "VERIFIED_ON_DISK",
       "scanned_files": 2,
-      "scanned_bytes": 10382,
+      "scanned_bytes": 10381,
       "scan_capped": false
     },
     {
@@ -286,9 +286,9 @@
       "core_value": "All engines, routers, MCP & CLI runners",
       "exists": true,
       "status": "VERIFIED_ON_DISK",
-      "scanned_files": 488,
-      "scanned_bytes": 4682694,
-      "scan_capped": false
+      "scanned_files": 89,
+      "scanned_bytes": 832839,
+      "scan_capped": true
     }
   ],
   "scratch_kernels_9": [

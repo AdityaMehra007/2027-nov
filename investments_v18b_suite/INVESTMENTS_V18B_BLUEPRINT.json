@@ -1,0 +1,752 @@
+{
+  "version": "V18,000,000,000.0-GLOBAL-INVESTMENTS-PORTFOLIO-OS-OMNIVERSE",
+  "generated_at_utc": "2026-12-21T00:20:49Z",
+  "totals": {
+    "asset_classes_count": 24,
+    "strategies_count": 16,
+    "risk_models_count": 12,
+    "era_distribution": {
+      "PAST": 6,
+      "PRESENT": 12,
+      "FUTURE": 6
+    },
+    "zero_speculative_guarantees": true
+  },
+  "fiduciary_guard": {
+    "educational_model_only": true,
+    "not_investment_advice": true,
+    "guaranteed_returns_offered": false
+  },
+  "sample_rebalance_paper": {
+    "version": "V18,000,000,000.0-GLOBAL-INVESTMENTS-PORTFOLIO-OS-OMNIVERSE",
+    "rebalance_id": 1,
+    "mode": "PAPER_SIMULATION",
+    "live_broker_orders_executed": 0,
+    "hash_chain_intact": true,
+    "row_hash": "003e33cea3196f223a7f8e9d3c65633bd2c522e6ecbe9dd44e268e97689995d8",
+    "plan": {
+      "version": "V18,000,000,000.0-GLOBAL-INVESTMENTS-PORTFOLIO-OS-OMNIVERSE",
+      "risk_profile": "BALANCED",
+      "investable_capital_inr": 1200000.0,
+      "horizon_years": 10,
+      "monthly_contribution_inr": 0.0,
+      "emergency_runway_reserve_inr": 180000.0,
+      "target_weights_pct": {
+        "LIQUID_TBILLS_RUNWAY": 15.0,
+        "SOVEREIGN_INFLATION_DEBT": 20.0,
+        "INDIA_CORE_EQUITY_INDEX": 25.0,
+        "GLOBAL_US_EQUITY_ACWI": 22.0,
+        "GOLD_REAL_ASSETS_REITS": 12.0,
+        "SYSTEMATIC_HEDGED_SATELLITE": 6.0
+      },
+      "target_allocations_inr": {
+        "LIQUID_TBILLS_RUNWAY": 180000.0,
+        "SOVEREIGN_INFLATION_DEBT": 240000.0,
+        "INDIA_CORE_EQUITY_INDEX": 300000.0,
+        "GLOBAL_US_EQUITY_ACWI": 264000.0,
+        "GOLD_REAL_ASSETS_REITS": 144000.0,
+        "SYSTEMATIC_HEDGED_SATELLITE": 72000.0
+      },
+      "compounding_scenarios": {
+        "LOW": {
+          "effective_geometric_real_cagr_pct": 1.15,
+          "total_contributed_inr": 1200000.0,
+          "final_real_inr": 1345501.71,
+          "cumulative_real_gain_inr": 145501.71
+        },
+        "BASE": {
+          "effective_geometric_real_cagr_pct": 4.64,
+          "total_contributed_inr": 1200000.0,
+          "final_real_inr": 1907750.63,
+          "cumulative_real_gain_inr": 707750.63
+        },
+        "HIGH": {
+          "effective_geometric_real_cagr_pct": 7.41,
+          "total_contributed_inr": 1200000.0,
+          "final_real_inr": 2510661.24,
+          "cumulative_real_gain_inr": 1310661.24
+        }
+      },
+      "quant_telemetry": {
+        "benchmark_mode": "SYNTHETIC_EDUCATIONAL_SERIES",
+        "trend_sharpe_ratio": 2.03,
+        "trend_max_drawdown_pct": 7.71,
+        "var_95_pct": 21.65,
+        "var_99_pct": 30.75,
+        "expected_shortfall_cvar_pct": 27.19,
+        "protective_put_price_ref": 1.87,
+        "protective_put_delta": -0.2352
+      },
+      "currency_purchasing_power_ref": {
+        "USD": {
+          "label": "United States Dollar",
+          "fx_rate_inr": 92.5,
+          "foreign_amount": 12972.97,
+          "ppp_adjusted_inr_equivalent": 4080000.0
+        },
+        "GBP": {
+          "label": "British Pound",
+          "fx_rate_inr": 117.0,
+          "foreign_amount": 10256.41,
+          "ppp_adjusted_inr_equivalent": 4440000.0
+        },
+        "EUR": {
+          "label": "Eurozone Euro",
+          "fx_rate_inr": 98.5,
+          "foreign_amount": 12182.74,
+          "ppp_adjusted_inr_equivalent": 3840000.0
+        },
+        "AED": {
+          "label": "UAE Dirham",
+          "fx_rate_inr": 25.18,
+          "foreign_amount": 47656.87,
+          "ppp_adjusted_inr_equivalent": 2880000.0
+        },
+        "SGD": {
+          "label": "Singapore Dollar",
+          "fx_rate_inr": 68.8,
+          "foreign_amount": 17441.86,
+          "ppp_adjusted_inr_equivalent": 3480000.0
+        },
+        "AUD": {
+          "label": "Australian Dollar",
+          "fx_rate_inr": 60.2,
+          "foreign_amount": 19933.55,
+          "ppp_adjusted_inr_equivalent": 3720000.0
+        },
+        "CAD": {
+          "label": "Canadian Dollar",
+          "fx_rate_inr": 65.8,
+          "foreign_amount": 18237.08,
+          "ppp_adjusted_inr_equivalent": 3600000.0
+        },
+        "JPY": {
+          "label": "Japanese Yen",
+          "fx_rate_inr": 0.61,
+          "foreign_amount": 1967213.11,
+          "ppp_adjusted_inr_equivalent": 3120000.0
+        },
+        "KRW": {
+          "label": "South Korean Won",
+          "fx_rate_inr": 0.066,
+          "foreign_amount": 18181818.18,
+          "ppp_adjusted_inr_equivalent": 2760000.0
+        },
+        "CNY": {
+          "label": "Chinese Yuan",
+          "fx_rate_inr": 12.75,
+          "foreign_amount": 94117.65,
+          "ppp_adjusted_inr_equivalent": 2160000.0
+        }
+      },
+      "fiduciary_guard": {
+        "educational_quant_model_only": true,
+        "not_investment_advice": true,
+        "guaranteed_returns_offered": false,
+        "zero_leverage_default": true
+      },
+      "accounting": {
+        "settled_vs_pipeline_enforced": true,
+        "real_settled_revenue_inr": 0.0,
+        "paper_simulation_mode": true
+      },
+      "security_governor": {
+        "status": "GATED_PENDING_APPROVAL",
+        "live_broker_execution_allowed": false,
+        "pending_actions_queue_enforced": true
+      }
+    },
+    "accounting": {
+      "settled_vs_pipeline_enforced": true,
+      "real_settled_revenue_inr": 0.0,
+      "paper_allocated_inr": 1200000.0
+    },
+    "security_governor": {
+      "status": "GATED_PENDING_APPROVAL",
+      "live_broker_execution_allowed": false,
+      "pending_actions_queue_enforced": true
+    }
+  },
+  "asset_classes_24": [
+    {
+      "asset_id": "INV-01",
+      "era": "PAST",
+      "asset_class": "COMMODITY_STORE_OF_VALUE",
+      "name": "Physical Gold Bullion & Sovereign Gold Reserves",
+      "india_global_rails": "Sovereign Gold Bonds (SGB), Gold ETFs, allocated vault bullion",
+      "liquidity_horizon": "T+1 to T+2 days",
+      "primary_yield_driver": "Monetary debasement & tail-crisis purchasing-power hedge (0% real cash yield)",
+      "historical_vol_band_pct": "14% - 19%",
+      "max_drawdown_risk_pct": "40%",
+      "tax_treatment_note": "India LTCG rules apply by holding vehicle & acquisition date; verify CA schedule",
+      "speculative_guarantee": false,
+      "script_slug": "gold_bullion_sovereign_reserves"
+    },
+    {
+      "asset_id": "INV-02",
+      "era": "PAST",
+      "asset_class": "SOVEREIGN_TREASURIES",
+      "name": "Long-History Sovereign Government Bonds & G-Secs",
+      "india_global_rails": "RBI Retail Direct G-Secs, US Treasury Direct, GILTs",
+      "liquidity_horizon": "T+1 days",
+      "primary_yield_driver": "Contractual sovereign coupon minus domestic inflation & duration sensitivity",
+      "historical_vol_band_pct": "4% - 13%",
+      "max_drawdown_risk_pct": "25% (long duration rate shock)",
+      "tax_treatment_note": "Interest taxed at slab rate; capital gains vary by maturity/ETF structure",
+      "speculative_guarantee": false,
+      "script_slug": "sovereign_government_bonds"
+    },
+    {
+      "asset_id": "INV-03",
+      "era": "PAST",
+      "asset_class": "LAND_AND_FARMLAND",
+      "name": "Agricultural Farmland, Timberland & Productive Land",
+      "india_global_rails": "Direct freehold deeds, timberland REITs, long-term crop leases",
+      "liquidity_horizon": "Months to Years (Illiquid)",
+      "primary_yield_driver": "Biological/harvest cash rent plus multi-decade scarcity appreciation",
+      "historical_vol_band_pct": "6% - 12% (appraisal-smoothed)",
+      "max_drawdown_risk_pct": "30%",
+      "tax_treatment_note": "Title/stamp-duty transaction friction & agricultural vs non-agri regional tax rules",
+      "speculative_guarantee": false,
+      "script_slug": "farmland_timberland_real_assets"
+    },
+    {
+      "asset_id": "INV-04",
+      "era": "PAST",
+      "asset_class": "INDUSTRIAL_EQUITIES",
+      "name": "Chartered Blue-Chip Dividend & Cashflow Equities",
+      "india_global_rails": "NSE/BSE Large-Cap Value, NYSE Dividend Aristocrats",
+      "liquidity_horizon": "T+1 days",
+      "primary_yield_driver": "Compounded retained earnings + free-cashflow dividends over business cycles",
+      "historical_vol_band_pct": "14% - 22%",
+      "max_drawdown_risk_pct": "50% (recession bear markets)",
+      "tax_treatment_note": "India equity STCG/LTCG per FY26-27 Finance Act; dividends taxed at slab",
+      "speculative_guarantee": false,
+      "script_slug": "bluechip_dividend_equities"
+    },
+    {
+      "asset_id": "INV-05",
+      "era": "PAST",
+      "asset_class": "COMMERCIAL_TRADE_CREDIT",
+      "name": "Discounted Commercial Paper & Trade Bills",
+      "india_global_rails": "Regulated short-term T-Bills, commercial paper funds, AA-rated paper",
+      "liquidity_horizon": "7 to 90 days",
+      "primary_yield_driver": "Short-duration working-capital spread over risk-free overnight rate",
+      "historical_vol_band_pct": "1% - 3%",
+      "max_drawdown_risk_pct": "Default tail on uncollateralized issuers",
+      "tax_treatment_note": "Debt instrument taxation at applicable slab rates",
+      "speculative_guarantee": false,
+      "script_slug": "commercial_paper_trade_bills"
+    },
+    {
+      "asset_id": "INV-06",
+      "era": "PAST",
+      "asset_class": "DIRECT_PHYSICAL_REAL_ESTATE",
+      "name": "Direct Urban Residential & Commercial Rental Property",
+      "india_global_rails": "RERA-registered urban assets (Bengaluru ORR/HSR, global Tier-1)",
+      "liquidity_horizon": "3 to 12+ months",
+      "primary_yield_driver": "Net rental yield (post-maintenance/vacancy) + urban wage/land growth",
+      "historical_vol_band_pct": "8% - 15%",
+      "max_drawdown_risk_pct": "35%",
+      "tax_treatment_note": "Stamp duty, registration drag (~6-8% roundtrip), rental standard deduction & LTCG",
+      "speculative_guarantee": false,
+      "script_slug": "direct_urban_real_estate"
+    },
+    {
+      "asset_id": "INV-07",
+      "era": "PRESENT",
+      "asset_class": "CASH_EQUIVALENT_RUNWAY",
+      "name": "Emergency Liquid Debt, Overnight Funds & Bank Auto-Sweep",
+      "india_global_rails": "SEBI Liquid/Overnight MFs, scheduled bank Sweep FD, 91-day T-Bills",
+      "liquidity_horizon": "Instant to T+1",
+      "primary_yield_driver": "Safety-first capital preservation keeping 6+ months runway untouched",
+      "historical_vol_band_pct": "0.3% - 1.2%",
+      "max_drawdown_risk_pct": "< 0.5% (AAA/sovereign overnight only)",
+      "tax_treatment_note": "Taxed at income slab; prioritize liquidity & zero credit risk over basis-point chase",
+      "speculative_guarantee": false,
+      "script_slug": "liquid_runway_tbills"
+    },
+    {
+      "asset_id": "INV-08",
+      "era": "PRESENT",
+      "asset_class": "INDIA_INDEX_EQUITIES",
+      "name": "Broad India Market Index Funds (Nifty 50 / Nifty 500)",
+      "india_global_rails": "Direct-plan zero-commission Index MFs & NSE ETFs (TER <= 0.25%)",
+      "liquidity_horizon": "T+1 to T+2",
+      "primary_yield_driver": "Nominal GDP + corporate ROE compounding across India formalization",
+      "historical_vol_band_pct": "15% - 21%",
+      "max_drawdown_risk_pct": "55% (2008 / 2020 systemic shocks)",
+      "tax_treatment_note": "India listed equity STCG (<12m) / LTCG (>12m) with annual exemption threshold",
+      "speculative_guarantee": false,
+      "script_slug": "india_nifty_index_funds"
+    },
+    {
+      "asset_id": "INV-09",
+      "era": "PRESENT",
+      "asset_class": "US_TECH_AND_SP500",
+      "name": "Global & US Core Equities (S&P 500 / Nasdaq-100 / MSCI ACWI)",
+      "india_global_rails": "LRS-compliant US/Irish UCITS ETFs, Gift City IFSC feeder funds",
+      "liquidity_horizon": "T+1 to T+3",
+      "primary_yield_driver": "USD hard-currency cashflows + global software/platform operating leverage",
+      "historical_vol_band_pct": "16% - 24%",
+      "max_drawdown_risk_pct": "50%",
+      "tax_treatment_note": "Foreign equity LTCG rules + TCS under LRS & DTAA dividend treaty credit",
+      "speculative_guarantee": false,
+      "script_slug": "us_sp500_global_acwi"
+    },
+    {
+      "asset_id": "INV-10",
+      "era": "PRESENT",
+      "asset_class": "INFLATION_PROTECTED_BONDS",
+      "name": "TIPS & Floating-Rate Inflation-Indexed Debt",
+      "india_global_rails": "US TIPS ETFs, Floating Rate Savings Bonds, Short-Duration PSU Debt",
+      "liquidity_horizon": "T+1 to T+2",
+      "primary_yield_driver": "Real coupon floor plus CPI inflation principal adjustment",
+      "historical_vol_band_pct": "3% - 8%",
+      "max_drawdown_risk_pct": "15%",
+      "tax_treatment_note": "Slab-taxed accrual; check phantom-tax treatment on foreign TIPS vs funds",
+      "speculative_guarantee": false,
+      "script_slug": "tips_inflation_protected_bonds"
+    },
+    {
+      "asset_id": "INV-11",
+      "era": "PRESENT",
+      "asset_class": "CORPORATE_IG_BONDS",
+      "name": "Investment-Grade Corporate Bond & Target-Maturity Laddering",
+      "india_global_rails": "Target Maturity Bharat Bond / SDL PSU Funds, US LQD IG ladder",
+      "liquidity_horizon": "T+1 to T+2",
+      "primary_yield_driver": "Credit spread over sovereign curve held to target maturity",
+      "historical_vol_band_pct": "4% - 9%",
+      "max_drawdown_risk_pct": "18%",
+      "tax_treatment_note": "Taxed at applicable slab rate; avoid high-yield junk chasing minor spread",
+      "speculative_guarantee": false,
+      "script_slug": "investment_grade_corporate_ladder"
+    },
+    {
+      "asset_id": "INV-12",
+      "era": "PRESENT",
+      "asset_class": "REITS_AND_INVITS",
+      "name": "Listed Commercial REITs & Power/Highway InvITs",
+      "india_global_rails": "NSE-listed Grade-A Office REITs & Grid/Road InvITs, US REITs",
+      "liquidity_horizon": "T+1 exchange liquidity",
+      "primary_yield_driver": "Quarterly contractual lease/toll cash distributions + inflation-indexed escalations",
+      "historical_vol_band_pct": "11% - 18%",
+      "max_drawdown_risk_pct": "35%",
+      "tax_treatment_note": "Mixed dividend/interest/amortization taxation per SEBI InvIT/REIT pass-through breakup",
+      "speculative_guarantee": false,
+      "script_slug": "listed_reits_and_invits"
+    },
+    {
+      "asset_id": "INV-13",
+      "era": "PRESENT",
+      "asset_class": "SMALL_MID_FACTOR_EQUITIES",
+      "name": "Small-Cap Value & Profitability-Screened Factor Equities",
+      "india_global_rails": "Nifty Midcap 150 Quality, Avantis/DFA Small-Cap Value ETFs",
+      "liquidity_horizon": "T+1 to T+2",
+      "primary_yield_driver": "Size + Value + Profitability factor premia over 10+ year horizons",
+      "historical_vol_band_pct": "20% - 30%",
+      "max_drawdown_risk_pct": "65%",
+      "tax_treatment_note": "Equity LTCG/STCG; rebalance only via new inflows to cut tax turnover",
+      "speculative_guarantee": false,
+      "script_slug": "small_cap_value_factor"
+    },
+    {
+      "asset_id": "INV-14",
+      "era": "PRESENT",
+      "asset_class": "PROFITABLE_MICRO_SAAS_ACQUISITIONS",
+      "name": "Bootstrapped Cashflowing Micro-SaaS & Digital Asset Ownership",
+      "india_global_rails": "Direct APA/equity buyout of audited Stripe-verified SaaS at 3x-5x SDE",
+      "liquidity_horizon": "12 to 48+ months (Operated Equity)",
+      "primary_yield_driver": "20%+ unlevered FCF yield expanded via engineering/pricing automation",
+      "historical_vol_band_pct": "22% - 40% (concentration risk)",
+      "max_drawdown_risk_pct": "80% if platform API or churn spikes",
+      "tax_treatment_note": "Operating entity corporate tax (115BAA) or founder share capital-gains planning",
+      "speculative_guarantee": false,
+      "script_slug": "bootstrapped_micro_saas_acquisitions"
+    },
+    {
+      "asset_id": "INV-15",
+      "era": "PRESENT",
+      "asset_class": "SEED_VENTURE_POWER_LAW",
+      "name": "Early-Stage Deep-Tech Venture & Angel Syndicates",
+      "india_global_rails": "SEBI AIF Cat-I / Angel Funds, YC/US SAFE notes (Accredited/FEMA-compliant)",
+      "liquidity_horizon": "7 to 12 years (Highly Illiquid)",
+      "primary_yield_driver": "Extreme power-law outliers offsetting 70%+ binary startup mortality",
+      "historical_vol_band_pct": "45% - 80%+",
+      "max_drawdown_risk_pct": "100% per individual position",
+      "tax_treatment_note": "Unlisted equity 24-month LTCG rules & FEMA ODI compliance for cross-border checks",
+      "speculative_guarantee": false,
+      "script_slug": "seed_venture_power_law"
+    },
+    {
+      "asset_id": "INV-16",
+      "era": "PRESENT",
+      "asset_class": "SME_INVOICE_FACTORING_TREDS",
+      "name": "Verified B2B Receivable Discounting & TReDS Senior Tranches",
+      "india_global_rails": "RBI-regulated TReDS exchanges (RXIL, M1xchange) corporate-accepted bills",
+      "liquidity_horizon": "30 to 90 days",
+      "primary_yield_driver": "Short-duration spread backed by AA/AAA-rated anchor corporate acceptances",
+      "historical_vol_band_pct": "2% - 5%",
+      "max_drawdown_risk_pct": "Default exposure on non-anchor SMEs \u2014 cap <= 5% portfolio",
+      "tax_treatment_note": "Discount income taxed as ordinary business/other-sources income",
+      "speculative_guarantee": false,
+      "script_slug": "treds_invoice_discounting"
+    },
+    {
+      "asset_id": "INV-17",
+      "era": "PRESENT",
+      "asset_class": "BROAD_COMMODITIES_AND_ENERGY",
+      "name": "Diversified Commodities, Industrial Metals & Energy Producers",
+      "india_global_rails": "Liquid global producer ETFs & regulated commodity baskets (0x leverage)",
+      "liquidity_horizon": "T+1 to T+2",
+      "primary_yield_driver": "Supply-capex underinvestment cycles & unexpected CPI inflation shocks",
+      "historical_vol_band_pct": "18% - 28%",
+      "max_drawdown_risk_pct": "55%",
+      "tax_treatment_note": "Verify non-equity vs equity classification in domicile",
+      "speculative_guarantee": false,
+      "script_slug": "broad_commodities_producers"
+    },
+    {
+      "asset_id": "INV-18",
+      "era": "PRESENT",
+      "asset_class": "HUMAN_CAPITAL_RSU_AND_SKILL_EQUITY",
+      "name": "Founder Equity, Principal Engineering Human Capital & IP Royalties",
+      "india_global_rails": "Operating SaaS/API licensing, principal engineering compensation, ESOPs",
+      "liquidity_horizon": "Continuous cashflow + vesting cliffs",
+      "primary_yield_driver": "Highest-ROI wealth engine: turning low-capex code into recurring cash",
+      "historical_vol_band_pct": "N/A (Concentrated career risk \u2014 hedge via external liquid index portfolio)",
+      "max_drawdown_risk_pct": "Platform/employer obsolescence if skills stagnate",
+      "tax_treatment_note": "Section 44ADA / salary 87A / ESOP perquisite-at-exercise planning",
+      "speculative_guarantee": false,
+      "script_slug": "human_capital_ip_equity"
+    },
+    {
+      "asset_id": "INV-19",
+      "era": "FUTURE",
+      "asset_class": "PROTECTIVE_OPTIONS_COLLAR",
+      "name": "Defined-Risk Covered-Call & Protective Collar Overlays",
+      "india_global_rails": "SEBI/OCC listed index options sized strictly 1:1 against underlying equity (0x naked)",
+      "liquidity_horizon": "Exchange continuous",
+      "primary_yield_driver": "Black-Scholes volatility risk premium & left-tail drawdown floor",
+      "historical_vol_band_pct": "8% - 15% (dampened vs unhedged equity)",
+      "max_drawdown_risk_pct": "Capped by long protective put strike minus net premium",
+      "tax_treatment_note": "Exchange F&O classified as non-speculative business income in India; audit if threshold crossed",
+      "speculative_guarantee": false,
+      "script_slug": "protective_options_collar"
+    },
+    {
+      "asset_id": "INV-20",
+      "era": "FUTURE",
+      "asset_class": "TOKENIZED_TBILLS_AND_RWA",
+      "name": "Audited Tokenized US T-Bills & Regulated On-Chain Money Markets",
+      "india_global_rails": "Qualified-custody 100%-T-Bill-backed RWA funds with daily Proof-of-Reserves",
+      "liquidity_horizon": "T+0 to T+1",
+      "primary_yield_driver": "Programmable settlement efficiency atop short-term US Treasury yield",
+      "historical_vol_band_pct": "0.5% - 1.5%",
+      "max_drawdown_risk_pct": "Smart-contract & regulatory compliance risk \u2014 limit to verified audited issuers",
+      "tax_treatment_note": "Check strict VDA/foreign asset disclosure laws before ANY domestic participation",
+      "speculative_guarantee": false,
+      "script_slug": "tokenized_sovereign_tbills_rwa"
+    },
+    {
+      "asset_id": "INV-21",
+      "era": "FUTURE",
+      "asset_class": "CLEAN_GRID_STORAGE_YIELDCO",
+      "name": "Grid-Scale Battery Storage, Solar PPA & Clean Compute Infrastructure",
+      "india_global_rails": "Listed renewable InvITs, clean-energy PPA YieldCos, utility bonds",
+      "liquidity_horizon": "T+1 listed / Multi-year PPA",
+      "primary_yield_driver": "Contracted 15-25 year power-purchase cashflows from AI datacenters & grids",
+      "historical_vol_band_pct": "12% - 20%",
+      "max_drawdown_risk_pct": "35% (interest-rate sensitive duration)",
+      "tax_treatment_note": "Standard listed InvIT/equity dividend & capital gains rules",
+      "speculative_guarantee": false,
+      "script_slug": "clean_grid_storage_yieldco"
+    },
+    {
+      "asset_id": "INV-22",
+      "era": "FUTURE",
+      "asset_class": "AGENTIC_COMPUTE_ROYALTY_POOLS",
+      "name": "Verified Enterprise API & Autonomous Workflow IP Licensing Pools",
+      "india_global_rails": "Metered B2B software IP SPVs & SaaS revenue-share contracts (audited telemetry)",
+      "liquidity_horizon": "Quarterly distributions",
+      "primary_yield_driver": "Recurring enterprise workflow savings share tied to deterministic SLAs",
+      "historical_vol_band_pct": "18% - 28%",
+      "max_drawdown_risk_pct": "Model commoditization requiring continuous feature moats",
+      "tax_treatment_note": "Royalty / SaaS operating income under 115BAA or GST LUT 0% export",
+      "speculative_guarantee": false,
+      "script_slug": "agentic_workflow_ip_royalties"
+    },
+    {
+      "asset_id": "INV-23",
+      "era": "FUTURE",
+      "asset_class": "QUANTUM_RESILIENT_SYSTEMATIC_CTA",
+      "name": "Multi-Asset Trend-Following & Volatility-Targeted Systematic Allocation",
+      "india_global_rails": "Unlevered 40-Act / UCITS Managed Futures ETFs & programmatic SMA rules",
+      "liquidity_horizon": "T+1 to T+2",
+      "primary_yield_driver": "Crisis alpha during prolonged inflation/rate trends when 60/40 correlates negatively",
+      "historical_vol_band_pct": "10% - 15%",
+      "max_drawdown_risk_pct": "22% (whipsaw range-bound regimes)",
+      "tax_treatment_note": "ETF/fund capital gains per holding jurisdiction",
+      "speculative_guarantee": false,
+      "script_slug": "systematic_trend_cta"
+    },
+    {
+      "asset_id": "INV-24",
+      "era": "FUTURE",
+      "asset_class": "MULTI_CURRENCY_SOVEREIGN_RESERVE",
+      "name": "Hard-Currency Basket (USD/CHF/SGD/AED/INR) PPP Arbitrage Treasury",
+      "india_global_rails": "LRS foreign bank/IFSC Gift City multi-currency accounts & short T-Bills",
+      "liquidity_horizon": "T+1 FX wire",
+      "primary_yield_driver": "Insulating purchasing power against single-currency depreciation (2-4%/yr historical INR/USD drift)",
+      "historical_vol_band_pct": "4% - 9% vs INR",
+      "max_drawdown_risk_pct": "FX mean-reversion cycles",
+      "tax_treatment_note": "FEMA / LRS limits ($250k/yr India resident) & Schedule FA mandatory reporting",
+      "speculative_guarantee": false,
+      "script_slug": "multi_currency_sovereign_reserve"
+    }
+  ],
+  "strategies_16": [
+    {
+      "strategy_id": "STRAT-01",
+      "name": "Global Core-Satellite Low-Cost Indexing",
+      "school": "Vanguard / Bogle",
+      "target_horizon_years": "10 - 30+ yrs",
+      "core_formula_or_rule": "80-90% Broad Global/India Index (TER < 0.30%) + 10-20% high-conviction satellites",
+      "primary_edge": "Captures market return minus near-zero fee & tax drag",
+      "key_failure_mode": "Panic selling in -40% drawdowns"
+    },
+    {
+      "strategy_id": "STRAT-02",
+      "name": "All-Weather Risk Parity",
+      "school": "Bridgewater / Dalio",
+      "target_horizon_years": "5 - 20+ yrs",
+      "core_formula_or_rule": "Equalize volatility-weighted risk contribution across Growth, Recession, Inflation & Deflation regimes",
+      "primary_edge": "Survives stagflation and rate shocks better than unhedged 100% equity",
+      "key_failure_mode": "Prolonged rising rates hurting nominal duration simultaneously"
+    },
+    {
+      "strategy_id": "STRAT-03",
+      "name": "Harvard Endowment Black-Litterman Blend",
+      "school": "Black-Litterman (Harvard V9B)",
+      "target_horizon_years": "10 - 30 yrs",
+      "core_formula_or_rule": "Combine market-equilibrium implied returns Sigma*w with confidence-weighted views cleanly",
+      "primary_edge": "Eliminates extreme corner solutions of naive Markowitz mean-variance",
+      "key_failure_mode": "Overconfident tactical view weights"
+    },
+    {
+      "strategy_id": "STRAT-04",
+      "name": "Antifragile Barbell Allocation",
+      "school": "Taleb",
+      "target_horizon_years": "5 - 25 yrs",
+      "core_formula_or_rule": "80-90% ultra-safe sovereign T-Bills/Runway + 10-20% convex high-upside assets (0% fragile mid-risk)",
+      "primary_edge": "Zero catastrophic ruin with uncapped positive skew",
+      "key_failure_mode": "Neglecting negative-carry decay inside speculative convex leg"
+    },
+    {
+      "strategy_id": "STRAT-05",
+      "name": "Fractional Kelly Geometric Growth (0.25x)",
+      "school": "Thorp / Shannon",
+      "target_horizon_years": "Continuous",
+      "core_formula_or_rule": "f* = 0.25 * (edge / variance); never bet full Kelly or borrow on margin",
+      "primary_edge": "Maximizes median log-wealth while cutting drawdown risk by 75% vs full Kelly",
+      "key_failure_mode": "Overestimating edge or underestimating fat-tail variance"
+    },
+    {
+      "strategy_id": "STRAT-06",
+      "name": "Wide-Moat Free-Cashflow Quality Compounding",
+      "school": "Buffett / Munger",
+      "target_horizon_years": "10 - 30+ yrs",
+      "core_formula_or_rule": "Buy ROIC > 18%, low debt/equity (<0.5x), pricing-power businesses below intrinsic FCF yield",
+      "primary_edge": "Tax-deferred multi-decade compounding without portfolio churn",
+      "key_failure_mode": "Value traps with decaying competitive moats"
+    },
+    {
+      "strategy_id": "STRAT-07",
+      "name": "Fama-French Five-Factor Equity Tilt",
+      "school": "Fama-French / DFA",
+      "target_horizon_years": "15+ yrs",
+      "core_formula_or_rule": "Tilt market beta systematically toward Small, Value, Profitability (RMW) & Conservative Investment",
+      "primary_edge": "Empirically documented multi-decade factor diversification",
+      "key_failure_mode": "Multi-year factor tracking error vs headline benchmarks"
+    },
+    {
+      "strategy_id": "STRAT-08",
+      "name": "Swensen Institutional Liquidity Tiering",
+      "school": "Yale / Swensen",
+      "target_horizon_years": "10 - 30+ yrs",
+      "core_formula_or_rule": "Match liquid buckets to 3-year cash needs before allocating illiquid real/private equity",
+      "primary_edge": "Prevents forced fire-sales during crises",
+      "key_failure_mode": "Retail investors mimicking institutional illiquidity with high 2-and-20 fees"
+    },
+    {
+      "strategy_id": "STRAT-09",
+      "name": "India Tax-Aware LTCG/STCG & 87A/44ADA Harvester",
+      "school": "India Tax Alpha",
+      "target_horizon_years": "Annual + 20 yrs",
+      "core_formula_or_rule": "Harvest annual tax-free LTCG exemption cleanly, maximize 44ADA 50% shield & avoid short-term churn",
+      "primary_edge": "Saves 1.0% - 2.5% net CAGR annually with zero added market risk",
+      "key_failure_mode": "Violating wash/holding-period tax rules or skipping Schedule FA"
+    },
+    {
+      "strategy_id": "STRAT-10",
+      "name": "Multi-Currency Purchasing-Power Sovereign Ladder",
+      "school": "FX Parity / PPP",
+      "target_horizon_years": "5 - 20 yrs",
+      "core_formula_or_rule": "Hold operating runway in domestic INR liquid bills while sweeping long-term surplus into USD/Global ACWI",
+      "primary_edge": "Matches local INR expenses with global hard-currency wealth compounding",
+      "key_failure_mode": "Exceeding FEMA/LRS boundaries or ignoring FX wire spread"
+    },
+    {
+      "strategy_id": "STRAT-11",
+      "name": "Cashflow-First Entrepreneurial Reinvestment Waterfall",
+      "school": "OMNIVERSE Treasury Law",
+      "target_horizon_years": "Daily -> 10 yrs",
+      "core_formula_or_rule": "Stage 1: 6m Cash Runway -> Stage 2: Zero High-Cost Debt -> Stage 3: High-ROI Business Systems -> Stage 4: Global Index Assets",
+      "primary_edge": "Prevents risking groceries/business payroll on volatile stock swings",
+      "key_failure_mode": "Keeping 100% net worth locked inside one fragile startup"
+    },
+    {
+      "strategy_id": "STRAT-12",
+      "name": "CTA Volatility-Targeted Trend Following",
+      "school": "Systematic Macro (`Backtester`)",
+      "target_horizon_years": "3 - 10 yrs",
+      "core_formula_or_rule": "Scale trend weights inversely to 20d/60d realized volatility with trailing drawdown stops",
+      "primary_edge": "Cuts left-tail drawdowns during multi-quarter equity bear regimes",
+      "key_failure_mode": "Whipsaw losses in sideways choppy markets"
+    },
+    {
+      "strategy_id": "STRAT-13",
+      "name": "Protective Collar Tail-Risk Overlay",
+      "school": "Black-Scholes (`DerivativesEngine`)",
+      "target_horizon_years": "1 - 5 yrs",
+      "core_formula_or_rule": "Sell OTM covered calls (~20-delta) to partially finance OTM protective puts on concentrated ESOP/equity",
+      "primary_edge": "Converts unbounded concentration drop into bounded risk corridor",
+      "key_failure_mode": "Capping upside during sharp vertical rallies"
+    },
+    {
+      "strategy_id": "STRAT-14",
+      "name": "Profitable Micro-SaaS Rollup & Automation",
+      "school": "Operating HoldCo",
+      "target_horizon_years": "3 - 10 yrs",
+      "core_formula_or_rule": "Acquire cashflowing B2B SaaS < 4.5x SDE, automate support/infra with AI Agents, reinvest cashflow",
+      "primary_edge": "20-35% operating cash yield decoupled from public P/E multiples",
+      "key_failure_mode": "Key-person founder dependency or SEO traffic collapse"
+    },
+    {
+      "strategy_id": "STRAT-15",
+      "name": "Liability-Driven Bucket Matching",
+      "school": "Institutional ALM",
+      "target_horizon_years": "1 - 15 yrs",
+      "core_formula_or_rule": "Match near-term dated liabilities (tax, tuition, EMI) strictly to maturity-matched sovereign debt",
+      "primary_edge": "Zero forced liquidation of equities at market troughs",
+      "key_failure_mode": "Reinvesting fixed-maturity cash at lower future rates"
+    },
+    {
+      "strategy_id": "STRAT-16",
+      "name": "Clean-Grid & Deep-Tech Infrastructure Compounder",
+      "school": "Real Assets Yield",
+      "target_horizon_years": "10 - 25 yrs",
+      "core_formula_or_rule": "Combine inflation-linked grid InvIT yield + global semiconductor/cloud picks-and-shovels",
+      "primary_edge": "Participates in AI compute & energy bottlenecks with real tangible cashflows",
+      "key_failure_mode": "Overpaying during capex hype peaks"
+    }
+  ],
+  "risk_models_12": [
+    {
+      "risk_id": "RISK-01",
+      "name": "Geometric vs Arithmetic Variance Drag",
+      "category": "MATHEMATICS",
+      "formula": "g_real ~= mu_arith - 0.5 * sigma^2",
+      "mitigation_protocol": "Prefer diversified moderate volatility over high-variance concentration",
+      "hard_guardrail": "Reject any asset claim ignoring volatility drag"
+    },
+    {
+      "risk_id": "RISK-02",
+      "name": "Sequence-of-Returns Ruin Risk",
+      "category": "DECUMULATION",
+      "formula": "early_-40%_drawdown_plus_withdrawals => permanent_capital_depletion",
+      "mitigation_protocol": "Keep 12-24 months expenses in L07 Liquid/T-Bills separate from equities",
+      "hard_guardrail": "Never fund near-term obligations from volatile equity"
+    },
+    {
+      "risk_id": "RISK-03",
+      "name": "Monte Carlo Value-at-Risk & Expected Shortfall (CVaR 99%)",
+      "category": "TAIL_RISK",
+      "formula": "CVaR_99 = E[loss | loss > VaR_99]",
+      "mitigation_protocol": "Evaluate `Backtester.run_monte_carlo_var` before sizing satellite bets",
+      "hard_guardrail": "Hard limit on 99% CVaR relative to liquid net worth"
+    },
+    {
+      "risk_id": "RISK-04",
+      "name": "Single-Asset / Employer Concentration Ruin",
+      "category": "CONCENTRATION",
+      "formula": "single_name_weight <= 15% of liquid NW (outside controlled founder company)",
+      "mitigation_protocol": "Systematically diversify vested ESOPs/RSUs into global index funds",
+      "hard_guardrail": "Flag single equity > 25% of total wealth as CRITICAL"
+    },
+    {
+      "risk_id": "RISK-05",
+      "name": "Fee & Expense-Ratio Compounding Erosion",
+      "category": "COST_DRAG",
+      "formula": "wealth_retained_30y = (1 - ter)^30",
+      "mitigation_protocol": "Prefer index funds TER <= 0.30% instead of 2.0%+ active/ULIP fees",
+      "hard_guardrail": "Zero high-load insurance-investment hybrids"
+    },
+    {
+      "risk_id": "RISK-06",
+      "name": "Tax-Churn & STCG Drag",
+      "category": "TAX_DRAG",
+      "formula": "net_cagr = gross_cagr - realized_churn_tax_drag",
+      "mitigation_protocol": "Rebalance primarily via new savings inflows; track FIFO/LTCG dates",
+      "hard_guardrail": "Maintain dedicated tax escrow account"
+    },
+    {
+      "risk_id": "RISK-07",
+      "name": "Leverage, Margin Call & Forced Liquidation",
+      "category": "LEVERAGE_RUIN",
+      "formula": "borrowed_ratio > 0 flips survivable drawdown into total wipeout",
+      "mitigation_protocol": "Default retail/personal investment allocation strictly 0x margin leverage",
+      "hard_guardrail": "Block unapproved derivatives/margin execution in SecurityGovernor"
+    },
+    {
+      "risk_id": "RISK-08",
+      "name": "Counterparty Fraud, Rug-Pull & Guaranteed-Return Trap",
+      "category": "GOVERNANCE",
+      "formula": "advertised_guaranteed_alpha > sovereign_risk_free + 3% => fraud/hidden_tail_flag",
+      "mitigation_protocol": "Require regulated custody, audited reserves & zero guaranteed-return claims",
+      "hard_guardrail": "Mandatory SecurityGovernor rejection on guaranteed ROI promises"
+    },
+    {
+      "risk_id": "RISK-09",
+      "name": "Inflation Purchasing-Power Illusion",
+      "category": "MACRO_REAL",
+      "formula": "real_return = (1 + nominal) / (1 + inflation) - 1",
+      "mitigation_protocol": "Measure every portfolio scenario in real inflation-adjusted INR/USD",
+      "hard_guardrail": "Always report real vs nominal wealth separately"
+    },
+    {
+      "risk_id": "RISK-10",
+      "name": "Illiquidity Discount & Fire-Sale Haircut",
+      "category": "LIQUIDITY",
+      "formula": "stressed_exit_value = nav * (1 - illiquidity_haircut)",
+      "mitigation_protocol": "Restrict lockup > 3yr assets to <= 15% of investable surplus after 6m runway",
+      "hard_guardrail": "Verify emergency fund coverage >= 6 months first"
+    },
+    {
+      "risk_id": "RISK-11",
+      "name": "FX & Sovereign Home-Bias Drift",
+      "category": "CURRENCY",
+      "formula": "global_purchasing_power = inr_assets / fx_depreciation_factor",
+      "mitigation_protocol": "Maintain hard-currency geographic diversification per legal LRS limits",
+      "hard_guardrail": "Report cross-border FX impact cleanly"
+    },
+    {
+      "risk_id": "RISK-12",
+      "name": "Behavioral Whip-Saw & Horizon Mismatch",
+      "category": "BEHAVIORAL",
+      "formula": "investor_return < fund_return due to buying highs & selling bottoms",
+      "mitigation_protocol": "Written Investment Policy Statement (IPS) + scheduled annual rebalance bands",
+      "hard_guardrail": "SecurityGovernor HITL cooldown before impulsive sells"
+    }
+  ]
+}

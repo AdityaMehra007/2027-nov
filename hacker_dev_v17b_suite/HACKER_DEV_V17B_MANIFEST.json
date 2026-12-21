@@ -2,7 +2,7 @@
   "version": "V17,000,000,000.0-HACKER-DEVELOPER-OMNIVERSE-ULTIMATE-OS",
   "status": "HACKER_DEV_V17B_COMPLETE",
   "ethical_scope": "AUTHORIZED_DEFENSIVE_LAB_ONLY",
-  "generated_at_utc": "2026-12-14T00:18:13Z",
+  "generated_at_utc": "2026-12-21T00:20:59Z",
   "repos_cataloged": 22,
   "repos_present": 22,
   "scratch_kernels_count": 9,
@@ -15,14 +15,15 @@
   "index_html": "E:\\2027 nov\\hacker_dev_v17b_suite\\index.html",
   "dossier_path": "E:\\2027 nov\\hacker_dev_v17b_suite\\HACKER_DEV_V17B_DOSSIER.md",
   "blueprint_path": "E:\\2027 nov\\hacker_dev_v17b_suite\\HACKER_DEV_V17B_BLUEPRINT.json",
+  "receipt_path": "E:\\2027 nov\\hacker_dev_v17b_suite\\HACKER_DEV_V17B_DO_EVERYTHING_RECEIPT.json",
   "prompt_pack": {
     "version": "V17,000,000,000.0-HACKER-DEVELOPER-OMNIVERSE-ULTIMATE-OS",
-    "markdown_bytes": 3930669,
-    "xml_bytes": 13594343,
-    "portable_bytes": 20817,
-    "markdown_sha256": "71ddbf9ea5a33e847195307b552a27f42de74062dd333c3c6fc887634950271f",
-    "xml_sha256": "f34ede1c5f6f30738deb57a759ae8b73d5efcd2c93206b5ce5d33bc24393910f",
-    "portable_sha256": "e73f0d124daf7bf1d44dcc8cb1ac18088a0d3b21d3c97518c3b82e6881a22048",
+    "markdown_bytes": 3972747,
+    "xml_bytes": 13690654,
+    "portable_bytes": 20805,
+    "markdown_sha256": "56636aa9ce5320955ab3b059d20e4d46e8588fa97682f6bde10b87d3df474499",
+    "xml_sha256": "012bfab21e5ba25c5c12901f3ab19365fe8a2e79ac6dcab4db898655ac15e310",
+    "portable_sha256": "bbdfc6ee4d0e4233f606e33654bb7642c17dab62f7f3ffdbae987c2ac22dc84d",
     "files": [
       "E:\\2027 nov\\prompts\\OMNIVERSE_V17B_HACKER_DEV_EVERYTHING_PROMPT.md",
       "E:\\2027 nov\\prompts\\OMNIVERSE_V17B_HACKER_DEV_EVERYTHING_PROMPT.xml",
@@ -30,5 +31,5 @@
       "E:\\2027 nov\\prompts\\THE_CLEAN_PORTABLE_V17B_HACKER_DEV_EVERYTHING_PROMPT.md"
     ]
   },
-  "manifest_sha256": "7f914549ab16cca0be71c18f507fe185794ae17563a05394da1a216f82d4208c"
+  "manifest_sha256": "709766bfa04a55e656f4c00fd31245cf0c48d24f5439d1da434bf2c71871d011"
 }

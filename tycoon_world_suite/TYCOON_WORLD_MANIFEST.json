@@ -1,7 +1,7 @@
 {
   "status": "TYCOON_WORLD_V6B_BUILD_EVERYTHING_COMPLETE",
   "version": "V6,000,000,000.0-TYCOON-WORLD-OMNIVERSE",
-  "generated_at_utc": "2026-12-07T19:37:05.696704+00:00",
+  "generated_at_utc": "2026-12-21T00:21:46.388499+00:00",
   "output_dir": "E:\\2027 nov\\tycoon_world_suite",
   "db_path": "E:\\2027 nov\\tycoon_world_suite\\tycoon_world.db",
   "blueprint_json": "E:\\2027 nov\\tycoon_world_suite\\TYCOON_WORLD_BLUEPRINT.json",
@@ -27,10 +27,10 @@
     "automations_total_count": 84,
     "benchmarks_count": 29,
     "dev_universe_resources": 44976,
-    "skills_count": 40,
+    "skills_count": 42,
     "agent_os_count": 25,
     "swarm_fleet_count": 8,
-    "mcp_tools_count": 87
+    "mcp_tools_count": 95
   },
   "accounting": {
     "settled_vs_pipeline_enforced": true,
@@ -50,5 +50,5 @@
     "enterprise_paper_valuation_inr": 5670000.0,
     "valuation_disclaimer": "NON_CASH_ESTIMATED_MULTIPLE_NEVER_MIX_WITH_SETTLED_CASH"
   },
-  "manifest_sha256": "030a16b193658f837525a39a188c9f5052191ecd7f452a9d9423b2e2b205ab54"
+  "manifest_sha256": "9325d38d129e746cb2727fb62fbdf7996216adbbe29cfbb4a25f57915b4ed93e"
 }

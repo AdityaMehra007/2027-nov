@@ -17,7 +17,7 @@ Unite the collective engineering mastery of `build-your-own-x`, `system-design-p
 ---
 
 ## II. 22 OPEN-SOURCE HACKER & DEVELOPER WORKSPACE CORPORA
-Live disk census: **`22/22`** repositories online (`7,301` verified files scanned) | **`9/9`** from-scratch systems kernels | **`25`** coding languages | **`16`** Hyper-Pillars.
+Live disk census: **`22/22`** repositories online (`2,296` verified files scanned) | **`9/9`** from-scratch systems kernels | **`25`** coding languages | **`16`** Hyper-Pillars.
 
 | Corpus ID | Workspace Path | Domain | Core Engineering Role |
 |---|---|---|---|
@@ -25,24 +25,24 @@ Live disk census: **`22/22`** repositories online (`7,301` verified files scanne
 | `CORPUS-02` | `project-based-learning` | `HANDS_ON_BUILDS` | Multi-language end-to-end systems build tutorials (`14` scanned files, `VERIFIED_ON_DISK`) |
 | `CORPUS-03` | `system-design-primer` | `DISTRIBUTED_SYSTEMS` | Scale-out architecture, sharding, CAP & OOD trade-offs (`139` scanned files, `VERIFIED_ON_DISK`) |
 | `CORPUS-04` | `coding-interview-university` | `CS_FUNDAMENTALS` | Algorithms, memory hierarchy, OS & complexity mastery (`46` scanned files, `VERIFIED_ON_DISK`) |
-| `CORPUS-05` | `developer-roadmap` | `TECH_ROADMAPS` | Interactive career/role skill graphs across every stack (`1,000` scanned files, `VERIFIED_ON_DISK`) |
-| `CORPUS-06` | `freeCodeCamp` | `CURRICULUM` | Open full-stack & scientific computing curriculum (`1,000` scanned files, `VERIFIED_ON_DISK`) |
+| `CORPUS-05` | `developer-roadmap` | `TECH_ROADMAPS` | Interactive career/role skill graphs across every stack (`29` scanned files, `VERIFIED_ON_DISK`) |
+| `CORPUS-06` | `freeCodeCamp` | `CURRICULUM` | Open full-stack & scientific computing curriculum (`241` scanned files, `VERIFIED_ON_DISK`) |
 | `CORPUS-07` | `free-programming-books` | `OPEN_LIBRARY` | Curated open books, courses & reference cheatsheets (`235` scanned files, `VERIFIED_ON_DISK`) |
 | `CORPUS-08` | `public-apis` | `API_ECOSYSTEM` | Categorized global REST/GraphQL endpoints index (`23` scanned files, `VERIFIED_ON_DISK`) |
 | `CORPUS-09` | `awesome` | `META_LISTS` | Curated high-signal hacker lists across CS & security (`23` scanned files, `VERIFIED_ON_DISK`) |
 | `CORPUS-10` | `awesome-python` | `PYTHON_STACK` | Curated async web, data, CLI & security Python tools (`132` scanned files, `VERIFIED_ON_DISK`) |
 | `CORPUS-11` | `awesome-selfhosted` | `SOVEREIGN_INFRA` | Self-hostable open alternatives for cloud platforms (`6` scanned files, `VERIFIED_ON_DISK`) |
-| `CORPUS-12` | `996.ICU` | `LABOR_ETHICS` | Engineer health rights & Anti-996 ethical licensing (`326` scanned files, `VERIFIED_ON_DISK`) |
-| `CORPUS-13` | `openclaw` | `AGENT_DAEMON` | Multi-channel autonomous agent runtime & skills (`1,000` scanned files, `VERIFIED_ON_DISK`) |
+| `CORPUS-12` | `996.ICU` | `LABOR_ETHICS` | Engineer health rights & Anti-996 ethical licensing (`263` scanned files, `VERIFIED_ON_DISK`) |
+| `CORPUS-13` | `openclaw` | `AGENT_DAEMON` | Multi-channel autonomous agent runtime & skills (`400` scanned files, `VERIFIED_ON_DISK`) |
 | `CORPUS-14` | `OpenDots` | `COWORKER_OS` | Computer-use spaces & coworker agent infrastructure (`210` scanned files, `VERIFIED_ON_DISK`) |
-| `CORPUS-15` | `OmniRoute` | `LLM_GATEWAY` | Multi-provider LLM routing, cooldowns & cost defense (`1,000` scanned files, `VERIFIED_ON_DISK`) |
-| `CORPUS-16` | `infisical` | `SECRETS_APPSEC` | Zero-trust secrets management & rotation platform (`976` scanned files, `VERIFIED_ON_DISK`) |
-| `CORPUS-17` | `superpowers` | `AGENT_HARNESS` | TDD, systematic debugging & subagent workflow discipline (`236` scanned files, `VERIFIED_ON_DISK`) |
-| `CORPUS-18` | `omni-titan-master-monorepo` | `RUST_REACT_K8S` | 100-microservice Axum, gRPC, K8s & Vite UI forge (`413` scanned files, `VERIFIED_ON_DISK`) |
+| `CORPUS-15` | `OmniRoute` | `LLM_GATEWAY` | Multi-provider LLM routing, cooldowns & cost defense (`156` scanned files, `VERIFIED_ON_DISK`) |
+| `CORPUS-16` | `infisical` | `SECRETS_APPSEC` | Zero-trust secrets management & rotation platform (`148` scanned files, `VERIFIED_ON_DISK`) |
+| `CORPUS-17` | `superpowers` | `AGENT_HARNESS` | TDD, systematic debugging & subagent workflow discipline (`54` scanned files, `VERIFIED_ON_DISK`) |
+| `CORPUS-18` | `omni-titan-master-monorepo` | `RUST_REACT_K8S` | 100-microservice Axum, gRPC, K8s & Vite UI forge (`54` scanned files, `VERIFIED_ON_DISK`) |
 | `CORPUS-19` | `polyglot` | `MULTI_LANGUAGE` | Cross-language reference implementations & parity suites (`16` scanned files, `VERIFIED_ON_DISK`) |
 | `CORPUS-20` | `aether-omni-os` | `RESILIENCE_OS` | Geospatial hazard SAR & 15-engine resilience runtime (`2` scanned files, `VERIFIED_ON_DISK`) |
 | `CORPUS-21` | `packages/omega-mcp` | `MCP_SDK` | Standalone JSON-RPC 2.0 MCP server & tool bridge (`12` scanned files, `VERIFIED_ON_DISK`) |
-| `CORPUS-22` | `src` | `OMNIVERSE_CORE` | Dual-core OMEGA V1B..V17B Python & Rust platform (`488` scanned files, `VERIFIED_ON_DISK`) |
+| `CORPUS-22` | `src` | `OMNIVERSE_CORE` | Dual-core OMEGA V1B..V17B Python & Rust platform (`89` scanned files, `VERIFIED_ON_DISK`) |
 
 ---
 

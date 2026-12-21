@@ -61,7 +61,7 @@
     "security_governor": {
       "status": "GATED_PENDING_APPROVAL",
       "outbound_launch_allowed": false,
-      "approval_id": "23db477f-5b73-4665-9a79-9a64bd70c113"
+      "approval_id": "c8ea9ee9-998f-4403-8851-82d7fa7d38d9"
     }
   },
   "projects": [

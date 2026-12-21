@@ -12,10 +12,10 @@
   "real_settled_revenue_inr": 0.0,
   "zero_speculative_guarantees": true,
   "artifact_hashes": {
-    "PERPETUAL_365_BLUEPRINT.json": "9174108d7d3609b39d36f650ec2a6c45d5e7ca3b0ca12a37937240e8869bf12e",
+    "PERPETUAL_365_BLUEPRINT.json": "0a1fc8b76fc3c0c436012330fa6d25d605c1427ff3cde716eee0423079d4f498",
     "PERPETUAL_365_DOSSIER.md": "d06dfa58f81e031b7204c840f99947aa589a73fa28fd02a2392dabda1928f606",
     "index.html": "afe82b322c521b123c2c41df1b37ec570a539250191d3489464820040dfd967e",
-    "perpetual_state.db": "3c91281ff8de2c7e3571119a497fd7b56054918aad3f1761c2d363fd4d4ce1ed",
+    "perpetual_state.db": "a949f971f703861a424bf4ca67759f01fd5726bf5364529c25f1c6a2d22a9c1e",
     "layers/l00_hardware_process_watchdog.py": "b74f9319dac6033b3618f5199e4bf5001f720b557d8f33de6131f7533769da26",
     "layers/l01_wal_hash_chain_persistence.py": "8782bb9886d38703dcb6998c8e59c26ca502abf298ff8d06457cbda78113099b",
     "layers/l02_polyglot_native_compute.py": "4279451f60a9d53c990b0fdb5ecf60878a450d6b08b1db3543b8ca7642edbadc",
@@ -33,5 +33,5 @@
     "infra/omniverse-perpetual.service": "fee53a8fefdcf271209a3cadda2850a40f11c7f9387cfd6a5bf22982f7104681",
     "infra/watchdog_24_7_365.ps1": "0ccff9dd8b3eb7ca693235f29abfc6665b80b4e2b7a4a2fb7d57b7e63c394af2"
   },
-  "manifest_sha256": "41f724f0968053dc4e5d186bfc32818decc9bf6110a6f86f3d997b4c20c2826e"
+  "manifest_sha256": "816d06bfa9b4ca38194a6afbe41e1ab47ad1464813e66fd3297e043761b67bd7"
 }

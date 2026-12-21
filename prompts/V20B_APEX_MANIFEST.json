@@ -1,0 +1,22 @@
+{
+  "version": "V20,000,000,000.0-OMNIVERSE-FULL-CONVERSATION-ENVIRONMENT-APEX-MASTER",
+  "generated_at_utc": "2026-12-21T00:07:36.165179+00:00",
+  "files": {
+    "e:\\2027 nov\\prompts\\THE_CLEAN_PORTABLE_V20B_APEX_MASTER_PROMPT.md": {
+      "bytes": 11355,
+      "sha256": "8dbc00c7c74fd4f91e1f67045965480f3d817666f4484a337b6a20ea5484094c"
+    },
+    "e:\\2027 nov\\prompts\\OMNIVERSE_V20B_APEX_MASTER_PROMPT.md": {
+      "bytes": 4354100,
+      "sha256": "a071a7745006e7b3dc8ed095ce6aed867bb460bb1cc497462036c618c5cbdf44"
+    },
+    "e:\\2027 nov\\prompts\\OMNIVERSE_V20B_APEX_MASTER_PROMPT.xml": {
+      "bytes": 16806690,
+      "sha256": "62448158951dcfb206542966ab9389f7cea679fe769c6c56842f655b8dd93b95"
+    },
+    "e:\\2027 nov\\THE_SUPREME_V20B_APEX_OMNIVERSE_MASTER_PROMPT.md": {
+      "bytes": 4354100,
+      "sha256": "a071a7745006e7b3dc8ed095ce6aed867bb460bb1cc497462036c618c5cbdf44"
+    }
+  }
+}
