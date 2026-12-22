@@ -1,0 +1,2714 @@
+{
+  "title": "Global 300-Item 10-Level Mastery Roadmap",
+  "generated_at": "2026-12-22",
+  "baseline_commit": "f055540",
+  "total_items": 300,
+  "total_levels": 10,
+  "status_counts": {
+    "DONE": 61,
+    "PARTIAL": 22,
+    "NEXT": 217
+  },
+  "items": [
+    {
+      "id": "L01-01",
+      "number": 1,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Audit RAM headroom on 16GB Windows workstation",
+      "status": "DONE",
+      "evidence": "ANTIGRAVITY_SUPERPOWER_AUDIT.md"
+    },
+    {
+      "id": "L01-02",
+      "number": 2,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Verify Python 3.13 toolchain & venv hygiene",
+      "status": "DONE",
+      "evidence": "python --version"
+    },
+    {
+      "id": "L01-03",
+      "number": 3,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Verify Node.js, npm, and TypeScript toolchain",
+      "status": "DONE",
+      "evidence": "node --version"
+    },
+    {
+      "id": "L01-04",
+      "number": 4,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Verify Go toolchain for CLI & proxy work",
+      "status": "DONE",
+      "evidence": "go version"
+    },
+    {
+      "id": "L01-05",
+      "number": 5,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Verify Rust / Cargo toolchain for native kernels",
+      "status": "DONE",
+      "evidence": "cargo --version"
+    },
+    {
+      "id": "L01-06",
+      "number": 6,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Verify Docker Engine availability (stop when idle)",
+      "status": "DONE",
+      "evidence": "docker --version"
+    },
+    {
+      "id": "L01-07",
+      "number": 7,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Verify Git & GitHub CLI keyring auth",
+      "status": "DONE",
+      "evidence": "gh auth status"
+    },
+    {
+      "id": "L01-08",
+      "number": 8,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Configure global .gitignore for build caches & clones",
+      "status": "PARTIAL",
+      "evidence": "target/ excluded"
+    },
+    {
+      "id": "L01-09",
+      "number": 9,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Pin Python dependency lockfile with hashes",
+      "status": "NEXT",
+      "evidence": "uv.lock / requirements.lock"
+    },
+    {
+      "id": "L01-10",
+      "number": 10,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Add .editorconfig for LF/UTF-8 consistency",
+      "status": "NEXT",
+      "evidence": "Zero CRLF/LF warnings"
+    },
+    {
+      "id": "L01-11",
+      "number": 11,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Set Windows long-paths & core.autocrlf cleanly",
+      "status": "NEXT",
+      "evidence": "git config core.longpaths"
+    },
+    {
+      "id": "L01-12",
+      "number": 12,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Enable VS Code workspace settings for Ruff + Pytest",
+      "status": "NEXT",
+      "evidence": ".vscode/settings.json"
+    },
+    {
+      "id": "L01-13",
+      "number": 13,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Cap parallel build workers (<=4) for 16GB RAM",
+      "status": "DONE",
+      "evidence": "polyglot_engine.py"
+    },
+    {
+      "id": "L01-14",
+      "number": 14,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Create one-command dev environment doctor script",
+      "status": "NEXT",
+      "evidence": "scripts/dev_doctor.py"
+    },
+    {
+      "id": "L01-15",
+      "number": 15,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Benchmark cold-start time of FastAPI app",
+      "status": "NEXT",
+      "evidence": "< 2.0s import time"
+    },
+    {
+      "id": "L01-16",
+      "number": 16,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Profile memory footprint of local SQLite/FTS5",
+      "status": "NEXT",
+      "evidence": "< 100 MB RSS"
+    },
+    {
+      "id": "L01-17",
+      "number": 17,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Document keyboard-first terminal workflow",
+      "status": "NEXT",
+      "evidence": "PowerShell profile"
+    },
+    {
+      "id": "L01-18",
+      "number": 18,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Standardize UTC ISO-8601 timestamps everywhere",
+      "status": "DONE",
+      "evidence": "datetime.UTC"
+    },
+    {
+      "id": "L01-19",
+      "number": 19,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Eliminate hardcoded absolute paths in core modules",
+      "status": "PARTIAL",
+      "evidence": "Use Path config"
+    },
+    {
+      "id": "L01-20",
+      "number": 20,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Add structured logging formatter (JSON lines)",
+      "status": "NEXT",
+      "evidence": "logging.config"
+    },
+    {
+      "id": "L01-21",
+      "number": 21,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Set up pre-commit hooks (ruff + trailing whitespace)",
+      "status": "NEXT",
+      "evidence": ".pre-commit-config.yaml"
+    },
+    {
+      "id": "L01-22",
+      "number": 22,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Verify offline-first fallback for local tests",
+      "status": "DONE",
+      "evidence": "MockTransport tests"
+    },
+    {
+      "id": "L01-23",
+      "number": 23,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Create clean Makefile / justfile task runner",
+      "status": "NEXT",
+      "evidence": "justfile"
+    },
+    {
+      "id": "L01-24",
+      "number": 24,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Audit disk usage of local build artifacts",
+      "status": "NEXT",
+      "evidence": "Clean stale build/"
+    },
+    {
+      "id": "L01-25",
+      "number": 25,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Set up encrypted local backup routine",
+      "status": "NEXT",
+      "evidence": "3-2-1 backup check"
+    },
+    {
+      "id": "L01-26",
+      "number": 26,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Document Windows vs Linux path parity rules",
+      "status": "NEXT",
+      "evidence": "pathlib.Path only"
+    },
+    {
+      "id": "L01-27",
+      "number": 27,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Verify UTF-8 console output in PowerShell 5.1",
+      "status": "NEXT",
+      "evidence": "PYTHONIOENCODING=utf-8"
+    },
+    {
+      "id": "L01-28",
+      "number": 28,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Remove unused global Python packages",
+      "status": "NEXT",
+      "evidence": "pip list audit"
+    },
+    {
+      "id": "L01-29",
+      "number": 29,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Create fast local HTTP health-check alias",
+      "status": "NEXT",
+      "evidence": "curl /healthz"
+    },
+    {
+      "id": "L01-30",
+      "number": 30,
+      "level": "L01",
+      "level_title": "Foundations, Hardware & Local Dev Mastery",
+      "task": "Maintain concise workstation changelog",
+      "status": "NEXT",
+      "evidence": "docs/dev-env.md"
+    },
+    {
+      "id": "L02-01",
+      "number": 31,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Run ruff check cleanly on all new security modules",
+      "status": "DONE",
+      "evidence": "0 errors"
+    },
+    {
+      "id": "L02-02",
+      "number": 32,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Fix import sorting in src/omniverse/api/app.py",
+      "status": "DONE",
+      "evidence": "All checks passed"
+    },
+    {
+      "id": "L02-03",
+      "number": 33,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Verify unit tests for public-apis parser & FTS5",
+      "status": "DONE",
+      "evidence": "3/3 passed"
+    },
+    {
+      "id": "L02-04",
+      "number": 34,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Verify unit tests for NOCA security primitives",
+      "status": "DONE",
+      "evidence": "5/5 passed"
+    },
+    {
+      "id": "L02-05",
+      "number": 35,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Verify Windows DPAPI binary round-trip test",
+      "status": "DONE",
+      "evidence": "2/2 passed"
+    },
+    {
+      "id": "L02-06",
+      "number": 36,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Fix Windows os.O_BINARY DPAPI corruption bug",
+      "status": "DONE",
+      "evidence": "dpapi_backend.py"
+    },
+    {
+      "id": "L02-07",
+      "number": 37,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Create GitHub Actions CI workflow (ci-quality.yml)",
+      "status": "PARTIAL",
+      "evidence": "Ready locally; needs workflow scope"
+    },
+    {
+      "id": "L02-08",
+      "number": 38,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Grant workflow OAuth scope & push ci-quality.yml",
+      "status": "NEXT",
+      "evidence": "gh auth refresh -s workflow"
+    },
+    {
+      "id": "L02-09",
+      "number": 39,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Verify GitHub Pages deploy succeeds (.nojekyll)",
+      "status": "DONE",
+      "evidence": "Run 50944573286 success"
+    },
+    {
+      "id": "L02-10",
+      "number": 40,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Add automated HTTP 200 smoke test for Pages",
+      "status": "PARTIAL",
+      "evidence": "In ci-quality.yml"
+    },
+    {
+      "id": "L02-11",
+      "number": 41,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Enforce >=85% test coverage on new core modules",
+      "status": "NEXT",
+      "evidence": "pytest --cov"
+    },
+    {
+      "id": "L02-12",
+      "number": 42,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Add mypy/pyright strict type checks in CI",
+      "status": "NEXT",
+      "evidence": "0 type errors"
+    },
+    {
+      "id": "L02-13",
+      "number": 43,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Add property-based tests (Hypothesis) for parsers",
+      "status": "NEXT",
+      "evidence": "Fuzz README tables"
+    },
+    {
+      "id": "L02-14",
+      "number": 44,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Add contract tests for every FastAPI JSON schema",
+      "status": "NEXT",
+      "evidence": "OpenAPI snapshot"
+    },
+    {
+      "id": "L02-15",
+      "number": 45,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Separate fast unit tests from slow integration tests",
+      "status": "NEXT",
+      "evidence": "@pytest.mark.slow"
+    },
+    {
+      "id": "L02-16",
+      "number": 46,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Eliminate Starlette httpx deprecation warnings",
+      "status": "NEXT",
+      "evidence": "Upgrade testclient"
+    },
+    {
+      "id": "L02-17",
+      "number": 47,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Enforce zero silent except Exception blocks",
+      "status": "NEXT",
+      "evidence": "Ruff BLE001 check"
+    },
+    {
+      "id": "L02-18",
+      "number": 48,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Add mutation testing on critical ledger math",
+      "status": "NEXT",
+      "evidence": "mutmut score >80%"
+    },
+    {
+      "id": "L02-19",
+      "number": 49,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Add deterministic seed control to simulations",
+      "status": "NEXT",
+      "evidence": "No flaky tests"
+    },
+    {
+      "id": "L02-20",
+      "number": 50,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Run nightly full regression suite across all modules",
+      "status": "NEXT",
+      "evidence": "GitHub schedule"
+    },
+    {
+      "id": "L02-21",
+      "number": 51,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Cache pip & wheel builds inside GitHub Actions",
+      "status": "NEXT",
+      "evidence": "CI < 90 seconds"
+    },
+    {
+      "id": "L02-22",
+      "number": 52,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Configure branch protection rules on main",
+      "status": "NEXT",
+      "evidence": "Require green CI"
+    },
+    {
+      "id": "L02-23",
+      "number": 53,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Adopt Conventional Commits across every PR",
+      "status": "DONE",
+      "evidence": "feat/fix/docs/ci"
+    },
+    {
+      "id": "L02-24",
+      "number": 54,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Auto-generate CHANGELOG.md from commit history",
+      "status": "NEXT",
+      "evidence": "git-cliff / semantic"
+    },
+    {
+      "id": "L02-25",
+      "number": 55,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Add PR template with verification checklist",
+      "status": "NEXT",
+      "evidence": ".github/pull_request_template.md"
+    },
+    {
+      "id": "L02-26",
+      "number": 56,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Add bug & feature issue templates",
+      "status": "NEXT",
+      "evidence": ".github/ISSUE_TEMPLATE/"
+    },
+    {
+      "id": "L02-27",
+      "number": 57,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Verify clean install from wheel in fresh venv",
+      "status": "NEXT",
+      "evidence": "pip install dist/*.whl"
+    },
+    {
+      "id": "L02-28",
+      "number": 58,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Run API load smoke test (locust/k6) on localhost",
+      "status": "NEXT",
+      "evidence": "p95 < 100ms"
+    },
+    {
+      "id": "L02-29",
+      "number": 59,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Track CI flakiness rate (target 0%)",
+      "status": "NEXT",
+      "evidence": "Weekly review"
+    },
+    {
+      "id": "L02-30",
+      "number": 60,
+      "level": "L02",
+      "level_title": "Code Quality, Testing & CI/CD Excellence",
+      "task": "Review & prune dead code quarterly",
+      "status": "NEXT",
+      "evidence": "vulture scan"
+    },
+    {
+      "id": "L03-01",
+      "number": 61,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Enforce SecurityGovernor HITL before live transfers",
+      "status": "DONE",
+      "evidence": "AGENTS.md rule"
+    },
+    {
+      "id": "L03-02",
+      "number": 62,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Keep Reconciled Collected Revenue separate from Pipeline",
+      "status": "DONE",
+      "evidence": "Accounting invariant"
+    },
+    {
+      "id": "L03-03",
+      "number": 63,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Implement opaque ocu1: reference-only credential handles",
+      "status": "DONE",
+      "evidence": "noca_credentials.py"
+    },
+    {
+      "id": "L03-04",
+      "number": 64,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Ensure zero plaintext secrets in credential journals",
+      "status": "DONE",
+      "evidence": "Verified by pytest"
+    },
+    {
+      "id": "L03-05",
+      "number": 65,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Implement Windows DPAPI encrypted vault backend",
+      "status": "DONE",
+      "evidence": "dpapi_backend.py"
+    },
+    {
+      "id": "L03-06",
+      "number": 66,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Add Linux Secret Service / systemd-creds backend",
+      "status": "NEXT",
+      "evidence": "Cross-platform parity"
+    },
+    {
+      "id": "L03-07",
+      "number": 67,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Add macOS Keychain backend adapter",
+      "status": "NEXT",
+      "evidence": "keyring/Security.framework"
+    },
+    {
+      "id": "L03-08",
+      "number": 68,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Implement automated secret rotation & retirement CLI",
+      "status": "PARTIAL",
+      "evidence": "rotate()/retire() ready"
+    },
+    {
+      "id": "L03-09",
+      "number": 69,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Implement fail-closed input guardrails preflight",
+      "status": "DONE",
+      "evidence": "noca_guardrails.py"
+    },
+    {
+      "id": "L03-10",
+      "number": 70,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Block self-referential guardrails/router recursion",
+      "status": "DONE",
+      "evidence": "validate_guardrails_endpoint"
+    },
+    {
+      "id": "L03-11",
+      "number": 71,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Expose /api/v1/security/* validation endpoints",
+      "status": "DONE",
+      "evidence": "security_noca.py"
+    },
+    {
+      "id": "L03-12",
+      "number": 72,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Wire guardrails preflight into live LLM proxy path",
+      "status": "NEXT",
+      "evidence": "Middleware hook"
+    },
+    {
+      "id": "L03-13",
+      "number": 73,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Add output & tool-argument guardrails inspection",
+      "status": "NEXT",
+      "evidence": "Defense in depth"
+    },
+    {
+      "id": "L03-14",
+      "number": 74,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Add secret scanning (gitleaks) in pre-commit & CI",
+      "status": "NEXT",
+      "evidence": "0 leaked tokens"
+    },
+    {
+      "id": "L03-15",
+      "number": 75,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Add Dependabot alerts for Python/JS/Rust deps",
+      "status": "NEXT",
+      "evidence": ".github/dependabot.yml"
+    },
+    {
+      "id": "L03-16",
+      "number": 76,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Generate CycloneDX SBOM on every release",
+      "status": "NEXT",
+      "evidence": "sbom.json asset"
+    },
+    {
+      "id": "L03-17",
+      "number": 77,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Sign release artifacts with Cosign / Ed25519",
+      "status": "NEXT",
+      "evidence": "Verify digest"
+    },
+    {
+      "id": "L03-18",
+      "number": 78,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Add strict Content-Security-Policy on web portals",
+      "status": "NEXT",
+      "evidence": "Zero inline XSS"
+    },
+    {
+      "id": "L03-19",
+      "number": 79,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Add per-route rate limiting on public API endpoints",
+      "status": "NEXT",
+      "evidence": "HTTP 429 burst cap"
+    },
+    {
+      "id": "L03-20",
+      "number": 80,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Enforce TLS/HTTPS only for external webhooks",
+      "status": "NEXT",
+      "evidence": "Reject plain HTTP"
+    },
+    {
+      "id": "L03-21",
+      "number": 81,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Verify HMAC signature + replay nonce on webhooks",
+      "status": "NEXT",
+      "evidence": "5-min timestamp window"
+    },
+    {
+      "id": "L03-22",
+      "number": 82,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Conduct OWASP Top 10 & LLM Top 10 audit quarterly",
+      "status": "NEXT",
+      "evidence": "Red-team scorecard"
+    },
+    {
+      "id": "L03-23",
+      "number": 83,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Add indirect prompt-injection tests for RAG inputs",
+      "status": "NEXT",
+      "evidence": "Golden test suite"
+    },
+    {
+      "id": "L03-24",
+      "number": 84,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Sandbox untrusted code/tool executions in containers",
+      "status": "NEXT",
+      "evidence": "OpenShell-style isolation"
+    },
+    {
+      "id": "L03-25",
+      "number": 85,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Enforce least-privilege GitHub token scopes",
+      "status": "DONE",
+      "evidence": "Separate workflow scope"
+    },
+    {
+      "id": "L03-26",
+      "number": 86,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Add SECURITY.md with private disclosure email",
+      "status": "NEXT",
+      "evidence": "Repo root policy"
+    },
+    {
+      "id": "L03-27",
+      "number": 87,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Enable GitHub Secret Scanning & Push Protection",
+      "status": "NEXT",
+      "evidence": "Repo security tab"
+    },
+    {
+      "id": "L03-28",
+      "number": 88,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Hash-chain audit logs with SHA-256 tamper check",
+      "status": "PARTIAL",
+      "evidence": "Verified in suites"
+    },
+    {
+      "id": "L03-29",
+      "number": 89,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Add PII redaction filter before sending logs/LLM",
+      "status": "NEXT",
+      "evidence": "Regex + token scrub"
+    },
+    {
+      "id": "L03-30",
+      "number": 90,
+      "level": "L03",
+      "level_title": "Defensive Security, Privacy & Governance",
+      "task": "Run annual backup-restore & disaster drill",
+      "status": "NEXT",
+      "evidence": "Verified RTO/RPO"
+    },
+    {
+      "id": "L04-01",
+      "number": 91,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Pull latest public-apis commits (7551f699)",
+      "status": "DONE",
+      "evidence": "554 new lines"
+    },
+    {
+      "id": "L04-02",
+      "number": 92,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Parse 2,788 APIs across 51 categories deterministically",
+      "status": "DONE",
+      "evidence": "parser.py"
+    },
+    {
+      "id": "L04-03",
+      "number": 93,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Parse 104 MCP servers with auth & transport metadata",
+      "status": "DONE",
+      "evidence": "parser.py"
+    },
+    {
+      "id": "L04-04",
+      "number": 94,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Build atomic SQLite WAL + FTS5 catalog (public_apis.db)",
+      "status": "DONE",
+      "evidence": "catalog.py"
+    },
+    {
+      "id": "L04-05",
+      "number": 95,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Verify BM25 full-text ranking & multi-filter queries",
+      "status": "DONE",
+      "evidence": "test_public_apis_catalog.py"
+    },
+    {
+      "id": "L04-06",
+      "number": 96,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Export curated category JSON snapshots",
+      "status": "DONE",
+      "evidence": "public_apis_suite/"
+    },
+    {
+      "id": "L04-07",
+      "number": 97,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Add scheduled weekly public-apis sync job",
+      "status": "NEXT",
+      "evidence": "Diff new/removed APIs"
+    },
+    {
+      "id": "L04-08",
+      "number": 98,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Add live HTTP health probing for top 200 APIs",
+      "status": "NEXT",
+      "evidence": "Uptime & latency score"
+    },
+    {
+      "id": "L04-09",
+      "number": 99,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Score APIs by free tier, auth friction, and CORS",
+      "status": "NEXT",
+      "evidence": "Developer DX score"
+    },
+    {
+      "id": "L04-10",
+      "number": 100,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Deduplicate & normalize API documentation URLs",
+      "status": "NEXT",
+      "evidence": "Canonical URL key"
+    },
+    {
+      "id": "L04-11",
+      "number": 101,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Add DuckDB analytical mirror for fast aggregations",
+      "status": "NEXT",
+      "evidence": "Parquet exports"
+    },
+    {
+      "id": "L04-12",
+      "number": 102,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Add vector embeddings (local lightweight) for semantic search",
+      "status": "NEXT",
+      "evidence": "Hybrid BM25+vector"
+    },
+    {
+      "id": "L04-13",
+      "number": 103,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Create schema migration runner (Alembic / SQL versioning)",
+      "status": "NEXT",
+      "evidence": "Zero destructive alters"
+    },
+    {
+      "id": "L04-14",
+      "number": 104,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Add automated SQLite integrity_check on startup",
+      "status": "NEXT",
+      "evidence": "PRAGMA integrity_check"
+    },
+    {
+      "id": "L04-15",
+      "number": 105,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Add point-in-time WAL snapshot backup script",
+      "status": "NEXT",
+      "evidence": "VACUUM INTO backup"
+    },
+    {
+      "id": "L04-16",
+      "number": 106,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Index DevUniverse 44.9k+ nodes cleanly with FTS5",
+      "status": "PARTIAL",
+      "evidence": "Already in ATLAS"
+    },
+    {
+      "id": "L04-17",
+      "number": 107,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Build data-lineage tracker for generated reports",
+      "status": "NEXT",
+      "evidence": "Source SHA-256"
+    },
+    {
+      "id": "L04-18",
+      "number": 108,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Enforce strict double-entry balance constraint (dr==cr)",
+      "status": "DONE",
+      "evidence": "Accounting invariant"
+    },
+    {
+      "id": "L04-19",
+      "number": 109,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Add CSV/JSONL/Parquet streaming export endpoints",
+      "status": "NEXT",
+      "evidence": "Memory-safe exports"
+    },
+    {
+      "id": "L04-20",
+      "number": 110,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Validate all ingested JSON with Pydantic v2 strict mode",
+      "status": "PARTIAL",
+      "evidence": "Extend to importers"
+    },
+    {
+      "id": "L04-21",
+      "number": 111,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Add caching layer with TTL & ETag for read APIs",
+      "status": "NEXT",
+      "evidence": "Sub-10ms cache hits"
+    },
+    {
+      "id": "L04-22",
+      "number": 112,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Build automated stale-data freshness badges",
+      "status": "NEXT",
+      "evidence": "Last-indexed timestamp"
+    },
+    {
+      "id": "L04-23",
+      "number": 113,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Track API deprecation / sunset notices automatically",
+      "status": "NEXT",
+      "evidence": "Diff tracker"
+    },
+    {
+      "id": "L04-24",
+      "number": 114,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Add entity-resolution pipeline for company records",
+      "status": "NEXT",
+      "evidence": "Dedupe domains"
+    },
+    {
+      "id": "L04-25",
+      "number": 115,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Publish clean public dataset sample on Hugging Face/GitHub",
+      "status": "NEXT",
+      "evidence": "Attribution + MIT"
+    },
+    {
+      "id": "L04-26",
+      "number": 116,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Add query-latency telemetry on FTS5 searches",
+      "status": "NEXT",
+      "evidence": "p50/p95 histograms"
+    },
+    {
+      "id": "L04-27",
+      "number": 117,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Prevent SQL injection with parameterized queries only",
+      "status": "DONE",
+      "evidence": "Verified in catalog.py"
+    },
+    {
+      "id": "L04-28",
+      "number": 118,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Build automated data-quality scorecard per table",
+      "status": "NEXT",
+      "evidence": "Null/dup checks"
+    },
+    {
+      "id": "L04-29",
+      "number": 119,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Separate OLTP operational DB from OLAP analytics DB",
+      "status": "NEXT",
+      "evidence": "Clean boundary"
+    },
+    {
+      "id": "L04-30",
+      "number": 120,
+      "level": "L04",
+      "level_title": "Data, Databases, Search & Knowledge Graphs",
+      "task": "Document complete ER diagram in docs/architecture.md",
+      "status": "NEXT",
+      "evidence": "Mermaid erDiagram"
+    },
+    {
+      "id": "L05-01",
+      "number": 121,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Operate 95-tool OMNIVERSE MCP Server (stdio + HTTP)",
+      "status": "DONE",
+      "evidence": "omega-mcp-bridge"
+    },
+    {
+      "id": "L05-02",
+      "number": 122,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Expose Streamable HTTP MCP endpoint (/mcp)",
+      "status": "DONE",
+      "evidence": "antigravity_http.py"
+    },
+    {
+      "id": "L05-03",
+      "number": 123,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Expose MCP App UI resource (ui://omniverse/console.html)",
+      "status": "DONE",
+      "evidence": "text/html;profile=mcp-app"
+    },
+    {
+      "id": "L05-04",
+      "number": 124,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Maintain 44 validated workspace skills in .agents/skills",
+      "status": "DONE",
+      "evidence": "ANTIGRAVITY_SUPERPOWER_AUDIT.md"
+    },
+    {
+      "id": "L05-05",
+      "number": 125,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Clone & inspect NVIDIA/NOCA security architecture",
+      "status": "DONE",
+      "evidence": "NOCA/"
+    },
+    {
+      "id": "L05-06",
+      "number": 126,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Clone & inspect facebookresearch/DeFormer architecture",
+      "status": "DONE",
+      "evidence": "DeFormer/"
+    },
+    {
+      "id": "L05-07",
+      "number": 127,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Implement crash-resumable persistent agent patterns",
+      "status": "DONE",
+      "evidence": "V23B (reexecuted_steps=0)"
+    },
+    {
+      "id": "L05-08",
+      "number": 128,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Evaluate NousResearch/hermes-agent patterns",
+      "status": "NEXT",
+      "evidence": "Skill learning loop"
+    },
+    {
+      "id": "L05-09",
+      "number": 129,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Evaluate stablyai/orca multi-agent fleet patterns",
+      "status": "NEXT",
+      "evidence": "Worktree orchestration"
+    },
+    {
+      "id": "L05-10",
+      "number": 130,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Evaluate hindsightai/hindsight memory architecture",
+      "status": "NEXT",
+      "evidence": "Long-term agent recall"
+    },
+    {
+      "id": "L05-11",
+      "number": 131,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Evaluate karpathy/autoresearch experiment loop",
+      "status": "NEXT",
+      "evidence": "Bounded self-improvement"
+    },
+    {
+      "id": "L05-12",
+      "number": 132,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Build multi-model cost/latency router (cheap->frontier)",
+      "status": "NEXT",
+      "evidence": "OmniRoute integration"
+    },
+    {
+      "id": "L05-13",
+      "number": 133,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Add strict per-task token & USD budget ceilings",
+      "status": "NEXT",
+      "evidence": "Hard stop on cap"
+    },
+    {
+      "id": "L05-14",
+      "number": 134,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Log every LLM call with model, tokens, latency, cost",
+      "status": "NEXT",
+      "evidence": "Structured trace DB"
+    },
+    {
+      "id": "L05-15",
+      "number": 135,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Build 100-case golden eval suite run on prompt edits",
+      "status": "PARTIAL",
+      "evidence": "eval-and-redteam skill"
+    },
+    {
+      "id": "L05-16",
+      "number": 136,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Add automated prompt-regression diff report",
+      "status": "NEXT",
+      "evidence": "Pass-rate delta"
+    },
+    {
+      "id": "L05-17",
+      "number": 137,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Add tool-call timeout & exponential backoff retries",
+      "status": "NEXT",
+      "evidence": "Circuit breaker"
+    },
+    {
+      "id": "L05-18",
+      "number": 138,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Add dead-letter queue (DLQ) replay for failed jobs",
+      "status": "PARTIAL",
+      "evidence": "Perpetual 365"
+    },
+    {
+      "id": "L05-19",
+      "number": 139,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Isolate agent tool execution per workspace/sandbox",
+      "status": "NEXT",
+      "evidence": "Zero cross-leak"
+    },
+    {
+      "id": "L05-20",
+      "number": 140,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Require human approval for irreversible tool actions",
+      "status": "DONE",
+      "evidence": "PendingActionsQueue"
+    },
+    {
+      "id": "L05-21",
+      "number": 141,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Add streaming SSE progress for long agent tasks",
+      "status": "NEXT",
+      "evidence": "Cancelable jobs"
+    },
+    {
+      "id": "L05-22",
+      "number": 142,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Implement deterministic replay from saved trace IDs",
+      "status": "NEXT",
+      "evidence": "Offline debugging"
+    },
+    {
+      "id": "L05-23",
+      "number": 143,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Add BM25 deferred tool loading for large MCP catalogs",
+      "status": "NEXT",
+      "evidence": "NOCA-inspired savings"
+    },
+    {
+      "id": "L05-24",
+      "number": 144,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Test every MCP server against real Antigravity client",
+      "status": "PARTIAL",
+      "evidence": "Verify HTTP + stdio"
+    },
+    {
+      "id": "L05-25",
+      "number": 145,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Publish clean MCP server directory filtered from public-apis",
+      "status": "NEXT",
+      "evidence": "104 live entries"
+    },
+    {
+      "id": "L05-26",
+      "number": 146,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Add fallback model switching on 429/500 outages",
+      "status": "NEXT",
+      "evidence": "Zero single-provider lock"
+    },
+    {
+      "id": "L05-27",
+      "number": 147,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Benchmark accuracy vs cost across Gemini/Claude/local",
+      "status": "NEXT",
+      "evidence": "Monthly scorecard"
+    },
+    {
+      "id": "L05-28",
+      "number": 148,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Add structured JSON-schema constrained outputs",
+      "status": "PARTIAL",
+      "evidence": "Pydantic v2"
+    },
+    {
+      "id": "L05-29",
+      "number": 149,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Eliminate infinite agent retry loops with max_steps",
+      "status": "NEXT",
+      "evidence": "Hard turn limit"
+    },
+    {
+      "id": "L05-30",
+      "number": 150,
+      "level": "L05",
+      "level_title": "AI Agents, MCP Servers & Model Routing",
+      "task": "Write one-page operator playbook for agent incidents",
+      "status": "NEXT",
+      "evidence": "Runbook"
+    },
+    {
+      "id": "L06-01",
+      "number": 151,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Serve /api/v1/public-apis/{summary,categories,search,mcp-servers}",
+      "status": "DONE",
+      "evidence": "public_apis.py"
+    },
+    {
+      "id": "L06-02",
+      "number": 152,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Serve /api/v1/security/{health,credentials,guardrails}",
+      "status": "DONE",
+      "evidence": "security_noca.py"
+    },
+    {
+      "id": "L06-03",
+      "number": 153,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Build clean /public-apis interactive HTML Explorer UI",
+      "status": "NEXT",
+      "evidence": "Search/filter live DB"
+    },
+    {
+      "id": "L06-04",
+      "number": 154,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Keep GitHub Pages live site green & fast",
+      "status": "DONE",
+      "evidence": "Run 50944573286"
+    },
+    {
+      "id": "L06-05",
+      "number": 155,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Add 30-second product demo GIF to README.md",
+      "status": "NEXT",
+      "evidence": "Instant visual hook"
+    },
+    {
+      "id": "L06-06",
+      "number": 156,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Add mobile-responsive audit across all web portals",
+      "status": "NEXT",
+      "evidence": "390px viewport check"
+    },
+    {
+      "id": "L06-07",
+      "number": 157,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Verify Lighthouse score >=90 (Perf/A11y/SEO)",
+      "status": "NEXT",
+      "evidence": "Core Web Vitals"
+    },
+    {
+      "id": "L06-08",
+      "number": 158,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Add keyboard shortcuts (Cmd+K search) to Explorer",
+      "status": "NEXT",
+      "evidence": "Power-user UX"
+    },
+    {
+      "id": "L06-09",
+      "number": 159,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Add one-click copy curl/Python/JS snippets per API",
+      "status": "NEXT",
+      "evidence": "Developer delight"
+    },
+    {
+      "id": "L06-10",
+      "number": 160,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Add OpenAPI docs landing page with live examples",
+      "status": "PARTIAL",
+      "evidence": "FastAPI /docs"
+    },
+    {
+      "id": "L06-11",
+      "number": 161,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Add dark/light theme toggle respecting prefers-color-scheme",
+      "status": "NEXT",
+      "evidence": "Accessible contrast"
+    },
+    {
+      "id": "L06-12",
+      "number": 162,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Add empty-state & error-state UX for every screen",
+      "status": "NEXT",
+      "evidence": "Clear recovery CTA"
+    },
+    {
+      "id": "L06-13",
+      "number": 163,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Add pagination & infinite-scroll guard on search API",
+      "status": "NEXT",
+      "evidence": "Fast rendering"
+    },
+    {
+      "id": "L06-14",
+      "number": 164,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Add favicon, Open Graph image & social cards",
+      "status": "NEXT",
+      "evidence": "Crisp link previews"
+    },
+    {
+      "id": "L06-15",
+      "number": 165,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Add client-side API bookmarking (localStorage)",
+      "status": "NEXT",
+      "evidence": "Zero-account UX"
+    },
+    {
+      "id": "L06-16",
+      "number": 166,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Add export-selection-to-JSON/CSV button",
+      "status": "NEXT",
+      "evidence": "Instant utility"
+    },
+    {
+      "id": "L06-17",
+      "number": 167,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Run headless Playwright E2E across all critical routes",
+      "status": "PARTIAL",
+      "evidence": "12/12 verified earlier"
+    },
+    {
+      "id": "L06-18",
+      "number": 168,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Add zero-console-error check to E2E suite",
+      "status": "DONE",
+      "evidence": "browser-qa skill"
+    },
+    {
+      "id": "L06-19",
+      "number": 169,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Add WCAG AA color-contrast & ARIA audit",
+      "status": "NEXT",
+      "evidence": "Screen-reader ready"
+    },
+    {
+      "id": "L06-20",
+      "number": 170,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Add structured JSON-LD schema for search indexing",
+      "status": "NEXT",
+      "evidence": "SEO boost"
+    },
+    {
+      "id": "L06-21",
+      "number": 171,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Build interactive Guardrails preflight playground UI",
+      "status": "NEXT",
+      "evidence": "Try allowed/blocked"
+    },
+    {
+      "id": "L06-22",
+      "number": 172,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Build interactive ROI/SOW calculator polish",
+      "status": "PARTIAL",
+      "evidence": "solutions.html live"
+    },
+    {
+      "id": "L06-23",
+      "number": 173,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Add clear loading skeletons instead of blank flashes",
+      "status": "NEXT",
+      "evidence": "Perceived speed"
+    },
+    {
+      "id": "L06-24",
+      "number": 174,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Add shareable filter URL query params (?q=&auth=No)",
+      "status": "NEXT",
+      "evidence": "Deep linking"
+    },
+    {
+      "id": "L06-25",
+      "number": 175,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Add privacy-friendly analytics (Plausible/Umami)",
+      "status": "NEXT",
+      "evidence": "No invasive cookies"
+    },
+    {
+      "id": "L06-26",
+      "number": 176,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Compress static images to WebP/AVIF",
+      "status": "NEXT",
+      "evidence": "Fast LCP"
+    },
+    {
+      "id": "L06-27",
+      "number": 177,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Add API versioning policy (v1 stability guarantee)",
+      "status": "NEXT",
+      "evidence": "No surprise breaks"
+    },
+    {
+      "id": "L06-28",
+      "number": 178,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Add custom 404 page with search/home links",
+      "status": "NEXT",
+      "evidence": "Polished UX"
+    },
+    {
+      "id": "L06-29",
+      "number": 179,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Add printable PDF export for SOW proposals",
+      "status": "NEXT",
+      "evidence": "Client-ready"
+    },
+    {
+      "id": "L06-30",
+      "number": 180,
+      "level": "L06",
+      "level_title": "Full-Stack Products, UX & Public APIs",
+      "task": "Run 5 real user usability sessions & log friction",
+      "status": "NEXT",
+      "evidence": "Fix top 5 issues"
+    },
+    {
+      "id": "L07-01",
+      "number": 181,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Sync main branch to origin & nov mirrors",
+      "status": "DONE",
+      "evidence": "Both at f055540"
+    },
+    {
+      "id": "L07-02",
+      "number": 182,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Publish GitHub Release v2027.2.0-v23b",
+      "status": "DONE",
+      "evidence": "Latest release tag"
+    },
+    {
+      "id": "L07-03",
+      "number": 183,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Update README.md verified badge to 1,212 Passed",
+      "status": "DONE",
+      "evidence": "Commit 87d2523"
+    },
+    {
+      "id": "L07-04",
+      "number": 184,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Update AdityaMehra007 profile README with v2027.2.0-v23b",
+      "status": "DONE",
+      "evidence": "Commit 8e6c7b62"
+    },
+    {
+      "id": "L07-05",
+      "number": 185,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Maintain 20 targeted GitHub repository topics",
+      "status": "DONE",
+      "evidence": "Discoverability"
+    },
+    {
+      "id": "L07-06",
+      "number": 186,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Extract lean standalone public-apis-fts5-mcp repo (<10 MB)",
+      "status": "NEXT",
+      "evidence": "Flagship OSS wedge"
+    },
+    {
+      "id": "L07-07",
+      "number": 187,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Extract lean standalone noca-guardrails-py package",
+      "status": "NEXT",
+      "evidence": "Publish to PyPI"
+    },
+    {
+      "id": "L07-08",
+      "number": 188,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Publish first clean package to PyPI with Trusted Publishing",
+      "status": "NEXT",
+      "evidence": "pip install ready"
+    },
+    {
+      "id": "L07-09",
+      "number": 189,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Move giant generated prompt packs to Release assets",
+      "status": "NEXT",
+      "evidence": "Fast git clone"
+    },
+    {
+      "id": "L07-10",
+      "number": 190,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Pin top 6 showcase repos on GitHub profile",
+      "status": "NEXT",
+      "evidence": "Profile curation"
+    },
+    {
+      "id": "L07-11",
+      "number": 191,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Add clean architecture diagram SVG at top of README",
+      "status": "NEXT",
+      "evidence": "5-second clarity"
+    },
+    {
+      "id": "L07-12",
+      "number": 192,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Add CONTRIBUTING.md with 'good first issue' guide",
+      "status": "PARTIAL",
+      "evidence": "Refresh for contributors"
+    },
+    {
+      "id": "L07-13",
+      "number": 193,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Add CODE_OF_CONDUCT.md for welcoming OSS community",
+      "status": "NEXT",
+      "evidence": "Contributor Covenant"
+    },
+    {
+      "id": "L07-14",
+      "number": 194,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Create 5 clear 'good first issue' tickets on GitHub",
+      "status": "NEXT",
+      "evidence": "Invite contributors"
+    },
+    {
+      "id": "L07-15",
+      "number": 195,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Respond to every GitHub issue/PR within 48 hours",
+      "status": "NEXT",
+      "evidence": "Maintainer trust"
+    },
+    {
+      "id": "L07-16",
+      "number": 196,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Write 1 deep technical blog post per shipped wedge",
+      "status": "NEXT",
+      "evidence": "Show real benchmarks"
+    },
+    {
+      "id": "L07-17",
+      "number": 197,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Share reproducible demo video on LinkedIn & X",
+      "status": "NEXT",
+      "evidence": "Organic reach"
+    },
+    {
+      "id": "L07-18",
+      "number": 198,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Submit lean OSS tool to Awesome lists & Show HN",
+      "status": "NEXT",
+      "evidence": "First 100 stars"
+    },
+    {
+      "id": "L07-19",
+      "number": 199,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Add GitHub Discussions for Q&A and feature ideas",
+      "status": "NEXT",
+      "evidence": "Community hub"
+    },
+    {
+      "id": "L07-20",
+      "number": 200,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Add FUNDING.yml / GitHub Sponsors option",
+      "status": "NEXT",
+      "evidence": "Optional sustainability"
+    },
+    {
+      "id": "L07-21",
+      "number": 201,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Create semantic release cadence (vX.Y.Z)",
+      "status": "NEXT",
+      "evidence": "Predictable updates"
+    },
+    {
+      "id": "L07-22",
+      "number": 202,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Cross-link related repos cleanly in profile table",
+      "status": "DONE",
+      "evidence": "Profile README"
+    },
+    {
+      "id": "L07-23",
+      "number": 203,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Audit external repo licenses before copying code",
+      "status": "DONE",
+      "evidence": "Apache 2.0 / MIT verified"
+    },
+    {
+      "id": "L07-24",
+      "number": 204,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Include THIRD_PARTY_NOTICES.md where needed",
+      "status": "NEXT",
+      "evidence": "Legal clarity"
+    },
+    {
+      "id": "L07-25",
+      "number": 205,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Build personal portfolio site linking live demos",
+      "status": "PARTIAL",
+      "evidence": "adityamehra007.github.io"
+    },
+    {
+      "id": "L07-26",
+      "number": 206,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Keep commit messages crisp & readable",
+      "status": "DONE",
+      "evidence": "Conventional Commits"
+    },
+    {
+      "id": "L07-27",
+      "number": 207,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Archive abandoned experimental branches safely",
+      "status": "NEXT",
+      "evidence": "Clean branch list"
+    },
+    {
+      "id": "L07-28",
+      "number": 208,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Publish monthly 'What I Shipped' changelog thread",
+      "status": "NEXT",
+      "evidence": "Consistent signal"
+    },
+    {
+      "id": "L07-29",
+      "number": 209,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Track organic stars, clones, and PyPI downloads",
+      "status": "NEXT",
+      "evidence": "Monthly KPI"
+    },
+    {
+      "id": "L07-30",
+      "number": 210,
+      "level": "L07",
+      "level_title": "Open-Source Brand, GitHub & Distribution",
+      "task": "Earn first 10 external contributor pull requests",
+      "status": "NEXT",
+      "evidence": "OSS maturity"
+    },
+    {
+      "id": "L08-01",
+      "number": 211,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Enforce strict Cash vs Pipeline accounting separation",
+      "status": "DONE",
+      "evidence": "Core ledger rule"
+    },
+    {
+      "id": "L08-02",
+      "number": 212,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Freeze speculative V24B+ internal sprawl",
+      "status": "NEXT",
+      "evidence": "Focus on 1 wedge"
+    },
+    {
+      "id": "L08-03",
+      "number": 213,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Define 1 clear ICP (Ideal Customer Profile)",
+      "status": "NEXT",
+      "evidence": "Specific buyer role"
+    },
+    {
+      "id": "L08-04",
+      "number": 214,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Write 1-sentence value proposition anyone understands",
+      "status": "NEXT",
+      "evidence": "Clear positioning"
+    },
+    {
+      "id": "L08-05",
+      "number": 215,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Launch 1 concrete paid offer (audit, setup, or SaaS)",
+      "status": "NEXT",
+      "evidence": "Fixed scope & price"
+    },
+    {
+      "id": "L08-06",
+      "number": 216,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Create clean Stripe/Razorpay checkout link (with HITL)",
+      "status": "NEXT",
+      "evidence": "Easy payment"
+    },
+    {
+      "id": "L08-07",
+      "number": 217,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Set up GST/LUT invoice template for domestic & export",
+      "status": "PARTIAL",
+      "evidence": "V12B paperwork ready"
+    },
+    {
+      "id": "L08-08",
+      "number": 218,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Build prospect list of 50 qualified target companies",
+      "status": "NEXT",
+      "evidence": "Verified contacts"
+    },
+    {
+      "id": "L08-09",
+      "number": 219,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Send 25 personalized human-reviewed outreach messages",
+      "status": "NEXT",
+      "evidence": "HITL gated only"
+    },
+    {
+      "id": "L08-10",
+      "number": 220,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Book first 10 discovery calls with real buyers",
+      "status": "NEXT",
+      "evidence": "Log real pain points"
+    },
+    {
+      "id": "L08-11",
+      "number": 221,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Deliver 3 free/low-cost design-partner pilots",
+      "status": "NEXT",
+      "evidence": "Earn testimonials"
+    },
+    {
+      "id": "L08-12",
+      "number": 222,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Collect first Reconciled Collected Revenue (INR 1+)",
+      "status": "NEXT",
+      "evidence": "Settled bank receipt"
+    },
+    {
+      "id": "L08-13",
+      "number": 223,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Reach INR 10,000 cumulative settled revenue",
+      "status": "NEXT",
+      "evidence": "Proof of willingness"
+    },
+    {
+      "id": "L08-14",
+      "number": 224,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Reach INR 1,00,000 cumulative settled revenue",
+      "status": "NEXT",
+      "evidence": "Early traction"
+    },
+    {
+      "id": "L08-15",
+      "number": 225,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Reach INR 1,00,000/month recurring revenue",
+      "status": "NEXT",
+      "evidence": "Sustainable base"
+    },
+    {
+      "id": "L08-16",
+      "number": 226,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Write 2 real customer case studies with real numbers",
+      "status": "NEXT",
+      "evidence": "No synthetic stats"
+    },
+    {
+      "id": "L08-17",
+      "number": 227,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Measure customer acquisition cost (CAC) & payback",
+      "status": "NEXT",
+      "evidence": "Unit economics"
+    },
+    {
+      "id": "L08-18",
+      "number": 228,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Measure gross margin after API/LLM/cloud COGS",
+      "status": "NEXT",
+      "evidence": "Target >=70% SaaS"
+    },
+    {
+      "id": "L08-19",
+      "number": 229,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Track churn, renewals, and NPS from real users",
+      "status": "NEXT",
+      "evidence": "Retention first"
+    },
+    {
+      "id": "L08-20",
+      "number": 230,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Add simple onboarding checklist for new clients",
+      "status": "NEXT",
+      "evidence": "Time-to-value <15 min"
+    },
+    {
+      "id": "L08-21",
+      "number": 231,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Offer clear SLA tiers (Community / Pro / Enterprise)",
+      "status": "NEXT",
+      "evidence": "Predictable support"
+    },
+    {
+      "id": "L08-22",
+      "number": 232,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Set up double-entry tax reserve bucket (30% profit)",
+      "status": "NEXT",
+      "evidence": "Zero tax surprises"
+    },
+    {
+      "id": "L08-23",
+      "number": 233,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Reconcile bank statements vs ledger every Friday",
+      "status": "NEXT",
+      "evidence": "100% matched"
+    },
+    {
+      "id": "L08-24",
+      "number": 234,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Publish honest transparent pricing page",
+      "status": "NEXT",
+      "evidence": "Zero hidden fees"
+    },
+    {
+      "id": "L08-25",
+      "number": 235,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Build referral incentive for happy pilot clients",
+      "status": "NEXT",
+      "evidence": "Word-of-mouth loop"
+    },
+    {
+      "id": "L08-26",
+      "number": 236,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Document common sales objections & crisp answers",
+      "status": "NEXT",
+      "evidence": "Shorter close cycle"
+    },
+    {
+      "id": "L08-27",
+      "number": 237,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Track weekly pipeline conversion rate honestly",
+      "status": "NEXT",
+      "evidence": "Lead->Call->Paid"
+    },
+    {
+      "id": "L08-28",
+      "number": 238,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Automate invoice reminders only after human sign-off",
+      "status": "NEXT",
+      "evidence": "HITL collections"
+    },
+    {
+      "id": "L08-29",
+      "number": 239,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Separate personal vs business bank accounts cleanly",
+      "status": "NEXT",
+      "evidence": "Clean books"
+    },
+    {
+      "id": "L08-30",
+      "number": 240,
+      "level": "L08",
+      "level_title": "Sales, Customers & Reconciled Cashflow",
+      "task": "Review unit economics monthly before scaling spend",
+      "status": "NEXT",
+      "evidence": "Capital discipline"
+    },
+    {
+      "id": "L09-01",
+      "number": 241,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Maintain minimal production Dockerfile (non-root user)",
+      "status": "PARTIAL",
+      "evidence": "Verify USER directive"
+    },
+    {
+      "id": "L09-02",
+      "number": 242,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Add multi-stage Docker build to shrink image size",
+      "status": "NEXT",
+      "evidence": "< 200 MB image"
+    },
+    {
+      "id": "L09-03",
+      "number": 243,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Deploy 1 live public API demo on Cloud Run / Fly / Render",
+      "status": "NEXT",
+      "evidence": "Zero-idle-cost tier"
+    },
+    {
+      "id": "L09-04",
+      "number": 244,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Configure HTTPS + custom domain + HSTS headers",
+      "status": "NEXT",
+      "evidence": "A+ SSL Labs"
+    },
+    {
+      "id": "L09-05",
+      "number": 245,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Verify /healthz (liveness) & /readyz (readiness) probes",
+      "status": "DONE",
+      "evidence": "app.py"
+    },
+    {
+      "id": "L09-06",
+      "number": 246,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Add graceful SIGTERM shutdown draining requests",
+      "status": "NEXT",
+      "evidence": "Zero dropped calls"
+    },
+    {
+      "id": "L09-07",
+      "number": 247,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Add structured OpenTelemetry traces & metrics",
+      "status": "NEXT",
+      "evidence": "Request ID propagation"
+    },
+    {
+      "id": "L09-08",
+      "number": 248,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Set up uptime monitoring (free tier) with alerts",
+      "status": "NEXT",
+      "evidence": "1-min probe"
+    },
+    {
+      "id": "L09-09",
+      "number": 249,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Define realistic SLO (99.5% pilot -> 99.9% prod)",
+      "status": "NEXT",
+      "evidence": "Error budget"
+    },
+    {
+      "id": "L09-10",
+      "number": 250,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Add automated DB backup to object storage (S3/R2)",
+      "status": "NEXT",
+      "evidence": "Daily encrypted"
+    },
+    {
+      "id": "L09-11",
+      "number": 251,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Test full database restore from scratch monthly",
+      "status": "NEXT",
+      "evidence": "Verified backup"
+    },
+    {
+      "id": "L09-12",
+      "number": 252,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Migrate single-node SQLite to Postgres only at scale",
+      "status": "NEXT",
+      "evidence": "Load-driven"
+    },
+    {
+      "id": "L09-13",
+      "number": 253,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Add CDN edge caching for static docs & assets",
+      "status": "NEXT",
+      "evidence": "Global <50ms TTFB"
+    },
+    {
+      "id": "L09-14",
+      "number": 254,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Add circuit breakers around every external API call",
+      "status": "NEXT",
+      "evidence": "No cascading failure"
+    },
+    {
+      "id": "L09-15",
+      "number": 255,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Implement idempotency keys on all mutating endpoints",
+      "status": "NEXT",
+      "evidence": "Safe retries"
+    },
+    {
+      "id": "L09-16",
+      "number": 256,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Add queue/worker separation for async heavy jobs",
+      "status": "NEXT",
+      "evidence": "Non-blocking API"
+    },
+    {
+      "id": "L09-17",
+      "number": 257,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Set cloud billing budget alerts ($5 / $25 / $100)",
+      "status": "NEXT",
+      "evidence": "No surprise bills"
+    },
+    {
+      "id": "L09-18",
+      "number": 258,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Use Terraform / IaC for reproducible cloud deploys",
+      "status": "NEXT",
+      "evidence": "No clickops drift"
+    },
+    {
+      "id": "L09-19",
+      "number": 259,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Verify zero secrets baked into container images",
+      "status": "NEXT",
+      "evidence": "Runtime injection"
+    },
+    {
+      "id": "L09-20",
+      "number": 260,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Implement blue-green / canary deploys with rollback",
+      "status": "NEXT",
+      "evidence": "< 60s rollback"
+    },
+    {
+      "id": "L09-21",
+      "number": 261,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Add chaos test for simulated downstream 500s/timeouts",
+      "status": "PARTIAL",
+      "evidence": "chaos-test skill"
+    },
+    {
+      "id": "L09-22",
+      "number": 262,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Keep staging & production databases strictly separate",
+      "status": "NEXT",
+      "evidence": "Zero prod accidents"
+    },
+    {
+      "id": "L09-23",
+      "number": 263,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Add log retention & rotation policy (30 days)",
+      "status": "NEXT",
+      "evidence": "Bounded storage"
+    },
+    {
+      "id": "L09-24",
+      "number": 264,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Benchmark p50/p95/p99 latency under 100 concurrent users",
+      "status": "NEXT",
+      "evidence": "Capacity plan"
+    },
+    {
+      "id": "L09-25",
+      "number": 265,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Audit container CVEs with Trivy on every build",
+      "status": "NEXT",
+      "evidence": "0 critical CVEs"
+    },
+    {
+      "id": "L09-26",
+      "number": 266,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Document complete incident response playbook",
+      "status": "NEXT",
+      "evidence": "Sev1/Sev2 steps"
+    },
+    {
+      "id": "L09-27",
+      "number": 267,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Write blameless postmortems for every real outage",
+      "status": "NEXT",
+      "evidence": "Continuous learning"
+    },
+    {
+      "id": "L09-28",
+      "number": 268,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Add multi-region DNS failover when revenue justifies",
+      "status": "NEXT",
+      "evidence": "Phase 4 scale"
+    },
+    {
+      "id": "L09-29",
+      "number": 269,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Automate SSL cert renewal checks",
+      "status": "NEXT",
+      "evidence": "30-day alert"
+    },
+    {
+      "id": "L09-30",
+      "number": 270,
+      "level": "L09",
+      "level_title": "Cloud Infrastructure, Reliability & Scale",
+      "task": "Review monthly cloud cost per active customer",
+      "status": "NEXT",
+      "evidence": "Margin protection"
+    },
+    {
+      "id": "L10-01",
+      "number": 271,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Keep public work honest, reproducible & citable",
+      "status": "DONE",
+      "evidence": "Evidence-first rule"
+    },
+    {
+      "id": "L10-02",
+      "number": 272,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Contribute useful PRs back to upstream OSS (public-apis/NOCA)",
+      "status": "NEXT",
+      "evidence": "Give back"
+    },
+    {
+      "id": "L10-03",
+      "number": 273,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Publish open benchmark suite comparing agent patterns",
+      "status": "NEXT",
+      "evidence": "Reproducible scripts"
+    },
+    {
+      "id": "L10-04",
+      "number": 274,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Explore DeFormer-style sparse reasoning efficiency research",
+      "status": "NEXT",
+      "evidence": "Paper->code lab"
+    },
+    {
+      "id": "L10-05",
+      "number": 275,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Build open-source safety eval pack for small teams",
+      "status": "NEXT",
+      "evidence": "Community public good"
+    },
+    {
+      "id": "L10-06",
+      "number": 276,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Mentor 3 junior developers or students on GitHub/AI",
+      "status": "NEXT",
+      "evidence": "Force multiplier"
+    },
+    {
+      "id": "L10-07",
+      "number": 277,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Publish open BBA-to-AI-Engineer career roadmap",
+      "status": "NEXT",
+      "evidence": "Help non-CS builders"
+    },
+    {
+      "id": "L10-08",
+      "number": 278,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Maintain clean decision log (ADRs) for major designs",
+      "status": "DONE",
+      "evidence": "docs/adr/"
+    },
+    {
+      "id": "L10-09",
+      "number": 279,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Build verifiable public track record of shipped products",
+      "status": "PARTIAL",
+      "evidence": "v2027.2.0-v23b"
+    },
+    {
+      "id": "L10-10",
+      "number": 280,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Speak at 1 local meetup/conference (Bengaluru tech)",
+      "status": "NEXT",
+      "evidence": "Live talk & demo"
+    },
+    {
+      "id": "L10-11",
+      "number": 281,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Collaborate with 1 university lab or founder community",
+      "status": "NEXT",
+      "evidence": "Research bridge"
+    },
+    {
+      "id": "L10-12",
+      "number": 282,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Publish annual 'State of My Systems' transparent review",
+      "status": "NEXT",
+      "evidence": "Real wins + misses"
+    },
+    {
+      "id": "L10-13",
+      "number": 283,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Invest profits conservatively with clear risk rules",
+      "status": "NEXT",
+      "evidence": "No hype bets"
+    },
+    {
+      "id": "L10-14",
+      "number": 284,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Build emergency runway (6\u201312 months operating expenses)",
+      "status": "NEXT",
+      "evidence": "Long-term resilience"
+    },
+    {
+      "id": "L10-15",
+      "number": 285,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Hire first specialist only after repeatable revenue",
+      "status": "NEXT",
+      "evidence": "Lean high-talent"
+    },
+    {
+      "id": "L10-16",
+      "number": 286,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Document operating manuals so systems outlive the founder",
+      "status": "NEXT",
+      "evidence": "Bus factor > 1"
+    },
+    {
+      "id": "L10-17",
+      "number": 287,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Design every AI agent to be auditable & corrigible",
+      "status": "DONE",
+      "evidence": "HITL governor"
+    },
+    {
+      "id": "L10-18",
+      "number": 288,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Prioritize real-world resilience (Aether WGS84 hazard work)",
+      "status": "PARTIAL",
+      "evidence": "Core Beta live"
+    },
+    {
+      "id": "L10-19",
+      "number": 289,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Support open education & free developer tooling",
+      "status": "NEXT",
+      "evidence": "MIT/Apache ethos"
+    },
+    {
+      "id": "L10-20",
+      "number": 290,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Maintain ethical data sourcing & user privacy rights",
+      "status": "NEXT",
+      "evidence": "Zero dark patterns"
+    },
+    {
+      "id": "L10-21",
+      "number": 291,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Avoid vanity metrics; optimize for real user outcomes",
+      "status": "NEXT",
+      "evidence": "True impact"
+    },
+    {
+      "id": "L10-22",
+      "number": 292,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Track long-term skill compounding (CS + Finance + AI)",
+      "status": "NEXT",
+      "evidence": "Weekly deep work"
+    },
+    {
+      "id": "L10-23",
+      "number": 293,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Build trusted network of 20 world-class peers/mentors",
+      "status": "NEXT",
+      "evidence": "High-signal circle"
+    },
+    {
+      "id": "L10-24",
+      "number": 294,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Keep physical health, sleep & focus sustainable",
+      "status": "NEXT",
+      "evidence": "Decade-long stamina"
+    },
+    {
+      "id": "L10-25",
+      "number": 295,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Revisit & prune roadmap every 90 days ruthlessly",
+      "status": "NEXT",
+      "evidence": "Cut low-ROI work"
+    },
+    {
+      "id": "L10-26",
+      "number": 296,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Archive outdated hype; double down on durable primitives",
+      "status": "NEXT",
+      "evidence": "First principles"
+    },
+    {
+      "id": "L10-27",
+      "number": 297,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Create flagship open-source project with 1,000+ stars",
+      "status": "NEXT",
+      "evidence": "Earned adoption"
+    },
+    {
+      "id": "L10-28",
+      "number": 298,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Build profitable self-sustaining software company",
+      "status": "NEXT",
+      "evidence": "Real cashflow"
+    },
+    {
+      "id": "L10-29",
+      "number": 299,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Leave verifiable, audited, high-integrity engineering body of work",
+      "status": "NEXT",
+      "evidence": "Enduring craft"
+    },
+    {
+      "id": "L10-30",
+      "number": 300,
+      "level": "L10",
+      "level_title": "Global Impact, Research & Institutional Legacy",
+      "task": "Stay curious, humble, and shipping every week",
+      "status": "DONE",
+      "evidence": "Daily habit"
+    }
+  ]
+}
