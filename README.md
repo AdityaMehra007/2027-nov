@@ -10,7 +10,7 @@
 [![BYOX Workbench](https://img.shields.io/badge/BYOX%20Workbench-10%20Zero--Dep%20Engines-blue?style=for-the-badge&logo=speedtest&logoColor=white)](README_WORKBENCH.md)
 [![100 Engines CI](https://img.shields.io/badge/CI%2FCD-Passing-10B981?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/AdityaMehra007/cashflow-infinity-omniverse/actions)
 [![Latest Release](https://img.shields.io/badge/Release-v2027.1.0--singularity-8b5cf6?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AdityaMehra007/cashflow-infinity-omniverse/releases)
-[![Test Suite](https://img.shields.io/badge/Tests-380%2B%20Passed-06b6d4?style=for-the-badge&logo=pytest&logoColor=white)](https://github.com/AdityaMehra007/cashflow-infinity-omniverse)
+[![Test Suite](https://img.shields.io/badge/Tests-1%2C212%20Passed-06b6d4?style=for-the-badge&logo=pytest&logoColor=white)](https://github.com/AdityaMehra007/cashflow-infinity-omniverse)
 [![Python Version](https://img.shields.io/badge/Python-3.11%20%7C%203.12%20%7C%203.13-3b82f6?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blueviolet?style=for-the-badge&logo=apache&logoColor=white)](LICENSE)
 [![Architecture: Antigravity](https://img.shields.io/badge/Platform-Google%20Antigravity-f59e0b?style=for-the-badge&logo=google&logoColor=white)](https://antigravity.google)
@@ -63,7 +63,17 @@ Most AI agent frameworks are limited to text simulation or fragile multi-turn pr
 1. **Deterministic Financial Accuracy**: Strict segregation between speculative *Pipeline Value* and verified, reconciled *Collected Revenue*. Zero fake receipts.
 2. **Hard-Gated Safety Governors**: Air-gapped `SecurityGovernor` prevents autonomous money movement or external communications without human-in-the-loop cryptographic sign-off.
 3. **Deep-Tech Planetary Resilience**: WGS84 geospatial multi-hazard risk engine (Flood, Seismic, Heat Stress, Storm Surge) with emergency shelter routing.
-4. **Universal MCP Protocol**: Native Model Context Protocol (MCP) server ready for seamless orchestration across Antigravity and external agent networks.
+4. **Universal MCP Protocol**: Native Model Context Protocol (MCP) server (`95` tools, stdio + Streamable HTTP + MCP App UI) ready for orchestration across Google Antigravity and external agent networks.
+
+### 🚀 Latest Verified Additions (Dec 2026)
+
+| Capability | Module / Route | Verified Metrics |
+|---|---|---|
+| **Build-Everything Orchestrator** | `src/omniverse/build_everything.py` | **35** build stages · **45** engines · **1,212** passing tests |
+| **V21B–V23B Suites** | `/agent-startup`, `/persistent-agents`, `/mcp` | Agent-First Startup OS · Crash-Resumable Persistent Agents · Antigravity MCP Server Suite |
+| **Public APIs FTS5 Catalog** | `src/omniverse/public_apis/` · `/api/v1/public-apis/*` | **2,788** APIs (`51` categories) · **104** MCP servers · BM25 SQLite/FTS5 |
+| **NOCA Security Primitives** | `src/omniverse/security/` | Opaque `ocu1:` credential handles · fail-closed input guardrails preflight (`403`/`503`/`400`) |
+| **Workspace Skills & Audit** | `.agents/skills/` · `docs/artifacts/ANTIGRAVITY_SUPERPOWER_AUDIT.md` | **44** skills · `15.8 GB` RAM workstation audit |
 
 ---
 
