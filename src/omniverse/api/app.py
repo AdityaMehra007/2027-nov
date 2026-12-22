@@ -141,6 +141,7 @@ from omniverse.api.world_empire_router import (
 from omniverse.core.config import OmniverseSettings, get_settings
 from omniverse.core.database import DatabaseEngine, get_engine
 from omniverse.mcp.antigravity_http import router as antigravity_mcp_router
+from omniverse.public_apis.explorer_ui import render_public_apis_explorer_html
 from omniverse.ui.aether_map import render_aether_map_html
 from omniverse.ui.career_os_template import render_career_os_html
 from omniverse.ui.cockpit_template import render_conglomerate_cockpit_html
@@ -450,6 +451,10 @@ def create_app(
     @app.get("/persistent-agents", include_in_schema=False, response_class=HTMLResponse)
     def persistent_agents_v23b_console_root():
         return render_persistent_agents_html_response()
+
+    @app.get("/public-apis", include_in_schema=False, response_class=HTMLResponse)
+    def public_apis_explorer_root():
+        return render_public_apis_explorer_html()
 
     return app
 
