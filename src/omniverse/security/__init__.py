@@ -1,9 +1,11 @@
 """NOCA-inspired security primitives for OMNIVERSE.
 
 - Reference-only opaque credential handles (no raw secrets in configs/journals/errors).
+- Windows DPAPI encrypted vault backend (`DpapiVaultBackend`).
 - Fail-closed input guardrails preflight for LLM inference endpoints.
 """
 
+from omniverse.security.dpapi_backend import DpapiVaultBackend
 from omniverse.security.noca_credentials import (
     CredentialBackend,
     CredentialError,
@@ -27,6 +29,7 @@ __all__ = [
     "CredentialMetadata",
     "CredentialStore",
     "CredentialStoreConfig",
+    "DpapiVaultBackend",
     "GuardrailDecision",
     "GuardrailsConfig",
     "InMemoryVaultBackend",

@@ -103,6 +103,7 @@ from omniverse.api.routes.qa_workflow import (
 )
 from omniverse.api.routes.revenue import get_revenue_router
 from omniverse.api.routes.saas import get_saas_router
+from omniverse.api.routes.security_noca import get_security_noca_router
 from omniverse.api.routes.singularity_v5b import (
     get_singularity_v5b_router,
     render_singularity_v5b_html_response,
@@ -250,6 +251,7 @@ def create_app(
     app.include_router(get_agent_startup_v22b_router(), prefix="/api/v1")
     app.include_router(get_persistent_agents_v23b_router(), prefix="/api/v1")
     app.include_router(get_public_apis_router(), prefix="/api/v1")
+    app.include_router(get_security_noca_router(), prefix="/api/v1")
     app.include_router(antigravity_mcp_router)
     app.include_router(get_portal_router(get_session))
 
