@@ -1,17 +1,17 @@
 # Global 300-Item Mastery Roadmap (10 World Levels)
 
 > Generated: `2026-12-22` · Baseline commit: `f055540` (`v2027.2.0-v23b`)
-> Total: **300** items across **10** levels (`DONE`: **61** · `PARTIAL`: **22** · `NEXT`: **217**)
+> Total: **300** items across **10** levels (`DONE`: **78** · `PARTIAL`: **22** · `NEXT`: **200**)
 
 ## Level Summary
 
 | Level | Focus | Items | DONE | PARTIAL | NEXT |
 |---|---|---:|---:|---:|---:|
-| **L01** | Foundations, Hardware & Local Dev Mastery | 30 | 10 | 2 | 18 |
-| **L02** | Code Quality, Testing & CI/CD Excellence | 30 | 8 | 2 | 20 |
-| **L03** | Defensive Security, Privacy & Governance | 30 | 9 | 2 | 19 |
+| **L01** | Foundations, Hardware & Local Dev Mastery | 30 | 16 | 2 | 12 |
+| **L02** | Code Quality, Testing & CI/CD Excellence | 30 | 11 | 2 | 17 |
+| **L03** | Defensive Security, Privacy & Governance | 30 | 15 | 2 | 13 |
 | **L04** | Data, Databases, Search & Knowledge Graphs | 30 | 8 | 2 | 20 |
-| **L05** | AI Agents, MCP Servers & Model Routing | 30 | 8 | 4 | 18 |
+| **L05** | AI Agents, MCP Servers & Model Routing | 30 | 10 | 4 | 16 |
 | **L06** | Full-Stack Products, UX & Public APIs | 30 | 4 | 3 | 23 |
 | **L07** | Open-Source Brand, GitHub & Distribution | 30 | 8 | 2 | 20 |
 | **L08** | Sales, Customers & Reconciled Cashflow | 30 | 1 | 1 | 28 |
@@ -31,20 +31,20 @@
 | `L01-07` | Verify Git & GitHub CLI keyring auth | **DONE** | gh auth status |
 | `L01-08` | Configure global .gitignore for build caches & clones | **PARTIAL** | target/ excluded |
 | `L01-09` | Pin Python dependency lockfile with hashes | **NEXT** | uv.lock / requirements.lock |
-| `L01-10` | Add .editorconfig for LF/UTF-8 consistency | **NEXT** | Zero CRLF/LF warnings |
+| `L01-10` | Add .editorconfig for LF/UTF-8 consistency | **DONE** | .editorconfig |
 | `L01-11` | Set Windows long-paths & core.autocrlf cleanly | **NEXT** | git config core.longpaths |
-| `L01-12` | Enable VS Code workspace settings for Ruff + Pytest | **NEXT** | .vscode/settings.json |
+| `L01-12` | Enable VS Code workspace settings for Ruff + Pytest | **DONE** | .vscode/settings.json |
 | `L01-13` | Cap parallel build workers (<=4) for 16GB RAM | **DONE** | polyglot_engine.py |
-| `L01-14` | Create one-command dev environment doctor script | **NEXT** | scripts/dev_doctor.py |
+| `L01-14` | Create one-command dev environment doctor script | **DONE** | scripts/dev_doctor.py |
 | `L01-15` | Benchmark cold-start time of FastAPI app | **NEXT** | < 2.0s import time |
 | `L01-16` | Profile memory footprint of local SQLite/FTS5 | **NEXT** | < 100 MB RSS |
 | `L01-17` | Document keyboard-first terminal workflow | **NEXT** | PowerShell profile |
 | `L01-18` | Standardize UTC ISO-8601 timestamps everywhere | **DONE** | datetime.UTC |
 | `L01-19` | Eliminate hardcoded absolute paths in core modules | **PARTIAL** | Use Path config |
-| `L01-20` | Add structured logging formatter (JSON lines) | **NEXT** | logging.config |
-| `L01-21` | Set up pre-commit hooks (ruff + trailing whitespace) | **NEXT** | .pre-commit-config.yaml |
+| `L01-20` | Add structured logging formatter (JSON lines) | **DONE** | src/omniverse/hardening/structured_logging.py |
+| `L01-21` | Set up pre-commit hooks (ruff + trailing whitespace) | **DONE** | .pre-commit-config.yaml |
 | `L01-22` | Verify offline-first fallback for local tests | **DONE** | MockTransport tests |
-| `L01-23` | Create clean Makefile / justfile task runner | **NEXT** | justfile |
+| `L01-23` | Create clean Makefile / justfile task runner | **DONE** | Makefile |
 | `L01-24` | Audit disk usage of local build artifacts | **NEXT** | Clean stale build/ |
 | `L01-25` | Set up encrypted local backup routine | **NEXT** | 3-2-1 backup check |
 | `L01-26` | Document Windows vs Linux path parity rules | **NEXT** | pathlib.Path only |
@@ -73,7 +73,7 @@
 | `L02-14` | Add contract tests for every FastAPI JSON schema | **NEXT** | OpenAPI snapshot |
 | `L02-15` | Separate fast unit tests from slow integration tests | **NEXT** | @pytest.mark.slow |
 | `L02-16` | Eliminate Starlette httpx deprecation warnings | **NEXT** | Upgrade testclient |
-| `L02-17` | Enforce zero silent except Exception blocks | **NEXT** | Ruff BLE001 check |
+| `L02-17` | Enforce zero silent except Exception blocks | **DONE** | scripts/ci/check_ratchets.py (AST check) |
 | `L02-18` | Add mutation testing on critical ledger math | **NEXT** | mutmut score >80% |
 | `L02-19` | Add deterministic seed control to simulations | **NEXT** | No flaky tests |
 | `L02-20` | Run nightly full regression suite across all modules | **NEXT** | GitHub schedule |
@@ -81,8 +81,8 @@
 | `L02-22` | Configure branch protection rules on main | **NEXT** | Require green CI |
 | `L02-23` | Adopt Conventional Commits across every PR | **DONE** | feat/fix/docs/ci |
 | `L02-24` | Auto-generate CHANGELOG.md from commit history | **NEXT** | git-cliff / semantic |
-| `L02-25` | Add PR template with verification checklist | **NEXT** | .github/pull_request_template.md |
-| `L02-26` | Add bug & feature issue templates | **NEXT** | .github/ISSUE_TEMPLATE/ |
+| `L02-25` | Add PR template with verification checklist | **DONE** | .github/PULL_REQUEST_TEMPLATE.md |
+| `L02-26` | Add bug & feature issue templates | **DONE** | .github/ISSUE_TEMPLATE/ |
 | `L02-27` | Verify clean install from wheel in fresh venv | **NEXT** | pip install dist/*.whl |
 | `L02-28` | Run API load smoke test (locust/k6) on localhost | **NEXT** | p95 < 100ms |
 | `L02-29` | Track CI flakiness rate (target 0%) | **NEXT** | Weekly review |
@@ -106,21 +106,21 @@
 | `L03-12` | Wire guardrails preflight into live LLM proxy path | **NEXT** | Middleware hook |
 | `L03-13` | Add output & tool-argument guardrails inspection | **NEXT** | Defense in depth |
 | `L03-14` | Add secret scanning (gitleaks) in pre-commit & CI | **NEXT** | 0 leaked tokens |
-| `L03-15` | Add Dependabot alerts for Python/JS/Rust deps | **NEXT** | .github/dependabot.yml |
-| `L03-16` | Generate CycloneDX SBOM on every release | **NEXT** | sbom.json asset |
+| `L03-15` | Add Dependabot alerts for Python/JS/Rust deps | **DONE** | .github/dependabot.yml |
+| `L03-16` | Generate CycloneDX SBOM on every release | **DONE** | scripts/ci/generate_sbom.py |
 | `L03-17` | Sign release artifacts with Cosign / Ed25519 | **NEXT** | Verify digest |
 | `L03-18` | Add strict Content-Security-Policy on web portals | **NEXT** | Zero inline XSS |
 | `L03-19` | Add per-route rate limiting on public API endpoints | **NEXT** | HTTP 429 burst cap |
-| `L03-20` | Enforce TLS/HTTPS only for external webhooks | **NEXT** | Reject plain HTTP |
-| `L03-21` | Verify HMAC signature + replay nonce on webhooks | **NEXT** | 5-min timestamp window |
+| `L03-20` | Enforce TLS/HTTPS only for external webhooks | **DONE** | src/omniverse/hardening/webhook_verifier.py |
+| `L03-21` | Verify HMAC signature + replay nonce on webhooks | **DONE** | src/omniverse/hardening/webhook_verifier.py |
 | `L03-22` | Conduct OWASP Top 10 & LLM Top 10 audit quarterly | **NEXT** | Red-team scorecard |
 | `L03-23` | Add indirect prompt-injection tests for RAG inputs | **NEXT** | Golden test suite |
 | `L03-24` | Sandbox untrusted code/tool executions in containers | **NEXT** | OpenShell-style isolation |
 | `L03-25` | Enforce least-privilege GitHub token scopes | **DONE** | Separate workflow scope |
-| `L03-26` | Add SECURITY.md with private disclosure email | **NEXT** | Repo root policy |
+| `L03-26` | Add SECURITY.md with private disclosure email | **DONE** | SECURITY.md |
 | `L03-27` | Enable GitHub Secret Scanning & Push Protection | **NEXT** | Repo security tab |
 | `L03-28` | Hash-chain audit logs with SHA-256 tamper check | **PARTIAL** | Verified in suites |
-| `L03-29` | Add PII redaction filter before sending logs/LLM | **NEXT** | Regex + token scrub |
+| `L03-29` | Add PII redaction filter before sending logs/LLM | **DONE** | src/omniverse/hardening/pii_redactor.py |
 | `L03-30` | Run annual backup-restore & disaster drill | **NEXT** | Verified RTO/RPO |
 
 ## L04 — Data, Databases, Search & Knowledge Graphs
@@ -169,8 +169,8 @@
 | `L05-05` | Clone & inspect NVIDIA/NOCA security architecture | **DONE** | NOCA/ |
 | `L05-06` | Clone & inspect facebookresearch/DeFormer architecture | **DONE** | DeFormer/ |
 | `L05-07` | Implement crash-resumable persistent agent patterns | **DONE** | V23B (reexecuted_steps=0) |
-| `L05-08` | Evaluate NousResearch/hermes-agent patterns | **NEXT** | Skill learning loop |
-| `L05-09` | Evaluate stablyai/orca multi-agent fleet patterns | **NEXT** | Worktree orchestration |
+| `L05-08` | Evaluate NousResearch/hermes-agent patterns | **DONE** | docs/artifacts/HERMES_AND_ORCA_ANALYSIS.md |
+| `L05-09` | Evaluate stablyai/orca multi-agent fleet patterns | **DONE** | docs/artifacts/HERMES_AND_ORCA_ANALYSIS.md |
 | `L05-10` | Evaluate hindsightai/hindsight memory architecture | **NEXT** | Long-term agent recall |
 | `L05-11` | Evaluate karpathy/autoresearch experiment loop | **NEXT** | Bounded self-improvement |
 | `L05-12` | Build multi-model cost/latency router (cheap->frontier) | **NEXT** | OmniRoute integration |
