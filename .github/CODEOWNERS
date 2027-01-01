@@ -1,0 +1,9 @@
+# Default ownership for CASHFLOW INFINITY: OMNIVERSE
+* @AdityaMehra007
+
+# Security, governance, and agent rules require explicit owner review
+/src/omniverse/security/ @AdityaMehra007
+/.agents/ @AdityaMehra007
+/SECURITY.md @AdityaMehra007
+/AGENTS.md @AdityaMehra007
+/deploy/ @AdityaMehra007
