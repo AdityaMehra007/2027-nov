@@ -1,0 +1,48 @@
+name: ECC Harness Audit & Supply-Chain IOC Gate
+
+# Decoupled workflow blueprint per .agents/rules/github-workflow-scope-guardrail.md.
+# Move to .github/workflows/ecc-audit.yml once the GitHub token holds `workflow` scope.
+
+on:
+  push:
+    branches: [ main, feature/** ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  ecc-harness-and-ioc:
+    name: Harness Audit, IOC Scan & Memory Vault Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dev linters and pytest
+        run: python -m pip install --upgrade pip pytest ruff
+
+      - name: Lint security modules
+        run: |
+          ruff check src/omniverse/security/ecc_vault.py \
+                     src/omniverse/security/harness_audit.py \
+                     tests/test_ecc_vault.py \
+                     tests/test_ecc_harness_audit.py
+
+      - name: Run ECC vault and harness audit tests
+        env:
+          PYTHONPATH: src
+        run: |
+          pytest --noconftest tests/test_ecc_vault.py tests/test_ecc_harness_audit.py -v
+
+      - name: Run deterministic harness audit and supply-chain IOC scan
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m omniverse.security.harness_audit --root . --ioc-scan --format text

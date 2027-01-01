@@ -37,7 +37,7 @@
 | # | Recommended Repo | Status in Workspace |
 |---|---|---|
 | 1 | `obra/superpowers` | **Present** (local clone + plugin skills) |
-| 2 | `affaan-m/everything-claude-code` | Covered via `44` workspace skills & `V1B–V23B` |
+| 2 | `affaan-m/ECC` *(fka `everything-claude-code`)* | **Audited (`v2.2.3` / `b5aa19e`)** — see `ECC_ANALYSIS.md` (`72` agents, `329` skills, `99` commands; `browser-qa` collision verified skipped; memory vault & IOC/harness audit ported to Python) |
 | 3 | `NousResearch/hermes-agent` | Not cloned (candidate to inspect) |
 | 4 | `stablyai/orca` | Not cloned (candidate to inspect; OMNIVERSE has `25`-agent OS + `8`-agent Swarm) |
 | 5 | `langchain-ai/langgraph` | Covered via OMNIVERSE stateful/persistent runners (`V23B`) |

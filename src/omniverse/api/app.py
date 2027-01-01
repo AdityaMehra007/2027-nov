@@ -35,6 +35,7 @@ from omniverse.api.routes.daily_treasury import (
     render_daily_treasury_html_response,
 )
 from omniverse.api.routes.dashboard import get_dashboard_router
+from omniverse.api.routes.ecc_suite import get_ecc_suite_router
 from omniverse.api.routes.finance import get_finance_router
 from omniverse.api.routes.hacker_codex import (
     get_hacker_codex_router,
@@ -142,6 +143,7 @@ from omniverse.core.config import OmniverseSettings, get_settings
 from omniverse.core.database import DatabaseEngine, get_engine
 from omniverse.mcp.antigravity_http import router as antigravity_mcp_router
 from omniverse.public_apis.explorer_ui import render_public_apis_explorer_html
+from omniverse.security.ecc_console_ui import render_ecc_console_html
 from omniverse.ui.aether_map import render_aether_map_html
 from omniverse.ui.career_os_template import render_career_os_html
 from omniverse.ui.cockpit_template import render_conglomerate_cockpit_html
@@ -252,6 +254,7 @@ def create_app(
     app.include_router(get_agent_startup_v22b_router(), prefix="/api/v1")
     app.include_router(get_persistent_agents_v23b_router(), prefix="/api/v1")
     app.include_router(get_public_apis_router(), prefix="/api/v1")
+    app.include_router(get_ecc_suite_router(), prefix="/api/v1")
     app.include_router(get_security_noca_router(), prefix="/api/v1")
     app.include_router(antigravity_mcp_router)
     app.include_router(get_portal_router(get_session))
@@ -455,6 +458,10 @@ def create_app(
     @app.get("/public-apis", include_in_schema=False, response_class=HTMLResponse)
     def public_apis_explorer_root():
         return render_public_apis_explorer_html()
+
+    @app.get("/ecc", include_in_schema=False, response_class=HTMLResponse)
+    def ecc_console_root():
+        return render_ecc_console_html()
 
     return app
 
